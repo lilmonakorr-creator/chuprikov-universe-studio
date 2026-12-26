@@ -159,6 +159,31 @@
   .grid2 > * { min-width: 0; }
   @media (max-width: 460px) { .grid2-sm1 { grid-template-columns: minmax(0,1fr); } }
 
+  /* Live ARRI Alexa 35 Cinema Monitor HUD */
+  .arri-hud {
+    margin-top: 10px; border-radius: 12px; padding: 11px 12px; position: relative; overflow: hidden;
+    border: 1px solid rgba(223,188,139,0.42); background: linear-gradient(135deg, #6E2912 0%, #162133 55%, #0A0E17 100%);
+    transition: background 0.35s ease; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .arri-hud::before, .arri-hud::after {
+    content: ""; position: absolute; width: 12px; height: 12px; border-color: rgba(244,216,174,0.75); border-style: solid; pointer-events: none;
+  }
+  .arri-hud::before { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
+  .arri-hud::after { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+  .arri-top, .arri-bot {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: rgba(244,246,250,0.9);
+  }
+  .arri-mid {
+    text-align: center; padding: 8px 4px;
+  }
+  .arri-scene { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+  .arri-sub { font-family: var(--mono); font-size: 10px; color: var(--gold-hi); margin-top: 2px; opacity: 0.92; }
+  .arri-score {
+    padding: 2px 7px; border-radius: 99px; background: rgba(56,193,123,0.22);
+    border: 1px solid rgba(56,193,123,0.6); color: #8EF0BC; font-weight: 800;
+  }
+
   /* Horizontal preset strip */
   .scroll-row {
     display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 4px;
@@ -404,7 +429,7 @@
     <div class="seg-bar">
       <button class="seg-btn active" onclick="goSub('p', 'build', this)">🎛 Конструктор</button>
       <button class="seg-btn" onclick="goSub('p', 'surgeon', this)">🩺 Анти-слоп</button>
-      <button class="seg-btn" onclick="goSub('p', 'vault', this)">★ Мои (<span id="vaultCnt">0</span>)</button>
+      <button class="seg-btn" onclick="goSub('p', 'vault', this)">★ Хиты / Мои (<span id="vaultCnt">0</span>)</button>
     </div>
 
     <!-- SUB 1A: PROMPT BUILDER -->
@@ -415,7 +440,21 @@
           <span class="badge-free">FREE STUDIO</span>
         </div>
         <h2>Сборка кино-промпта без пластика</h2>
-        <p class="desc">8 боевых пресетов из реальных клипов. Выбери оптику, свет и Кельвины — на выходе чистая 35mm-физика под HappyWan, Seedance и Google Flow.</p>
+        <p class="desc">8 боевых пресетов из реальных клипов. Выбери оптику, свет и Кельвины — монитор ниже обновляется в реальном времени.</p>
+        <div id="arriHud" class="arri-hud">
+          <div class="arri-top">
+            <span id="hudCam">ARRI ALEXA 35 · 24.00 FPS</span>
+            <span id="hudScore" class="arri-score">35MM · 98/100</span>
+          </div>
+          <div class="arri-mid">
+            <div id="hudTitle" class="arri-scene">🎬 Ночной нуар · Kodak Vision3 500T</div>
+            <div id="hudSpecs" class="arri-sub">24mm T2.4 · 180° SHUTTER · 2100K / 6500K · 9:16</div>
+          </div>
+          <div class="arri-bot">
+            <span id="hudLights">NEGATIVE FILL · WET-DOWN · HAZE</span>
+            <span>RAW 35MM</span>
+          </div>
+        </div>
         <div class="scroll-row" style="margin-top:10px;">
           <button class="pill on" onclick="loadPreset('noir', this)">🎬 Ночной нуар</button>
           <button class="pill" onclick="loadPreset('porsche', this)">🏎 Porsche 2-Beat</button>
@@ -585,14 +624,21 @@
       </div>
     </div>
 
-    <!-- SUB 1C: SAVED VAULT -->
+    <!-- SUB 1C: SAVED VAULT + REAL DARK ROSE HITS -->
     <div id="p-vault" class="subview">
       <div class="card card-hero">
-        <span class="sec-tag">PERSONAL PROMPT VAULT</span>
-        <h2>Твой личный сейф промптов</h2>
-        <p class="desc">Сохраняй удачные сборки из конструктора — они останутся здесь прямо внутри приложения.</p>
+        <div class="tag-row">
+          <span class="sec-tag">REAL PRODUCTION VAULT · DARK ROSE V3</span>
+          <span class="badge-free">COPY 1:1</span>
+        </div>
+        <h2>Боевые промпты из клипа + твой сейф</h2>
+        <p class="desc">4 реальных победных промпта из 76-секундного клипа <b>DARK ROSE v3</b>, сработавшие с 1-го дубля, плюс твои сохранённые сборки.</p>
       </div>
-      <div id="vaultList"></div>
+      <div id="hitsList"></div>
+      <div class="card" style="margin-top:12px;">
+        <span class="sec-tag">★ ТВОИ СОХРАНЁННЫЕ ПРОМПТЫ</span>
+        <div id="vaultList" style="margin-top:8px;"></div>
+      </div>
     </div>
   </section>
 
@@ -921,7 +967,7 @@ function goSub(prefix, name, btn) {
   const bar = btn.parentElement;
   bar.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(el => el.classList.remove('active'));
+  document.querySelectorAll(`.subview[id^="${prefix}-"]`).forEach(el => el.classList.remove('active'));
   document.getElementById(`${prefix}-${name}`).classList.add('active');
   if (prefix === 'p' && name === 'vault') renderVault();
 }
@@ -942,11 +988,63 @@ function copyEl(id, msg) { copyText(document.getElementById(id).value, msg); }
 
 /* ===== TAB 1A: PROMPT BUILDER ===== */
 const SLOP = [
-  '8k','4k','epic','flawless','hyper-detailed','hyperdetailed','masterpiece',
-  'photorealistic render','unreal engine','octane render','studio beauty lighting',
-  'ultra-sharp','ultra sharp','hdr','trending on artstation','best quality',
-  'cinematic masterpiece','award winning','super realistic','cgi'
+  '8k','4k','8к','4к','epic','эпичный','эпический','flawless','идеальный',
+  'hyper-detailed','hyperdetailed','гипердетализация','гиперреализм','masterpiece','шедевр',
+  'photorealistic render','фотореалистичный','unreal engine','octane render',
+  'studio beauty lighting','студийный свет','ultra-sharp','ultra sharp','ультрачеткий','ультра-четкий',
+  'hdr','trending on artstation','best quality','cinematic masterpiece','award winning','super realistic','cgi','рендер'
 ];
+const HUD_BGS = [
+  'linear-gradient(135deg,#8E3212 0%,#172438 56%,#0A0F1A 100%)',
+  'linear-gradient(135deg,#254A44 0%,#151A22 56%,#781420 100%)',
+  'linear-gradient(135deg,#96611C 0%,#181E2B 56%,#0C1018 100%)',
+  'linear-gradient(135deg,#4B5C6D 0%,#222B36 58%,#10141B 100%)',
+  'linear-gradient(135deg,#AE7E30 0%,#452C12 58%,#140E09 100%)'
+];
+const HUD_K_TAGS = ['2100K / 6500K','5400K / 650nm','2800K / 6200K','5600K A24','3200K GOLDEN'];
+const REAL_HITS = [
+  {
+    title: '🔮 Отражение титанового робота в стекле небоскрёба',
+    tag: 'DARK ROSE v3 · VFX SHOT',
+    text: 'Shot on ARRI Alexa 35, 35mm anamorphic prime T2.0, 24fps subtle 60% slow-motion, Kodak Vision3 500T to 2383 LUT, strictly full-bleed vertical 9:16. @Image1 (left) and @Image2 (right) plunge belly-down holding hands past a rain-streaked glass skyscraper facade. CRITICAL REFLECTION LOCK: inside the wet mirrored glass facade, @Image2 reflects accurately as herself in black catsuit, while @Image1 reflects unmistakably as the 2.3m brushed-titanium tuxedo robot @Image3 with glowing 650nm ruby-red eyes. Rain-slick specular streaks, deep 8:1 negative fill, howling wind.'
+  },
+  {
+    title: '🛏 Пробуждение A24 + Wardrobe Override + Тату 1:1',
+    tag: 'DARK ROSE v3 · FIX #1',
+    text: 'Shot on ARRI Alexa 35, 50mm Cooke S4/i prime T2.0, 180-degree shutter, overcast 5600K Parisian window far-side key light, strictly full-bleed vertical 9:16. @Image2 (left, modest black silk camisole) and @Image1 (right) bolt upright in unmade white linen bed. CRITICAL WARDROBE OVERRIDE: COMPLETELY IGNORE leather coat, shirt, wristwatch and boots on @Image1 bottom card — he wears ONLY fitted black ribbed sleeveless cotton tank top and dark sleep trousers, 100% BAREFOOT. TATTOO LOCK: feathered wing on LEFT shoulder, UZI/Sharingan/bomb on LEFT forearm, ROCK STAR on LEFT hand; RIGHT arm completely clean bare skin.'
+  },
+  {
+    title: '🤖 Капсулы в затылок робота 2.3м + холодный пар',
+    tag: 'DARK ROSE v3 · FIX #2',
+    text: 'Shot on ARRI Alexa 35, 50mm prime T2.0, 180-degree shutter, skirted 2800K overhead tungsten pin-spot against deep 6200K bunker shadows, strictly full-bleed vertical 9:16. Scale lock: towering 2.3m brushed-titanium tuxedo robot @Image3 stands TALLER than @Image1. @Image1 stands right in profile wearing ONLY black sleeveless tank top (exact left-arm tattoos visible), reaching slightly UPWARD to seat two glowing crimson capsules straight into the twin horizontal circular ports recessed at the LOWER BACK OF ROBOT SKULL (white dress collar stays 100% clean and empty). Twin puffs of cold white cryogenic steam hiss sideways on lock.'
+  },
+  {
+    title: '🏎 Porsche 911 (2-Beat) & Игла на золотом виниле',
+    tag: 'DARK ROSE v3 · FIX #3 & #4',
+    text: 'Shot on ARRI Alexa 35, 35mm prime T2.0, Kodak Vision3 500T, 5400K concrete garage B2 fluorescents vs 650nm blazing red Porsche tailbar, strictly full-bleed vertical 9:16. Beat A (0.0-1.8s): low hood-mount through clean clear windshield locking exact faces of @Image1 (driver) and @Image2 (passenger) as flat-six ignites. Beat B (1.8-4.0s): whip-cut to low 0.4m wet asphalt angle as black Porsche 911 peels out past concrete pillar B2 with visible heads inside side window and glowing red lightbar cutting through tire smoke.'
+  }
+];
+function updateArriHud(badCount) {
+  const hud = document.getElementById('arriHud');
+  if (!hud) return;
+  const kIdx = pKelvin.selectedIndex;
+  hud.style.background = HUD_BGS[kIdx] || HUD_BGS[0];
+  const activePill = document.querySelector('.pill.on')?.textContent || '🎬 35mm Сцена';
+  const stockShort = pStock.selectedIndex === 0 ? 'Kodak 500T' : pStock.selectedIndex === 1 ? 'Cooke A24' : 'Kodak 5247';
+  const shShort = pShutter.selectedIndex === 0 ? '180°' : pShutter.selectedIndex === 1 ? '45° CRISP' : '48FPS SLOW';
+  const ratioShort = pRatio.selectedIndex === 0 ? '9:16' : pRatio.selectedIndex === 1 ? '16:9' : '2.39:1';
+  const mm = pLens.options[pLens.selectedIndex].dataset.mm;
+  const activeLights = [...document.querySelectorAll('#lightChips .chip.on')].map(c => c.textContent.toUpperCase()).slice(0, 3);
+  document.getElementById('hudTitle').textContent = `${activePill} · ${stockShort}`;
+  document.getElementById('hudSpecs').textContent = `${mm} · ${shShort} · ${HUD_K_TAGS[kIdx]} · ${ratioShort}`;
+  document.getElementById('hudLights').textContent = activeLights.length ? activeLights.join(' · ') : 'NATURAL PRACTICAL';
+  const sc = badCount ? Math.max(25, 98 - badCount * 18) : 98;
+  const scEl = document.getElementById('hudScore');
+  scEl.textContent = badCount ? `SLOP · ${sc}/100` : `35MM · ${sc}/100`;
+  scEl.style.background = badCount ? 'rgba(235,87,87,0.24)' : 'rgba(56,193,123,0.22)';
+  scEl.style.borderColor = badCount ? 'rgba(235,87,87,0.65)' : 'rgba(56,193,123,0.6)';
+  scEl.style.color = badCount ? '#FFA8A8' : '#8EF0BC';
+}
 document.querySelectorAll('#lightChips .chip').forEach(c => c.addEventListener('click', () => {
   haptic(); c.classList.toggle('on'); compilePrompt();
 }));
@@ -1049,6 +1147,7 @@ function compilePrompt() {
   const txt = parts.join('\n\n');
   pOut.value = txt;
   pStats.textContent = txt.trim().split(/\s+/).length + ' слов · ' + txt.length + ' симв.';
+  updateArriHud(bad.length);
 }
 
 /* ===== TAB 1B: ANTI-SLOP PROMPT SURGEON ===== */
@@ -1150,11 +1249,24 @@ function delVault(id) {
   renderVault();
 }
 function renderVault() {
+  const hitsBox = document.getElementById('hitsList');
+  if (hitsBox && !hitsBox.dataset.built) {
+    hitsBox.dataset.built = '1';
+    hitsBox.innerHTML = REAL_HITS.map((h, i) => `
+      <div class="vault-item" style="border-color:rgba(223,188,139,0.28);">
+        <div class="vault-top">
+          <span class="vault-title">${h.title}</span>
+          <button class="pill on" style="padding:4px 10px;font-size:11px;" onclick="copyHit(${i})">📋 1:1</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--gold);margin-bottom:4px;">${h.tag}</div>
+        <div class="vault-txt">${h.text.replace(/</g,'&lt;')}</div>
+      </div>`).join('');
+  }
   const arr = getVault();
   document.getElementById('vaultCnt').textContent = arr.length;
   const box = document.getElementById('vaultList');
   if (!arr.length) {
-    box.innerHTML = '<div class="card"><p class="desc" style="text-align:center;padding:12px 0;">Пока пусто. Нажми <b>«★ В сейф»</b> под готовым промптом в Конструкторе — и он сохранится здесь.</p></div>';
+    box.innerHTML = '<p class="desc" style="text-align:center;padding:8px 0;">Пока пусто. Нажми <b>«★ В сейф»</b> в Конструкторе — твои промпты сохранятся здесь.</p>';
     return;
   }
   box.innerHTML = arr.map((it, idx) => `
@@ -1168,6 +1280,10 @@ function renderVault() {
       </div>
       <div class="vault-txt">${it.text.replace(/</g,'&lt;')}</div>
     </div>`).join('');
+}
+function copyHit(idx) {
+  const h = REAL_HITS[idx];
+  if (h) copyText(h.text, 'Промпт из DARK ROSE v3 скопирован!');
 }
 function copyVault(idx) {
   const it = getVault()[idx];
@@ -1400,6 +1516,20 @@ buildFF();
 setKelvin(0, document.querySelector('#kBar .k-item'));
 updateCalc();
 renderVault();
+
+/* Deep-link tab router (#tab=build|surgeon|vault|cards|upscale|kelvin|studio) */
+(function applyRoute() {
+  const m = (location.hash || '').match(/tab=([a-z]+)/i);
+  if (!m) return;
+  const r = m[1].toLowerCase();
+  const navs = document.querySelectorAll('.nav-btn');
+  if (r === 'surgeon') { goSub('p', 'surgeon', document.querySelectorAll('#v-prompts .seg-btn')[1]); loadSlopExample(); }
+  else if (r === 'vault') { goSub('p', 'vault', document.querySelectorAll('#v-prompts .seg-btn')[2]); }
+  else if (r === 'cards') { goTab('v-cards', navs[1]); loadDemoCard(); }
+  else if (r === 'upscale') { goTab('v-upscale', navs[2]); }
+  else if (r === 'kelvin') { goTab('v-upscale', navs[2]); goSub('u', 'kelvin', document.querySelectorAll('#v-upscale .seg-btn')[1]); }
+  else if (r === 'studio') { goTab('v-studio', navs[3]); }
+})();
 </script>
 </body>
 </html>
