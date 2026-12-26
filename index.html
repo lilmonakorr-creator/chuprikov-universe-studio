@@ -3,171 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>CHUPRIKOV UNIVERSE · AI Cinema Studio</title>
+<title>CHUPRIKOV STUDIO · AI Cinema OS</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root {
-    --bg: #0B0C0F; --surface: #13161D; --surface2: #1A1E28; --border: #272C38;
-    --gold: #DAB686; --gold-soft: rgba(218, 182, 134, 0.14);
-    --text: #F2F4F8; --muted: #939CAD;
-    --green: #3FB97C; --red: #E0524E;
+    --bg: #08090C;
+    --surface: #11141B;
+    --surface2: #171B24;
+    --surface3: #1E2431;
+    --border: rgba(255,255,255,0.085);
+    --border-gold: rgba(218, 182, 134, 0.36);
+    --gold: #DFBC8B;
+    --gold-hi: #F4D8AE;
+    --gold-soft: rgba(223, 188, 139, 0.13);
+    --text: #F4F6FA;
+    --muted: #8E97AA;
+    --green: #38C17B;
+    --green-soft: rgba(56, 193, 123, 0.14);
+    --red: #EB5757;
+    --red-soft: rgba(235, 87, 87, 0.14);
+    --amber: #F2B84B;
     --safe-b: env(safe-area-inset-bottom, 0px);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
+    width: 100%; max-width: 100vw; overflow-x: hidden;
     background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    min-height: 100vh; overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -10%, rgba(223,188,139,0.12), transparent 65%),
+      radial-gradient(circle at 90% 85%, rgba(56,193,123,0.05), transparent 45%);
   }
-  body { padding-bottom: calc(78px + var(--safe-b)); }
+  body { padding-bottom: calc(82px + var(--safe-b)); }
 
-  /* Top luxury header */
+  /* Subtle film grain overlay */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.03;
+    background-image: radial-gradient(#fff 0.6px, transparent 0.6px);
+    background-size: 3px 3px;
+  }
+
+  /* ARRI Cinema Header */
   .app-header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(11, 12, 15, 0.92); backdrop-filter: blur(14px);
+    background: rgba(8, 9, 12, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
-    padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .logo-badge {
-    flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
-    border: 1.5px solid var(--gold); background: radial-gradient(circle at 30% 30%, #2B2319, #0E1015);
+    flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 28% 24%, #352A1D, #0C0E13 75%);
+    box-shadow: 0 0 18px rgba(223,188,139,0.2);
     display: flex; align-items: center; justify-content: center;
-    font-family: Georgia, serif; font-weight: 700; font-size: 13px; color: var(--gold);
+    font-family: Georgia, serif; font-weight: 700; font-size: 13px; color: var(--gold-hi);
   }
-  .brand-title { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-title {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.11em;
+    color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .brand-sub {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+  }
+  .rec-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
+    box-shadow: 0 0 7px var(--red); flex: 0 0 auto;
+    animation: recPulse 1.9s ease-in-out infinite;
+  }
+  @keyframes recPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .hdr-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .hdr-cta {
-    flex: 0 0 auto; padding: 7px 11px; border-radius: 99px; background: var(--gold-soft);
-    border: 1px solid rgba(218,182,134,0.45); color: var(--gold);
-    font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
+    padding: 6px 11px; border-radius: 99px; background: var(--gold-soft);
+    border: 1px solid var(--border-gold); color: var(--gold-hi);
+    font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
+  .hdr-cta:active { transform: scale(0.96); }
 
-  .container { max-width: 960px; margin: 0 auto; padding: 14px 14px 18px; }
-  .view { display: none; animation: fadeIn 0.18s ease; }
+  /* Layout */
+  .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 12px 13px 18px; }
+  .view { display: none; animation: viewIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
   .view.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+  /* Cards */
   .card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; margin-bottom: 12px;
-    max-width: 100%; overflow: hidden;
+    background: linear-gradient(180deg, rgba(22,26,36,0.92), rgba(15,18,25,0.96));
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px; margin-bottom: 12px; max-width: 100%; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
   }
-  .card-gold { background: linear-gradient(145deg, #191510, #12141A); border-color: rgba(218,182,134,0.4); }
+  .card-hero {
+    background: linear-gradient(145deg, rgba(44,34,22,0.58) 0%, rgba(17,20,27,0.96) 55%, rgba(13,16,23,0.98) 100%);
+    border-color: var(--border-gold); position: relative;
+  }
+  .card-hero::before {
+    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.65;
+  }
+  .tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
   .sec-tag {
-    font-family: Consolas, monospace; font-size: 11px; color: var(--gold);
-    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block;
+    font-family: var(--mono); font-size: 10.5px; color: var(--gold);
+    letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700;
   }
-  h2 { font-size: 17px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
-  p.desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .badge-free {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+    background: var(--green-soft); color: #7EE8AF; border: 1px solid rgba(56,193,123,0.35);
+  }
+  .badge-pro {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+    background: linear-gradient(135deg, rgba(223,188,139,0.28), rgba(242,184,75,0.14));
+    color: var(--gold-hi); border: 1px solid rgba(223,188,139,0.55);
+  }
+  h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 5px; }
+  h3 { font-size: 14.5px; font-weight: 750; letter-spacing: -0.01em; margin-bottom: 4px; }
+  p.desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-  label { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+  /* Segmented sub-tabs */
+  .seg-bar {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px;
+    background: #0B0D12; border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 12px;
+  }
+  .seg-bar.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .seg-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 8px 6px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
+    cursor: pointer; transition: 0.16s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .seg-btn.active {
+    background: var(--surface3); color: var(--gold-hi);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.35), inset 0 0 0 1px var(--border-gold);
+  }
+  .subview { display: none; }
+  .subview.active { display: block; animation: viewIn 0.16s ease; }
+
+  /* Inputs */
+  label.fld {
+    display: block; font-family: var(--mono); font-size: 10px; color: var(--muted);
+    font-weight: 700; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
   input[type="text"], select, textarea {
-    width: 100%; max-width: 100%; min-width: 0; background: #0C0E13; border: 1px solid var(--border); border-radius: 9px;
+    width: 100%; max-width: 100%; min-width: 0;
+    background: #0A0C11; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
     color: var(--text); padding: 10px 11px; font-size: 13px; font-family: inherit;
-    outline: none; transition: border-color 0.15s;
+    outline: none; transition: border-color 0.15s, box-shadow 0.15s;
   }
   select { text-overflow: ellipsis; overflow: hidden; }
-  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(223,188,139,0.12);
+  }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 9px; }
   .grid2 > * { min-width: 0; }
-  @media (max-width: 520px) { .grid2-sm1 { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 460px) { .grid2-sm1 { grid-template-columns: minmax(0,1fr); } }
 
-  /* Preset pills */
-  .scroll-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  /* Horizontal preset strip */
+  .scroll-row {
+    display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 4px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; max-width: 100%;
+  }
   .scroll-row::-webkit-scrollbar { display: none; }
   .pill {
-    flex: 0 0 auto; padding: 8px 13px; border-radius: 99px;
-    background: var(--surface2); border: 1px solid var(--border);
-    color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+    flex: 0 0 auto; padding: 8px 12px; border-radius: 99px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    color: var(--text); font-size: 12px; font-weight: 650; cursor: pointer; transition: 0.15s;
   }
-  .pill:active, .pill.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+  .pill.on {
+    background: var(--gold-soft); border-color: var(--gold); color: var(--gold-hi);
+    box-shadow: 0 0 14px rgba(223,188,139,0.16);
+  }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  /* Lens Optical Viewfinder Strip */
+  .lens-finder {
+    margin-top: 10px; background: #090B0F; border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 11px; display: flex; align-items: center; gap: 11px;
+  }
+  .vf-box {
+    flex: 0 0 64px; height: 44px; border: 1px solid rgba(223,188,139,0.5); border-radius: 5px;
+    position: relative; background: linear-gradient(180deg, #161B26, #0A0C10); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .vf-crop {
+    border: 1.5px solid var(--gold); background: rgba(223,188,139,0.12);
+    transition: width 0.22s ease, height 0.22s ease; border-radius: 2px;
+  }
+  .vf-mm {
+    position: absolute; bottom: 2px; right: 3px; font-family: var(--mono);
+    font-size: 8.5px; color: var(--gold-hi); font-weight: 700;
+  }
+  .vf-info { min-width: 0; flex: 1; }
+  .vf-title { font-size: 12px; font-weight: 750; color: var(--gold-hi); }
+  .vf-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+
+  /* Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .chip {
-    padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
-    background: #0E1016; color: var(--muted); font-size: 12px; cursor: pointer; user-select: none;
+    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: #0C0E14; color: var(--muted); font-size: 11.5px; font-weight: 600;
+    cursor: pointer; user-select: none; transition: 0.14s;
   }
-  .chip.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+  .chip.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-hi); }
 
+  /* Output codebox */
   .outbox {
-    width: 100%; min-height: 190px; background: #0A0C10; border: 1px solid #353C4D;
-    border-left: 3px solid var(--gold); border-radius: 9px; padding: 12px;
-    color: #F0DFC4; font-family: Consolas, monospace; font-size: 12px; line-height: 1.5;
+    width: 100%; min-height: 175px; background: #07080B; border: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid var(--gold); border-radius: 10px; padding: 11px;
+    color: #F3E2C6; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; resize: vertical;
   }
-  .btn {
-    width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--surface2); color: var(--text); font-size: 13px; font-weight: 700;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  }
-  .btn-gold { background: var(--gold); color: #0B0C0F; border-color: var(--gold); }
-  .btn-green { background: var(--green); color: #08140D; border-color: var(--green); }
-  .btn-red { background: #2A1416; color: #FF9C99; border-color: #6B2A2D; }
-  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
 
+  /* Buttons */
+  .btn {
+    width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); font-size: 13px; font-weight: 750;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: transform 0.12s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold {
+    background: linear-gradient(135deg, #EAD0A7, #C99D66); color: #090A0D;
+    border-color: #F1DAB4; box-shadow: 0 6px 20px rgba(218,182,134,0.22);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #47D48C, #27A062); color: #06130C; border-color: #5CE19D;
+  }
+  .btn-red { background: var(--red-soft); color: #FFA8A8; border-color: rgba(235,87,87,0.4); }
+  .btn-sm { padding: 9px 12px; font-size: 12px; width: auto; }
+  .btn-row { display: flex; gap: 8px; margin-top: 9px; }
+
+  /* Alerts & Score Meter */
   .alert-bad {
-    margin-top: 8px; padding: 9px 11px; border-radius: 8px; font-size: 12px; display: none;
-    background: #2A1315; border: 1px solid #7A2B2E; color: #FFB5B2;
+    margin-top: 8px; padding: 9px 11px; border-radius: 9px; font-size: 12px; display: none;
+    background: rgba(235,87,87,0.12); border: 1px solid rgba(235,87,87,0.45); color: #FFB6B6; line-height: 1.4;
   }
   .alert-ok {
-    margin-top: 8px; padding: 8px 11px; border-radius: 8px; font-size: 12px;
-    background: #102117; border: 1px solid #2A6E46; color: #A6F0C5;
+    margin-top: 8px; padding: 8px 11px; border-radius: 9px; font-size: 12px;
+    background: rgba(56,193,123,0.1); border: 1px solid rgba(56,193,123,0.35); color: #9BF0C2;
+  }
+  .score-box {
+    display: flex; align-items: center; gap: 14px; background: #090B10;
+    border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-top: 10px;
+  }
+  .score-ring {
+    flex: 0 0 62px; width: 62px; height: 62px; border-radius: 50%;
+    border: 3px solid var(--green); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; background: rgba(56,193,123,0.08);
+  }
+  .score-num { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1; }
+  .score-max { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 2px; }
+  .score-meta { min-width: 0; flex: 1; }
+  .score-verdict { font-size: 13px; font-weight: 800; }
+  .score-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .slop-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .slop-pill {
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px;
+    background: var(--red-soft); color: #FFA2A2; border: 1px solid rgba(235,87,87,0.4);
+  }
+  .good-pill {
+    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px;
+    background: var(--green-soft); color: #8EF0BC; border: 1px solid rgba(56,193,123,0.35);
+  }
+
+  /* Saved Vault */
+  .vault-item {
+    background: #0B0D13; border: 1px solid var(--border); border-radius: 11px;
+    padding: 11px; margin-bottom: 8px;
+  }
+  .vault-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .vault-title { font-size: 12.5px; font-weight: 750; color: var(--gold-hi); }
+  .vault-txt {
+    font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
 
   /* Character Card Builder */
-  .up-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+  .up-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 8px; }
   .up-box {
-    border: 1px dashed #3A4254; border-radius: 9px; padding: 10px 6px; text-align: center;
-    background: #0D1016; cursor: pointer;
+    border: 1px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 10px 6px;
+    text-align: center; background: #0B0D13; cursor: pointer; transition: 0.15s; display: block;
   }
-  .up-box.loaded { border-style: solid; border-color: var(--green); background: #0E1C15; }
-  .up-box span { display: block; font-size: 11px; font-weight: 700; color: var(--text); }
-  .up-box small { font-size: 10px; color: var(--muted); }
+  .up-box.loaded { border-style: solid; border-color: var(--green); background: rgba(56,193,123,0.09); }
+  .up-box span { display: block; font-size: 11px; font-weight: 750; color: var(--text); }
+  .up-box small { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
   .up-box input { display: none; }
   canvas {
-    width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--border);
-    display: block; cursor: crosshair; touch-action: none; margin-top: 8px;
+    width: 100%; height: auto; border-radius: 11px; border: 1px solid var(--border);
+    display: block; cursor: crosshair; touch-action: none; margin-top: 9px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
   }
-  input[type="range"] { width: 100%; accent-color: var(--gold); margin-top: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--gold); margin-top: 5px; }
 
-  /* Kelvin visual bar */
-  .kelvin-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-  .k-item { border-radius: 8px; padding: 9px 8px; text-align: center; font-size: 11px; font-weight: 700; }
-  .k-item span { display: block; font-weight: 400; font-size: 10px; opacity: 0.9; margin-top: 2px; }
+  /* Interactive Kelvin Cinema Monitor */
+  .k-monitor {
+    border-radius: 13px; padding: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.14);
+    position: relative; overflow: hidden; transition: background 0.3s ease;
+  }
+  .k-mon-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; opacity: 0.85; margin-bottom: 10px; }
+  .k-mon-title { font-size: 15px; font-weight: 800; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+  .k-mon-sub { font-size: 11.5px; color: rgba(255,255,255,0.86); margin-top: 3px; line-height: 1.4; }
+  .k-mon-code {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(8px); font-family: var(--mono); font-size: 11px; color: #F7E7CA; line-height: 1.4;
+  }
+  .kelvin-bar { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 9px; }
+  .k-item {
+    border-radius: 9px; padding: 9px 6px; text-align: center; font-size: 11px; font-weight: 800;
+    cursor: pointer; border: 2px solid transparent; transition: 0.15s;
+  }
+  .k-item.on { border-color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .k-item span { display: block; font-weight: 500; font-size: 9.5px; opacity: 0.92; margin-top: 2px; }
 
-  /* Portfolio cards */
+  /* Calc Metrics */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 10px; }
+  .stat-tile {
+    background: #0A0C11; border: 1px solid var(--border); border-radius: 10px; padding: 9px 7px; text-align: center;
+  }
+  .stat-val { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--gold-hi); }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+
+  /* PRO Roadmap + Portfolio */
+  .pro-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: rgba(10,12,17,0.72); border: 1px solid rgba(223,188,139,0.22);
+    border-radius: 11px; padding: 10px 11px; margin-top: 8px;
+  }
+  .pro-ico {
+    flex: 0 0 32px; width: 32px; height: 32px; border-radius: 9px;
+    background: var(--gold-soft); border: 1px solid var(--border-gold);
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .pro-ttl { font-size: 12.5px; font-weight: 750; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pro-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+
   .port-card {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 14px; margin-bottom: 9px; cursor: pointer; text-decoration: none; color: inherit;
+    display: flex; justify-content: space-between; align-items: center; gap: 11px;
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 13px;
+    padding: 12px 13px; margin-bottom: 8px; cursor: pointer; text-decoration: none; color: inherit;
+    transition: border-color 0.15s, transform 0.12s;
   }
-  .port-card:active { border-color: var(--gold); }
-  .port-title { font-size: 14px; font-weight: 700; color: var(--text); }
-  .port-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .port-arr { color: var(--gold); font-family: Consolas, monospace; font-weight: 700; font-size: 16px; }
+  .port-card:active { border-color: var(--gold); transform: scale(0.99); }
+  .port-title { font-size: 13.5px; font-weight: 750; color: var(--text); }
+  .port-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .port-arr {
+    flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold-soft); color: var(--gold-hi);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-weight: 700; font-size: 14px;
+  }
 
-  /* Fixed bottom native tab bar */
+  /* Bottom Native Tab Bar */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(14, 16, 22, 0.96); backdrop-filter: blur(16px);
+    background: rgba(10, 12, 17, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(4, 1fr);
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
     padding: 6px 6px calc(8px + var(--safe-b));
   }
   .nav-btn {
     background: none; border: none; color: var(--muted); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 4px; border-radius: 10px; font-size: 11px; font-weight: 600;
+    padding: 6px 3px; border-radius: 11px; font-size: 10.5px; font-weight: 700; transition: 0.15s;
   }
   .nav-btn .ico { font-size: 18px; line-height: 1; }
-  .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
+  .nav-btn.active { color: var(--gold-hi); background: var(--gold-soft); }
 
-  /* Toast notification */
+  /* Toast */
   .toast {
-    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-14px);
-    background: var(--gold); color: #0B0C0F; font-weight: 800; font-size: 12px;
-    padding: 9px 18px; border-radius: 99px; opacity: 0; pointer-events: none;
-    transition: 0.22s ease; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-14px);
+    background: linear-gradient(135deg, #F0D6AB, #CCA067); color: #090A0D;
+    font-weight: 800; font-size: 12px; padding: 9px 18px; border-radius: 99px;
+    opacity: 0; pointer-events: none; transition: 0.22s ease; z-index: 99;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.5); white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -179,155 +386,242 @@
 <header class="app-header">
   <div class="brand-wrap">
     <div class="logo-badge">CU</div>
-    <div>
-      <div class="brand-title">CHUPRIKOV UNIVERSE</div>
-      <div class="brand-sub">AI Cinema Studio Toolkit</div>
+    <div style="min-width:0;">
+      <div class="brand-title">CHUPRIKOV STUDIO</div>
+      <div class="brand-sub"><span class="rec-dot"></span><span id="hdrUser">ARRI 24FPS · AI CINEMA OS</span></div>
     </div>
   </div>
-  <button class="hdr-cta" onclick="openTG('https://t.me/LiLMonako')">@LiLMonako</button>
+  <div class="hdr-actions">
+    <button class="hdr-cta" onclick="goTab('v-studio', document.querySelectorAll('.nav-btn')[3])">👑 PRO</button>
+    <button class="hdr-cta" onclick="openTG('https://t.me/LiLMonako')">@LiLMonako</button>
+  </div>
 </header>
 
 <main class="container">
 
-  <!-- ==================== TAB 1: PROMPT STUDIO ==================== -->
+  <!-- ==================== TAB 1: PROMPT ENGINE + ANTI-SLOP SURGEON ==================== -->
   <section id="v-prompts" class="view active">
-    <div class="card card-gold">
-      <span class="sec-tag">HOLLYWOOD PROMPT ENGINE · 35MM ANTI-SLOP</span>
-      <h2>Конструктор кино-промптов</h2>
-      <p class="desc">Выбери пресет или собери оптику, свет и Кельвины — на выходе чистый английский промпт без пластика для HappyWan, Seedance и Google Flow.</p>
-      <div class="scroll-row" style="margin-top:10px;">
-        <button class="pill on" onclick="loadPreset('noir', this)">🎬 Ночной нуар</button>
-        <button class="pill" onclick="loadPreset('porsche', this)">🏎 Porsche Drive</button>
-        <button class="pill" onclick="loadPreset('a24', this)">🎭 A24 Диалог</button>
-        <button class="pill" onclick="loadPreset('macro', this)">✨ Макро / Реклама</button>
-        <button class="pill" onclick="loadPreset('shootout', this)">💥 Экшн 45°</button>
-        <button class="pill" onclick="loadPreset('plate', this)">🏛 Пустой плейт</button>
+    <div class="seg-bar">
+      <button class="seg-btn active" onclick="goSub('p', 'build', this)">🎛 Конструктор</button>
+      <button class="seg-btn" onclick="goSub('p', 'surgeon', this)">🩺 Анти-слоп</button>
+      <button class="seg-btn" onclick="goSub('p', 'vault', this)">★ Мои (<span id="vaultCnt">0</span>)</button>
+    </div>
+
+    <!-- SUB 1A: PROMPT BUILDER -->
+    <div id="p-build" class="subview active">
+      <div class="card card-hero">
+        <div class="tag-row">
+          <span class="sec-tag">HOLLYWOOD PROMPT ENGINE · 35MM</span>
+          <span class="badge-free">FREE STUDIO</span>
+        </div>
+        <h2>Сборка кино-промпта без пластика</h2>
+        <p class="desc">8 боевых пресетов из реальных клипов. Выбери оптику, свет и Кельвины — на выходе чистая 35mm-физика под HappyWan, Seedance и Google Flow.</p>
+        <div class="scroll-row" style="margin-top:10px;">
+          <button class="pill on" onclick="loadPreset('noir', this)">🎬 Ночной нуар</button>
+          <button class="pill" onclick="loadPreset('porsche', this)">🏎 Porsche 2-Beat</button>
+          <button class="pill" onclick="loadPreset('a24', this)">🎭 A24 Диалог</button>
+          <button class="pill" onclick="loadPreset('reflection', this)">🔮 Отражение VFX</button>
+          <button class="pill" onclick="loadPreset('matchcut', this)">⚡ 90° Match-Cut</button>
+          <button class="pill" onclick="loadPreset('macro', this)">✨ Люкс Макро</button>
+          <button class="pill" onclick="loadPreset('shootout', this)">💥 Экшн 45°</button>
+          <button class="pill" onclick="loadPreset('plate', this)">🏛 Пустой плейт</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid2 grid2-sm1">
+          <div>
+            <label class="fld">Модель</label>
+            <select id="pModel" onchange="compilePrompt()">
+              <option value="happywan">HappyWan Prime (акты / патчи)</option>
+              <option value="seedance">Seedance 2.0 (2D-блокинг)</option>
+              <option value="flow">Google Flow / Veo</option>
+              <option value="gpt">GPT Image 2.6 (35mm плейт)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Формат кадра</label>
+            <select id="pRatio" onchange="compilePrompt()">
+              <option value="strictly full-bleed vertical 9:16 (ZERO black letterbox bars)">9:16 Вертикаль (Reels/Shorts)</option>
+              <option value="strictly full-bleed 16:9 cinema frame (ZERO black letterbox bars)">16:9 Кино (YouTube)</option>
+              <option value="2.39:1 anamorphic optical geometry, full-bleed">2.39:1 Анаморфот</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Объектив (психология)</label>
+            <select id="pLens" onchange="updateLensUI(); compilePrompt()">
+              <option value="24mm wide anamorphic prime, T2.4" data-mm="24mm" data-w="54" data-h="36" data-t="24mm Wide — бездна, масштаб, давление архитектуры" data-d="Крыши, пролёты между небоскрёбами, паркинг, ощущение высоты.">24mm — бездна и масштаб</option>
+              <option value="35mm prime, T2.0" data-mm="35mm" data-w="44" data-h="30" data-t="35mm Prime — живое присутствие (золотой стандарт)" data-d="Кабина авто, бег, перестрелка в дыму, динамика с руки.">35mm — драйв и присутствие</option>
+              <option value="50mm standard prime, T2.0" data-mm="50mm" data-w="34" data-h="24" data-t="50mm Standard — честные пропорции лица 1:1" data-d="Идеален для Face Lock, диалогов A24 и живой мимики без искажений.">50mm — честные лица 1:1</option>
+              <option value="85mm portrait telephoto, T1.8" data-mm="85mm" data-w="24" data-h="18" data-t="85mm Portrait — изоляция и кремовое боке" data-d="Крупные взгляды, эмоциональные паузы, отрыв героя от фона.">85mm — изоляция и боке</option>
+              <option value="100mm macro prime, T2.2" data-mm="100mm" data-w="18" data-h="14" data-t="100mm Macro — металл, винил, глаза, фактура" data-d="Реклама продукта, игла проигрывателя, капсулы, царапины титана.">100mm Macro — детали</option>
+              <option value="135mm telephoto compression, T2.8" data-mm="135mm" data-w="14" data-h="11" data-t="135mm Tele — сжатие пространства и массы" data-d="Автомобиль, несущийся прямо на камеру; монументальные силуэты.">135mm — сжатие массы</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Выдержка (Shutter)</label>
+            <select id="pShutter" onchange="compilePrompt()">
+              <option value="24fps, 180-degree shutter with organic motion blur">180° классика (24 fps)</option>
+              <option value="24fps, crisp 45-degree action shutter freezing sparks, shell casings, and rain droplets">45° Crisp (экшн / искры)</option>
+              <option value="subtle 60% dramatic slow-motion (48fps aesthetic)">60% Slow-Mo (пик эмоции)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Плёнка / Цвет</label>
+            <select id="pStock" onchange="compilePrompt()">
+              <option value="Shot on ARRI Alexa 35, Kodak Vision3 500T to 2383 Print LUT">Kodak Vision3 500T (ночь / нуар)</option>
+              <option value="Shot on ARRI Alexa 35, Cooke S4/i lenses, natural A24 film look">Cooke S4/i (натуральный A24)</option>
+              <option value="Shot on ARRI Alexa 65, Kodak 5247 warm 70s photochemical look">Kodak 5247 (тёплое кино)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">1 движение камеры (Правило 1+1)</label>
+            <select id="pMove" onchange="compilePrompt()">
+              <option value="imperceptibly slow creeping 8% dolly push-in">Slow Push-In (нагнетание)</option>
+              <option value="locked architectural Kubrick one-point symmetry">Locked Symmetry (Кубрик)</option>
+              <option value="low-slung Russian Arm chase rig 0.4m off wet asphalt">Russian Arm (авто-погоня)</option>
+              <option value="locked 90-degree top-down overhead God's-eye view">90° Overhead Match-Cut</option>
+              <option value="intimate handheld 35mm tracking with organic breathing">Handheld Tracking</option>
+              <option value="crisp optical rack focus from foreground detail to subject">Crisp Rack Focus</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Optical Viewfinder -->
+        <div class="lens-finder">
+          <div class="vf-box"><div id="vfCrop" class="vf-crop" style="width:44px;height:30px;"></div><span id="vfMM" class="vf-mm">35mm</span></div>
+          <div class="vf-info">
+            <div id="vfTitle" class="vf-title">35mm Prime — живое присутствие</div>
+            <div id="vfDesc" class="vf-desc">Кабина авто, бег, перестрелка в дыму, динамика с руки.</div>
+          </div>
+        </div>
+
+        <label class="fld">Световые модификаторы (тапай нужные)</label>
+        <div class="chips" id="lightChips">
+          <div class="chip on" data-v="deep sculpted negative fill on shadow side, 8:1 neo-noir contrast">Negative Fill</div>
+          <div class="chip" data-v="far-side upstage key light raking across facial planes toward camera">Far-Side Key</div>
+          <div class="chip" data-v="tightly skirted overhead practical pool of light isolating center subject while walls fall into darkness">Skirted Top-Light</div>
+          <div class="chip" data-v="soft wrapping book-light quality with gentle watercolor shadow roll-off">Book Light</div>
+          <div class="chip on" data-v="rain-slick wet-down specular floor reflections">Wet-Down</div>
+          <div class="chip on" data-v="subtle physical atmospheric haze separating depth layers">Haze</div>
+          <div class="chip" data-v="pinpoint practical catchlight glint along polished edges">Catchlight</div>
+        </div>
+
+        <label class="fld">Пара Кельвинов (Kelvin Conflict)</label>
+        <select id="pKelvin" onchange="compilePrompt()">
+          <option value="warm 2100K practical fire/amber light clashing against cold 6500K stormy night rain">2100K Огонь vs 6500K Ночной дождь</option>
+          <option value="cool 5400K industrial fluorescent tubes contrasted with sharp 650nm ruby-red practical accents">5400K Паркинг vs 650nm Рубин</option>
+          <option value="warm 2800K museum tungsten pin-spot against deep 6200K slate nocturnal shadow">2800K Музейный спот vs 6200K Ночь</option>
+          <option value="soft overcast 5600K natural northern window daylight">5600K Дневное окно (A24)</option>
+          <option value="low golden-hour 3200K raking sunlight shafts with floating dust">3200K Золотой час + пыль в лучах</option>
+        </select>
+
+        <label class="fld">Герои и блокинг (@Image1, @Image2)</label>
+        <input id="pSubj" type="text" value="@Image1 (left, black leather coat) and @Image2 (right, unmasked, glossy black catsuit)" oninput="compilePrompt()">
+        <label class="fld">1 главное действие</label>
+        <input id="pAct" type="text" value="standing at the rain-slick rooftop parapet facing the towering dark metropolis, turning slowly to lock eyes in heavy wind" oninput="compilePrompt()">
+        <label class="fld">Локация / пустой 35mm-плейт</label>
+        <input id="pLoc" type="text" value="dark nocturnal skyscraper rooftop matching empty plate @Image4 with distant red aviation beacon" oninput="compilePrompt()">
+        <label class="fld">Аудио (для видеомоделей)</label>
+        <input id="pAud" type="text" value="howling rooftop wind, steady night rain hiss, zero unwanted music" oninput="compilePrompt()">
+      </div>
+
+      <div class="card">
+        <div class="tag-row">
+          <span class="sec-tag">ГОТОВЫЙ 35MM ПРОМПТ</span>
+          <span id="pStats" style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">0 слов</span>
+        </div>
+        <textarea id="pOut" class="outbox" readonly></textarea>
+        <div id="slopBad" class="alert-bad"></div>
+        <div id="slopOk" class="alert-ok">✅ Анти-слоп чист: 0 пластиковых триггеров.</div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="copyEl('pOut', '35mm-промпт скопирован!')">📋 Скопировать</button>
+          <button class="btn btn-sm" onclick="saveCurrentPrompt()">★ В сейф</button>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="grid2 grid2-sm1">
-        <div>
-          <label>Модель</label>
-          <select id="pModel" onchange="compilePrompt()">
-            <option value="happywan">HappyWan Prime (акты / патчи)</option>
-            <option value="seedance">Seedance 2.0 (2D-блокинг)</option>
-            <option value="flow">Google Flow / Veo</option>
-            <option value="gpt">GPT Image 2.6 (35mm плейт)</option>
-          </select>
+    <!-- SUB 1B: ANTI-SLOP PROMPT SURGEON -->
+    <div id="p-surgeon" class="subview">
+      <div class="card card-hero">
+        <div class="tag-row">
+          <span class="sec-tag">ANTI-SLOP SURGEON · CINEMA SCORE</span>
+          <span class="badge-free">1-TAP FIX</span>
         </div>
-        <div>
-          <label>Формат</label>
-          <select id="pRatio" onchange="compilePrompt()">
-            <option value="strictly full-bleed vertical 9:16 (ZERO black letterbox bars)">9:16 Вертикаль</option>
-            <option value="strictly full-bleed 16:9 cinema frame (ZERO black letterbox bars)">16:9 Кино</option>
-            <option value="2.39:1 anamorphic optical geometry, full-bleed">2.39:1 Анаморфот</option>
-          </select>
-        </div>
-        <div>
-          <label>Объектив (психология)</label>
-          <select id="pLens" onchange="compilePrompt()">
-            <option value="24mm wide anamorphic prime, T2.4">24mm — бездна и масштаб</option>
-            <option value="35mm prime, T2.0" selected>35mm — драйв и присутствие</option>
-            <option value="50mm standard prime, T2.0">50mm — честные лица 1:1</option>
-            <option value="85mm portrait telephoto, T1.8">85mm — изоляция и боке</option>
-            <option value="100mm macro prime, T2.2">100mm Macro — детали</option>
-            <option value="135mm telephoto compression, T2.8">135mm — сжатие массы</option>
-          </select>
-        </div>
-        <div>
-          <label>Выдержка</label>
-          <select id="pShutter" onchange="compilePrompt()">
-            <option value="24fps, 180-degree shutter with organic motion blur">180° классика 24 fps</option>
-            <option value="24fps, crisp 45-degree action shutter freezing sparks, shell casings, and droplets">45° Crisp (экшн / искры)</option>
-            <option value="subtle 60% dramatic slow-motion (48fps aesthetic)">60% Slow-Mo (пик)</option>
-          </select>
-        </div>
-        <div>
-          <label>Плёнка / Цвет</label>
-          <select id="pStock" onchange="compilePrompt()">
-            <option value="Shot on ARRI Alexa 35, Kodak Vision3 500T to 2383 Print LUT">Kodak Vision3 500T (ночь)</option>
-            <option value="Shot on ARRI Alexa 35, Cooke S4/i lenses, natural A24 film look">Cooke S4/i (A24 натурал)</option>
-            <option value="Shot on ARRI Alexa 65, Kodak 5247 warm 70s photochemical look">Kodak 5247 (тёплое ретро)</option>
-          </select>
-        </div>
-        <div>
-          <label>1 движение камеры</label>
-          <select id="pMove" onchange="compilePrompt()">
-            <option value="imperceptibly slow creeping 8% dolly push-in">Slow Push-In (нагнетание)</option>
-            <option value="locked architectural Kubrick one-point symmetry">Locked Symmetry (Кубрик)</option>
-            <option value="low-slung Russian Arm chase rig 0.4m off wet asphalt">Russian Arm (авто-погоня)</option>
-            <option value="locked 90-degree top-down overhead God's-eye view">90° Overhead Match-Cut</option>
-            <option value="intimate handheld 35mm tracking with organic breathing">Handheld Tracking</option>
-            <option value="crisp optical rack focus from foreground detail to subject">Crisp Rack Focus</option>
-          </select>
-        </div>
+        <h2>Хирург промптов: оценка 0–100</h2>
+        <p class="desc">Вставь любой свой промпт — анализатор найдёт все «пластиковые» слова, посчитает кино-индекс и 1 кнопкой перепишет его в чистую 35mm-физику.</p>
       </div>
 
-      <label>Световые модификаторы (тапай нужные)</label>
-      <div class="chips" id="lightChips">
-        <div class="chip on" data-v="deep sculpted negative fill on shadow side, 8:1 neo-noir contrast">Negative Fill</div>
-        <div class="chip" data-v="far-side upstage key light raking across facial planes toward camera">Far-Side Key</div>
-        <div class="chip" data-v="tightly skirted overhead practical pool of light isolating center subject while walls fall into darkness">Skirted Top-Light</div>
-        <div class="chip" data-v="soft wrapping book-light quality with gentle watercolor shadow roll-off">Book Light</div>
-        <div class="chip on" data-v="rain-slick wet-down specular floor reflections">Wet-Down</div>
-        <div class="chip on" data-v="subtle physical atmospheric haze separating depth layers">Haze</div>
-        <div class="chip" data-v="pinpoint practical catchlight glint along polished edges">Catchlight</div>
+      <div class="card">
+        <div class="tag-row">
+          <label class="fld" style="margin:0;">Вставь свой промпт сюда</label>
+          <button class="pill" style="padding:4px 10px;font-size:10.5px;" onclick="loadSlopExample()">Пример с мусором</button>
+        </div>
+        <textarea id="surgIn" class="outbox" style="min-height:115px;margin-top:6px;color:var(--text);border-left-color:var(--amber);" placeholder="Например: 8k epic hyper-detailed photorealistic man in neon rain, Unreal Engine 5, masterpiece..." oninput="auditPrompt()"></textarea>
+
+        <div class="score-box" id="scoreBox">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-num" id="scoreNum">—</div>
+            <div class="score-max">/ 100</div>
+          </div>
+          <div class="score-meta">
+            <div class="score-verdict" id="scoreVerdict">Вставь промпт для аудита</div>
+            <div class="score-sub" id="scoreSub">Проверим оптику, свет, Кельвины, плёнку и наличие AI-слопа.</div>
+          </div>
+        </div>
+        <div class="slop-pills" id="surgPills"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="healPrompt()">⚡ Вылечить в 35mm-кино</button>
+        </div>
+
+        <div id="surgOutWrap" style="display:none;margin-top:12px;">
+          <div class="tag-row"><span class="sec-tag" style="color:#7EE8AF;">ВЫЛЕЧЕННЫЙ 35MM ПРОМПТ</span><span class="badge-free">95+ SCORE</span></div>
+          <textarea id="surgOut" class="outbox" style="min-height:140px;border-left-color:var(--green);color:#D1FBE4;" readonly></textarea>
+          <div class="btn-row">
+            <button class="btn btn-green" onclick="copyEl('surgOut', 'Вылеченный промпт скопирован!')">📋 Скопировать 35mm-версию</button>
+          </div>
+        </div>
       </div>
-
-      <label>Температура света (Kelvin Conflict)</label>
-      <select id="pKelvin" onchange="compilePrompt()">
-        <option value="warm 2100K practical fire/amber light clashing against cold 6500K stormy night rain">2100K Огонь vs 6500K Дождь</option>
-        <option value="cool 5400K industrial fluorescent tubes contrasted with sharp 650nm ruby-red practical accents">5400K Паркинг vs 650nm Рубин</option>
-        <option value="warm 2800K museum tungsten pin-spot against deep 6200K slate nocturnal shadow">2800K Спот vs 6200K Ночь</option>
-        <option value="soft overcast 5600K natural northern window daylight">5600K Дневное окно (A24)</option>
-        <option value="low golden-hour 3200K raking sunlight shafts with floating dust">3200K Золотой час + лучи</option>
-      </select>
-
-      <label>Герои и блокинг (@Image1, @Image2)</label>
-      <input id="pSubj" type="text" value="@Image1 (left, black leather coat) and @Image2 (right, unmasked, glossy black catsuit)" oninput="compilePrompt()">
-      <label>1 главное действие</label>
-      <input id="pAct" type="text" value="standing at the rain-slick rooftop parapet facing the towering dark metropolis, turning slowly to lock eyes in heavy wind" oninput="compilePrompt()">
-      <label>Локация / пустой плейт</label>
-      <input id="pLoc" type="text" value="dark nocturnal skyscraper rooftop matching empty plate @Image4 with distant red aviation beacon" oninput="compilePrompt()">
-      <label>Аудио (если видео)</label>
-      <input id="pAud" type="text" value="howling rooftop wind, steady night rain hiss, zero unwanted music" oninput="compilePrompt()">
     </div>
 
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="sec-tag" style="margin:0;">ГОТОВЫЙ 35MM ПРОМПТ</span>
-        <span id="pStats" style="font-family:Consolas,monospace;font-size:11px;color:var(--muted);">0 слов</span>
+    <!-- SUB 1C: SAVED VAULT -->
+    <div id="p-vault" class="subview">
+      <div class="card card-hero">
+        <span class="sec-tag">PERSONAL PROMPT VAULT</span>
+        <h2>Твой личный сейф промптов</h2>
+        <p class="desc">Сохраняй удачные сборки из конструктора — они останутся здесь прямо внутри приложения.</p>
       </div>
-      <textarea id="pOut" class="outbox" readonly></textarea>
-      <div id="slopBad" class="alert-bad"></div>
-      <div id="slopOk" class="alert-ok">✅ Анти-слоп фильтр чист: 0 пластиковых триггеров.</div>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="copyEl('pOut', 'Промпт скопирован!')">📋 Скопировать промпт</button>
-      </div>
+      <div id="vaultList"></div>
     </div>
   </section>
 
-  <!-- ==================== TAB 2: CHARACTER CARD STUDIO ==================== -->
+  <!-- ==================== TAB 2: CHARACTER CARD + FACE-BLUR STUDIO ==================== -->
   <section id="v-cards" class="view">
-    <div class="card card-gold">
-      <span class="sec-tag">1:1 FACE LOCK · 1200×1312 HD PNG</span>
+    <div class="card card-hero">
+      <div class="tag-row">
+        <span class="sec-tag">1:1 FACE LOCK · 1200×1312 HD PNG</span>
+        <span class="badge-free">FREE TOOL</span>
+      </div>
       <h2>Сборщик карточек + Face-Blur</h2>
-      <p class="desc">Загрузи 3 портрета и 2 фото одежды. Тапни на лицо в нижней левой панели — оно замажется тоном кожи, чтобы видеомодель брала мимику строго с верхних портретов.</p>
+      <p class="desc">3 портрета сверху + 2 фото одежды снизу на сером студийном фоне <code>#7F7972</code>. Веди пальцем по нижней левой панели — мягкий фото-блюр закроет лицо тоном кожи, чтобы видеомодель не «усредняла» черты.</p>
+      <div class="btn-row">
+        <button class="btn btn-sm" style="width:100%;" onclick="loadDemoCard()">👁 Показать демо-макет (как это работает)</button>
+      </div>
     </div>
 
     <div class="card">
       <div class="grid2">
         <div>
-          <label>Заголовок карточки</label>
+          <label class="fld">Заголовок листа</label>
           <input id="cTitle" type="text" value="PROJECT · 01 · ГЕРОЙ" oninput="renderCard()">
         </div>
         <div>
-          <label>Фон студии</label>
+          <label class="fld">Фон студии</label>
           <select id="cBg" onchange="renderCard()">
             <option value="#7F7972" selected>Серый #7F7972 (ТОП)</option>
-            <option value="#ECEAE6">Светлый лист</option>
-            <option value="#14161B">Тёмный нуар</option>
+            <option value="#EAE7E2">Светлый лист</option>
+            <option value="#13161D">Тёмный нуар</option>
           </select>
         </div>
       </div>
@@ -344,137 +638,219 @@
 
       <div class="btn-row">
         <button class="btn btn-gold" onclick="autoBlur()">🎯 Авто-замазка лица</button>
-        <button class="btn btn-red" style="width:auto;padding:12px 14px;" onclick="blurPt=null;renderCard();haptic();">Сброс</button>
+        <button class="btn btn-red btn-sm" onclick="blurPt=null;renderCard();haptic();">Сброс</button>
       </div>
       <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted);">
-        <span>Размер овала замазки (или тапни прямо на превью)</span>
-        <span id="radLbl" style="color:var(--gold);font-family:Consolas,monospace;">46 px</span>
+        <span>Размер овала (или двигай пальцем прямо по превью)</span>
+        <span id="radLbl" style="color:var(--gold);font-family:var(--mono);">48 px</span>
       </div>
-      <input id="cRad" type="range" min="18" max="110" value="46" oninput="document.getElementById('radLbl').textContent=this.value+' px'; if(blurPt){blurPt.r=+this.value; renderCard();}">
+      <input id="cRad" type="range" min="20" max="115" value="48" oninput="document.getElementById('radLbl').textContent=this.value+' px'; if(blurPt){blurPt.r=+this.value; renderCard();}">
 
       <canvas id="cardCanvas" width="1200" height="1312"></canvas>
       <div class="btn-row">
         <button class="btn btn-green" onclick="downloadCard()">⬇ Сохранить карточку PNG (1200×1312)</button>
       </div>
-      <div id="mobileSaveWrap" style="display:none;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--gold);background:#0E1016;text-align:center;">
-        <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px;">📱 На телефоне: зажми картинку ниже → «Сохранить фото»</div>
+      <div id="mobileSaveWrap" style="display:none;margin-top:10px;padding:10px;border-radius:11px;border:1px solid var(--border-gold);background:#0A0C11;text-align:center;">
+        <div style="font-size:11.5px;color:var(--gold-hi);font-weight:750;margin-bottom:6px;">📱 На iPhone/Android: зажми картинку ниже → «Сохранить фото»</div>
         <img id="mobileSaveImg" alt="Character Card PNG" style="width:100%;height:auto;border-radius:8px;display:block;">
       </div>
     </div>
 
     <div class="card">
       <span class="sec-tag">WARDROBE OVERRIDE + TATTOO LOCK</span>
-      <label>Что игнорировать на карточке (старая одежда)</label>
+      <div class="chips" id="ovChips">
+        <div class="chip on" data-k="barefoot">100% Босиком</div>
+        <div class="chip on" data-k="solo">Solo-Hero Lock</div>
+        <div class="chip on" data-k="rightclean">Правая рука чистая</div>
+      </div>
+      <label class="fld">Что игнорировать (одежда с карточки)</label>
       <input id="ovIgn" type="text" value="leather coat, shirt, wristwatch, and black boots" oninput="buildOv()">
-      <label>Новая одежда в этой сцене</label>
-      <input id="ovNew" type="text" value="fitted black ribbed sleeveless tank top and relaxed dark sleep pants, 100% BAREFOOT" oninput="buildOv()">
-      <label>Татуировки и сторона тела</label>
-      <input id="ovTat" type="text" value="LEFT shoulder feathered wing, UZI, Sharingan, bomb on wrist, 'ROCK STAR' on back of LEFT hand (RIGHT arm completely clean)" oninput="buildOv()">
-      <textarea id="ovOut" class="outbox" style="min-height:115px;margin-top:8px;" readonly></textarea>
+      <label class="fld">Новая одежда в этой сцене</label>
+      <input id="ovNew" type="text" value="fitted black ribbed sleeveless tank top and relaxed dark sleep pants" oninput="buildOv()">
+      <label class="fld">Татуировки и сторона тела</label>
+      <input id="ovTat" type="text" value="LEFT shoulder feathered wing, UZI, Sharingan, bomb on wrist, 'ROCK STAR' on back of LEFT hand" oninput="buildOv()">
+      <textarea id="ovOut" class="outbox" style="min-height:112px;margin-top:8px;" readonly></textarea>
       <div class="btn-row">
         <button class="btn btn-gold" onclick="copyEl('ovOut', 'Wardrobe Override скопирован!')">📋 Скопировать Wardrobe Override</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 3: 2K/4K FFMPEG + CHEATSHEET ==================== -->
+  <!-- ==================== TAB 3: KELVIN SIMULATOR + 2K/4K VULKAN + CALC ==================== -->
   <section id="v-upscale" class="view">
-    <div class="card card-gold">
-      <span class="sec-tag">FREE LOCAL NEURAL 2K / 4K · $0 SOFTWARE</span>
-      <h2>Генератор команд FFmpeg + Vulkan</h2>
-      <p class="desc">Бесплатная замена Topaz Video AI ($299). Настрой формат и получи готовую команду под локальный GPU-апскейл с ArtCNN / FSRCNNX и 35mm-зерном.</p>
+    <div class="seg-bar two">
+      <button class="seg-btn active" onclick="goSub('u', 'ff', this)">⚡ 2K/4K Vulkan</button>
+      <button class="seg-btn" onclick="goSub('u', 'kelvin', this)">💡 Свет &amp; Бюджет</button>
     </div>
 
-    <div class="card">
-      <div class="grid2">
-        <div>
-          <label>Режим</label>
-          <select id="uMode" onchange="buildFF()">
-            <option value="2k_916">720p → 2K Вертикаль (1440×2560)</option>
-            <option value="2k_169">720p/1080p → 2K Горизонталь (2560×1440)</option>
-            <option value="4k_916">2K → 4K Вертикаль (FSRCNNX)</option>
-            <option value="reels">2K → Reels / TG 1080p @ 14 Mbps</option>
-          </select>
+    <!-- SUB 3A: FFMPEG VULKAN -->
+    <div id="u-ff" class="subview active">
+      <div class="card card-hero">
+        <div class="tag-row">
+          <span class="sec-tag">FREE LOCAL NEURAL 2K / 4K · $0</span>
+          <span class="badge-free">NO TOPAZ</span>
         </div>
-        <div>
-          <label>Резкость CAS</label>
-          <select id="uCas" onchange="buildFF()">
-            <option value="0.20">0.20 (мягко для лиц)</option>
-            <option value="0.28" selected>0.28 (кино-стандарт)</option>
-            <option value="0.34">0.34 (максимум деталей)</option>
-          </select>
-        </div>
+        <h2>Генератор команд FFmpeg + Vulkan</h2>
+        <p class="desc">Локальный нейро-апскейл на GPU (ArtCNN / FSRCNNX) с дебандингом и живым 35mm-зерном. Шейдеры уже вшиты в ZIP-комбайн в канале.</p>
       </div>
-      <div class="grid2">
-        <div>
-          <label>35mm Зерно</label>
-          <select id="uGrain" onchange="buildFF()">
-            <option value="0">0 (без зерна)</option>
-            <option value="3.0" selected>3.0 (живая плёнка 35mm)</option>
-            <option value="4.5">4.5 (выраженный Kodak 500T)</option>
-          </select>
+
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label class="fld">Пайплайн</label>
+            <select id="uMode" onchange="buildFF()">
+              <option value="2k_916">720p → 2K Вертикаль (ArtCNN)</option>
+              <option value="2k_169">720p/1080p → 2K 16:9 (ArtCNN)</option>
+              <option value="4k_916">2K → 4K Вертикаль (FSRCNNX)</option>
+              <option value="reels">2K → Reels/TG 1080p @ 14M</option>
+              <option value="concat">Склейка 0.000с (без дрейфа)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Резкость CAS</label>
+            <select id="uCas" onchange="buildFF()">
+              <option value="0.20">0.20 (мягко для лиц)</option>
+              <option value="0.28" selected>0.28 (кино-стандарт)</option>
+              <option value="0.34">0.34 (максимум деталей)</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label>Имя входного файла</label>
-          <input id="uIn" type="text" value="input_720p.mp4" oninput="buildFF()">
+        <div class="grid2">
+          <div>
+            <label class="fld">35mm Зерно</label>
+            <select id="uGrain" onchange="buildFF()">
+              <option value="0">0 (без зерна)</option>
+              <option value="3.0" selected>3.0 (живая плёнка 35mm)</option>
+              <option value="4.5">4.5 (выраженный Kodak 500T)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">Входной файл</label>
+            <input id="uIn" type="text" value="input_720p.mp4" oninput="buildFF()">
+          </div>
         </div>
-      </div>
-      <textarea id="ffOut" class="outbox" style="min-height:145px;margin-top:10px;border-left-color:var(--green);color:#C4F5D8;" readonly></textarea>
-      <div class="btn-row">
-        <button class="btn btn-green" onclick="copyEl('ffOut', 'Команда FFmpeg скопирована!')">📋 Скопировать команду FFmpeg</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">🧰 ZIP-комбайн с шейдерами (в канале)</button>
+        <textarea id="ffOut" class="outbox" style="min-height:150px;margin-top:10px;border-left-color:var(--green);color:#C9F8DF;" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn btn-green" onclick="copyEl('ffOut', 'Команда FFmpeg скопирована!')">📋 Скопировать команду</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">🧰 Скачать ZIP с шейдерами (в канале)</button>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <span class="sec-tag">ШПАРГАЛКА · ТЕМПЕРАТУРА СВЕТА (KELVIN)</span>
-      <div class="kelvin-bar">
-        <div class="k-item" style="background:#9C3A16;color:#FFE6D5;">2100K<span>Камин / Взрыв</span></div>
-        <div class="k-item" style="background:#B87422;color:#FFF2DB;">2800K<span>Спот / Латунь</span></div>
-        <div class="k-item" style="background:#C9A65B;color:#18140C;">3200K<span>Закат / Лучи</span></div>
-        <div class="k-item" style="background:#4C766E;color:#E8FFF9;">5400K<span>Паркинг / Окно</span></div>
-        <div class="k-item" style="background:#23445E;color:#DCEEFF;">6500K<span>Ночной дождь</span></div>
-        <div class="k-item" style="background:#8F1824;color:#FFDDE2;">650nm<span>Лазеры / Глаза</span></div>
+    <!-- SUB 3B: INTERACTIVE KELVIN + SHOT PLANNER -->
+    <div id="u-kelvin" class="subview">
+      <div class="card">
+        <span class="sec-tag">ИНТЕРАКТИВНЫЙ СИМУЛЯТОР · KELVIN CONFLICT</span>
+        <h3>Тапни на цветовую пару — получи кино-рецепт</h3>
+        <div id="kMon" class="k-monitor">
+          <div class="k-mon-top"><span id="kMonTag">CONFLICT PAIR · 01</span><span>ARRI LOGC4 · 2383</span></div>
+          <div id="kMonTitle" class="k-mon-title">2100K Огонь / Камин vs 6500K Ночной дождь</div>
+          <div id="kMonSub" class="k-mon-sub">Максимальный цветовой контраст Голливуда: тёплый практический источник бьёт по лицу, холодный шторм держит глубину.</div>
+          <div id="kMonCode" class="k-mon-code">warm 2100K practical amber firelight clashing against cold 6500K stormy night rain, deep 8:1 negative fill, wet-down specular asphalt</div>
+        </div>
+        <div class="kelvin-bar" id="kBar">
+          <div class="k-item on" style="background:linear-gradient(135deg,#B8461B,#1E3B56);color:#FFF0E4;" onclick="setKelvin(0,this)">2100K/6500K<span>Нуар / Огонь</span></div>
+          <div class="k-item" style="background:linear-gradient(135deg,#3C6B63,#8F1824);color:#EEFFF9;" onclick="setKelvin(1,this)">5400K/650nm<span>Паркинг / Рубин</span></div>
+          <div class="k-item" style="background:linear-gradient(135deg,#C48027,#1D283A);color:#FFF5E0;" onclick="setKelvin(2,this)">2800K/6200K<span>Музей / Люкс</span></div>
+          <div class="k-item" style="background:linear-gradient(135deg,#667788,#2C3542);color:#F0F6FC;" onclick="setKelvin(3,this)">5600K Soft<span>Окно A24</span></div>
+          <div class="k-item" style="background:linear-gradient(135deg,#D4A048,#4D3319);color:#FFF8E7;" onclick="setKelvin(4,this)">3200K Shafts<span>Золотой час</span></div>
+          <div class="k-item" style="background:linear-gradient(135deg,#991B29,#0E1117);color:#FFE2E6;" onclick="setKelvin(5,this)">650nm Laser<span>Тревога / Робот</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="copyText(document.getElementById('kMonCode').textContent, 'Световой блок скопирован!')">📋 Скопировать световой блок</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="sec-tag">КАЛЬКУЛЯТОР ПРОДАКШНА · СКОЛЬКО НУЖНО ШОТОВ</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+          <span style="font-size:12.5px;color:var(--muted);">Хронометраж твоего ролика:</span>
+          <span id="calcSecLbl" style="font-family:var(--mono);font-size:15px;font-weight:800;color:var(--gold-hi);">60 сек</span>
+        </div>
+        <input id="calcSec" type="range" min="15" max="120" step="5" value="60" oninput="updateCalc()">
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-val" id="cPlates">18</div><div class="stat-lbl">Пустых 35mm-плейтов</div></div>
+          <div class="stat-tile"><div class="stat-val" id="cActs">2 акта</div><div class="stat-lbl">HappyWan (30–35с)</div></div>
+          <div class="stat-tile"><div class="stat-val" id="cPatches">~14с</div><div class="stat-lbl">Резерв на патчи</div></div>
+        </div>
+        <p class="desc" id="cTip" style="margin-top:9px;">Оптимум: 2 длинных акта задают скелет и ритм, а 3–4 хирургических патча (по 4–5 с) доводят лица и сложную физику до 100%.</p>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 4: CHUPRIKOV STUDIO PORTFOLIO ==================== -->
+  <!-- ==================== TAB 4: CHUPRIKOV PRO + STUDIO PORTFOLIO ==================== -->
   <section id="v-studio" class="view">
-    <div class="card card-gold">
-      <span class="sec-tag">CHUPRIKOV STUDIO · PORTFOLIO &amp; PRODUCTION</span>
-      <h2>От идеи до 4K-мастера</h2>
-      <p class="desc">Авторская режиссура, AI-кино, музыкальные клипы, анимационные сериалы, реклама и фотосессии. Каждый проект разрабатывается индивидуально.</p>
+    <div class="card card-hero">
+      <div class="tag-row">
+        <span class="sec-tag">CHUPRIKOV STUDIO PRO · EARLY ACCESS</span>
+        <span class="badge-pro">👑 СКОРО</span>
+      </div>
+      <h2>Закрытая AI-киностудия прямо в боте</h2>
+      <p class="desc">Сейчас ты пользуешься базовой <b>Free-версией</b>. Скоро здесь откроется <b>PRO-уровень</b> с доступом прямо внутри Telegram — без VPN, зарубежных карт и ручной сборки софта.</p>
+
+      <div class="pro-item">
+        <div class="pro-ico">🏛</div>
+        <div>
+          <div class="pro-ttl">Библиотека 50+ пустых 35mm-плейтов (4K) <span class="badge-pro">🔒 PRO</span></div>
+          <div class="pro-sub">Готовые наборы локаций по 5 ракурсов (крыши, паркинги, галереи, люкс-интерьеры) с проверенным правилом 180°.</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <div class="pro-ico">⚡</div>
+        <div>
+          <div class="pro-ttl">Генерация и 2K/4K апскейл внутри Telegram <span class="badge-pro">🔒 PRO</span></div>
+          <div class="pro-sub">Загрузил кадр/видео → получил готовый 35mm-мастер с ArtCNN и зерном прямо в чат за 1 тап.</div>
+        </div>
+      </div>
+      <div class="pro-item">
+        <div class="pro-ico">🎞</div>
+        <div>
+          <div class="pro-ttl">Исходники и разборы коммерческих клипов <span class="badge-pro">🔒 PRO</span></div>
+          <div class="pro-sub">Полные сценарии, таймлайны, карточки персонажей и победные промпты реальных проектов.</div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-gold" onclick="openTG('https://t.me/LiLMonako?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%B2%20CHUPRIKOV%20STUDIO%20PRO')">🔥 Занять ранний доступ PRO</button>
+      </div>
     </div>
 
-    <a class="port-card" href="https://t.me/ChuprikovStudio/68" onclick="return openTG(this.href)">
-      <div><div class="port-title">🎬 CLIPS — Музыкальные клипы и сниппеты</div><div class="port-sub">Тизеры и визуальные истории для артистов с 1:1 Face Lock</div></div>
-      <div class="port-arr">→</div>
-    </a>
-    <a class="port-card" href="https://t.me/ChuprikovStudio/28" onclick="return openTG(this.href)">
-      <div><div class="port-title">✨ ANIMATION — Анимационные проекты</div><div class="port-sub">Мультфильмы, сериалы, 3×3 раскадровки и авторские персонажи</div></div>
-      <div class="port-arr">→</div>
-    </a>
-    <a class="port-card" href="https://t.me/ChuprikovStudio/76" onclick="return openTG(this.href)">
-      <div><div class="port-title">🎥 CINEMA — Креативное видеопроизводство</div><div class="port-sub">Кинематографические истории, 35mm-свет и атмосфера</div></div>
-      <div class="port-arr">→</div>
-    </a>
-    <a class="port-card" href="https://t.me/ChuprikovStudio/5" onclick="return openTG(this.href)">
-      <div><div class="port-title">📢 AI ADS — Рекламное производство</div><div class="port-sub">Рекламные ролики и визуальные кампании для брендов</div></div>
-      <div class="port-arr">→</div>
-    </a>
-    <a class="port-card" href="https://t.me/ChuprikovStudio/9" onclick="return openTG(this.href)">
-      <div><div class="port-title">📸 AI PHOTO — Авторские фотосессии</div><div class="port-sub">Уникальные фотосерии, образы и художественные концепции</div></div>
-      <div class="port-arr">→</div>
-    </a>
+    <div class="card">
+      <div class="tag-row">
+        <span class="sec-tag">CHUPRIKOV STUDIO · ПОРТФОЛИО</span>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted);">@ChuprikovStudio</span>
+      </div>
+      <h3 style="margin-bottom:10px;">Что получается на практике</h3>
 
-    <div class="btn-row" style="margin-top:14px;">
-      <button class="btn btn-gold" onclick="openTG('https://t.me/LiLMonako')">📩 Обсудить проект (@LiLMonako)</button>
-    </div>
-    <div class="btn-row">
-      <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">📢 Канал CHUPRIKOV UNIVERSE</button>
+      <a class="port-card" href="https://t.me/ChuprikovStudio/68" onclick="return openTG(this.href)">
+        <div><div class="port-title">🎬 CLIPS — Музыкальные клипы и сниппеты</div><div class="port-sub">Тизеры и визуальные истории для артистов с 1:1 Face Lock</div></div>
+        <div class="port-arr">→</div>
+      </a>
+      <a class="port-card" href="https://t.me/ChuprikovStudio/28" onclick="return openTG(this.href)">
+        <div><div class="port-title">✨ ANIMATION — Анимационные проекты</div><div class="port-sub">Мультфильмы, сериалы, 3×3 раскадровки и авторские миры</div></div>
+        <div class="port-arr">→</div>
+      </a>
+      <a class="port-card" href="https://t.me/ChuprikovStudio/76" onclick="return openTG(this.href)">
+        <div><div class="port-title">🎥 CINEMA — Креативное видеопроизводство</div><div class="port-sub">Кинематографические истории, 35mm-свет и режиссура</div></div>
+        <div class="port-arr">→</div>
+      </a>
+      <a class="port-card" href="https://t.me/ChuprikovStudio/5" onclick="return openTG(this.href)">
+        <div><div class="port-title">📢 AI ADS — Рекламное производство</div><div class="port-sub">Рекламные ролики и визуальные кампании для брендов</div></div>
+        <div class="port-arr">→</div>
+      </a>
+      <a class="port-card" href="https://t.me/ChuprikovStudio/9" onclick="return openTG(this.href)">
+        <div><div class="port-title">📸 AI PHOTO — Авторские фотосессии</div><div class="port-sub">Уникальные фотосерии, образы и визуальные концепции</div></div>
+        <div class="port-arr">→</div>
+      </a>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-gold" onclick="openTG('https://t.me/LiLMonako')">📩 Заказать продакшн (@LiLMonako)</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">📢 Канал CHUPRIKOV UNIVERSE</button>
+      </div>
     </div>
   </section>
 
@@ -483,30 +859,45 @@
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="goTab('v-prompts', this)"><span class="ico">🎛</span><span>Промпты</span></button>
   <button class="nav-btn" onclick="goTab('v-cards', this)"><span class="ico">🧬</span><span>Карточка</span></button>
-  <button class="nav-btn" onclick="goTab('v-upscale', this)"><span class="ico">⚡</span><span>2K/4K</span></button>
-  <button class="nav-btn" onclick="goTab('v-studio', this)"><span class="ico">🎬</span><span>Студия</span></button>
+  <button class="nav-btn" onclick="goTab('v-upscale', this)"><span class="ico">⚡</span><span>Свет / 2K</span></button>
+  <button class="nav-btn" onclick="goTab('v-studio', this)"><span class="ico">👑</span><span>PRO &amp; Студия</span></button>
 </nav>
 
 <script>
+/* ===== SAFE STORAGE & TELEGRAM SDK ===== */
+const memStore = {};
+const safeStore = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; } }
+};
+
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   try {
     tg.ready();
     tg.expand();
-    tg.setHeaderColor('#0B0C0F');
-    tg.setBackgroundColor('#0B0C0F');
+    tg.setHeaderColor('#08090C');
+    tg.setBackgroundColor('#08090C');
+    const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (u && u.first_name) {
+      document.getElementById('hdrUser').textContent = `DIRECTOR: ${u.first_name.toUpperCase()} · 24FPS`;
+    }
   } catch (e) {}
 }
 
 function haptic(type = 'light') {
   try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
 }
+function hapticOk() {
+  try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
+}
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  haptic('medium');
-  setTimeout(() => t.classList.remove('show'), 1500);
+  hapticOk();
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 1600);
 }
 function openTG(url) {
   haptic();
@@ -522,28 +913,53 @@ function goTab(id, btn) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-function copyEl(id, msg) {
-  const el = document.getElementById(id);
-  el.select();
-  el.setSelectionRange(0, 99999);
+function goSub(prefix, name, btn) {
+  haptic();
+  const bar = btn.parentElement;
+  bar.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll(`[id^="${prefix}-"]`).forEach(el => el.classList.remove('active'));
+  document.getElementById(`${prefix}-${name}`).classList.add('active');
+  if (prefix === 'p' && name === 'vault') renderVault();
+}
+function copyText(txt, msg) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(el.value).catch(() => document.execCommand('copy'));
-  } else {
-    document.execCommand('copy');
-  }
+    navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+  } else { fallbackCopy(txt); }
   showToast(msg || 'Скопировано!');
 }
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+  try { document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+}
+function copyEl(id, msg) { copyText(document.getElementById(id).value, msg); }
 
-/* ===== TAB 1: PROMPT STUDIO ===== */
-const SLOP = ['8k','4k','epic','flawless','hyper-detailed','masterpiece','photorealistic render','unreal engine','octane render','studio beauty lighting','ultra-sharp hdr'];
+/* ===== TAB 1A: PROMPT BUILDER ===== */
+const SLOP = [
+  '8k','4k','epic','flawless','hyper-detailed','hyperdetailed','masterpiece',
+  'photorealistic render','unreal engine','octane render','studio beauty lighting',
+  'ultra-sharp','ultra sharp','hdr','trending on artstation','best quality',
+  'cinematic masterpiece','award winning','super realistic','cgi'
+];
 document.querySelectorAll('#lightChips .chip').forEach(c => c.addEventListener('click', () => {
   haptic(); c.classList.toggle('on'); compilePrompt();
 }));
 function setChips(idxs) {
   document.querySelectorAll('#lightChips .chip').forEach((c, i) => c.classList.toggle('on', idxs.includes(i)));
+}
+function updateLensUI() {
+  const opt = pLens.options[pLens.selectedIndex];
+  document.getElementById('vfCrop').style.width = opt.dataset.w + 'px';
+  document.getElementById('vfCrop').style.height = opt.dataset.h + 'px';
+  document.getElementById('vfMM').textContent = opt.dataset.mm;
+  document.getElementById('vfTitle').textContent = opt.dataset.t;
+  document.getElementById('vfDesc').textContent = opt.dataset.d;
 }
 function loadPreset(p, btn) {
   haptic();
@@ -570,6 +986,20 @@ function loadPreset(p, btn) {
     pAct.value='bolting upright simultaneously in the unmade white linen bed, turning to lock eyes in breathless disbelief';
     pLoc.value='quiet overcast Parisian bedroom matching @Image6 (tall window on left, plaster walls)';
     pAud.value='quiet morning room tone, startled breathing, soft linen rustle';
+  } else if (p === 'reflection') {
+    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=1; pShutter.selectedIndex=2; pStock.selectedIndex=0; pMove.selectedIndex=4; pKelvin.selectedIndex=1;
+    setChips([0,4,5,6]);
+    pSubj.value='@Image1 (left) and @Image2 (right) falling belly-down holding hands past a rain-streaked glass skyscraper facade';
+    pAct.value='inside the wet mirrored glass reflection: @Image2 reflects as herself, while @Image1 reflects as a 2.3m brushed-titanium tuxedo robot with glowing 650nm ruby eyes';
+    pLoc.value='dizzying nocturnal glass canyon matching @Image5 with streaked vertical city lights';
+    pAud.value='deafening rushing wind, subtle metallic sub-bass resonance on reflection reveal';
+  } else if (p === 'matchcut') {
+    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=0; pShutter.selectedIndex=0; pStock.selectedIndex=1; pMove.selectedIndex=3; pKelvin.selectedIndex=3;
+    setChips([1,3]);
+    pSubj.value='@Image2 (left) and @Image1 (right) aligned in identical horizontal body positions';
+    pAct.value='seamless 90-degree overhead velocity match-cut: rapid vertical plunge snaps instantaneously into landing flat on crisp white linen sheets with a soft mattress bounce';
+    pLoc.value='overhead Parisian bedroom bed matching empty plate @Image7';
+    pAud.value='rushing wind abruptly cutting on impact into crisp heavy linen thud and sharp gasp';
   } else if (p === 'macro') {
     pModel.value='seedance'; pRatio.selectedIndex=0; pLens.selectedIndex=4; pShutter.selectedIndex=0; pStock.selectedIndex=0; pMove.selectedIndex=0; pKelvin.selectedIndex=2;
     setChips([0,2,6]);
@@ -592,6 +1022,7 @@ function loadPreset(p, btn) {
     pLoc.value='nocturnal European museum gallery with fluted marble columns and dark wet stone floor';
     pAud.value='';
   }
+  updateLensUI();
   compilePrompt();
 }
 function compilePrompt() {
@@ -620,17 +1051,143 @@ function compilePrompt() {
   pStats.textContent = txt.trim().split(/\s+/).length + ' слов · ' + txt.length + ' симв.';
 }
 
-/* ===== TAB 2: CHARACTER CARD STUDIO ===== */
+/* ===== TAB 1B: ANTI-SLOP PROMPT SURGEON ===== */
+function loadSlopExample() {
+  haptic();
+  document.getElementById('surgIn').value =
+    '8k epic hyper-detailed photorealistic render of a man standing on a dark rooftop in rain, Unreal Engine 5, studio beauty lighting, ultra-sharp HDR, masterpiece, trending on artstation';
+  auditPrompt();
+}
+function auditPrompt() {
+  const txt = (document.getElementById('surgIn').value || '').trim();
+  const ring = document.getElementById('scoreRing');
+  const num = document.getElementById('scoreNum');
+  const verd = document.getElementById('scoreVerdict');
+  const sub = document.getElementById('scoreSub');
+  const pills = document.getElementById('surgPills');
+  if (!txt) {
+    num.textContent = '—'; ring.style.borderColor = 'var(--muted)';
+    verd.textContent = 'Вставь промпт для аудита';
+    sub.textContent = 'Проверим оптику, свет, Кельвины, плёнку и наличие AI-слопа.';
+    pills.innerHTML = ''; return;
+  }
+  const low = txt.toLowerCase();
+  const foundSlop = SLOP.filter(w => low.includes(w));
+  const hasLens = /\b(18|24|28|35|40|50|65|85|100|135)\s*mm\b|anamorphic|prime|macro|telephoto/i.test(txt);
+  const hasStock = /arri|kodak|cooke|panavision|35mm|film grain|2383/i.test(txt);
+  const hasKelvin = /\b\d{4}\s*k\b|650nm|negative fill|far-side|skirted|book-light|wet-down/i.test(txt);
+  const hasShutter = /180-degree|45-degree|24\s*fps|shutter|dolly|handheld|locked|rack focus/i.test(txt);
+
+  let score = 52;
+  score -= foundSlop.length * 14;
+  if (hasLens) score += 14;
+  if (hasStock) score += 14;
+  if (hasKelvin) score += 12;
+  if (hasShutter) score += 8;
+  score = Math.max(4, Math.min(100, score));
+
+  num.textContent = score;
+  if (score < 45) {
+    ring.style.borderColor = 'var(--red)'; ring.style.background = 'rgba(235,87,87,0.1)';
+    verd.textContent = 'Пластик / AI-слоп (срочно чистить)';
+    sub.textContent = 'Модель уйдёт в 3D-рендер с восковой кожей. Жми кнопку ниже.';
+  } else if (score < 78) {
+    ring.style.borderColor = 'var(--amber)'; ring.style.background = 'rgba(242,184,75,0.1)';
+    verd.textContent = 'Средний уровень — не хватает кино-физики';
+    sub.textContent = 'Добавь конкретный объектив, Кельвины и выдержку для уровня 35mm.';
+  } else {
+    ring.style.borderColor = 'var(--green)'; ring.style.background = 'rgba(56,193,123,0.1)';
+    verd.textContent = 'Голливуд-стандарт 35mm!';
+    sub.textContent = 'Чистая оптика, физика света и 0 слопа. Можно запускать в рендер.';
+  }
+
+  let html = '';
+  foundSlop.forEach(w => html += `<span class="slop-pill">✕ ${w}</span>`);
+  html += hasLens ? '<span class="good-pill">✓ Оптика</span>' : '<span class="slop-pill">− Нет мм/фикса</span>';
+  html += hasStock ? '<span class="good-pill">✓ Плёнка</span>' : '<span class="slop-pill">− Нет ARRI/Kodak</span>';
+  html += hasKelvin ? '<span class="good-pill">✓ Свет/Кельвины</span>' : '<span class="slop-pill">− Нет Кельвинов</span>';
+  html += hasShutter ? '<span class="good-pill">✓ Камера/Shutter</span>' : '<span class="slop-pill">− Нет выдержки</span>';
+  pills.innerHTML = html;
+}
+function healPrompt() {
+  let txt = (document.getElementById('surgIn').value || '').trim();
+  if (!txt) { loadSlopExample(); txt = document.getElementById('surgIn').value.trim(); }
+  let clean = txt;
+  SLOP.forEach(w => {
+    const re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+    clean = clean.replace(re, '');
+  });
+  clean = clean.replace(/,\s*,+/g, ',').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, '');
+  const healed =
+    `Shot on ARRI Alexa 35, 35mm anamorphic prime, T2.0, imperceptibly slow 8% dolly push-in, 24fps, 180-degree shutter, Kodak Vision3 500T to 2383 Print LUT.\n\n` +
+    `SCENE: ${clean}.\n\n` +
+    `LIGHTING & 35MM PHYSICS: warm 2100K practical key clashing against cool 6500K ambient shadow, deep sculpted 8:1 negative fill on shadow side, rain-slick wet-down specular reflections, subtle physical atmospheric haze, honest weathered material physics, realistic skin micro-texture, real contact shadows, gentle optical halation, authentic fine 35mm Kodak film grain, strictly full-bleed frame without black bars.`;
+  document.getElementById('surgOut').value = healed;
+  document.getElementById('surgOutWrap').style.display = 'block';
+  hapticOk();
+  showToast('Промпт вылечен до 35mm!');
+}
+
+/* ===== TAB 1C: PERSONAL VAULT ===== */
+function getVault() {
+  try { return JSON.parse(safeStore.get('cu_vault_v2') || '[]'); } catch (e) { return []; }
+}
+function setVault(arr) {
+  safeStore.set('cu_vault_v2', JSON.stringify(arr));
+  document.getElementById('vaultCnt').textContent = arr.length;
+}
+function saveCurrentPrompt() {
+  const arr = getVault();
+  const title = (document.querySelector('.pill.on')?.textContent || '35mm Сборка') + ' · ' + pLens.options[pLens.selectedIndex].dataset.mm;
+  arr.unshift({ id: Date.now(), title, text: pOut.value });
+  if (arr.length > 20) arr.pop();
+  setVault(arr);
+  showToast('Сохранено в сейф ★');
+}
+function delVault(id) {
+  haptic();
+  setVault(getVault().filter(x => x.id !== id));
+  renderVault();
+}
+function renderVault() {
+  const arr = getVault();
+  document.getElementById('vaultCnt').textContent = arr.length;
+  const box = document.getElementById('vaultList');
+  if (!arr.length) {
+    box.innerHTML = '<div class="card"><p class="desc" style="text-align:center;padding:12px 0;">Пока пусто. Нажми <b>«★ В сейф»</b> под готовым промптом в Конструкторе — и он сохранится здесь.</p></div>';
+    return;
+  }
+  box.innerHTML = arr.map((it, idx) => `
+    <div class="vault-item">
+      <div class="vault-top">
+        <span class="vault-title">${it.title}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="pill on" style="padding:4px 10px;font-size:11px;" onclick="copyVault(${idx})">📋 Копировать</button>
+          <button class="pill" style="padding:4px 8px;font-size:11px;color:#FFA2A2;" onclick="delVault(${it.id})">✕</button>
+        </div>
+      </div>
+      <div class="vault-txt">${it.text.replace(/</g,'&lt;')}</div>
+    </div>`).join('');
+}
+function copyVault(idx) {
+  const it = getVault()[idx];
+  if (it) copyText(it.text, 'Промпт из сейфа скопирован!');
+}
+
+/* ===== TAB 2: CHARACTER CARD + FEATHERED DRAG FACE-BLUR ===== */
 const cv = document.getElementById('cardCanvas');
 const ctx = cv.getContext('2d');
 const cImgs = { p1:null, p2:null, p3:null, o1:null, o2:null };
 let blurPt = null;
+let demoMode = false;
+let draggingBlur = false;
 const RECTS = {
-  p1:{x:34,y:44,w:356,h:486,l:'АНФАС'}, p2:{x:422,y:44,w:356,h:486,l:'ТРИ ЧЕТВЕРТИ'}, p3:{x:810,y:44,w:356,h:486,l:'ПРОФИЛЬ'},
+  p1:{x:34,y:46,w:356,h:484,l:'АНФАС'}, p2:{x:422,y:46,w:356,h:484,l:'ТРИ ЧЕТВЕРТИ'}, p3:{x:810,y:46,w:356,h:484,l:'ПРОФИЛЬ'},
   o1:{x:34,y:572,w:548,h:688,l:'ОДЕЖДА СПЕРЕДИ'}, o2:{x:618,y:572,w:548,h:688,l:'ОДЕЖДА СЗАДИ'}
 };
 function loadCardImg(k, inp) {
   const f = inp.files && inp.files[0]; if (!f) return;
+  demoMode = false;
   const rd = new FileReader();
   rd.onload = e => {
     const im = new Image();
@@ -638,11 +1195,49 @@ function loadCardImg(k, inp) {
       cImgs[k] = im;
       document.getElementById('ub-' + k).classList.add('loaded');
       if (k === 'o1' && !blurPt) autoBlur(); else renderCard();
-      haptic();
+      hapticOk();
     };
     im.src = e.target.result;
   };
   rd.readAsDataURL(f);
+}
+function loadDemoCard() {
+  demoMode = true;
+  blurPt = { x: RECTS.o1.x + RECTS.o1.w*0.5, y: RECTS.o1.y + RECTS.o1.h*0.16, r: 54 };
+  document.getElementById('cRad').value = 54;
+  document.getElementById('radLbl').textContent = '54 px';
+  renderCard();
+  showToast('Демо включено — двигай овал пальцем!');
+}
+function drawDemoSilhouette(k, r) {
+  const cx = r.x + r.w/2;
+  ctx.fillStyle = '#5E5953';
+  ctx.fillRect(r.x, r.y, r.w, r.h);
+  const g = ctx.createRadialGradient(cx, r.y + r.h*0.35, 20, cx, r.y + r.h*0.45, r.w*0.75);
+  g.addColorStop(0, '#78726B'); g.addColorStop(1, '#4E4A45');
+  ctx.fillStyle = g; ctx.fillRect(r.x, r.y, r.w, r.h);
+  if (k.startsWith('p')) {
+    ctx.fillStyle = '#181A20';
+    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.92, r.w*0.36, r.h*0.28, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#C8A086';
+    ctx.fillRect(cx - 24, r.y + r.h*0.58, 48, 60);
+    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.41, 78, 102, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#1A1614';
+    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.26, 84, 52, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('1:1 FACE LOCK', cx, r.y + r.h - 24); ctx.textAlign = 'left';
+  } else {
+    ctx.fillStyle = '#C8A086';
+    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.16, 44, 56, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#16181F';
+    ctx.beginPath();
+    ctx.moveTo(cx - 95, r.y + r.h*0.27); ctx.lineTo(cx + 95, r.y + r.h*0.27);
+    ctx.lineTo(cx + 125, r.y + r.h*0.88); ctx.lineTo(cx - 125, r.y + r.h*0.88);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(223,188,139,0.5)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(k === 'o1' ? 'FACE-BLUR ЗДЕСЬ ↑' : 'СИЛУЭТ СО СПИНЫ', cx, r.y + r.h - 28); ctx.textAlign = 'left';
+  }
 }
 function drawCover(im, r) {
   const ir = im.width / im.height, rr = r.w / r.h;
@@ -656,33 +1251,43 @@ function sampleSkin(x, y, r) {
     const d = ctx.getImageData(Math.max(0,Math.round(x-r*0.3)), Math.max(0,Math.round(y-r*0.3)), Math.max(4,Math.round(r*0.6)), Math.max(4,Math.round(r*0.6))).data;
     let sr=0,sg=0,sb=0,n=0;
     for (let i=0;i<d.length;i+=16){sr+=d[i];sg+=d[i+1];sb+=d[i+2];n++;}
-    if (n) return `rgb(${Math.round(sr/n)},${Math.round(sg/n)},${Math.round(sb/n)})`;
+    if (n) return [Math.round(sr/n), Math.round(sg/n), Math.round(sb/n)];
   } catch (e) {}
-  return '#B89077';
+  return [190, 146, 120];
 }
 function renderCard() {
-  const bg = cBg.value, dark = bg === '#14161B';
+  const bg = cBg.value, dark = bg === '#13161D';
   ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height);
   if (cTitle.value.trim()) {
-    ctx.fillStyle = dark ? '#DAB686' : '#181A1F';
+    ctx.fillStyle = dark ? '#DFBC8B' : '#181A1F';
     ctx.font = '700 20px sans-serif';
-    ctx.fillText(cTitle.value.trim(), 34, 30);
+    ctx.fillText(cTitle.value.trim(), 34, 31);
   }
+  ctx.fillStyle = dark ? 'rgba(223,188,139,0.55)' : 'rgba(24,26,31,0.45)';
+  ctx.font = '700 14px monospace'; ctx.textAlign = 'right';
+  ctx.fillText('CHUPRIKOV STUDIO · 1200×1312', cv.width - 34, 30); ctx.textAlign = 'left';
+
   for (const [k, r] of Object.entries(RECTS)) {
     ctx.fillStyle = dark ? '#1E222B' : '#6A655F';
     ctx.fillRect(r.x, r.y, r.w, r.h);
     if (cImgs[k]) drawCover(cImgs[k], r);
+    else if (demoMode) drawDemoSilhouette(k, r);
     else {
       ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2; ctx.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);
-      ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '700 22px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.58)'; ctx.font = '700 22px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(r.l, r.x+r.w/2, r.y+r.h/2); ctx.textAlign = 'left';
     }
     if (k === 'o1' && blurPt) {
-      ctx.save(); ctx.beginPath();
-      ctx.ellipse(blurPt.x, blurPt.y, blurPt.r*0.78, blurPt.r*1.06, 0, 0, Math.PI*2);
-      ctx.clip();
-      ctx.fillStyle = cImgs.o1 ? sampleSkin(blurPt.x, blurPt.y, blurPt.r) : '#B89077';
-      ctx.fillRect(blurPt.x-blurPt.r, blurPt.y-blurPt.r*1.2, blurPt.r*2, blurPt.r*2.4);
+      const [sr, sg, sb] = (cImgs.o1 || demoMode) ? sampleSkin(blurPt.x, blurPt.y, blurPt.r) : [190,146,120];
+      ctx.save();
+      ctx.translate(blurPt.x, blurPt.y);
+      ctx.scale(0.82, 1.12);
+      const grad = ctx.createRadialGradient(0, 0, blurPt.r * 0.45, 0, 0, blurPt.r * 1.15);
+      grad.addColorStop(0, `rgba(${sr},${sg},${sb},1)`);
+      grad.addColorStop(0.75, `rgba(${sr},${sg},${sb},0.94)`);
+      grad.addColorStop(1, `rgba(${sr},${sg},${sb},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(0, 0, blurPt.r * 1.15, 0, Math.PI*2); ctx.fill();
       ctx.restore();
     }
     ctx.fillStyle = dark ? '#C8CDD8' : '#181A1F';
@@ -691,40 +1296,50 @@ function renderCard() {
   }
 }
 function autoBlur() {
-  blurPt = { x: RECTS.o1.x + RECTS.o1.w*0.5, y: RECTS.o1.y + RECTS.o1.h*0.13, r: +cRad.value };
+  blurPt = { x: RECTS.o1.x + RECTS.o1.w*0.5, y: RECTS.o1.y + RECTS.o1.h*0.14, r: +cRad.value };
   renderCard(); haptic();
 }
-cv.addEventListener('pointerdown', e => {
+function moveBlurFromEvent(e) {
   const b = cv.getBoundingClientRect();
   const x = (e.clientX - b.left) * (cv.width / b.width), y = (e.clientY - b.top) * (cv.height / b.height);
   const o = RECTS.o1;
   if (x >= o.x && x <= o.x+o.w && y >= o.y && y <= o.y+o.h) {
-    blurPt = { x, y, r: +cRad.value }; renderCard(); haptic();
+    blurPt = { x, y, r: +cRad.value }; renderCard(); return true;
   }
+  return false;
+}
+cv.addEventListener('pointerdown', e => {
+  if (moveBlurFromEvent(e)) { draggingBlur = true; cv.setPointerCapture(e.pointerId); haptic(); }
 });
+cv.addEventListener('pointermove', e => { if (draggingBlur) moveBlurFromEvent(e); });
+cv.addEventListener('pointerup', () => { draggingBlur = false; });
+cv.addEventListener('pointercancel', () => { draggingBlur = false; });
+
 function downloadCard() {
   const url = cv.toDataURL('image/png');
   const wrap = document.getElementById('mobileSaveWrap');
   const img = document.getElementById('mobileSaveImg');
-  if (wrap && img) {
-    img.src = url;
-    wrap.style.display = 'block';
-  }
+  if (wrap && img) { img.src = url; wrap.style.display = 'block'; }
   try {
     const a = document.createElement('a');
     a.download = 'CHUPRIKOV_Character_Card_1200x1312.png';
-    a.href = url;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = url; document.body.appendChild(a); a.click(); a.remove();
   } catch (e) {}
   showToast('Карточка PNG готова!');
 }
+
+document.querySelectorAll('#ovChips .chip').forEach(c => c.addEventListener('click', () => {
+  haptic(); c.classList.toggle('on'); buildOv();
+}));
 function buildOv() {
-  ovOut.value = `CRITICAL WARDROBE OVERRIDE: COMPLETELY IGNORE the ${ovIgn.value.trim()} on the bottom panels of @Image1! Throughout this scene @Image1 wears ONLY ${ovNew.value.trim()}. TATTOO LOCK: ${ovTat.value.trim()}.`;
+  const flags = [...document.querySelectorAll('#ovChips .chip.on')].map(c => c.dataset.k);
+  const bf = flags.includes('barefoot') ? ', 100% BAREFOOT (zero boots, zero socks)' : '';
+  const solo = flags.includes('solo') ? ' SOLO-HERO LOCK: upload ONLY this actor reference for solo shots.' : '';
+  const rc = flags.includes('rightclean') ? ' RIGHT arm and shoulder stay completely clean bare skin with ZERO tattoos.' : '';
+  ovOut.value = `CRITICAL WARDROBE OVERRIDE: COMPLETELY IGNORE the ${ovIgn.value.trim()} on the bottom panels of @Image1! Throughout this scene @Image1 wears ONLY ${ovNew.value.trim()}${bf}. TATTOO LOCK: ${ovTat.value.trim()}.${rc}${solo}`;
 }
 
-/* ===== TAB 3: FFMPEG 2K/4K GENERATOR ===== */
+/* ===== TAB 3A: FFMPEG 2K/4K VULKAN ===== */
 function buildFF() {
   const m = uMode.value, cas = uCas.value, gr = uGrain.value, inp = uIn.value.trim() || 'input.mp4';
   const grainPart = gr === '0' ? '' : `,noise=c0s=${gr}:c0f=t+u`;
@@ -734,16 +1349,57 @@ function buildFF() {
     cmd = `ffmpeg -y -init_hw_device vulkan -i "${inp}" -vf "libplacebo=${dim}:format=yuv420p:upscaler=ewa_lanczossharp:downscaler=hermite:deband=true:deband_iterations=2:deband_threshold=2.2:deband_radius=12:custom_shader_path='C\\:/shaders/ArtCNN_C4F32.glsl',cas=strength=${cas},eq=contrast=1.03:saturation=1.04:gamma=0.99${grainPart}" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "OUT_2K_ArtCNN.mp4"`;
   } else if (m === '4k_916') {
     cmd = `ffmpeg -y -init_hw_device vulkan -i "${inp}" -vf "libplacebo=w=2160:h=3840:format=yuv420p:upscaler=ewa_lanczossharp:downscaler=hermite:custom_shader_path='C\\:/shaders/FSRCNNX_x2_16-0-4-1.glsl',cas=strength=0.14" -c:v libx264 -preset fast -crf 16 -profile:v high -level:v 5.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "OUT_4K_FSRCNNX.mp4"`;
-  } else {
+  } else if (m === 'reels') {
     cmd = `ffmpeg -y -i "${inp}" -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -b:v 14M -maxrate 16M -bufsize 28M -profile:v high -level:v 4.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart "REELS_1080p_14M.mp4"`;
+  } else {
+    cmd = `# Zero-Drift 0.000s склейка по точному номеру кадра (24 fps) без acrossfade-дрейфа:\nffmpeg -y -i seg1.mp4 -i seg2.mp4 -filter_complex "[0:v]trim=start_frame=0:end_frame=120,setpts=PTS-STARTPTS[v0];[0:a]atrim=0:5.000,afade=t=out:st=4.985:d=0.015,asetpts=PTS-STARTPTS[a0];[1:v]trim=start_frame=0:end_frame=96,setpts=PTS-STARTPTS[v1];[1:a]atrim=0:4.000,afade=t=in:st=0:d=0.015,asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 15 -c:a aac -b:a 256k -movflags +faststart "MASTER_ZERO_DRIFT.mp4"`;
   }
   ffOut.value = cmd;
 }
 
+/* ===== TAB 3B: KELVIN SIMULATOR + PROD CALC ===== */
+const KELVINS = [
+  { tag:'CONFLICT PAIR · 01', bg:'linear-gradient(135deg,#993814 0%,#1B283A 55%,#0C1726 100%)', title:'2100K Огонь / Камин vs 6500K Ночной дождь', sub:'Максимальный цветовой контраст Голливуда: тёплый практический источник бьёт по лицу, холодный шторм держит глубину.', code:'warm 2100K practical amber firelight clashing against cold 6500K stormy night rain, deep 8:1 negative fill, wet-down specular asphalt' },
+  { tag:'CONFLICT PAIR · 02', bg:'linear-gradient(135deg,#284D47 0%,#151A22 55%,#7A1420 100%)', title:'5400K Паркинг vs 650nm Рубин', sub:'Эстетика Drive / John Wick: техногенные лампы бетонного гаража + режущие красные фонари или глаза робота.', code:'cool 5400K overhead industrial fluorescent tubes (+subtle cyan) contrasted with blazing 650nm ruby-red LED accents, wet concrete puddles' },
+  { tag:'CONFLICT PAIR · 03', bg:'linear-gradient(135deg,#9E671E 0%,#181E2B 55%,#0E131D 100%)', title:'2800K Музейный спот vs 6200K Сланцевая ночь', sub:'Люкс, арсенал, ограбление галереи: узкий верхний свет выхватывает центр (Skirted Top-Light), стены тонут в тьме.', code:'tightly skirted 2800K warm museum tungsten pin-spot isolating center subject against deep 6200K slate nocturnal shadows, pinpoint catchlights' },
+  { tag:'NATURALISM · 04', bg:'linear-gradient(135deg,#4F6070 0%,#242D38 60%,#12161D 100%)', title:'5600K Пасмурное северное окно (A24)', sub:'Максимальный реализм лиц, кожи и татуировок без глянца. Идеально для пробуждения и диалогов.', code:'soft overcast 5600K natural northern window far-side key light, gentle book-light shadow roll-off, authentic skin pores and honest linen texture' },
+  { tag:'CINEMA WARMTH · 05', bg:'linear-gradient(135deg,#B88635 0%,#472E14 60%,#16100A 100%)', title:'3200K Золотой час + пыль в лучах', sub:'Тёплые косые лучи низкого солнца через дымку — кинематографическая ностальгия и объём воздуха.', code:'low golden-hour 3200K raking sunlight shafts cutting through physical atmospheric haze and floating micro-dust, warm Kodak 5247 halation' },
+  { tag:'TENSION / VFX · 06', bg:'linear-gradient(135deg,#8F1522 0%,#191015 58%,#0B0C10 100%)', title:'650nm Рубиновые лазеры / Тревога', sub:'Режим тревоги, прорыв в дыму, горящие глаза титанового робота и резкие контровые контуры.', code:'piercing 650nm ruby-red laser beams cutting through swirling volumetric haze, harsh specular edge rim glints on brushed titanium, 45-degree crisp action shutter' }
+];
+function setKelvin(idx, el) {
+  haptic();
+  document.querySelectorAll('#kBar .k-item').forEach(x => x.classList.remove('on'));
+  if (el) el.classList.add('on');
+  const k = KELVINS[idx];
+  document.getElementById('kMon').style.background = k.bg;
+  document.getElementById('kMonTag').textContent = k.tag;
+  document.getElementById('kMonTitle').textContent = k.title;
+  document.getElementById('kMonSub').textContent = k.sub;
+  document.getElementById('kMonCode').textContent = k.code;
+}
+function updateCalc() {
+  const sec = +document.getElementById('calcSec').value;
+  document.getElementById('calcSecLbl').textContent = sec + ' сек';
+  const plates = Math.max(4, Math.round(sec / 3.2));
+  const acts = Math.max(1, Math.ceil(sec / 38));
+  const patch = Math.max(4, Math.round(sec * 0.24));
+  document.getElementById('cPlates').textContent = plates;
+  document.getElementById('cActs').textContent = acts + (acts === 1 ? ' акт' : acts < 5 ? ' акта' : ' актов');
+  document.getElementById('cPatches').textContent = '~' + patch + 'с';
+  document.getElementById('cTip').textContent = sec <= 25
+    ? 'Короткий сниппет: хватит 1 плотного акта + 1–2 точечных патча по 4с на главный крупняк.'
+    : `Оптимум: ${acts} длинных акта задают скелет и ритм, а ~${patch}с хирургических патчей доводят лица и сложную физику до 100%.`;
+}
+
+/* INIT */
+updateLensUI();
 compilePrompt();
 renderCard();
 buildOv();
 buildFF();
+setKelvin(0, document.querySelector('#kBar .k-item'));
+updateCalc();
+renderVault();
 </script>
 </body>
 </html>
