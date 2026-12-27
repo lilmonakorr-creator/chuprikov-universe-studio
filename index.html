@@ -1809,8 +1809,8 @@
           nextWorld: 'Next ↓',
           enterLab: 'Lab ↓',
           cursorWatch: 'WATCH 4K',
-          labHintDesk: '⇄ Drag mercury core to spin · Click for pulse',
-          labHintMob: '⇄ Swipe 3D core to spin · Tap for shockwave',
+          labHintDesk: '⇄ Drag black hole to tilt · Click for gravity pulse',
+          labHintMob: '⇄ Swipe black hole · Tap for pulse',
           labBtns: ['01 · Film Direction', '02 · Creative Engineering', '03 · Full Launch'],
           labBtnsMob: ['01 · Film', '02 · WebGL / AI', '03 · Launch'],
           labBa: '◧ 35mm Before / After',
@@ -1892,8 +1892,8 @@
           nextWorld: 'Дальше ↓',
           enterLab: 'Лаб ↓',
           cursorWatch: 'СМОТРЕТЬ 4K',
-          labHintDesk: '⇄ Тяни хром-ядро · Клик — импульс',
-          labHintMob: '⇄ Свайпни 3D-ядро · Тап — импульс',
+          labHintDesk: '⇄ Крути чёрную дыру · Клик — гравитационный импульс',
+          labHintMob: '⇄ Свайпни чёрную дыру · Тап — импульс',
           labBtns: ['01 · Кино и Режиссура', '02 · WebGL и AI-Софт', '03 · Полный запуск'],
           labBtnsMob: ['01 · Кино', '02 · Софт / 3D', '03 · Запуск'],
           labBa: '◧ 35mm До / После',
@@ -2051,7 +2051,7 @@
         { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#110403', neb: '#7a1c0d', pt: '#ff6438', weather: 3, rgb: '230, 59, 32' },
         { idx: 5, camZ: -116.6, type: 'film', filmIdx: 4, fog: '#030816', neb: '#153a7a', pt: '#b8dcff', weather: 4, rgb: '57, 132, 255' },
         { idx: 6, camZ: -142.6, type: 'film', filmIdx: 5, fog: '#040717', neb: '#1c3e88', pt: '#78b8ff', weather: 5, rgb: '87, 148, 255' },
-        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#030812', neb: '#10355c', pt: '#a6e6ff', weather: 0, rgb: '110, 239, 255' },
+        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#070403', neb: '#3d1d0b', pt: '#ffd394', weather: 0, rgb: '255, 178, 92' },
         { idx: 8, camZ: -196.0, type: 'contact', fog: '#020203', neb: '#18181f', pt: '#f4f0e8', weather: 0, rgb: '240, 236, 230' }
       ];
       const N_SEG = STATIONS.length - 1;
@@ -2921,9 +2921,9 @@
       document.getElementById('filmHudNext').addEventListener('click', () => warpToStation(Math.min(N_SEG, activeStationIdx + 1)));
 
       const LAB_PARAMS = {
-        cinema:  { morph: 0.78, wire: 0.58, wireScale: 1.24, accent: '#3da2ff', accent2: '#9ce6ff', spin: 0.92, neb: '#10355c' },
-        systems: { morph: 1.0,  wire: 0.76, wireScale: 1.32, accent: '#00e5ff', accent2: '#c8f7ff', spin: 1.35, neb: '#082c42' },
-        hybrid:  { morph: 0.92, wire: 0.62, wireScale: 1.26, accent: '#ff6a2b', accent2: '#5cc8ff', spin: 1.50, neb: '#321834' }
+        cinema:  { inner: '#ffbe66', outer: '#c94310', wire: 0.0,  wireScale: 1.0,  speed: 0.95, neb: '#3d1d0b' },
+        systems: { inner: '#72e6ff', outer: '#1452e6', wire: 0.34, wireScale: 1.18, speed: 1.45, neb: '#082545' },
+        hybrid:  { inner: '#ff8a3d', outer: '#2d7dff', wire: 0.16, wireScale: 1.10, speed: 1.85, neb: '#2b1436' }
       };
 
       let labCtrl = null;
@@ -3549,113 +3549,238 @@
           });
         });
 
-        /* ---- E. STATION 07 · SIGNATURE HOLOGRAPHIC WIREFRAME MERCURY REACTOR ---- */
+        /* ---- E. STATION 07 · INTERSTELLAR BLACK HOLE «GARGANTUA» (7-LAYER RELATIVISTIC GLSL CORE) ---- */
         const labGroup = new THREE.Group();
         labGroup.position.set(0, isMobile ? 2.25 : 0.72, -181.5);
         scene.add(labGroup);
 
         const reactorCoreGrp = new THREE.Group();
-        reactorCoreGrp.scale.setScalar(isMobile ? 0.78 : 1.12);
+        reactorCoreGrp.scale.setScalar(isMobile ? 0.64 : 1.0);
         labGroup.add(reactorCoreGrp);
 
-        const coreUniforms = {
-          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 },
-          uAccent: { value: new THREE.Color('#3da2ff') },
-          uAccent2: { value: new THREE.Color('#9ce6ff') }
+        // Shared smooth color targets for the 3 Lab modes
+        const bhInnerTarget = new THREE.Color('#ffbe66');
+        const bhOuterTarget = new THREE.Color('#c94310');
+        const bhInnerCur = new THREE.Color('#ffbe66');
+        const bhOuterCur = new THREE.Color('#c94310');
+
+        // 1) Event Horizon Sphere: absolute pitch-black void + razor-thin white-hot Einstein Photon Ring
+        const horizonUniforms = {
+          uInner: { value: bhInnerCur },
+          uPulse: { value: 0 },
+          uFade: { value: 1 }
         };
-        const knotGeo = new THREE.TorusKnotGeometry(1.50, 0.38, isMobile ? 76 : 128, isMobile ? 18 : 28, 2, 3);
-        const coreMat = new THREE.ShaderMaterial({
-          uniforms: coreUniforms,
+        const eventHorizon = new THREE.Mesh(
+          new THREE.SphereGeometry(1.36, isMobile ? 48 : 64, isMobile ? 36 : 48),
+          new THREE.ShaderMaterial({
+            uniforms: horizonUniforms,
+            vertexShader: `
+              varying vec3 vNormal; varying vec3 vViewPos;
+              void main() {
+                vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * mv;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uInner; uniform float uPulse; uniform float uFade;
+              varying vec3 vNormal; varying vec3 vViewPos;
+              void main() {
+                vec3 N = normalize(vNormal), V = normalize(vViewPos);
+                float ndv = max(dot(N, V), 0.0);
+                float rim = pow(1.0 - ndv, 6.2);
+                float razor = pow(1.0 - ndv, 16.0);
+                vec3 col = mix(uInner, vec3(1.0, 0.98, 0.94), razor * 0.9) * (rim * (1.25 + uPulse * 1.4) + razor * 1.8) * uFade;
+                gl_FragColor = vec4(col, 1.0);
+              }
+            `
+          })
+        );
+        reactorCoreGrp.add(eventHorizon);
+
+        // 2) Camera-Facing Gravitational Lensing Vertical Light-Bend Arch (Interstellar bent rear accretion halo!)
+        const lensUniforms = {
+          uTime: { value: 0 },
+          uInner: { value: bhInnerCur },
+          uOuter: { value: bhOuterCur },
+          uSpeed: { value: 0.95 },
+          uPulse: { value: 0 },
+          uFade: { value: 1 }
+        };
+        const lensingHalo = new THREE.Mesh(
+          new THREE.PlaneGeometry(9.6, 9.6),
+          new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            uniforms: lensUniforms,
+            vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+            fragmentShader: `
+              uniform float uTime; uniform vec3 uInner; uniform vec3 uOuter; uniform float uSpeed; uniform float uPulse; uniform float uFade;
+              varying vec2 vUv;
+              void main() {
+                vec2 p = (vUv - 0.5) * 9.6;
+                float r = length(p);
+                if (r < 1.24 || r > 4.75) discard;
+                float ang = atan(p.y, p.x);
+                float doppler = 0.74 + 0.46 * smoothstep(-3.0, 3.0, -p.x);
+                // Razor Einstein photon ring hugging r = 1.40
+                float photonRing = exp(-pow((r - 1.40) * 16.0, 2.0)) * (1.55 + uPulse * 1.2);
+                // Bent relativistic plasma streams arching OVER the top & UNDER the bottom of the black hole!
+                float flow = sin(ang * 3.0 - uTime * (1.1 + uSpeed * 0.45) + r * 3.8) * 0.5 + 0.5;
+                float flow2 = sin(ang * 6.0 + uTime * 1.6 - r * 7.2) * 0.5 + 0.5;
+                float streak = 0.58 + 0.42 * (flow * 0.65 + flow2 * 0.35);
+
+                float upMask = smoothstep(-0.22, 0.72, p.y / max(r, 0.01));
+                float upArch = exp(-pow((r - 1.56) * 2.15, 2.0)) * upMask * streak * 1.08;
+                float upOuter = exp(-pow((r - 2.05) * 1.45, 2.0)) * upMask * (0.45 + 0.55 * flow) * 0.44;
+
+                float lowMask = smoothstep(-0.12, 0.75, -p.y / max(r, 0.01));
+                float lowArch = exp(-pow((r - 1.50) * 2.65, 2.0)) * lowMask * streak * 0.78;
+
+                // Soft cosmic aura + subtle equatorial anamorphic gleam
+                float aura = exp(-max(0.0, r - 1.38) * 1.15) * 0.24;
+                float anam = exp(-abs(p.y) * 13.0) * exp(-abs(p.x) * 0.34) * (0.34 + uPulse * 0.45);
+
+                float edgeCut = smoothstep(1.28, 1.38, r) * smoothstep(4.75, 2.9, r);
+                float total = (photonRing + upArch + upOuter + lowArch + aura + anam) * doppler * edgeCut * uFade;
+
+                vec3 hot = vec3(1.0, 0.97, 0.91);
+                vec3 col = mix(uOuter, uInner, clamp((upArch + lowArch) * 0.75 + photonRing * 0.6 + 0.2, 0.0, 1.0));
+                col = mix(col, hot, clamp(photonRing * 0.72 + anam * 0.65 + uPulse * 0.35, 0.0, 1.0));
+                gl_FragColor = vec4(col * total * 1.15, clamp(total, 0.0, 1.0));
+              }
+            `
+          })
+        );
+        reactorCoreGrp.add(lensingHalo);
+
+        // 3) Tilted 3D Swirling Relativistic Accretion Disc Assembly (front sweeps crisply across equator like Interstellar!)
+        const discTiltGrp = new THREE.Group();
+        discTiltGrp.rotation.set(-Math.PI * 0.455, 0, -0.13);
+        reactorCoreGrp.add(discTiltGrp);
+
+        const discUniforms = {
+          uTime: { value: 0 },
+          uInner: { value: bhInnerCur },
+          uOuter: { value: bhOuterCur },
+          uSpeed: { value: 0.95 },
+          uPulse: { value: 0 },
+          uFade: { value: 1 }
+        };
+        const makeDiscMat = (opacityMul = 1.0) => new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+          uniforms: { ...discUniforms, uOpMul: { value: opacityMul } },
           vertexShader: `
-            uniform float uTime; uniform float uMorph; uniform float uPulse;
-            varying vec3 vNormal; varying vec3 vViewPos;
+            varying vec3 vLocalPos;
             void main() {
-              float wave = sin(position.x * (3.8 + uMorph * 3.0) + uTime * 2.4) * cos(position.y * (3.8 + uMorph * 3.0) - uTime * 1.9) * (0.045 + uMorph * 0.08 + uPulse * 0.16);
-              vec4 mv = modelViewMatrix * vec4(position + normal * wave, 1.0);
-              vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
+              vLocalPos = position;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime; uniform vec3 uInner; uniform vec3 uOuter; uniform float uSpeed; uniform float uPulse; uniform float uFade; uniform float uOpMul;
+            varying vec3 vLocalPos;
+            void main() {
+              float r = length(vLocalPos.xy);
+              float rn = clamp((r - 1.38) / 3.75, 0.0, 1.0);
+              float ang = atan(vLocalPos.y, vLocalPos.x);
+              // Silky smooth fluid Keplerian gas turbulence (zero moire aliasing at grazing cinema angles!)
+              float w = uTime * (0.95 + uSpeed * 0.55) * (1.25 / (0.45 + rn));
+              float swirl = ang - w - log(max(r, 0.35)) * 2.6;
+              float g1 = sin(swirl * 2.0 + sin(r * 2.4 - uTime * 0.9) * 1.1) * 0.5 + 0.5;
+              float g2 = sin(swirl * 3.0 - r * 3.4 + uTime * 1.25 + g1 * 1.4) * 0.5 + 0.5;
+              float g3 = cos(swirl * 5.0 + r * 4.2 - uTime * 1.65) * 0.5 + 0.5;
+              float gas = 0.28 + 0.72 * (g1 * 0.52 + g2 * 0.34 + g3 * 0.14);
+
+              float innerFade = smoothstep(0.0, 0.06, rn);
+              float outerFade = pow(1.0 - smoothstep(0.12, 1.0, rn), 2.25);
+              float innerHot = exp(-rn * 7.5);
+              float doppler = 0.68 + 0.56 * smoothstep(-3.8, 3.8, -vLocalPos.x);
+              float pulseWave = exp(-pow((rn - (1.0 - uPulse)) * 6.5, 2.0)) * uPulse * 1.35;
+
+              float intensity = (gas * 0.94 + innerHot * 1.35 + pulseWave) * innerFade * outerFade * doppler * uFade * uOpMul;
+              vec3 hotCore = vec3(1.0, 0.97, 0.91);
+              vec3 col = mix(uOuter, uInner, clamp(gas * 0.68 + innerHot * 1.1 + doppler * 0.22, 0.0, 1.0));
+              col = mix(col, hotCore, clamp(innerHot * 0.85 + pow(gas, 2.6) * 0.42 * doppler + pulseWave * 0.45, 0.0, 1.0));
+              gl_FragColor = vec4(col * intensity * 1.32, clamp(intensity, 0.0, 1.0));
+            }
+          `
+        });
+
+        const mainDisc = new THREE.Mesh(new THREE.RingGeometry(1.38, 5.15, isMobile ? 96 : 128, 6), makeDiscMat(1.0));
+        discTiltGrp.add(mainDisc);
+
+        // 4) Secondary Volumetric Thickness Veil tilted slightly off-axis
+        const veilDisc = new THREE.Mesh(new THREE.RingGeometry(1.38, 3.35, isMobile ? 64 : 96, 4), makeDiscMat(0.46));
+        veilDisc.rotation.x = 0.065;
+        veilDisc.rotation.y = -0.045;
+        discTiltGrp.add(veilDisc);
+
+        // 5) Subtle Geodesic Gravity Coordinate Shell (0 on pure Cinema gold, blooms on 02 WebGL Quantum mode!)
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0x72e6ff, wireframe: true, transparent: true, opacity: 0.0 });
+        const wireCage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.88, 2), wireMat);
+        reactorCoreGrp.add(wireCage);
+
+        // 6) Precision Machined Equatorial Gravity Calibration Ring + Shockwave Pulse Ring
+        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0xffbe66, transparent: true, opacity: 0.22 });
+        const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.011, 8, 96), labRing2Mat);
+        discTiltGrp.add(gimbal2);
+
+        const shockMat = new THREE.MeshBasicMaterial({ color: 0xffdfb0, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+        const shockRing = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.56, 64), shockMat);
+        discTiltGrp.add(shockRing);
+
+        // 7) 3D Soft Bokeh Plasma Dust Vortex orbiting in the disc plane (round glowing motes, zero squares!)
+        const vCount = isMobile ? 190 : 440;
+        const vPos = new Float32Array(vCount * 3);
+        const vSize = new Float32Array(vCount);
+        for (let i = 0; i < vCount; i++) {
+          const rad = 1.75 + Math.pow(Math.random(), 1.35) * 3.85;
+          const ang = Math.random() * Math.PI * 2;
+          vPos[i * 3] = Math.cos(ang) * rad;
+          vPos[i * 3 + 1] = Math.sin(ang) * rad;
+          vPos[i * 3 + 2] = (Math.random() - 0.5) * (0.14 + (rad - 1.7) * 0.14);
+          vSize[i] = 0.7 + Math.random() * 1.8;
+        }
+        const vGeo = new THREE.BufferGeometry();
+        vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
+        vGeo.setAttribute('aSize', new THREE.BufferAttribute(vSize, 1));
+        const vortexUniforms = {
+          uCol: { value: new THREE.Color(0xffdfa8) },
+          uOp: { value: 0.82 },
+          uPR: { value: cappedPR }
+        };
+        const vortexMat = new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: vortexUniforms,
+          vertexShader: `
+            attribute float aSize; uniform float uPR;
+            void main() {
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              gl_PointSize = aSize * (18.0 / max(-mv.z, 2.0)) * uPR;
               gl_Position = projectionMatrix * mv;
             }
           `,
           fragmentShader: `
-            uniform float uTime; uniform float uPulse; uniform vec3 uAccent; uniform vec3 uAccent2;
-            varying vec3 vNormal; varying vec3 vViewPos;
+            uniform vec3 uCol; uniform float uOp;
             void main() {
-              vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
-              float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);
-              float s1 = smoothstep(0.62, 0.94, sin(R.y * 9.0 + R.x * 4.5 + uTime * 0.7) * 0.5 + 0.5);
-              float s2 = smoothstep(0.75, 0.98, cos(R.x * 11.0 - R.z * 5.0 - uTime * 0.55) * 0.5 + 0.5);
-              float keySpec = pow(max(dot(R, normalize(vec3(0.5, 0.85, 0.45))), 0.0), 22.0);
-              float rimSpec = pow(max(dot(R, normalize(vec3(-0.75, -0.35, 0.55))), 0.0), 10.0);
-              vec3 obsidian = vec3(0.025, 0.026, 0.032), mercury = vec3(0.97, 0.96, 0.94);
-              vec3 col = mix(obsidian, mercury, s1 * 0.82 + s2 * 0.45 + keySpec * 1.1);
-              vec3 coat = mix(uAccent, uAccent2, smoothstep(-1.0, 1.0, R.x + sin(uTime) * 0.4));
-              col += coat * (fres * (0.98 + uPulse * 0.95) + rimSpec * 0.68);
-              col += mercury * pow(fres, 4.0) * 0.9;
-              gl_FragColor = vec4(col, 1.0);
+              float d = length(gl_PointCoord - 0.5);
+              if (d > 0.5) discard;
+              float g = pow(1.0 - d * 2.0, 2.2);
+              gl_FragColor = vec4(mix(uCol, vec3(1.0), g * 0.55), g * uOp);
             }
           `
         });
-        const chromeCore = new THREE.Mesh(knotGeo, coreMat);
-        reactorCoreGrp.add(chromeCore);
-
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, wireframe: true, transparent: true, opacity: 0.58 });
-        const wireCage = new THREE.Mesh(new THREE.TorusKnotGeometry(1.58, 0.44, isMobile ? 48 : 68, 10, 2, 3), wireMat);
-        wireCage.scale.setScalar(1.24);
-        reactorCoreGrp.add(wireCage);
-
-        const innerPrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.66, 0), new THREE.MeshBasicMaterial({ color: 0xf3f0ea, wireframe: true, transparent: true, opacity: 0.45 }));
-        reactorCoreGrp.add(innerPrism);
-
-        const gimbal1 = new THREE.Group();
-        gimbal1.add(new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.018, 10, 96), new THREE.MeshBasicMaterial({ color: 0xf3f0ea, transparent: true, opacity: 0.62 })));
-        const tickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.52 });
-        const tickGeo = new THREE.BoxGeometry(0.018, 0.16, 0.018);
-        const tickN = isMobile ? 16 : 24;
-        for (let k = 0; k < tickN; k++) {
-          const ang = (k / tickN) * Math.PI * 2;
-          const tk = new THREE.Mesh(tickGeo, tickMat);
-          tk.position.set(Math.cos(ang) * 2.74, Math.sin(ang) * 2.74, 0);
-          tk.rotation.z = ang + Math.PI * 0.5;
-          gimbal1.add(tk);
-        }
-        gimbal1.rotation.set(0.55, 0.3, -0.25);
-        reactorCoreGrp.add(gimbal1);
-
-        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0x3da2ff, transparent: true, opacity: 0.62 });
-        const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.014, 10, 96), labRing2Mat);
-        gimbal2.rotation.set(-0.72, 0.48, 0.35);
-        reactorCoreGrp.add(gimbal2);
-
-        const labRing3Mat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, transparent: true, opacity: 0.42 });
-        const gimbal3 = new THREE.Mesh(new THREE.TorusGeometry(3.65, 0.01, 10, 96), labRing3Mat);
-        gimbal3.rotation.set(1.15, -0.5, 0.6);
-        reactorCoreGrp.add(gimbal3);
-
-        const shockMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide });
-        const shockRing = new THREE.Mesh(new THREE.RingGeometry(1.8, 1.94, 64), shockMat);
-        reactorCoreGrp.add(shockRing);
-
-        const vCount = isMobile ? 95 : 320;
-        const vPos = new Float32Array(vCount * 3);
-        for (let i = 0; i < vCount; i++) {
-          const rad = 2.0 + Math.random() * 2.5, ang = Math.random() * Math.PI * 2;
-          vPos[i * 3] = Math.cos(ang) * rad;
-          vPos[i * 3 + 1] = (Math.random() - 0.5) * 2.1;
-          vPos[i * 3 + 2] = Math.sin(ang) * rad;
-        }
-        const vGeo = new THREE.BufferGeometry();
-        vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
-        const vortexPts = new THREE.Points(vGeo, new THREE.PointsMaterial({ color: 0xf3f0ea, size: 0.045, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending }));
-        reactorCoreGrp.add(vortexPts);
+        const vortexPts = new THREE.Points(vGeo, vortexMat);
+        discTiltGrp.add(vortexPts);
 
         const orbitRingGrp = new THREE.Group();
         labGroup.add(orbitRingGrp);
         const labShards = [];
         const shardList = isMobile
           ? [
-              { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.95, h: 1.1 },
-              { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.05, h: 1.78 },
-              { vidId: null, poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.05, h: 1.78 }
+              { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.72, h: 0.96 },
+              { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 0.92, h: 1.54 },
+              { vidId: null, poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 0.92, h: 1.54 }
             ]
           : [
               { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.85, h: 1.6 },
@@ -3663,7 +3788,7 @@
               { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.48, h: 2.48 },
               { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.48, h: 2.48 }
             ];
-        const orbitRadius = isMobile ? 3.05 : 5.85;
+        const orbitRadius = isMobile ? 3.65 : 6.45;
         shardList.forEach((sp, idx) => {
           const ang = (idx / shardList.length) * Math.PI * 2 + 0.4;
           const sg = new THREE.Group();
@@ -3695,7 +3820,7 @@
         let targetLookX = 0, targetLookY = 0, lookX = 0, lookY = 0;
         let emblemSpinAng = 0, emblemSpinVel = 0;
         let dragMode = null, dragLastX = 0, dragLastY = 0, dragDist = 0;
-        let labSpinVel = 0, labPulse = 0, shockProg = 1.0, breakProg = 1.0, brokeEmblem = false;
+        let labSpinVel = 0, labTiltX = 0, labTiltZ = 0, labPulse = 0, shockProg = 1.0, breakProg = 1.0, brokeEmblem = false;
 
         let spinHapticAcc = 0;
 
@@ -3737,6 +3862,8 @@
           dragLastY = e.clientY;
           if (dragMode === 'lab') {
             labSpinVel += dx * 0.01;
+            labTiltX = Math.max(-0.26, Math.min(0.28, labTiltX + dy * 0.0025));
+            labTiltZ = Math.max(-0.32, Math.min(0.32, labTiltZ - dx * 0.002));
           } else if (dragMode === 'emblem') {
             emblemSpinVel += dx * 0.013;
           }
@@ -3751,17 +3878,17 @@
           }, { passive: true });
         }
 
-        let targetMorph = 0.78, targetWire = 0.58, targetWireScale = 1.24, labSpin = 0.92;
+        let targetWire = 0.0, targetWireScale = 1.0, labSpeed = 0.95;
         labCtrl = {
           setMode(m) {
-            targetMorph = m.morph; targetWire = m.wire; targetWireScale = m.wireScale || 1.0; labSpin = m.spin;
+            targetWire = m.wire; targetWireScale = m.wireScale || 1.0; labSpeed = m.speed || 0.95;
             triggerShockwave();
-            coreUniforms.uAccent.value.set(m.accent);
-            coreUniforms.uAccent2.value.set(m.accent2 || m.accent);
-            labRing2Mat.color.set(m.accent);
-            labRing3Mat.color.set(m.accent2 || m.accent);
-            wireMat.color.set(m.accent2 || '#ffffff');
-            shockMat.color.set(m.accent2 || '#ffffff');
+            bhInnerTarget.set(m.inner);
+            bhOuterTarget.set(m.outer);
+            labRing2Mat.color.set(m.inner);
+            wireMat.color.set(m.inner);
+            shockMat.color.set(m.inner);
+            vortexUniforms.uCol.value.set(m.inner);
             if (m.neb && activeStationIdx === 7) targetNebColor.set(m.neb);
           }
         };
@@ -3812,7 +3939,7 @@
         const contactColL = document.getElementById('contactColL');
         const contactColR = document.getElementById('briefForm');
         const baseLabY = isMobile ? 2.25 : 0.72;
-        const baseReactorScale = isMobile ? 0.78 : 1.12;
+        const baseReactorScale = isMobile ? 0.64 : 1.0;
         let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
         let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
 
@@ -4142,43 +4269,59 @@
             contactColR.style.transform = `translate3d(0, ${((1 - colRIn) * 32).toFixed(1)}px, 0)`;
           }
 
-          // Graceful 3D Reactor Recession into Deep Space as Contact Finale Dissolves In!
+          // Graceful 3D Gargantua Recession into Deep Space as Contact Finale Dissolves In!
           const reactorDim = smoothstep(7.10, 7.95, currentPos);
+          const bhFade = 1.0 - reactorDim * 0.85;
           labGroup.position.y = baseLabY + reactorDim * (isMobile ? 1.15 : 1.55);
-          reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 - reactorDim * 0.24));
+          reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 - reactorDim * 0.22));
 
-          // Update Transforming 3D Gyroscopic Mercury Reactor (Station 07)
-          coreUniforms.uTime.value = t;
-          coreUniforms.uMorph.value = damp(coreUniforms.uMorph.value, targetMorph, 4.5, dt);
-          labPulse = Math.max(0, labPulse - dt * 1.8);
-          coreUniforms.uPulse.value = labPulse;
-          const desiredWire = targetWire * (1.0 - reactorDim * 0.72);
+          // Update Interstellar Black Hole «Gargantua» (Station 07)
+          bhInnerCur.lerp(bhInnerTarget, cAlpha3);
+          bhOuterCur.lerp(bhOuterTarget, cAlpha3);
+          labPulse = Math.max(0, labPulse - dt * 1.45);
+
+          horizonUniforms.uPulse.value = labPulse;
+          horizonUniforms.uFade.value = bhFade;
+
+          lensUniforms.uTime.value = t;
+          lensUniforms.uSpeed.value = damp(lensUniforms.uSpeed.value, labSpeed, 3.5, dt);
+          lensUniforms.uPulse.value = labPulse;
+          lensUniforms.uFade.value = bhFade;
+          lensingHalo.lookAt(camera.position);
+
+          discUniforms.uTime.value = t;
+          discUniforms.uSpeed.value = lensUniforms.uSpeed.value;
+          discUniforms.uPulse.value = labPulse;
+          discUniforms.uFade.value = bhFade;
+
+          const desiredWire = targetWire * bhFade;
           wireMat.opacity = damp(wireMat.opacity, desiredWire, 4.5, dt);
-          const curWS = damp(wireCage.scale.x, targetWireScale + reactorDim * 0.22, 4.2, dt);
-          wireCage.scale.setScalar(curWS);
+          wireCage.visible = wireMat.opacity > 0.005;
+          if (wireCage.visible) {
+            wireCage.scale.setScalar(damp(wireCage.scale.x, targetWireScale, 4.0, dt));
+            wireCage.rotation.y += dt * 0.35;
+            wireCage.rotation.x += dt * 0.16;
+          }
 
           if (shockProg < 1.0) {
-            shockProg = Math.min(1.0, shockProg + dt * 1.65);
-            shockRing.scale.setScalar(1.0 + shockProg * 3.8);
-            shockMat.opacity = (1.0 - shockProg) * 0.72;
+            shockProg = Math.min(1.0, shockProg + dt * 1.45);
+            shockRing.scale.setScalar(1.0 + shockProg * 3.1);
+            shockMat.opacity = (1.0 - shockProg) * 0.78 * bhFade;
           } else {
             shockMat.opacity = 0;
           }
 
           labSpinVel *= Math.pow(0.08, dt);
-          chromeCore.rotation.y += dt * labSpin + labSpinVel * dt * 2.2;
-          chromeCore.rotation.x += dt * 0.24;
-          wireCage.rotation.y = chromeCore.rotation.y;
-          wireCage.rotation.x = chromeCore.rotation.x;
-          innerPrism.rotation.y -= dt * 1.1;
-          innerPrism.rotation.z += dt * 0.85;
-
-          gimbal1.rotation.z += dt * (0.42 + labSpin * 0.25);
-          gimbal1.rotation.x = 0.55 + Math.sin(t * 0.55) * 0.25;
-          gimbal2.rotation.y -= dt * (0.55 + labSpin * 0.3);
-          gimbal3.rotation.x += dt * (0.38 + labSpin * 0.2);
-          vortexPts.rotation.y += dt * (0.32 + labPulse * 1.4);
-          orbitRingGrp.rotation.y += dt * 0.22 + labSpinVel * dt * 1.4;
+          if (!dragMode) {
+            labTiltX = damp(labTiltX, 0, 2.8, dt);
+            labTiltZ = damp(labTiltZ, 0, 2.8, dt);
+          }
+          discTiltGrp.rotation.x = -Math.PI * 0.455 + labTiltX - lookY * 0.09 + Math.sin(t * 0.45) * 0.018;
+          discTiltGrp.rotation.z = -0.13 + labTiltZ - lookX * 0.11;
+          vortexPts.rotation.z -= dt * (0.48 + labSpeed * 0.25 + labPulse * 1.2) + labSpinVel * dt * 1.8;
+          vortexUniforms.uOp.value = 0.82 * bhFade;
+          labRing2Mat.opacity = 0.22 * bhFade;
+          orbitRingGrp.rotation.y += dt * 0.18 + labSpinVel * dt * 1.4;
 
           const labNear = currentZ < -150 && currentZ > -205;
           for (let i = 0; i < labShards.length; i++) {
