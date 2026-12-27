@@ -1,1535 +1,2020 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>CHUPRIKOV STUDIO · AI Cinema OS</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  :root {
-    --bg: #08090C;
-    --surface: #11141B;
-    --surface2: #171B24;
-    --surface3: #1E2431;
-    --border: rgba(255,255,255,0.085);
-    --border-gold: rgba(218, 182, 134, 0.36);
-    --gold: #DFBC8B;
-    --gold-hi: #F4D8AE;
-    --gold-soft: rgba(223, 188, 139, 0.13);
-    --text: #F4F6FA;
-    --muted: #8E97AA;
-    --green: #38C17B;
-    --green-soft: rgba(56, 193, 123, 0.14);
-    --red: #EB5757;
-    --red-soft: rgba(235, 87, 87, 0.14);
-    --amber: #F2B84B;
-    --safe-b: env(safe-area-inset-bottom, 0px);
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    width: 100%; max-width: 100vw; overflow-x: hidden;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
-    min-height: 100vh;
-    background-image:
-      radial-gradient(ellipse 80% 42% at 50% -10%, rgba(223,188,139,0.12), transparent 65%),
-      radial-gradient(circle at 90% 85%, rgba(56,193,123,0.05), transparent 45%);
-  }
-  body { padding-bottom: calc(82px + var(--safe-b)); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUPRIKOV STUDIO — AI Cinema, Music Videos &amp; Creative Systems</title>
+  <meta name="description" content="Independent production &amp; creative engineering studio. 4K AI cinema, music videos, commercials, original animation IP, and custom AI systems shipped in days." />
+  <meta property="og:title" content="CHUPRIKOV STUDIO — Cinema, Music &amp; Intelligent Machines" />
+  <meta property="og:description" content="4K AI music videos, commercials, original animation IP, and custom AI apps &amp; autonomous agents. Worldwide remote." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/media/hero_poster.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#090908" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090908'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23F0ECE4' stroke-opacity='0.28' stroke-width='2'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23D9381E'/%3E%3Ctext x='15' y='45' fill='%23F0ECE4' font-family='Georgia,serif' font-size='34' font-style='italic'%3EC%3C/text%3E%3C/svg%3E" />
 
-  /* Subtle film grain overlay */
-  body::after {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.03;
-    background-image: radial-gradient(#fff 0.6px, transparent 0.6px);
-    background-size: 3px 3px;
-  }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  /* ARRI Cinema Header */
-  .app-header {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(8, 9, 12, 0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .logo-badge {
-    flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
-    border: 1.5px solid var(--gold);
-    background: radial-gradient(circle at 28% 24%, #352A1D, #0C0E13 75%);
-    box-shadow: 0 0 18px rgba(223,188,139,0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-family: Georgia, serif; font-weight: 700; font-size: 13px; color: var(--gold-hi);
-  }
-  .brand-title {
-    font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: 0.11em;
-    color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .brand-sub {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
-  }
-  .rec-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--red);
-    box-shadow: 0 0 7px var(--red); flex: 0 0 auto;
-    animation: recPulse 1.9s ease-in-out infinite;
-  }
-  @keyframes recPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .hdr-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
-  .hdr-cta {
-    padding: 6px 11px; border-radius: 99px; background: var(--gold-soft);
-    border: 1px solid var(--border-gold); color: var(--gold-hi);
-    font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
-  }
-  .hdr-cta:active { transform: scale(0.96); }
+  <style>
+    :root {
+      --bg: #090908;
+      --surface: #100F0D;
+      --surface-2: #161512;
+      --ink: #F0ECE4;
+      --ink-2: #9A958B;
+      --ink-3: #5D5952;
+      --line: rgba(240, 236, 228, 0.11);
+      --line-strong: rgba(240, 236, 228, 0.26);
+      --tally: #D9381E;
+      --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-wordmark: 'Syne', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --margin: clamp(18px, 3.6vw, 56px);
+    }
 
-  /* Layout */
-  .container { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; padding: 12px 13px 18px; }
-  .view { display: none; animation: viewIn 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .view.active { display: block; }
-  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    *, *::before, *::after { box-sizing: border-box; }
 
-  /* Cards */
-  .card {
-    background: linear-gradient(180deg, rgba(22,26,36,0.92), rgba(15,18,25,0.96));
-    border: 1px solid var(--border); border-radius: 16px;
-    padding: 14px; margin-bottom: 12px; max-width: 100%; overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-  }
-  .card-hero {
-    background: linear-gradient(145deg, rgba(44,34,22,0.58) 0%, rgba(17,20,27,0.96) 55%, rgba(13,16,23,0.98) 100%);
-    border-color: var(--border-gold); position: relative;
-  }
-  .card-hero::before {
-    content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: 0.65;
-  }
-  .tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
-  .sec-tag {
-    font-family: var(--mono); font-size: 10.5px; color: var(--gold);
-    letter-spacing: 0.09em; text-transform: uppercase; font-weight: 700;
-  }
-  .badge-free {
-    font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-    background: var(--green-soft); color: #7EE8AF; border: 1px solid rgba(56,193,123,0.35);
-  }
-  .badge-pro {
-    font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-    background: linear-gradient(135deg, rgba(223,188,139,0.28), rgba(242,184,75,0.14));
-    color: var(--gold-hi); border: 1px solid rgba(223,188,139,0.55);
-  }
-  h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 5px; }
-  h3 { font-size: 14.5px; font-weight: 750; letter-spacing: -0.01em; margin-bottom: 4px; }
-  p.desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-  /* Segmented sub-tabs */
-  .seg-bar {
-    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px;
-    background: #0B0D12; border: 1px solid var(--border); border-radius: 12px; padding: 4px; margin-bottom: 12px;
-  }
-  .seg-bar.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .seg-btn {
-    border: none; background: transparent; color: var(--muted);
-    padding: 8px 6px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
-    cursor: pointer; transition: 0.16s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .seg-btn.active {
-    background: var(--surface3); color: var(--gold-hi);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.35), inset 0 0 0 1px var(--border-gold);
-  }
-  .subview { display: none; }
-  .subview.active { display: block; animation: viewIn 0.16s ease; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
 
-  /* Inputs */
-  label.fld {
-    display: block; font-family: var(--mono); font-size: 10px; color: var(--muted);
-    font-weight: 700; margin: 10px 0 4px; text-transform: uppercase; letter-spacing: 0.06em;
-  }
-  input[type="text"], select, textarea {
-    width: 100%; max-width: 100%; min-width: 0;
-    background: #0A0C11; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px;
-    color: var(--text); padding: 10px 11px; font-size: 13px; font-family: inherit;
-    outline: none; transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  select { text-overflow: ellipsis; overflow: hidden; }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--gold); box-shadow: 0 0 0 3px rgba(223,188,139,0.12);
-  }
-  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 9px; }
-  .grid2 > * { min-width: 0; }
-  @media (max-width: 460px) { .grid2-sm1 { grid-template-columns: minmax(0,1fr); } }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
+    img, video { display: block; max-width: 100%; }
 
-  /* Live ARRI Alexa 35 Cinema Monitor HUD */
-  .arri-hud {
-    margin-top: 10px; border-radius: 12px; padding: 11px 12px; position: relative; overflow: hidden;
-    border: 1px solid rgba(223,188,139,0.42); background: linear-gradient(135deg, #6E2912 0%, #162133 55%, #0A0E17 100%);
-    transition: background 0.35s ease; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .arri-hud::before, .arri-hud::after {
-    content: ""; position: absolute; width: 12px; height: 12px; border-color: rgba(244,216,174,0.75); border-style: solid; pointer-events: none;
-  }
-  .arri-hud::before { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
-  .arri-hud::after { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
-  .arri-top, .arri-bot {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em; color: rgba(244,246,250,0.9);
-  }
-  .arri-mid {
-    text-align: center; padding: 8px 4px;
-  }
-  .arri-scene { font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
-  .arri-sub { font-family: var(--mono); font-size: 10px; color: var(--gold-hi); margin-top: 2px; opacity: 0.92; }
-  .arri-score {
-    padding: 2px 7px; border-radius: 99px; background: rgba(56,193,123,0.22);
-    border: 1px solid rgba(56,193,123,0.6); color: #8EF0BC; font-weight: 800;
-  }
+    /* Tactile 35mm darkroom film grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-  /* Horizontal preset strip */
-  .scroll-row {
-    display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 4px;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch; max-width: 100%;
-  }
-  .scroll-row::-webkit-scrollbar { display: none; }
-  .pill {
-    flex: 0 0 auto; padding: 8px 12px; border-radius: 99px;
-    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-    color: var(--text); font-size: 12px; font-weight: 650; cursor: pointer; transition: 0.15s;
-  }
-  .pill.on {
-    background: var(--gold-soft); border-color: var(--gold); color: var(--gold-hi);
-    box-shadow: 0 0 14px rgba(223,188,139,0.16);
-  }
+    /* Typography helpers */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
 
-  /* Lens Optical Viewfinder Strip */
-  .lens-finder {
-    margin-top: 10px; background: #090B0F; border: 1px solid var(--border);
-    border-radius: 12px; padding: 10px 11px; display: flex; align-items: center; gap: 11px;
-  }
-  .vf-box {
-    flex: 0 0 64px; height: 44px; border: 1px solid rgba(223,188,139,0.5); border-radius: 5px;
-    position: relative; background: linear-gradient(180deg, #161B26, #0A0C10); overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .vf-crop {
-    border: 1.5px solid var(--gold); background: rgba(223,188,139,0.12);
-    transition: width 0.22s ease, height 0.22s ease; border-radius: 2px;
-  }
-  .vf-mm {
-    position: absolute; bottom: 2px; right: 3px; font-family: var(--mono);
-    font-size: 8.5px; color: var(--gold-hi); font-weight: 700;
-  }
-  .vf-info { min-width: 0; flex: 1; }
-  .vf-title { font-size: 12px; font-weight: 750; color: var(--gold-hi); }
-  .vf-desc { font-size: 11px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+    .container {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding-left: var(--margin);
+      padding-right: var(--margin);
+    }
 
-  /* Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .chip {
-    padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
-    background: #0C0E14; color: var(--muted); font-size: 11.5px; font-weight: 600;
-    cursor: pointer; user-select: none; transition: 0.14s;
-  }
-  .chip.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-hi); }
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 9, 8, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
 
-  /* Output codebox */
-  .outbox {
-    width: 100%; min-height: 175px; background: #07080B; border: 1px solid rgba(255,255,255,0.1);
-    border-left: 3px solid var(--gold); border-radius: 10px; padding: 11px;
-    color: #F3E2C6; font-family: var(--mono); font-size: 11.5px; line-height: 1.5; resize: vertical;
-  }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-  /* Buttons */
-  .btn {
-    width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
-    background: var(--surface2); color: var(--text); font-size: 13px; font-weight: 750;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-    transition: transform 0.12s, opacity 0.15s;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-gold {
-    background: linear-gradient(135deg, #EAD0A7, #C99D66); color: #090A0D;
-    border-color: #F1DAB4; box-shadow: 0 6px 20px rgba(218,182,134,0.22);
-  }
-  .btn-green {
-    background: linear-gradient(135deg, #47D48C, #27A062); color: #06130C; border-color: #5CE19D;
-  }
-  .btn-red { background: var(--red-soft); color: #FFA8A8; border-color: rgba(235,87,87,0.4); }
-  .btn-sm { padding: 9px 12px; font-size: 12px; width: auto; }
-  .btn-row { display: flex; gap: 8px; margin-top: 9px; }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
 
-  /* Alerts & Score Meter */
-  .alert-bad {
-    margin-top: 8px; padding: 9px 11px; border-radius: 9px; font-size: 12px; display: none;
-    background: rgba(235,87,87,0.12); border: 1px solid rgba(235,87,87,0.45); color: #FFB6B6; line-height: 1.4;
-  }
-  .alert-ok {
-    margin-top: 8px; padding: 8px 11px; border-radius: 9px; font-size: 12px;
-    background: rgba(56,193,123,0.1); border: 1px solid rgba(56,193,123,0.35); color: #9BF0C2;
-  }
-  .score-box {
-    display: flex; align-items: center; gap: 14px; background: #090B10;
-    border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-top: 10px;
-  }
-  .score-ring {
-    flex: 0 0 62px; width: 62px; height: 62px; border-radius: 50%;
-    border: 3px solid var(--green); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; background: rgba(56,193,123,0.08);
-  }
-  .score-num { font-family: var(--mono); font-size: 20px; font-weight: 800; line-height: 1; }
-  .score-max { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 2px; }
-  .score-meta { min-width: 0; flex: 1; }
-  .score-verdict { font-size: 13px; font-weight: 800; }
-  .score-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-  .slop-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-  .slop-pill {
-    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px;
-    background: var(--red-soft); color: #FFA2A2; border: 1px solid rgba(235,87,87,0.4);
-  }
-  .good-pill {
-    font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 6px;
-    background: var(--green-soft); color: #8EF0BC; border: 1px solid rgba(56,193,123,0.35);
-  }
+    .brand-name {
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
 
-  /* Saved Vault */
-  .vault-item {
-    background: #0B0D13; border: 1px solid var(--border); border-radius: 11px;
-    padding: 11px; margin-bottom: 8px;
-  }
-  .vault-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
-  .vault-title { font-size: 12.5px; font-weight: 750; color: var(--gold-hi); }
-  .vault-txt {
-    font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.4;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  }
+    .brand-sub {
+      color: var(--ink-2);
+      font-size: 10px;
+    }
 
-  /* Character Card Builder */
-  .up-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 8px; }
-  .up-box {
-    border: 1px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 10px 6px;
-    text-align: center; background: #0B0D13; cursor: pointer; transition: 0.15s; display: block;
-  }
-  .up-box.loaded { border-style: solid; border-color: var(--green); background: rgba(56,193,123,0.09); }
-  .up-box span { display: block; font-size: 11px; font-weight: 750; color: var(--text); }
-  .up-box small { font-size: 10px; color: var(--muted); display: block; margin-top: 2px; }
-  .up-box input { display: none; }
-  canvas {
-    width: 100%; height: auto; border-radius: 11px; border: 1px solid var(--border);
-    display: block; cursor: crosshair; touch-action: none; margin-top: 9px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-  }
-  input[type="range"] { width: 100%; accent-color: var(--gold); margin-top: 5px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
 
-  /* Interactive Kelvin Cinema Monitor */
-  .k-monitor {
-    border-radius: 13px; padding: 14px; margin-top: 8px; border: 1px solid rgba(255,255,255,0.14);
-    position: relative; overflow: hidden; transition: background 0.3s ease;
-  }
-  .k-mon-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; opacity: 0.85; margin-bottom: 10px; }
-  .k-mon-title { font-size: 15px; font-weight: 800; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
-  .k-mon-sub { font-size: 11.5px; color: rgba(255,255,255,0.86); margin-top: 3px; line-height: 1.4; }
-  .k-mon-code {
-    margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(0,0,0,0.48);
-    backdrop-filter: blur(8px); font-family: var(--mono); font-size: 11px; color: #F7E7CA; line-height: 1.4;
-  }
-  .kelvin-bar { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 9px; }
-  .k-item {
-    border-radius: 9px; padding: 9px 6px; text-align: center; font-size: 11px; font-weight: 800;
-    cursor: pointer; border: 2px solid transparent; transition: 0.15s;
-  }
-  .k-item.on { border-color: #fff; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
-  .k-item span { display: block; font-weight: 500; font-size: 9.5px; opacity: 0.92; margin-top: 2px; }
+    .nav-links a {
+      color: var(--ink-2);
+      transition: color 0.3s var(--ease-film);
+      position: relative;
+      padding: 4px 0;
+    }
 
-  /* Calc Metrics */
-  .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-top: 10px; }
-  .stat-tile {
-    background: #0A0C11; border: 1px solid var(--border); border-radius: 10px; padding: 9px 7px; text-align: center;
-  }
-  .stat-val { font-family: var(--mono); font-size: 16px; font-weight: 800; color: var(--gold-hi); }
-  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; line-height: 1.25; }
+    .nav-links a:hover { color: var(--ink); }
 
-  /* PRO Roadmap + Portfolio */
-  .pro-item {
-    display: flex; align-items: flex-start; gap: 10px;
-    background: rgba(10,12,17,0.72); border: 1px solid rgba(223,188,139,0.22);
-    border-radius: 11px; padding: 10px 11px; margin-top: 8px;
-  }
-  .pro-ico {
-    flex: 0 0 32px; width: 32px; height: 32px; border-radius: 9px;
-    background: var(--gold-soft); border: 1px solid var(--border-gold);
-    display: flex; align-items: center; justify-content: center; font-size: 15px;
-  }
-  .pro-ttl { font-size: 12.5px; font-weight: 750; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .pro-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
 
-  .port-card {
-    display: flex; justify-content: space-between; align-items: center; gap: 11px;
-    background: var(--surface2); border: 1px solid var(--border); border-radius: 13px;
-    padding: 12px 13px; margin-bottom: 8px; cursor: pointer; text-decoration: none; color: inherit;
-    transition: border-color 0.15s, transform 0.12s;
-  }
-  .port-card:active { border-color: var(--gold); transform: scale(0.99); }
-  .port-title { font-size: 13.5px; font-weight: 750; color: var(--text); }
-  .port-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-  .port-arr {
-    flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--gold-soft); color: var(--gold-hi);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-weight: 700; font-size: 14px;
-  }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
 
-  /* Bottom Native Tab Bar */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(10, 12, 17, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
-    padding: 6px 6px calc(8px + var(--safe-b));
-  }
-  .nav-btn {
-    background: none; border: none; color: var(--muted); cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 3px; border-radius: 11px; font-size: 10.5px; font-weight: 700; transition: 0.15s;
-  }
-  .nav-btn .ico { font-size: 18px; line-height: 1; }
-  .nav-btn.active { color: var(--gold-hi); background: var(--gold-soft); }
+    .tally-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tally);
+      display: inline-block;
+      animation: tallyPulse 2.4s ease-in-out infinite;
+    }
 
-  /* Toast */
-  .toast {
-    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-14px);
-    background: linear-gradient(135deg, #F0D6AB, #CCA067); color: #090A0D;
-    font-weight: 800; font-size: 12px; padding: 9px 18px; border-radius: 99px;
-    opacity: 0; pointer-events: none; transition: 0.22s ease; z-index: 99;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.5); white-space: nowrap;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-</style>
+    @keyframes tallyPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+
+    .btn-header {
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      transition: background 0.35s var(--ease-film), color 0.35s var(--ease-film), border-color 0.35s var(--ease-film);
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .mobile-subnav {
+      display: none;
+    }
+
+    /* ============================================================
+       HERO / FULL-BLEED CINEMA SHOWREEL
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 78px;
+      padding-bottom: clamp(28px, 4vh, 48px);
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #060605;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: contrast(1.04) saturate(0.95) brightness(0.76);
+      transform: scale(1.01);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 8, 0.72) 0%, rgba(9, 9, 8, 0.16) 36%, rgba(9, 9, 8, 0.36) 66%, rgba(9, 9, 8, 0.94) 100%),
+        radial-gradient(ellipse at center, transparent 42%, rgba(9, 9, 8, 0.56) 100%);
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding-top: 12px;
+      color: rgba(240, 236, 228, 0.78);
+    }
+
+    .hero-top-center {
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .hero-top-right {
+      text-align: right;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 32px;
+      align-items: end;
+      margin-top: auto;
+      padding-top: 120px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 5.25vw, 5.15rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.015em;
+      font-size: clamp(2.9rem, 7.1vw, 6.95rem);
+      line-height: 0.92;
+      color: #E2DDD2;
+      margin-top: 6px;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+      text-align: right;
+    }
+
+    .hero-lead {
+      margin: 0;
+      max-width: 380px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(240, 236, 228, 0.76);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      transition: background 0.35s var(--ease-film), color 0.35s var(--ease-film);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 22px;
+      background: rgba(9, 9, 8, 0.52);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: blur(8px);
+      transition: background 0.35s var(--ease-film), border-color 0.35s var(--ease-film);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(240, 236, 228, 0.1);
+      border-color: var(--ink);
+    }
+
+    .hero-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(240, 236, 228, 0.12);
+      z-index: 5;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tally);
+      transition: width 0.12s linear;
+    }
+
+    /* ============================================================
+       SECTION CHROME
+       ============================================================ */
+    section {
+      padding: clamp(64px, 8.5vw, 124px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 24px;
+      margin-bottom: clamp(32px, 4vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-index {
+      color: var(--ink-3);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3.2vw, 3rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.01em;
+      font-size: 1.16em;
+      color: #D7D1C5;
+    }
+
+    /* ============================================================
+       SELECTED WORK — SEPARATE WIDESCREEN & VERTICAL SHELVES
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      color: var(--ink-2);
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.3s var(--ease-film), border-color 0.3s var(--ease-film);
+    }
+
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--tally);
+    }
+
+    .shelf-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--ink-2);
+    }
+
+    /* Shelf A: 16:9 Widescreen Cinema Plates */
+    .shelf-wide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.2vw, 32px);
+      margin-bottom: clamp(44px, 5vw, 72px);
+    }
+
+    /* Shelf B: 9:16 Vertical Cinema Quartet (identical museum height!) */
+    .shelf-vertical {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 1.8vw, 24px);
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .work-card.is-hidden { display: none; }
+
+    .work-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.45s var(--ease-film);
+    }
+
+    .work-card:hover .work-frame,
+    .work-card:focus-visible .work-frame {
+      border-color: var(--line-strong);
+    }
+
+    .frame-wide { aspect-ratio: 16 / 9; }
+    .frame-vertical { aspect-ratio: 9 / 16; }
+
+    .work-poster,
+    .work-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-poster {
+      transition: transform 0.8s var(--ease-film), opacity 0.45s var(--ease-film);
+    }
+
+    .work-card:hover .work-poster {
+      transform: scale(1.03);
+    }
+
+    .work-preview {
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-film);
+      pointer-events: none;
+    }
+
+    .work-card.is-playing .work-preview {
+      opacity: 1;
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(9, 9, 8, 0.48) 0%, transparent 32%, transparent 68%, rgba(9, 9, 8, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .work-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(240, 236, 228, 0.82);
+    }
+
+    .work-play-tag {
+      align-self: flex-end;
+      padding: 6px 10px;
+      background: rgba(9, 9, 8, 0.78);
+      border: 1px solid rgba(240, 236, 228, 0.24);
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s var(--ease-film), transform 0.35s var(--ease-film);
+    }
+
+    .work-card:hover .work-play-tag,
+    .work-card:focus-visible .work-play-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .work-caption {
+      padding-top: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .work-caption-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .work-name {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(14px, 1.15vw, 17px);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .work-meta-sub {
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 300;
+    }
+
+    /* ============================================================
+       TWO DISCIPLINES (MOVING IMAGE + CREATIVE SYSTEMS)
+       ============================================================ */
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 48px);
+    }
+
+    .discipline-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .discipline-visual {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #070706;
+    }
+
+    .discipline-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-film);
+    }
+
+    .discipline-panel:hover .discipline-visual img {
+      transform: scale(1.03);
+    }
+
+    .discipline-visual-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 5px 10px;
+      background: rgba(9, 9, 8, 0.8);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+    }
+
+    .discipline-body {
+      padding: clamp(22px, 2.5vw, 34px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
+    }
+
+    .discipline-title {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .discipline-desc {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .rate-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      transition: padding-left 0.35s var(--ease-film), color 0.3s var(--ease-film);
+    }
+
+    .rate-row:hover {
+      padding-left: 8px;
+      color: var(--ink);
+    }
+
+    .rate-service {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .rate-time {
+      color: var(--ink-3);
+    }
+
+    .rate-price {
+      color: var(--ink-2);
+      text-align: right;
+      min-width: 96px;
+    }
+
+    .rate-row:hover .rate-price { color: var(--ink); }
+
+    /* ============================================================
+       MEASURABLE PROOF / OPTICAL STANDARD
+       ============================================================ */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .proof-cell {
+      padding: clamp(22px, 2.4vw, 34px);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: var(--bg);
+    }
+
+    .proof-metric {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 3.2vw, 3.3rem);
+      line-height: 0.96;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .proof-heading {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .proof-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      font-weight: 300;
+    }
+
+    /* ============================================================
+       PROCESS — 4 CRISP EDITORIAL LINES
+       ============================================================ */
+    .process-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .process-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 0.95fr) minmax(0, 1.35fr) 120px;
+      gap: 20px;
+      align-items: baseline;
+      padding: clamp(20px, 2.2vw, 28px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-step { color: var(--ink-3); }
+
+    .process-name {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .process-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      font-weight: 300;
+    }
+
+    .process-time {
+      text-align: right;
+      color: var(--ink-2);
+    }
+
+    /* ============================================================
+       COMMISSION DESK
+       ============================================================ */
+    .commission-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .commission-pitch {
+      margin: 0 0 28px 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 3.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .commission-pitch em {
+      color: var(--ink-2);
+      font-style: italic;
+    }
+
+    .payment-block {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .payment-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .payment-row span:first-child { color: var(--ink-3); }
+    .payment-row span:last-child { color: var(--ink); text-align: right; }
+
+    .desk-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: clamp(22px, 2.8vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .desk-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .desk-label { color: var(--ink-2); }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      transition: border-color 0.25s var(--ease-film), color 0.25s var(--ease-film), background 0.25s var(--ease-film);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .desk-input {
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.25s var(--ease-film);
+    }
+
+    .desk-input::placeholder { color: var(--ink-3); }
+    .desk-input:focus { border-color: var(--line-strong); }
+
+    .brief-preview {
+      padding: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .desk-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .desk-actions .btn-primary,
+    .desk-actions .btn-ghost {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .desk-payline {
+      color: var(--ink-3);
+      text-align: center;
+      padding-top: 2px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .site-footer {
+      padding: 32px 0 42px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--ink-3);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: var(--ink-2);
+      transition: color 0.25s;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ============================================================
+       DARKROOM CINEMA LIGHTBOX
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 6, 5, 0.96);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 40px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s var(--ease-film), visibility 0.35s var(--ease-film);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-shell {
+      width: 100%;
+      max-width: 1320px;
+      max-height: 92svh;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.72fr);
+      overflow: hidden;
+    }
+
+    .lightbox-shell.is-vertical {
+      max-width: 960px;
+      grid-template-columns: minmax(0, 0.92fr) minmax(300px, 1fr);
+    }
+
+    .lightbox-stage {
+      background: #040404;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      max-height: 86svh;
+      position: relative;
+    }
+
+    .lightbox-video {
+      width: 100%;
+      height: 100%;
+      max-height: 86svh;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .lightbox-info {
+      padding: clamp(20px, 2.5vw, 32px);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+      max-height: 86svh;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lightbox-close {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .lightbox-close:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-wordmark);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2vw, 1.9rem);
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .lightbox-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      font-weight: 300;
+    }
+
+    .lightbox-specs {
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .lightbox-spec-row span:first-child { color: var(--ink-3); }
+    .lightbox-spec-row span:last-child { color: var(--ink); text-align: right; }
+
+    .lightbox-cta {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .lightbox-cta .btn-primary {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: var(--margin);
+      bottom: 24px;
+      z-index: 120;
+      padding: 12px 18px;
+      background: var(--ink);
+      color: var(--bg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-film), transform 0.3s var(--ease-film);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .shelf-vertical { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-row { grid-template-columns: 64px 1fr; gap: 8px 18px; }
+      .process-text { grid-column: 2; }
+      .process-time { grid-column: 2; text-align: left; }
+      .lightbox-shell,
+      .lightbox-shell.is-vertical {
+        grid-template-columns: 1fr;
+        max-height: 94svh;
+      }
+      .lightbox-stage { max-height: 52svh; min-height: 240px; }
+      .lightbox-video { max-height: 52svh; }
+      .lightbox-info { border-left: none; border-top: 1px solid var(--line); max-height: 40svh; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links, .status-pill { display: none; }
+      .mobile-subnav {
+        position: fixed;
+        top: 58px;
+        left: 0;
+        right: 0;
+        z-index: 58;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 var(--margin);
+        background: rgba(9, 9, 8, 0.84);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .mobile-subnav a {
+        color: var(--ink-2);
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        padding: 6px 0;
+      }
+      .mobile-subnav a:active,
+      .mobile-subnav a:hover { color: var(--ink); }
+      .hero { padding-top: 112px; }
+      .hero-top { grid-template-columns: 1fr auto; }
+      .hero-top-center { display: none; }
+      .hero-bottom { grid-template-columns: 1fr; padding-top: 72px; }
+      .hero-side { align-items: flex-start; text-align: left; }
+      .hero-actions { justify-content: flex-start; }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .filter-bar { justify-content: flex-start; }
+      .shelf-wide { grid-template-columns: 1fr; }
+      .disciplines-grid { grid-template-columns: 1fr; }
+      .commission-grid { grid-template-columns: 1fr; }
+      .desk-actions { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .proof-grid { grid-template-columns: 1fr; }
+      .rate-row { grid-template-columns: 1fr auto; }
+      .rate-time { display: none; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-ghost { width: 100%; justify-content: center; }
+      .work-play-tag { opacity: 1; transform: none; font-size: 9.5px; padding: 5px 8px; }
+      .shelf-vertical .work-overlay { padding: 10px; }
+      .shelf-vertical .work-top-meta { font-size: 9px; letter-spacing: 0.08em; }
+      .shelf-vertical .work-top-meta span:last-child { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
 
-<div class="toast" id="toast">Скопировано!</div>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">CHUPRIKOV</span>
+        <span class="mono brand-sub">STUDIO</span>
+      </a>
 
-<header class="app-header">
-  <div class="brand-wrap">
-    <div class="logo-badge">CU</div>
-    <div style="min-width:0;">
-      <div class="brand-title">CHUPRIKOV STUDIO</div>
-      <div class="brand-sub"><span class="rec-dot"></span><span id="hdrUser">ARRI 24FPS · AI CINEMA OS</span></div>
+      <nav class="nav-links mono" aria-label="Primary">
+        <a href="#work">Work [06]</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#proof">Standard</a>
+        <a href="#commission">Commission</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="mono status-pill"><span class="tally-dot"></span>Available Q1 2027</span>
+        <button class="mono btn-header" type="button" data-open-reel>Watch Reel</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE COMPACT ANCHOR BAR -->
+  <nav class="mobile-subnav mono" aria-label="Mobile navigation">
+    <a href="#work">Work</a>
+    <a href="#disciplines">Disciplines</a>
+    <a href="#proof">Standard</a>
+    <a href="#commission">Commission</a>
+  </nav>
+
+  <!-- 01 · HERO / FULL-BLEED CINEMA SHOWREEL -->
+  <section id="top" class="hero">
+    <div class="hero-media">
+      <video
+        id="heroVideo"
+        class="hero-video"
+        src="media/hero_reel_bg.mp4"
+        poster="media/hero_poster.webp"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="container hero-top mono">
+      <div>Directing Images &amp; Intelligent Systems</div>
+      <div class="hero-top-center">SHOWREEL 2026 // 4K MASTER</div>
+      <div class="hero-top-right"><span id="heroTimecode">00:00:00:00</span> · 24 FPS</div>
+    </div>
+
+    <div class="container hero-bottom">
+      <h1 class="hero-title">
+        Cinema, music &amp;
+        <em>intelligent machines.</em>
+      </h1>
+
+      <div class="hero-side">
+        <p class="hero-lead">
+          Independent AI film direction and creative engineering studio led by Daniil Chuprikov. 4K music videos, brand commercials, original animation IP, and custom AI software.
+        </p>
+        <div class="hero-actions">
+          <button class="mono btn-ghost" type="button" data-open-reel>
+            <span>&#9654;</span>
+            <span>Watch Reel (0:18 · Sound)</span>
+          </button>
+          <a href="#commission" class="mono btn-primary">
+            <span>Start a Project</span>
+            <span>&#8594;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-progress-track" aria-hidden="true">
+      <div id="heroProgress" class="hero-progress-fill"></div>
+    </div>
+  </section>
+
+  <!-- 02 · SELECTED WORK (SEPARATED 16:9 & 9:16 MUSEUM SHELVES) -->
+  <section id="work">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">01 // ARCHIVE</div>
+        <h2 class="section-title">Selected <em>Work</em></h2>
+        <div class="filter-bar mono" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All [06]</button>
+          <button class="filter-btn" type="button" data-filter="cinema">Cinema [02]</button>
+          <button class="filter-btn" type="button" data-filter="music">Music Videos [02]</button>
+          <button class="filter-btn" type="button" data-filter="ip">Animation &amp; Ads [02]</button>
+        </div>
+      </div>
+
+      <!-- Shelf A: Widescreen 16:9 Cinema Plates -->
+      <div class="shelf-label mono" id="shelfWideLabel">
+        <span>I · Widescreen Cinema Plates</span>
+        <span>16:9 // 24 FPS // 4K MASTER</span>
+      </div>
+      <div class="shelf-wide" id="shelfWide">
+        <article class="work-card" tabindex="0" data-cat="cinema" data-work="last_take">
+          <div class="work-frame frame-wide">
+            <img class="work-poster" src="media/poster_01_last_take.webp" alt="The Last Take — 35mm desert muscle car drift still" loading="eager" />
+            <video class="work-preview" data-src="media/work_01_last_take.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>01 / CINEMA</span><span>16:9 · 0:20</span></div>
+              <span class="work-play-tag">&#9654; SCREEN WITH SOUND</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">The Last Take</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">Original 35mm noir short · Directing, camera blocking &amp; desert stunt continuity</div>
+          </div>
+        </article>
+
+        <article class="work-card" tabindex="0" data-cat="cinema" data-work="colosseum">
+          <div class="work-frame frame-wide">
+            <img class="work-poster" src="media/poster_02_colosseum.webp" alt="Colosseum Episode 01 — Roman arena 4K cinema frame" loading="eager" />
+            <video class="work-preview" data-src="media/work_02_colosseum.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>02 / SERIES</span><span>16:9 · 4K</span></div>
+              <span class="work-play-tag">&#9654; SCREEN WITH SOUND</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">Colosseum — Ep. 01</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">Blender previs to 4K AI cinema episode · Multi-actor arena choreography</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Shelf B: Vertical 9:16 Quartet (Identical Height Museum Contact Sheet) -->
+      <div class="shelf-label mono" id="shelfVertLabel">
+        <span>II · Music Videos, Character IP &amp; Commercial Spots</span>
+        <span>9:16 // 4K VERTICAL MASTER</span>
+      </div>
+      <div class="shelf-vertical" id="shelfVert">
+        <article class="work-card" tabindex="0" data-cat="music" data-work="dark_rose">
+          <div class="work-frame frame-vertical">
+            <img class="work-poster" src="media/poster_03_dark_rose.webp" alt="Dark Rose: The Golden Record — titanium cyborg noir frame" loading="lazy" />
+            <video class="work-preview" data-src="media/work_03_dark_rose.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>03 / MUSIC</span><span>9:16 · 4K</span></div>
+              <span class="work-play-tag">&#9654; PLAY</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">Dark Rose</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">The Golden Record · 26-scene noir music video · 1:1 tattoo lock</div>
+          </div>
+        </article>
+
+        <article class="work-card" tabindex="0" data-cat="music" data-work="last_dinner">
+          <div class="work-frame frame-vertical">
+            <img class="work-poster" src="media/poster_04_last_dinner.webp" alt="Last Dinner — desert sunset burning cars music visual" loading="lazy" />
+            <video class="work-preview" data-src="media/work_04_last_dinner.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>04 / MUSIC</span><span>9:16 · 4K</span></div>
+              <span class="work-play-tag">&#9654; PLAY</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">Last Dinner</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">Anamorphic music visual · Dusk table &amp; helicopter tarmac lighting</div>
+          </div>
+        </article>
+
+        <article class="work-card" tabindex="0" data-cat="ip" data-work="pengu">
+          <div class="work-frame frame-vertical">
+            <img class="work-poster" src="media/poster_05_pengu.webp" alt="Pengu Episode 07 — 4K original animated penguin king" loading="lazy" />
+            <video class="work-preview" data-src="media/work_05_pengu.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>05 / ANIMATION IP</span><span>9:16 · 4K</span></div>
+              <span class="work-play-tag">&#9654; PLAY</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">Pengu — Episode 07</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">4K original animated series · Multi-episode persistent character IP</div>
+          </div>
+        </article>
+
+        <article class="work-card" tabindex="0" data-cat="ip" data-work="rage_lego">
+          <div class="work-frame frame-vertical">
+            <img class="work-poster" src="media/poster_06_rage_lego.webp" alt="RAGE Commercial Spot — macro LEGO welding sparks frame" loading="lazy" />
+            <video class="work-preview" data-src="media/work_06_rage_lego.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>06 / COMMERCIAL</span><span>9:16 · HD</span></div>
+              <span class="work-play-tag">&#9654; PLAY</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">RAGE — Brand Spot</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">Commercial VFX &amp; identity swap · Macro optical lighting</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · TWO DISCIPLINES: MOVING IMAGE + CREATIVE SYSTEMS (VIBE-CODING) -->
+  <section id="disciplines">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">02 // DISCIPLINES</div>
+        <h2 class="section-title">One Studio, <em>Two Crafts</em></h2>
+        <div class="mono" style="color:var(--ink-2)">IMAGES &amp; INTELLIGENT SYSTEMS</div>
+      </div>
+
+      <div class="disciplines-grid">
+        <!-- Panel 1: Moving Image -->
+        <div class="discipline-panel">
+          <div class="discipline-visual">
+            <img src="media/cinema_lens.webp" alt="Vintage anamorphic cinema prime lens and 35mm negative strip" loading="eager" />
+            <span class="mono discipline-visual-tag">01 // MOVING IMAGE</span>
+          </div>
+          <div class="discipline-body">
+            <div>
+              <h3 class="discipline-title">AI Cinema &amp; Commercials</h3>
+            </div>
+            <p class="discipline-desc">
+              We direct AI video the way a traditional film unit shoots on 35mm — starting from locked architecture plates, physical lens choices, and 3D camera blocking before rendering a single frame.
+            </p>
+            <div class="rate-list">
+              <button class="rate-row" type="button" data-pick-service="Music Video / Visualizer" data-pick-budget="$1.5K – $3K">
+                <span class="rate-service">Music Videos &amp; Artist Visualizers</span>
+                <span class="mono rate-time">5–7 days</span>
+                <span class="mono rate-price">from $1,500</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="Commercial / Launch Film" data-pick-budget="$3K – $6K">
+                <span class="rate-service">Brand Commercials &amp; Launch Films</span>
+                <span class="mono rate-time">5–10 days</span>
+                <span class="mono rate-price">from $2,500</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="Original Animation IP" data-pick-budget="$3K – $6K">
+                <span class="rate-service">Animated Series &amp; Persistent Character IP</span>
+                <span class="mono rate-time">7–14 days</span>
+                <span class="mono rate-price">from $3,500</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="35mm Editorial Campaign" data-pick-budget="$1.5K – $3K">
+                <span class="rate-service">35mm Editorial &amp; Fashion Lookbooks</span>
+                <span class="mono rate-time">2–4 days</span>
+                <span class="mono rate-price">from $900</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Creative Systems & Vibe-Coding -->
+        <div class="discipline-panel">
+          <div class="discipline-visual">
+            <img src="media/engineering_lab.webp" alt="Nocturnal creative engineering and film post-production desk" loading="eager" />
+            <span class="mono discipline-visual-tag">02 // CREATIVE SYSTEMS</span>
+          </div>
+          <div class="discipline-body">
+            <div>
+              <h3 class="discipline-title">AI Apps, Bots &amp; Systems</h3>
+            </div>
+            <p class="discipline-desc">
+              The same systems discipline behind our films powers production software. Through rapid prototyping and creative engineering, we ship custom AI web apps, Telegram Mini Apps, autonomous agents, and studio pipelines from concept to live deployment.
+            </p>
+            <div class="rate-list">
+              <button class="rate-row" type="button" data-pick-service="AI Web App / Interactive Site" data-pick-budget="$1.5K – $3K">
+                <span class="rate-service">Interactive Web Apps &amp; Product Launches</span>
+                <span class="mono rate-time">4–7 days</span>
+                <span class="mono rate-price">from $2,000</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="Telegram Mini App / Bot" data-pick-budget="$1.5K – $3K">
+                <span class="rate-service">Telegram Mini Apps &amp; Custom AI Bots</span>
+                <span class="mono rate-time">3–7 days</span>
+                <span class="mono rate-price">from $1,500</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="Autonomous AI Agent / Pipeline" data-pick-budget="$1.5K – $3K">
+                <span class="rate-service">24/7 Autonomous Agents &amp; Content Pipelines</span>
+                <span class="mono rate-time">3–5 days</span>
+                <span class="mono rate-price">from $1,800</span>
+              </button>
+              <button class="rate-row" type="button" data-pick-service="Full Film + Interactive Launch" data-pick-budget="$6K+">
+                <span class="rate-service">Full Launch Bundle (Film + Custom Web App)</span>
+                <span class="mono rate-time">10–14 days</span>
+                <span class="mono rate-price">from $5,500</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · MEASURABLE PROOF & OPTICAL STANDARD -->
+  <section id="proof">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">03 // PROOF</div>
+        <h2 class="section-title">Production <em>Standard</em></h2>
+        <div class="mono" style="color:var(--ink-2)">NO PLASTIC · NO DRIFT · VERIFIABLE SPECS</div>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-cell">
+          <div class="proof-metric">26</div>
+          <div class="mono proof-heading">Empty 35mm Plates</div>
+          <p class="proof-copy">Every room, rooftop, and lighting setup is built zero-people first so architecture and shadows stay locked across every reverse angle.</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-metric">1:1</div>
+          <div class="mono proof-heading">Face &amp; Tattoo Lock</div>
+          <p class="proof-copy">Neutral #7F7972 character sheets with face-blur wardrobe isolation hold real artist facial geometry, hands, and exact tattoos across cuts.</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-metric">4K</div>
+          <div class="mono proof-heading">Neural Broadcast Master</div>
+          <p class="proof-copy">Local Vulkan ArtCNN mastering, deband pass, subtle 35mm organic grain, bt709 color profile, -14 LUFS sound mix, and 0.000s lip-sync assembly.</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-metric">24/7</div>
+          <div class="mono proof-heading">Production AI Systems</div>
+          <p class="proof-copy">Custom Telegram Mini Apps, autonomous cloud lead &amp; media agents, and Blender-to-AI Python toolkits shipped with full source ownership.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · PROCESS -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">04 // WORKFLOW</div>
+        <h2 class="section-title">Brief to <em>Master</em></h2>
+        <div class="mono" style="color:var(--ink-2)">FOUR STEPS · FIXED TIMELINE</div>
+      </div>
+
+      <div class="process-list">
+        <div class="process-row">
+          <div class="mono process-step">STEP 01</div>
+          <h3 class="process-name">Brief &amp; Treatment</h3>
+          <p class="process-text">Send your track, product link, or app scope. Within 24 hours you receive a visual treatment or system architecture with a flat USD quote.</p>
+          <div class="mono process-time">24 HOURS</div>
+        </div>
+        <div class="process-row">
+          <div class="mono process-step">STEP 02</div>
+          <h3 class="process-name">Worldbuilding &amp; Lock</h3>
+          <p class="process-text">We build the 3×3 storyboard, empty 35mm location plates, character cards (or clickable UI wireframes) and lock direction with a 50% deposit.</p>
+          <div class="mono process-time">DAYS 1–2</div>
+        </div>
+        <div class="process-row">
+          <div class="mono process-step">STEP 03</div>
+          <h3 class="process-name">Direction &amp; Build</h3>
+          <p class="process-text">Blender camera blocking, scene generation, surgical 4-second retakes, or full-stack code build — reviewed in daily async video drops.</p>
+          <div class="mono process-time">DAYS 3–8</div>
+        </div>
+        <div class="process-row">
+          <div class="mono process-step">STEP 04</div>
+          <h3 class="process-name">4K Master / Live Deploy</h3>
+          <p class="process-text">Final neural 4K finishing, broadcast color and audio mastering (or live cloud deployment &amp; source handover) upon remaining 50% balance.</p>
+          <div class="mono process-time">DELIVERY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · COMMISSION DESK -->
+  <section id="commission">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">05 // COMMISSION</div>
+        <h2 class="section-title">Start a <em>Project</em></h2>
+        <div class="mono" style="color:var(--ink-2)">DIRECT TO DIRECTOR · WORLDWIDE REMOTE</div>
+      </div>
+
+      <div class="commission-grid">
+        <div>
+          <p class="commission-pitch">
+            Send a track, a product, or a problem. <em>Get a clear treatment and flat quote inside 24 hours.</em>
+          </p>
+
+          <div class="payment-block">
+            <div class="payment-row">
+              <span class="mono">TERMS</span>
+              <span>50% deposit on storyboard lock · 50% on final master</span>
+            </div>
+            <div class="payment-row">
+              <span class="mono">USD INVOICE</span>
+              <span>Visa / Mastercard / Apple Pay / Corporate Wire (EasyStaff · Solar Staff · Lava)</span>
+            </div>
+            <div class="payment-row">
+              <span class="mono">CRYPTO</span>
+              <span>USDC / USDT (TRC-20 · Solana · TON) — instant settlement</span>
+            </div>
+            <div class="payment-row">
+              <span class="mono">DIRECT CHANNELS</span>
+              <span>Telegram @LiLMonako · Worldwide Async</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-panel">
+          <div class="desk-group">
+            <div class="mono desk-label">01 · Select Format</div>
+            <div class="chip-row" id="serviceChips">
+              <button class="mono chip-btn active" type="button" data-val="Music Video / Visualizer">Music Video</button>
+              <button class="mono chip-btn" type="button" data-val="Commercial / Launch Film">Commercial / Launch</button>
+              <button class="mono chip-btn" type="button" data-val="Original Animation IP">Animation IP</button>
+              <button class="mono chip-btn" type="button" data-val="AI Web App / Interactive Site">AI Web App</button>
+              <button class="mono chip-btn" type="button" data-val="Telegram Mini App / Bot">TG Mini App / Bot</button>
+              <button class="mono chip-btn" type="button" data-val="Autonomous AI Agent / Pipeline">AI Agent</button>
+            </div>
+          </div>
+
+          <div class="desk-group">
+            <div class="mono desk-label">02 · Target Budget (USD)</div>
+            <div class="chip-row" id="budgetChips">
+              <button class="mono chip-btn active" type="button" data-val="$1.5K – $3K">$1.5K – $3K</button>
+              <button class="mono chip-btn" type="button" data-val="$3K – $6K">$3K – $6K</button>
+              <button class="mono chip-btn" type="button" data-val="$6K+">$6K+</button>
+            </div>
+          </div>
+
+          <div class="desk-group">
+            <label class="mono desk-label" for="briefInput">03 · Track, Brand Link or Target Date (Optional)</label>
+            <input id="briefInput" class="desk-input" type="text" placeholder="e.g. Spotify link, startup URL, launch date, or short note..." />
+          </div>
+
+          <div class="desk-group">
+            <div class="mono desk-label">Generated Brief</div>
+            <div id="briefPreview" class="brief-preview"></div>
+          </div>
+
+          <div class="desk-actions">
+            <a id="tgSendBtn" class="mono btn-primary" href="https://t.me/LiLMonako" target="_blank" rel="noopener noreferrer">
+              <span>Send via Telegram</span>
+              <span>&#8599;</span>
+            </a>
+            <button id="copyBriefBtn" class="mono btn-ghost" type="button">
+              <span>Copy Brief for X / Email</span>
+            </button>
+          </div>
+          <div class="mono desk-payline">50% TO START / 50% ON DELIVERY · USD CARD · B2B INVOICE · USDC / USDT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <div>CHUPRIKOV STUDIO · DIRECTED BY DANIIL CHUPRIKOV · MMXXVI</div>
+      <div class="footer-links">
+        <a href="https://t.me/LiLMonako" target="_blank" rel="noopener noreferrer">Telegram Direct &#8599;</a>
+        <a href="https://t.me/ChuprikovStudio" target="_blank" rel="noopener noreferrer">Full Portfolio Archive &#8599;</a>
+        <a href="https://t.me/chuprikov_universe" target="_blank" rel="noopener noreferrer">Lab &amp; Breakdowns &#8599;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DARKROOM CINEMA LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
+    <div id="lbShell" class="lightbox-shell">
+      <div class="lightbox-stage">
+        <video id="lbVideo" class="lightbox-video" controls playsinline></video>
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-top mono">
+          <span id="lbTag" style="color:var(--ink-2)">00 // SHOWREEL</span>
+          <button id="lbClose" class="mono lightbox-close" type="button" aria-label="Close cinema player">ESC &#215;</button>
+        </div>
+        <h3 id="lbTitle" class="lightbox-title">STUDIO SHOWREEL 2026</h3>
+        <p id="lbDesc" class="lightbox-desc"></p>
+        <div id="lbSpecs" class="lightbox-specs mono"></div>
+        <div class="lightbox-cta">
+          <button id="lbCommission" class="mono btn-primary" type="button">Commission Similar &#8594;</button>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="hdr-actions">
-    <button class="hdr-cta" onclick="goTab('v-studio', document.querySelectorAll('.nav-btn')[3])">👑 PRO</button>
-    <button class="hdr-cta" onclick="openTG('https://t.me/LiLMonako')">@LiLMonako</button>
-  </div>
-</header>
 
-<main class="container">
+  <div id="toast" class="toast mono" role="status" aria-live="polite">BRIEF COPIED TO CLIPBOARD</div>
 
-  <!-- ==================== TAB 1: PROMPT ENGINE + ANTI-SLOP SURGEON ==================== -->
-  <section id="v-prompts" class="view active">
-    <div class="seg-bar">
-      <button class="seg-btn active" onclick="goSub('p', 'build', this)">🎛 Конструктор</button>
-      <button class="seg-btn" onclick="goSub('p', 'surgeon', this)">🩺 Анти-слоп</button>
-      <button class="seg-btn" onclick="goSub('p', 'vault', this)">★ Хиты / Мои (<span id="vaultCnt">0</span>)</button>
-    </div>
+  <script>
+    (function () {
+      const WORKS = {
+        showreel: {
+          tag: '00 // STUDIO SHOWREEL',
+          title: 'CHUPRIKOV STUDIO — 2026 REEL',
+          desc: 'Eighteen seconds across narrative cinema, 4K music videos, Blender-guided series, and commercial visual work — directed, locked, and finished in-house.',
+          src: 'media/hero_reel_sound.mp4',
+          poster: 'media/hero_poster.webp',
+          vertical: false,
+          service: 'Commercial / Launch Film',
+          budget: '$3K – $6K',
+          specs: [
+            ['FORMAT', '16:9 Widescreen · 24 FPS'],
+            ['MASTERING', '4K Neural · bt709 · -15 LUFS'],
+            ['DISCIPLINES', 'Cinema · Music · Animation · VFX'],
+            ['TURNAROUND', '5 – 10 Days']
+          ]
+        },
+        last_take: {
+          tag: '01 // NARRATIVE CINEMA',
+          title: 'THE LAST TAKE',
+          desc: 'Original 35mm neo-noir film sequence transitioning from a candlelit boardroom to a vintage desert gas station stunt — maintaining consistent classic muscle cars, wardrobe, and sunlight across every cut.',
+          src: 'media/work_01_last_take.mp4',
+          poster: 'media/poster_01_last_take.webp',
+          vertical: false,
+          service: 'Commercial / Launch Film',
+          budget: '$3K – $6K',
+          specs: [
+            ['FORMAT', '16:9 Widescreen · 24 FPS'],
+            ['PIPELINE', 'Empty 35mm Plates · Anamorphic Lock'],
+            ['ROLE', 'Direction · Camera · Color Grade'],
+            ['TURNAROUND', '6 Days']
+          ]
+        },
+        colosseum: {
+          tag: '02 // ORIGINAL SERIES',
+          title: 'COLOSSEUM — EPISODE 01',
+          desc: 'Widescreen 4K arena sequence blocked first in Blender 3D clay & depth passes to lock spatial choreography, embers, and multi-character eye-lines across 17 continuous shots.',
+          src: 'media/work_02_colosseum.mp4',
+          poster: 'media/poster_02_colosseum.webp',
+          vertical: false,
+          service: 'Commercial / Launch Film',
+          budget: '$6K+',
+          specs: [
+            ['FORMAT', '16:9 · 3840×2160 4K Master'],
+            ['PIPELINE', 'Blender 4.x Previs → HappyWan → ArtCNN'],
+            ['ROLE', 'Full Production & Sound Mix'],
+            ['TURNAROUND', '10 Days']
+          ]
+        },
+        dark_rose: {
+          tag: '03 // MUSIC VIDEO',
+          title: 'DARK ROSE: THE GOLDEN RECORD',
+          desc: '76-second AI noir music video spanning 26 scenes — rooftop leap, skyscraper reflection VFX, subterranean parking Porsche escape, museum shootout, and real artist face + forearm tattoo lock.',
+          src: 'media/work_03_dark_rose.mp4',
+          poster: 'media/poster_03_dark_rose.webp',
+          vertical: true,
+          service: 'Music Video / Visualizer',
+          budget: '$3K – $6K',
+          specs: [
+            ['FORMAT', '9:16 · 2160×3840 4K Vertical'],
+            ['IDENTITY LOCK', '26 Empty Plates · 1:1 Face & Tattoos'],
+            ['FINISHING', 'Local Vulkan 4K · 0.000s Lip-Sync'],
+            ['TURNAROUND', '7 Days']
+          ]
+        },
+        last_dinner: {
+          tag: '04 // MUSIC VISUAL',
+          title: 'LAST DINNER',
+          desc: 'High-fashion anamorphic music visual built around practical candlelight, burning vehicles at dusk, and wet-tarmac helicopter key lighting with locked artist likeness.',
+          src: 'media/work_04_last_dinner.mp4',
+          poster: 'media/poster_04_last_dinner.webp',
+          vertical: true,
+          service: 'Music Video / Visualizer',
+          budget: '$1.5K – $3K',
+          specs: [
+            ['FORMAT', '9:16 · 2160×3840 4K Vertical'],
+            ['LIGHTING', '2100K Candlelight / 6500K Tarmac'],
+            ['ROLE', 'Direction · Lookdev · Mastering'],
+            ['TURNAROUND', '5 Days']
+          ]
+        },
+        pengu: {
+          tag: '05 // ANIMATION IP',
+          title: 'PENGU — EPISODE 07',
+          desc: 'Feature-grade 4K animated series episode built from a 3×3 master storyboard sheet, keeping costume embroidery, feather shading, and facial acting consistent from scene to scene.',
+          src: 'media/work_05_pengu.mp4',
+          poster: 'media/poster_05_pengu.webp',
+          vertical: true,
+          service: 'Original Animation IP',
+          budget: '$3K – $6K',
+          specs: [
+            ['FORMAT', '9:16 · 2160×3840 4K Master'],
+            ['PIPELINE', '3×3 Storyboard → Persistent Character IP'],
+            ['ROLE', 'Character Bible · Direction · Finish'],
+            ['TURNAROUND', '8 Days']
+          ]
+        },
+        rage_lego: {
+          tag: '06 // COMMERCIAL VFX',
+          title: 'RAGE — BRAND SPOT',
+          desc: 'Macro-lens commercial spot featuring photorealistic miniature brick textures, practical welding spark physics, and exact brand wordmark lock across dynamic camera moves.',
+          src: 'media/work_06_rage_lego.mp4',
+          poster: 'media/poster_06_rage_lego.webp',
+          vertical: true,
+          service: 'Commercial / Launch Film',
+          budget: '$1.5K – $3K',
+          specs: [
+            ['FORMAT', '9:16 · 1080×1920 Commercial'],
+            ['PIPELINE', 'Google Flow Identity & Prop Lock'],
+            ['ROLE', 'Concept · VFX Direction · Grade'],
+            ['TURNAROUND', '3 Days']
+          ]
+        }
+      };
 
-    <!-- SUB 1A: PROMPT BUILDER -->
-    <div id="p-build" class="subview active">
-      <div class="card card-hero">
-        <div class="tag-row">
-          <span class="sec-tag">HOLLYWOOD PROMPT ENGINE · 35MM</span>
-          <span class="badge-free">FREE STUDIO</span>
-        </div>
-        <h2>Сборка кино-промпта без пластика</h2>
-        <p class="desc">8 боевых пресетов из реальных клипов. Выбери оптику, свет и Кельвины — монитор ниже обновляется в реальном времени.</p>
-        <div id="arriHud" class="arri-hud">
-          <div class="arri-top">
-            <span id="hudCam">ARRI ALEXA 35 · 24.00 FPS</span>
-            <span id="hudScore" class="arri-score">35MM · 98/100</span>
-          </div>
-          <div class="arri-mid">
-            <div id="hudTitle" class="arri-scene">🎬 Ночной нуар · Kodak Vision3 500T</div>
-            <div id="hudSpecs" class="arri-sub">24mm T2.4 · 180° SHUTTER · 2100K / 6500K · 9:16</div>
-          </div>
-          <div class="arri-bot">
-            <span id="hudLights">NEGATIVE FILL · WET-DOWN · HAZE</span>
-            <span>RAW 35MM</span>
-          </div>
-        </div>
-        <div class="scroll-row" style="margin-top:10px;">
-          <button class="pill on" onclick="loadPreset('noir', this)">🎬 Ночной нуар</button>
-          <button class="pill" onclick="loadPreset('porsche', this)">🏎 Porsche 2-Beat</button>
-          <button class="pill" onclick="loadPreset('a24', this)">🎭 A24 Диалог</button>
-          <button class="pill" onclick="loadPreset('reflection', this)">🔮 Отражение VFX</button>
-          <button class="pill" onclick="loadPreset('matchcut', this)">⚡ 90° Match-Cut</button>
-          <button class="pill" onclick="loadPreset('macro', this)">✨ Люкс Макро</button>
-          <button class="pill" onclick="loadPreset('shootout', this)">💥 Экшн 45°</button>
-          <button class="pill" onclick="loadPreset('plate', this)">🏛 Пустой плейт</button>
-        </div>
-      </div>
+      /* 1. Hero Live SMPTE 24fps Timecode + Progress Bar */
+      const heroVideo = document.getElementById('heroVideo');
+      const heroTimecode = document.getElementById('heroTimecode');
+      const heroProgress = document.getElementById('heroProgress');
 
-      <div class="card">
-        <div class="grid2 grid2-sm1">
-          <div>
-            <label class="fld">Модель</label>
-            <select id="pModel" onchange="compilePrompt()">
-              <option value="happywan">HappyWan Prime (акты / патчи)</option>
-              <option value="seedance">Seedance 2.0 (2D-блокинг)</option>
-              <option value="flow">Google Flow / Veo</option>
-              <option value="gpt">GPT Image 2.6 (35mm плейт)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Формат кадра</label>
-            <select id="pRatio" onchange="compilePrompt()">
-              <option value="strictly full-bleed vertical 9:16 (ZERO black letterbox bars)">9:16 Вертикаль (Reels/Shorts)</option>
-              <option value="strictly full-bleed 16:9 cinema frame (ZERO black letterbox bars)">16:9 Кино (YouTube)</option>
-              <option value="2.39:1 anamorphic optical geometry, full-bleed">2.39:1 Анаморфот</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Объектив (психология)</label>
-            <select id="pLens" onchange="updateLensUI(); compilePrompt()">
-              <option value="24mm wide anamorphic prime, T2.4" data-mm="24mm" data-w="54" data-h="36" data-t="24mm Wide — бездна, масштаб, давление архитектуры" data-d="Крыши, пролёты между небоскрёбами, паркинг, ощущение высоты.">24mm — бездна и масштаб</option>
-              <option value="35mm prime, T2.0" data-mm="35mm" data-w="44" data-h="30" data-t="35mm Prime — живое присутствие (золотой стандарт)" data-d="Кабина авто, бег, перестрелка в дыму, динамика с руки.">35mm — драйв и присутствие</option>
-              <option value="50mm standard prime, T2.0" data-mm="50mm" data-w="34" data-h="24" data-t="50mm Standard — честные пропорции лица 1:1" data-d="Идеален для Face Lock, диалогов A24 и живой мимики без искажений.">50mm — честные лица 1:1</option>
-              <option value="85mm portrait telephoto, T1.8" data-mm="85mm" data-w="24" data-h="18" data-t="85mm Portrait — изоляция и кремовое боке" data-d="Крупные взгляды, эмоциональные паузы, отрыв героя от фона.">85mm — изоляция и боке</option>
-              <option value="100mm macro prime, T2.2" data-mm="100mm" data-w="18" data-h="14" data-t="100mm Macro — металл, винил, глаза, фактура" data-d="Реклама продукта, игла проигрывателя, капсулы, царапины титана.">100mm Macro — детали</option>
-              <option value="135mm telephoto compression, T2.8" data-mm="135mm" data-w="14" data-h="11" data-t="135mm Tele — сжатие пространства и массы" data-d="Автомобиль, несущийся прямо на камеру; монументальные силуэты.">135mm — сжатие массы</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Выдержка (Shutter)</label>
-            <select id="pShutter" onchange="compilePrompt()">
-              <option value="24fps, 180-degree shutter with organic motion blur">180° классика (24 fps)</option>
-              <option value="24fps, crisp 45-degree action shutter freezing sparks, shell casings, and rain droplets">45° Crisp (экшн / искры)</option>
-              <option value="subtle 60% dramatic slow-motion (48fps aesthetic)">60% Slow-Mo (пик эмоции)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Плёнка / Цвет</label>
-            <select id="pStock" onchange="compilePrompt()">
-              <option value="Shot on ARRI Alexa 35, Kodak Vision3 500T to 2383 Print LUT">Kodak Vision3 500T (ночь / нуар)</option>
-              <option value="Shot on ARRI Alexa 35, Cooke S4/i lenses, natural A24 film look">Cooke S4/i (натуральный A24)</option>
-              <option value="Shot on ARRI Alexa 65, Kodak 5247 warm 70s photochemical look">Kodak 5247 (тёплое кино)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">1 движение камеры (Правило 1+1)</label>
-            <select id="pMove" onchange="compilePrompt()">
-              <option value="imperceptibly slow creeping 8% dolly push-in">Slow Push-In (нагнетание)</option>
-              <option value="locked architectural Kubrick one-point symmetry">Locked Symmetry (Кубрик)</option>
-              <option value="low-slung Russian Arm chase rig 0.4m off wet asphalt">Russian Arm (авто-погоня)</option>
-              <option value="locked 90-degree top-down overhead God's-eye view">90° Overhead Match-Cut</option>
-              <option value="intimate handheld 35mm tracking with organic breathing">Handheld Tracking</option>
-              <option value="crisp optical rack focus from foreground detail to subject">Crisp Rack Focus</option>
-            </select>
-          </div>
-        </div>
+      function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+      function syncHeroHUD() {
+        if (heroVideo && heroVideo.duration) {
+          const t = heroVideo.currentTime || 0;
+          const mins = Math.floor(t / 60);
+          const secs = Math.floor(t % 60);
+          const frames = Math.floor((t % 1) * 24);
+          heroTimecode.textContent = '00:' + pad(mins) + ':' + pad(secs) + ':' + pad(frames);
+          heroProgress.style.width = ((t / heroVideo.duration) * 100).toFixed(2) + '%';
+        }
+        requestAnimationFrame(syncHeroHUD);
+      }
+      requestAnimationFrame(syncHeroHUD);
 
-        <!-- Live Optical Viewfinder -->
-        <div class="lens-finder">
-          <div class="vf-box"><div id="vfCrop" class="vf-crop" style="width:44px;height:30px;"></div><span id="vfMM" class="vf-mm">35mm</span></div>
-          <div class="vf-info">
-            <div id="vfTitle" class="vf-title">35mm Prime — живое присутствие</div>
-            <div id="vfDesc" class="vf-desc">Кабина авто, бег, перестрелка в дыму, динамика с руки.</div>
-          </div>
-        </div>
+      /* 2. Filter Selected Work without breaking aspect-ratio shelves */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.work-card');
+      const shelfWide = document.getElementById('shelfWide');
+      const shelfWideLabel = document.getElementById('shelfWideLabel');
+      const shelfVert = document.getElementById('shelfVert');
+      const shelfVertLabel = document.getElementById('shelfVertLabel');
 
-        <label class="fld">Световые модификаторы (тапай нужные)</label>
-        <div class="chips" id="lightChips">
-          <div class="chip on" data-v="deep sculpted negative fill on shadow side, 8:1 neo-noir contrast">Negative Fill</div>
-          <div class="chip" data-v="far-side upstage key light raking across facial planes toward camera">Far-Side Key</div>
-          <div class="chip" data-v="tightly skirted overhead practical pool of light isolating center subject while walls fall into darkness">Skirted Top-Light</div>
-          <div class="chip" data-v="soft wrapping book-light quality with gentle watercolor shadow roll-off">Book Light</div>
-          <div class="chip on" data-v="rain-slick wet-down specular floor reflections">Wet-Down</div>
-          <div class="chip on" data-v="subtle physical atmospheric haze separating depth layers">Haze</div>
-          <div class="chip" data-v="pinpoint practical catchlight glint along polished edges">Catchlight</div>
-        </div>
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const f = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          cards.forEach(function (card) {
+            const show = f === 'all' || card.getAttribute('data-cat') === f;
+            card.classList.toggle('is-hidden', !show);
+          });
+          const hasWide = shelfWide.querySelectorAll('.work-card:not(.is-hidden)').length > 0;
+          const hasVert = shelfVert.querySelectorAll('.work-card:not(.is-hidden)').length > 0;
+          shelfWide.style.display = hasWide ? '' : 'none';
+          shelfWideLabel.style.display = hasWide ? '' : 'none';
+          shelfVert.style.display = hasVert ? '' : 'none';
+          shelfVertLabel.style.display = hasVert ? '' : 'none';
+        });
+      });
 
-        <label class="fld">Пара Кельвинов (Kelvin Conflict)</label>
-        <select id="pKelvin" onchange="compilePrompt()">
-          <option value="warm 2100K practical fire/amber light clashing against cold 6500K stormy night rain">2100K Огонь vs 6500K Ночной дождь</option>
-          <option value="cool 5400K industrial fluorescent tubes contrasted with sharp 650nm ruby-red practical accents">5400K Паркинг vs 650nm Рубин</option>
-          <option value="warm 2800K museum tungsten pin-spot against deep 6200K slate nocturnal shadow">2800K Музейный спот vs 6200K Ночь</option>
-          <option value="soft overcast 5600K natural northern window daylight">5600K Дневное окно (A24)</option>
-          <option value="low golden-hour 3200K raking sunlight shafts with floating dust">3200K Золотой час + пыль в лучах</option>
-        </select>
+      /* 3. Restraint Hover Video Preview (zero competing autoplay!) */
+      const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      cards.forEach(function (card) {
+        const vid = card.querySelector('.work-preview');
+        if (finePointer && vid) {
+          card.addEventListener('mouseenter', function () {
+            if (!vid.getAttribute('src')) {
+              vid.setAttribute('src', vid.getAttribute('data-src'));
+              vid.load();
+            }
+            const p = vid.play();
+            if (p && typeof p.then === 'function') {
+              p.then(function () { card.classList.add('is-playing'); }).catch(function () {});
+            } else {
+              card.classList.add('is-playing');
+            }
+          });
+          card.addEventListener('mouseleave', function () {
+            card.classList.remove('is-playing');
+            try { vid.pause(); } catch (e) {}
+          });
+        }
 
-        <label class="fld">Герои и блокинг (@Image1, @Image2)</label>
-        <input id="pSubj" type="text" value="@Image1 (left, black leather coat) and @Image2 (right, unmasked, glossy black catsuit)" oninput="compilePrompt()">
-        <label class="fld">1 главное действие</label>
-        <input id="pAct" type="text" value="standing at the rain-slick rooftop parapet facing the towering dark metropolis, turning slowly to lock eyes in heavy wind" oninput="compilePrompt()">
-        <label class="fld">Локация / пустой 35mm-плейт</label>
-        <input id="pLoc" type="text" value="dark nocturnal skyscraper rooftop matching empty plate @Image4 with distant red aviation beacon" oninput="compilePrompt()">
-        <label class="fld">Аудио (для видеомоделей)</label>
-        <input id="pAud" type="text" value="howling rooftop wind, steady night rain hiss, zero unwanted music" oninput="compilePrompt()">
-      </div>
+        function openThis() {
+          openLightbox(card.getAttribute('data-work'));
+        }
+        card.addEventListener('click', openThis);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openThis();
+          }
+        });
+      });
 
-      <div class="card">
-        <div class="tag-row">
-          <span class="sec-tag">ГОТОВЫЙ 35MM ПРОМПТ</span>
-          <span id="pStats" style="font-family:var(--mono);font-size:10.5px;color:var(--muted);">0 слов</span>
-        </div>
-        <textarea id="pOut" class="outbox" readonly></textarea>
-        <div id="slopBad" class="alert-bad"></div>
-        <div id="slopOk" class="alert-ok">✅ Анти-слоп чист: 0 пластиковых триггеров.</div>
-        <div class="btn-row">
-          <button class="btn btn-gold" onclick="copyEl('pOut', '35mm-промпт скопирован!')">📋 Скопировать</button>
-          <button class="btn btn-sm" onclick="saveCurrentPrompt()">★ В сейф</button>
-        </div>
-      </div>
-    </div>
+      /* 4. Darkroom Cinema Lightbox */
+      const lightbox = document.getElementById('lightbox');
+      const lbShell = document.getElementById('lbShell');
+      const lbVideo = document.getElementById('lbVideo');
+      const lbTag = document.getElementById('lbTag');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbDesc = document.getElementById('lbDesc');
+      const lbSpecs = document.getElementById('lbSpecs');
+      const lbClose = document.getElementById('lbClose');
+      const lbCommission = document.getElementById('lbCommission');
+      let currentWork = null;
 
-    <!-- SUB 1B: ANTI-SLOP PROMPT SURGEON -->
-    <div id="p-surgeon" class="subview">
-      <div class="card card-hero">
-        <div class="tag-row">
-          <span class="sec-tag">ANTI-SLOP SURGEON · CINEMA SCORE</span>
-          <span class="badge-free">1-TAP FIX</span>
-        </div>
-        <h2>Хирург промптов: оценка 0–100</h2>
-        <p class="desc">Вставь любой свой промпт — анализатор найдёт все «пластиковые» слова, посчитает кино-индекс и 1 кнопкой перепишет его в чистую 35mm-физику.</p>
-      </div>
+      function openLightbox(key) {
+        const w = WORKS[key];
+        if (!w) return;
+        currentWork = w;
+        lbTag.textContent = w.tag;
+        lbTitle.textContent = w.title;
+        lbDesc.textContent = w.desc;
+        lbShell.classList.toggle('is-vertical', !!w.vertical);
+        lbSpecs.innerHTML = w.specs.map(function (row) {
+          return '<div class="lightbox-spec-row"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+        }).join('');
+        lbVideo.setAttribute('poster', w.poster);
+        lbVideo.setAttribute('src', w.src);
+        lbVideo.currentTime = 0;
+        if (heroVideo) { try { heroVideo.pause(); } catch (e) {} }
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const pr = lbVideo.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+      }
 
-      <div class="card">
-        <div class="tag-row">
-          <label class="fld" style="margin:0;">Вставь свой промпт сюда</label>
-          <button class="pill" style="padding:4px 10px;font-size:10.5px;" onclick="loadSlopExample()">Пример с мусором</button>
-        </div>
-        <textarea id="surgIn" class="outbox" style="min-height:115px;margin-top:6px;color:var(--text);border-left-color:var(--amber);" placeholder="Например: 8k epic hyper-detailed photorealistic man in neon rain, Unreal Engine 5, masterpiece..." oninput="auditPrompt()"></textarea>
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        try { lbVideo.pause(); } catch (e) {}
+        lbVideo.removeAttribute('src');
+        lbVideo.load();
+        if (heroVideo) {
+          const pr = heroVideo.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(function () {});
+        }
+      }
 
-        <div class="score-box" id="scoreBox">
-          <div class="score-ring" id="scoreRing">
-            <div class="score-num" id="scoreNum">—</div>
-            <div class="score-max">/ 100</div>
-          </div>
-          <div class="score-meta">
-            <div class="score-verdict" id="scoreVerdict">Вставь промпт для аудита</div>
-            <div class="score-sub" id="scoreSub">Проверим оптику, свет, Кельвины, плёнку и наличие AI-слопа.</div>
-          </div>
-        </div>
-        <div class="slop-pills" id="surgPills"></div>
+      document.querySelectorAll('[data-open-reel]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openLightbox('showreel'); });
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
 
-        <div class="btn-row">
-          <button class="btn btn-gold" onclick="healPrompt()">⚡ Вылечить в 35mm-кино</button>
-        </div>
+      /* 5. Commission Desk Live Brief Builder */
+      let selService = 'Music Video / Visualizer';
+      let selBudget = '$1.5K – $3K';
+      const briefInput = document.getElementById('briefInput');
+      const briefPreview = document.getElementById('briefPreview');
+      const tgSendBtn = document.getElementById('tgSendBtn');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
 
-        <div id="surgOutWrap" style="display:none;margin-top:12px;">
-          <div class="tag-row"><span class="sec-tag" style="color:#7EE8AF;">ВЫЛЕЧЕННЫЙ 35MM ПРОМПТ</span><span class="badge-free">95+ SCORE</span></div>
-          <textarea id="surgOut" class="outbox" style="min-height:140px;border-left-color:var(--green);color:#D1FBE4;" readonly></textarea>
-          <div class="btn-row">
-            <button class="btn btn-green" onclick="copyEl('surgOut', 'Вылеченный промпт скопирован!')">📋 Скопировать 35mm-версию</button>
-          </div>
-        </div>
-      </div>
-    </div>
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+      }
 
-    <!-- SUB 1C: SAVED VAULT + REAL DARK ROSE HITS -->
-    <div id="p-vault" class="subview">
-      <div class="card card-hero">
-        <div class="tag-row">
-          <span class="sec-tag">REAL PRODUCTION VAULT · DARK ROSE V3</span>
-          <span class="badge-free">COPY 1:1</span>
-        </div>
-        <h2>Боевые промпты из клипа + твой сейф</h2>
-        <p class="desc">4 реальных победных промпта из 76-секундного клипа <b>DARK ROSE v3</b>, сработавшие с 1-го дубля, плюс твои сохранённые сборки.</p>
-      </div>
-      <div id="hitsList"></div>
-      <div class="card" style="margin-top:12px;">
-        <span class="sec-tag">★ ТВОИ СОХРАНЁННЫЕ ПРОМПТЫ</span>
-        <div id="vaultList" style="margin-top:8px;"></div>
-      </div>
-    </div>
-  </section>
+      function syncChips(containerId, val) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        box.querySelectorAll('.chip-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-val') === val);
+        });
+      }
 
-  <!-- ==================== TAB 2: CHARACTER CARD + FACE-BLUR STUDIO ==================== -->
-  <section id="v-cards" class="view">
-    <div class="card card-hero">
-      <div class="tag-row">
-        <span class="sec-tag">1:1 FACE LOCK · 1200×1312 HD PNG</span>
-        <span class="badge-free">FREE TOOL</span>
-      </div>
-      <h2>Сборщик карточек + Face-Blur</h2>
-      <p class="desc">3 портрета сверху + 2 фото одежды снизу на сером студийном фоне <code>#7F7972</code>. Веди пальцем по нижней левой панели — мягкий фото-блюр закроет лицо тоном кожи, чтобы видеомодель не «усредняла» черты.</p>
-      <div class="btn-row">
-        <button class="btn btn-sm" style="width:100%;" onclick="loadDemoCard()">👁 Показать демо-макет (как это работает)</button>
-      </div>
-    </div>
+      function updateBrief() {
+        const note = (briefInput.value || '').trim();
+        const lines = [
+          'Hi Daniil — reaching out via CHUPRIKOV STUDIO.',
+          'Project: ' + selService,
+          'Target budget: ' + selBudget
+        ];
+        if (note) lines.push('Details / link: ' + note);
+        lines.push('Let me know your earliest availability and treatment timeline.');
+        const txt = lines.join('\n');
+        briefPreview.textContent = txt;
+        tgSendBtn.setAttribute('href', 'https://t.me/LiLMonako?text=' + encodeURIComponent(txt));
+        return txt;
+      }
 
-    <div class="card">
-      <div class="grid2">
-        <div>
-          <label class="fld">Заголовок листа</label>
-          <input id="cTitle" type="text" value="PROJECT · 01 · ГЕРОЙ" oninput="renderCard()">
-        </div>
-        <div>
-          <label class="fld">Фон студии</label>
-          <select id="cBg" onchange="renderCard()">
-            <option value="#7F7972" selected>Серый #7F7972 (ТОП)</option>
-            <option value="#EAE7E2">Светлый лист</option>
-            <option value="#13161D">Тёмный нуар</option>
-          </select>
-        </div>
-      </div>
+      document.getElementById('serviceChips').addEventListener('click', function (e) {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        selService = b.getAttribute('data-val');
+        syncChips('serviceChips', selService);
+        updateBrief();
+      });
 
-      <div class="up-grid">
-        <label class="up-box" id="ub-p1"><span>1. АНФАС</span><small>Портрет</small><input type="file" accept="image/*" onchange="loadCardImg('p1', this)"></label>
-        <label class="up-box" id="ub-p2"><span>2. 3/4</span><small>Портрет</small><input type="file" accept="image/*" onchange="loadCardImg('p2', this)"></label>
-        <label class="up-box" id="ub-p3"><span>3. ПРОФИЛЬ</span><small>Портрет</small><input type="file" accept="image/*" onchange="loadCardImg('p3', this)"></label>
-      </div>
-      <div class="grid2" style="margin-top:7px;">
-        <label class="up-box" id="ub-o1"><span>4. ОДЕЖДА СПЕРЕДИ</span><small>Тут замазываем лицо</small><input type="file" accept="image/*" onchange="loadCardImg('o1', this)"></label>
-        <label class="up-box" id="ub-o2"><span>5. ОДЕЖДА СЗАДИ</span><small>Вид со спины</small><input type="file" accept="image/*" onchange="loadCardImg('o2', this)"></label>
-      </div>
+      document.getElementById('budgetChips').addEventListener('click', function (e) {
+        const b = e.target.closest('.chip-btn');
+        if (!b) return;
+        selBudget = b.getAttribute('data-val');
+        syncChips('budgetChips', selBudget);
+        updateBrief();
+      });
 
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="autoBlur()">🎯 Авто-замазка лица</button>
-        <button class="btn btn-red btn-sm" onclick="blurPt=null;renderCard();haptic();">Сброс</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted);">
-        <span>Размер овала (или двигай пальцем прямо по превью)</span>
-        <span id="radLbl" style="color:var(--gold);font-family:var(--mono);">48 px</span>
-      </div>
-      <input id="cRad" type="range" min="20" max="115" value="48" oninput="document.getElementById('radLbl').textContent=this.value+' px'; if(blurPt){blurPt.r=+this.value; renderCard();}">
+      briefInput.addEventListener('input', updateBrief);
 
-      <canvas id="cardCanvas" width="1200" height="1312"></canvas>
-      <div class="btn-row">
-        <button class="btn btn-green" onclick="downloadCard()">⬇ Сохранить карточку PNG (1200×1312)</button>
-      </div>
-      <div id="mobileSaveWrap" style="display:none;margin-top:10px;padding:10px;border-radius:11px;border:1px solid var(--border-gold);background:#0A0C11;text-align:center;">
-        <div style="font-size:11.5px;color:var(--gold-hi);font-weight:750;margin-bottom:6px;">📱 На iPhone/Android: зажми картинку ниже → «Сохранить фото»</div>
-        <img id="mobileSaveImg" alt="Character Card PNG" style="width:100%;height:auto;border-radius:8px;display:block;">
-      </div>
-    </div>
+      document.querySelectorAll('[data-pick-service]').forEach(function (row) {
+        row.addEventListener('click', function () {
+          selService = row.getAttribute('data-pick-service');
+          selBudget = row.getAttribute('data-pick-budget');
+          syncChips('serviceChips', selService);
+          syncChips('budgetChips', selBudget);
+          updateBrief();
+          document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
 
-    <div class="card">
-      <span class="sec-tag">WARDROBE OVERRIDE + TATTOO LOCK</span>
-      <div class="chips" id="ovChips">
-        <div class="chip on" data-k="barefoot">100% Босиком</div>
-        <div class="chip on" data-k="solo">Solo-Hero Lock</div>
-        <div class="chip on" data-k="rightclean">Правая рука чистая</div>
-      </div>
-      <label class="fld">Что игнорировать (одежда с карточки)</label>
-      <input id="ovIgn" type="text" value="leather coat, shirt, wristwatch, and black boots" oninput="buildOv()">
-      <label class="fld">Новая одежда в этой сцене</label>
-      <input id="ovNew" type="text" value="fitted black ribbed sleeveless tank top and relaxed dark sleep pants" oninput="buildOv()">
-      <label class="fld">Татуировки и сторона тела</label>
-      <input id="ovTat" type="text" value="LEFT shoulder feathered wing, UZI, Sharingan, bomb on wrist, 'ROCK STAR' on back of LEFT hand" oninput="buildOv()">
-      <textarea id="ovOut" class="outbox" style="min-height:112px;margin-top:8px;" readonly></textarea>
-      <div class="btn-row">
-        <button class="btn btn-gold" onclick="copyEl('ovOut', 'Wardrobe Override скопирован!')">📋 Скопировать Wardrobe Override</button>
-      </div>
-    </div>
-  </section>
+      lbCommission.addEventListener('click', function () {
+        if (currentWork) {
+          selService = currentWork.service;
+          selBudget = currentWork.budget;
+          syncChips('serviceChips', selService);
+          syncChips('budgetChips', selBudget);
+          briefInput.value = 'Reference: ' + currentWork.title;
+          updateBrief();
+        }
+        closeLightbox();
+        document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
+      });
 
-  <!-- ==================== TAB 3: KELVIN SIMULATOR + 2K/4K VULKAN + CALC ==================== -->
-  <section id="v-upscale" class="view">
-    <div class="seg-bar two">
-      <button class="seg-btn active" onclick="goSub('u', 'ff', this)">⚡ 2K/4K Vulkan</button>
-      <button class="seg-btn" onclick="goSub('u', 'kelvin', this)">💡 Свет &amp; Бюджет</button>
-    </div>
+      copyBriefBtn.addEventListener('click', function () {
+        const txt = updateBrief();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('BRIEF COPIED — READY FOR X OR EMAIL');
+          }).catch(function () { fallbackCopy(txt); });
+        } else {
+          fallbackCopy(txt);
+        }
+      });
 
-    <!-- SUB 3A: FFMPEG VULKAN -->
-    <div id="u-ff" class="subview active">
-      <div class="card card-hero">
-        <div class="tag-row">
-          <span class="sec-tag">FREE LOCAL NEURAL 2K / 4K · $0</span>
-          <span class="badge-free">NO TOPAZ</span>
-        </div>
-        <h2>Генератор команд FFmpeg + Vulkan</h2>
-        <p class="desc">Локальный нейро-апскейл на GPU (ArtCNN / FSRCNNX) с дебандингом и живым 35mm-зерном. Шейдеры уже вшиты в ZIP-комбайн в канале.</p>
-      </div>
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('BRIEF COPIED — READY FOR X OR EMAIL');
+        } catch (e) {
+          showToast('SELECT & COPY THE BRIEF ABOVE');
+        }
+        document.body.removeChild(ta);
+      }
 
-      <div class="card">
-        <div class="grid2">
-          <div>
-            <label class="fld">Пайплайн</label>
-            <select id="uMode" onchange="buildFF()">
-              <option value="2k_916">720p → 2K Вертикаль (ArtCNN)</option>
-              <option value="2k_169">720p/1080p → 2K 16:9 (ArtCNN)</option>
-              <option value="4k_916">2K → 4K Вертикаль (FSRCNNX)</option>
-              <option value="reels">2K → Reels/TG 1080p @ 14M</option>
-              <option value="concat">Склейка 0.000с (без дрейфа)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Резкость CAS</label>
-            <select id="uCas" onchange="buildFF()">
-              <option value="0.20">0.20 (мягко для лиц)</option>
-              <option value="0.28" selected>0.28 (кино-стандарт)</option>
-              <option value="0.34">0.34 (максимум деталей)</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid2">
-          <div>
-            <label class="fld">35mm Зерно</label>
-            <select id="uGrain" onchange="buildFF()">
-              <option value="0">0 (без зерна)</option>
-              <option value="3.0" selected>3.0 (живая плёнка 35mm)</option>
-              <option value="4.5">4.5 (выраженный Kodak 500T)</option>
-            </select>
-          </div>
-          <div>
-            <label class="fld">Входной файл</label>
-            <input id="uIn" type="text" value="input_720p.mp4" oninput="buildFF()">
-          </div>
-        </div>
-        <textarea id="ffOut" class="outbox" style="min-height:150px;margin-top:10px;border-left-color:var(--green);color:#C9F8DF;" readonly></textarea>
-        <div class="btn-row">
-          <button class="btn btn-green" onclick="copyEl('ffOut', 'Команда FFmpeg скопирована!')">📋 Скопировать команду</button>
-        </div>
-        <div class="btn-row">
-          <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">🧰 Скачать ZIP с шейдерами (в канале)</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUB 3B: INTERACTIVE KELVIN + SHOT PLANNER -->
-    <div id="u-kelvin" class="subview">
-      <div class="card">
-        <span class="sec-tag">ИНТЕРАКТИВНЫЙ СИМУЛЯТОР · KELVIN CONFLICT</span>
-        <h3>Тапни на цветовую пару — получи кино-рецепт</h3>
-        <div id="kMon" class="k-monitor">
-          <div class="k-mon-top"><span id="kMonTag">CONFLICT PAIR · 01</span><span>ARRI LOGC4 · 2383</span></div>
-          <div id="kMonTitle" class="k-mon-title">2100K Огонь / Камин vs 6500K Ночной дождь</div>
-          <div id="kMonSub" class="k-mon-sub">Максимальный цветовой контраст Голливуда: тёплый практический источник бьёт по лицу, холодный шторм держит глубину.</div>
-          <div id="kMonCode" class="k-mon-code">warm 2100K practical amber firelight clashing against cold 6500K stormy night rain, deep 8:1 negative fill, wet-down specular asphalt</div>
-        </div>
-        <div class="kelvin-bar" id="kBar">
-          <div class="k-item on" style="background:linear-gradient(135deg,#B8461B,#1E3B56);color:#FFF0E4;" onclick="setKelvin(0,this)">2100K/6500K<span>Нуар / Огонь</span></div>
-          <div class="k-item" style="background:linear-gradient(135deg,#3C6B63,#8F1824);color:#EEFFF9;" onclick="setKelvin(1,this)">5400K/650nm<span>Паркинг / Рубин</span></div>
-          <div class="k-item" style="background:linear-gradient(135deg,#C48027,#1D283A);color:#FFF5E0;" onclick="setKelvin(2,this)">2800K/6200K<span>Музей / Люкс</span></div>
-          <div class="k-item" style="background:linear-gradient(135deg,#667788,#2C3542);color:#F0F6FC;" onclick="setKelvin(3,this)">5600K Soft<span>Окно A24</span></div>
-          <div class="k-item" style="background:linear-gradient(135deg,#D4A048,#4D3319);color:#FFF8E7;" onclick="setKelvin(4,this)">3200K Shafts<span>Золотой час</span></div>
-          <div class="k-item" style="background:linear-gradient(135deg,#991B29,#0E1117);color:#FFE2E6;" onclick="setKelvin(5,this)">650nm Laser<span>Тревога / Робот</span></div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-gold" onclick="copyText(document.getElementById('kMonCode').textContent, 'Световой блок скопирован!')">📋 Скопировать световой блок</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="sec-tag">КАЛЬКУЛЯТОР ПРОДАКШНА · СКОЛЬКО НУЖНО ШОТОВ</span>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-          <span style="font-size:12.5px;color:var(--muted);">Хронометраж твоего ролика:</span>
-          <span id="calcSecLbl" style="font-family:var(--mono);font-size:15px;font-weight:800;color:var(--gold-hi);">60 сек</span>
-        </div>
-        <input id="calcSec" type="range" min="15" max="120" step="5" value="60" oninput="updateCalc()">
-        <div class="stat-grid">
-          <div class="stat-tile"><div class="stat-val" id="cPlates">18</div><div class="stat-lbl">Пустых 35mm-плейтов</div></div>
-          <div class="stat-tile"><div class="stat-val" id="cActs">2 акта</div><div class="stat-lbl">HappyWan (30–35с)</div></div>
-          <div class="stat-tile"><div class="stat-val" id="cPatches">~14с</div><div class="stat-lbl">Резерв на патчи</div></div>
-        </div>
-        <p class="desc" id="cTip" style="margin-top:9px;">Оптимум: 2 длинных акта задают скелет и ритм, а 3–4 хирургических патча (по 4–5 с) доводят лица и сложную физику до 100%.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 4: CHUPRIKOV PRO + STUDIO PORTFOLIO ==================== -->
-  <section id="v-studio" class="view">
-    <div class="card card-hero">
-      <div class="tag-row">
-        <span class="sec-tag">CHUPRIKOV STUDIO PRO · EARLY ACCESS</span>
-        <span class="badge-pro">👑 СКОРО</span>
-      </div>
-      <h2>Закрытая AI-киностудия прямо в боте</h2>
-      <p class="desc">Сейчас ты пользуешься базовой <b>Free-версией</b>. Скоро здесь откроется <b>PRO-уровень</b> с доступом прямо внутри Telegram — без VPN, зарубежных карт и ручной сборки софта.</p>
-
-      <div class="pro-item">
-        <div class="pro-ico">🏛</div>
-        <div>
-          <div class="pro-ttl">Библиотека 50+ пустых 35mm-плейтов (4K) <span class="badge-pro">🔒 PRO</span></div>
-          <div class="pro-sub">Готовые наборы локаций по 5 ракурсов (крыши, паркинги, галереи, люкс-интерьеры) с проверенным правилом 180°.</div>
-        </div>
-      </div>
-      <div class="pro-item">
-        <div class="pro-ico">⚡</div>
-        <div>
-          <div class="pro-ttl">Генерация и 2K/4K апскейл внутри Telegram <span class="badge-pro">🔒 PRO</span></div>
-          <div class="pro-sub">Загрузил кадр/видео → получил готовый 35mm-мастер с ArtCNN и зерном прямо в чат за 1 тап.</div>
-        </div>
-      </div>
-      <div class="pro-item">
-        <div class="pro-ico">🎞</div>
-        <div>
-          <div class="pro-ttl">Исходники и разборы коммерческих клипов <span class="badge-pro">🔒 PRO</span></div>
-          <div class="pro-sub">Полные сценарии, таймлайны, карточки персонажей и победные промпты реальных проектов.</div>
-        </div>
-      </div>
-
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-gold" onclick="openTG('https://t.me/LiLMonako?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%B2%20CHUPRIKOV%20STUDIO%20PRO')">🔥 Занять ранний доступ PRO</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="tag-row">
-        <span class="sec-tag">CHUPRIKOV STUDIO · ПОРТФОЛИО</span>
-        <span style="font-family:var(--mono);font-size:10px;color:var(--muted);">@ChuprikovStudio</span>
-      </div>
-      <h3 style="margin-bottom:10px;">Что получается на практике</h3>
-
-      <a class="port-card" href="https://t.me/ChuprikovStudio/68" onclick="return openTG(this.href)">
-        <div><div class="port-title">🎬 CLIPS — Музыкальные клипы и сниппеты</div><div class="port-sub">Тизеры и визуальные истории для артистов с 1:1 Face Lock</div></div>
-        <div class="port-arr">→</div>
-      </a>
-      <a class="port-card" href="https://t.me/ChuprikovStudio/28" onclick="return openTG(this.href)">
-        <div><div class="port-title">✨ ANIMATION — Анимационные проекты</div><div class="port-sub">Мультфильмы, сериалы, 3×3 раскадровки и авторские миры</div></div>
-        <div class="port-arr">→</div>
-      </a>
-      <a class="port-card" href="https://t.me/ChuprikovStudio/76" onclick="return openTG(this.href)">
-        <div><div class="port-title">🎥 CINEMA — Креативное видеопроизводство</div><div class="port-sub">Кинематографические истории, 35mm-свет и режиссура</div></div>
-        <div class="port-arr">→</div>
-      </a>
-      <a class="port-card" href="https://t.me/ChuprikovStudio/5" onclick="return openTG(this.href)">
-        <div><div class="port-title">📢 AI ADS — Рекламное производство</div><div class="port-sub">Рекламные ролики и визуальные кампании для брендов</div></div>
-        <div class="port-arr">→</div>
-      </a>
-      <a class="port-card" href="https://t.me/ChuprikovStudio/9" onclick="return openTG(this.href)">
-        <div><div class="port-title">📸 AI PHOTO — Авторские фотосессии</div><div class="port-sub">Уникальные фотосерии, образы и визуальные концепции</div></div>
-        <div class="port-arr">→</div>
-      </a>
-
-      <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-gold" onclick="openTG('https://t.me/LiLMonako')">📩 Заказать продакшн (@LiLMonako)</button>
-      </div>
-      <div class="btn-row">
-        <button class="btn" onclick="openTG('https://t.me/chuprikov_universe')">📢 Канал CHUPRIKOV UNIVERSE</button>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="goTab('v-prompts', this)"><span class="ico">🎛</span><span>Промпты</span></button>
-  <button class="nav-btn" onclick="goTab('v-cards', this)"><span class="ico">🧬</span><span>Карточка</span></button>
-  <button class="nav-btn" onclick="goTab('v-upscale', this)"><span class="ico">⚡</span><span>Свет / 2K</span></button>
-  <button class="nav-btn" onclick="goTab('v-studio', this)"><span class="ico">👑</span><span>PRO &amp; Студия</span></button>
-</nav>
-
-<script>
-/* ===== SAFE STORAGE & TELEGRAM SDK ===== */
-const memStore = {};
-const safeStore = {
-  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; } },
-  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { memStore[k] = v; } }
-};
-
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) {
-  try {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor('#08090C');
-    tg.setBackgroundColor('#08090C');
-    const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (u && u.first_name) {
-      document.getElementById('hdrUser').textContent = `DIRECTOR: ${u.first_name.toUpperCase()} · 24FPS`;
-    }
-  } catch (e) {}
-}
-
-function haptic(type = 'light') {
-  try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
-}
-function hapticOk() {
-  try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
-}
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  hapticOk();
-  clearTimeout(window._tt);
-  window._tt = setTimeout(() => t.classList.remove('show'), 1600);
-}
-function openTG(url) {
-  haptic();
-  if (tg && tg.openTelegramLink && url.startsWith('https://t.me/')) {
-    tg.openTelegramLink(url);
-  } else {
-    window.open(url, '_blank');
-  }
-  return false;
-}
-function goTab(id, btn) {
-  haptic();
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  if (btn) btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-function goSub(prefix, name, btn) {
-  haptic();
-  const bar = btn.parentElement;
-  bar.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll(`.subview[id^="${prefix}-"]`).forEach(el => el.classList.remove('active'));
-  document.getElementById(`${prefix}-${name}`).classList.add('active');
-  if (prefix === 'p' && name === 'vault') renderVault();
-}
-function copyText(txt, msg) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
-  } else { fallbackCopy(txt); }
-  showToast(msg || 'Скопировано!');
-}
-function fallbackCopy(txt) {
-  const ta = document.createElement('textarea');
-  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
-  try { document.execCommand('copy'); } catch (e) {}
-  ta.remove();
-}
-function copyEl(id, msg) { copyText(document.getElementById(id).value, msg); }
-
-/* ===== TAB 1A: PROMPT BUILDER ===== */
-const SLOP = [
-  '8k','4k','8к','4к','epic','эпичный','эпический','flawless','идеальный',
-  'hyper-detailed','hyperdetailed','гипердетализация','гиперреализм','masterpiece','шедевр',
-  'photorealistic render','фотореалистичный','unreal engine','octane render',
-  'studio beauty lighting','студийный свет','ultra-sharp','ultra sharp','ультрачеткий','ультра-четкий',
-  'hdr','trending on artstation','best quality','cinematic masterpiece','award winning','super realistic','cgi','рендер'
-];
-const HUD_BGS = [
-  'linear-gradient(135deg,#8E3212 0%,#172438 56%,#0A0F1A 100%)',
-  'linear-gradient(135deg,#254A44 0%,#151A22 56%,#781420 100%)',
-  'linear-gradient(135deg,#96611C 0%,#181E2B 56%,#0C1018 100%)',
-  'linear-gradient(135deg,#4B5C6D 0%,#222B36 58%,#10141B 100%)',
-  'linear-gradient(135deg,#AE7E30 0%,#452C12 58%,#140E09 100%)'
-];
-const HUD_K_TAGS = ['2100K / 6500K','5400K / 650nm','2800K / 6200K','5600K A24','3200K GOLDEN'];
-const REAL_HITS = [
-  {
-    title: '🔮 Отражение титанового робота в стекле небоскрёба',
-    tag: 'DARK ROSE v3 · VFX SHOT',
-    text: 'Shot on ARRI Alexa 35, 35mm anamorphic prime T2.0, 24fps subtle 60% slow-motion, Kodak Vision3 500T to 2383 LUT, strictly full-bleed vertical 9:16. @Image1 (left) and @Image2 (right) plunge belly-down holding hands past a rain-streaked glass skyscraper facade. CRITICAL REFLECTION LOCK: inside the wet mirrored glass facade, @Image2 reflects accurately as herself in black catsuit, while @Image1 reflects unmistakably as the 2.3m brushed-titanium tuxedo robot @Image3 with glowing 650nm ruby-red eyes. Rain-slick specular streaks, deep 8:1 negative fill, howling wind.'
-  },
-  {
-    title: '🛏 Пробуждение A24 + Wardrobe Override + Тату 1:1',
-    tag: 'DARK ROSE v3 · FIX #1',
-    text: 'Shot on ARRI Alexa 35, 50mm Cooke S4/i prime T2.0, 180-degree shutter, overcast 5600K Parisian window far-side key light, strictly full-bleed vertical 9:16. @Image2 (left, modest black silk camisole) and @Image1 (right) bolt upright in unmade white linen bed. CRITICAL WARDROBE OVERRIDE: COMPLETELY IGNORE leather coat, shirt, wristwatch and boots on @Image1 bottom card — he wears ONLY fitted black ribbed sleeveless cotton tank top and dark sleep trousers, 100% BAREFOOT. TATTOO LOCK: feathered wing on LEFT shoulder, UZI/Sharingan/bomb on LEFT forearm, ROCK STAR on LEFT hand; RIGHT arm completely clean bare skin.'
-  },
-  {
-    title: '🤖 Капсулы в затылок робота 2.3м + холодный пар',
-    tag: 'DARK ROSE v3 · FIX #2',
-    text: 'Shot on ARRI Alexa 35, 50mm prime T2.0, 180-degree shutter, skirted 2800K overhead tungsten pin-spot against deep 6200K bunker shadows, strictly full-bleed vertical 9:16. Scale lock: towering 2.3m brushed-titanium tuxedo robot @Image3 stands TALLER than @Image1. @Image1 stands right in profile wearing ONLY black sleeveless tank top (exact left-arm tattoos visible), reaching slightly UPWARD to seat two glowing crimson capsules straight into the twin horizontal circular ports recessed at the LOWER BACK OF ROBOT SKULL (white dress collar stays 100% clean and empty). Twin puffs of cold white cryogenic steam hiss sideways on lock.'
-  },
-  {
-    title: '🏎 Porsche 911 (2-Beat) & Игла на золотом виниле',
-    tag: 'DARK ROSE v3 · FIX #3 & #4',
-    text: 'Shot on ARRI Alexa 35, 35mm prime T2.0, Kodak Vision3 500T, 5400K concrete garage B2 fluorescents vs 650nm blazing red Porsche tailbar, strictly full-bleed vertical 9:16. Beat A (0.0-1.8s): low hood-mount through clean clear windshield locking exact faces of @Image1 (driver) and @Image2 (passenger) as flat-six ignites. Beat B (1.8-4.0s): whip-cut to low 0.4m wet asphalt angle as black Porsche 911 peels out past concrete pillar B2 with visible heads inside side window and glowing red lightbar cutting through tire smoke.'
-  }
-];
-function updateArriHud(badCount) {
-  const hud = document.getElementById('arriHud');
-  if (!hud) return;
-  const kIdx = pKelvin.selectedIndex;
-  hud.style.background = HUD_BGS[kIdx] || HUD_BGS[0];
-  const activePill = document.querySelector('.pill.on')?.textContent || '🎬 35mm Сцена';
-  const stockShort = pStock.selectedIndex === 0 ? 'Kodak 500T' : pStock.selectedIndex === 1 ? 'Cooke A24' : 'Kodak 5247';
-  const shShort = pShutter.selectedIndex === 0 ? '180°' : pShutter.selectedIndex === 1 ? '45° CRISP' : '48FPS SLOW';
-  const ratioShort = pRatio.selectedIndex === 0 ? '9:16' : pRatio.selectedIndex === 1 ? '16:9' : '2.39:1';
-  const mm = pLens.options[pLens.selectedIndex].dataset.mm;
-  const activeLights = [...document.querySelectorAll('#lightChips .chip.on')].map(c => c.textContent.toUpperCase()).slice(0, 3);
-  document.getElementById('hudTitle').textContent = `${activePill} · ${stockShort}`;
-  document.getElementById('hudSpecs').textContent = `${mm} · ${shShort} · ${HUD_K_TAGS[kIdx]} · ${ratioShort}`;
-  document.getElementById('hudLights').textContent = activeLights.length ? activeLights.join(' · ') : 'NATURAL PRACTICAL';
-  const sc = badCount ? Math.max(25, 98 - badCount * 18) : 98;
-  const scEl = document.getElementById('hudScore');
-  scEl.textContent = badCount ? `SLOP · ${sc}/100` : `35MM · ${sc}/100`;
-  scEl.style.background = badCount ? 'rgba(235,87,87,0.24)' : 'rgba(56,193,123,0.22)';
-  scEl.style.borderColor = badCount ? 'rgba(235,87,87,0.65)' : 'rgba(56,193,123,0.6)';
-  scEl.style.color = badCount ? '#FFA8A8' : '#8EF0BC';
-}
-document.querySelectorAll('#lightChips .chip').forEach(c => c.addEventListener('click', () => {
-  haptic(); c.classList.toggle('on'); compilePrompt();
-}));
-function setChips(idxs) {
-  document.querySelectorAll('#lightChips .chip').forEach((c, i) => c.classList.toggle('on', idxs.includes(i)));
-}
-function updateLensUI() {
-  const opt = pLens.options[pLens.selectedIndex];
-  document.getElementById('vfCrop').style.width = opt.dataset.w + 'px';
-  document.getElementById('vfCrop').style.height = opt.dataset.h + 'px';
-  document.getElementById('vfMM').textContent = opt.dataset.mm;
-  document.getElementById('vfTitle').textContent = opt.dataset.t;
-  document.getElementById('vfDesc').textContent = opt.dataset.d;
-}
-function loadPreset(p, btn) {
-  haptic();
-  document.querySelectorAll('.pill').forEach(b => b.classList.remove('on'));
-  if (btn) btn.classList.add('on');
-  if (p === 'noir') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=0; pShutter.selectedIndex=0; pStock.selectedIndex=0; pMove.selectedIndex=0; pKelvin.selectedIndex=0;
-    setChips([0,4,5,6]);
-    pSubj.value='@Image1 (left, black leather coat) and @Image2 (right, unmasked, glossy black catsuit)';
-    pAct.value='standing at the rain-slick rooftop parapet facing the towering dark metropolis, turning slowly to lock eyes in heavy wind';
-    pLoc.value='dark nocturnal skyscraper rooftop matching empty plate @Image4 with distant red aviation beacon';
-    pAud.value='howling rooftop wind, steady night rain hiss, zero unwanted music';
-  } else if (p === 'porsche') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=1; pShutter.selectedIndex=0; pStock.selectedIndex=0; pMove.selectedIndex=2; pKelvin.selectedIndex=1;
-    setChips([0,4,5]);
-    pSubj.value='@Image1 (driver, black leather coat & gloves) and @Image2 (passenger, unmasked glossy black catsuit)';
-    pAct.value='Beat A: tight hood-mount through clean windshield showing both faces clearly -> Beat B: whip-cut to low wet garage peel-out with blazing red LED tailbar';
-    pLoc.value='gritty underground concrete garage B2 matching @Image3 with overhead fluorescents and puddles';
-    pAud.value='raw flat-six Porsche ignition roar off concrete pillars, crisp tire chirp';
-  } else if (p === 'a24') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=2; pShutter.selectedIndex=0; pStock.selectedIndex=1; pMove.selectedIndex=4; pKelvin.selectedIndex=3;
-    setChips([1,3]);
-    pSubj.value='@Image2 (left, modest black silk camisole) and @Image1 (right, fitted black ribbed sleeveless tank top, exact left-arm tattoos)';
-    pAct.value='bolting upright simultaneously in the unmade white linen bed, turning to lock eyes in breathless disbelief';
-    pLoc.value='quiet overcast Parisian bedroom matching @Image6 (tall window on left, plaster walls)';
-    pAud.value='quiet morning room tone, startled breathing, soft linen rustle';
-  } else if (p === 'reflection') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=1; pShutter.selectedIndex=2; pStock.selectedIndex=0; pMove.selectedIndex=4; pKelvin.selectedIndex=1;
-    setChips([0,4,5,6]);
-    pSubj.value='@Image1 (left) and @Image2 (right) falling belly-down holding hands past a rain-streaked glass skyscraper facade';
-    pAct.value='inside the wet mirrored glass reflection: @Image2 reflects as herself, while @Image1 reflects as a 2.3m brushed-titanium tuxedo robot with glowing 650nm ruby eyes';
-    pLoc.value='dizzying nocturnal glass canyon matching @Image5 with streaked vertical city lights';
-    pAud.value='deafening rushing wind, subtle metallic sub-bass resonance on reflection reveal';
-  } else if (p === 'matchcut') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=0; pShutter.selectedIndex=0; pStock.selectedIndex=1; pMove.selectedIndex=3; pKelvin.selectedIndex=3;
-    setChips([1,3]);
-    pSubj.value='@Image2 (left) and @Image1 (right) aligned in identical horizontal body positions';
-    pAct.value='seamless 90-degree overhead velocity match-cut: rapid vertical plunge snaps instantaneously into landing flat on crisp white linen sheets with a soft mattress bounce';
-    pLoc.value='overhead Parisian bedroom bed matching empty plate @Image7';
-    pAud.value='rushing wind abruptly cutting on impact into crisp heavy linen thud and sharp gasp';
-  } else if (p === 'macro') {
-    pModel.value='seedance'; pRatio.selectedIndex=0; pLens.selectedIndex=4; pShutter.selectedIndex=0; pStock.selectedIndex=0; pMove.selectedIndex=0; pKelvin.selectedIndex=2;
-    setChips([0,2,6]);
-    pSubj.value='clean bare fingertips entering delicately from the right edge of frame';
-    pAct.value='lowering precision carbon tonearm straight vertically down 8mm onto outer 4 o\'clock gold vinyl grooves spinning at 33 RPM';
-    pLoc.value='luxury walnut coffee table turntable matching @Image1 with warm fireplace flames in upper bokeh';
-    pAud.value='warm fireplace crackle, delicate stylus touchdown click, analog vinyl crackle, deep bass bloom';
-  } else if (p === 'shootout') {
-    pModel.value='happywan'; pRatio.selectedIndex=0; pLens.selectedIndex=1; pShutter.selectedIndex=1; pStock.selectedIndex=0; pMove.selectedIndex=4; pKelvin.selectedIndex=0;
-    setChips([0,5,6]);
-    pSubj.value='towering 2.3m brushed-titanium tuxedo robot @Image3 with glowing ruby eyes in smoky center foreground, armed SWAT squad behind shields';
-    pAct.value='steps forward into ricochet sparks and fires sustained bursts with blinding 2200K golden muzzle flashes and arcing brass casings';
-    pLoc.value='smoky classical museum gallery matching @Image10 with flying marble dust';
-    pAud.value='deafening reverberant rifle cracks off stone vaults, metallic ricochet whines';
-  } else if (p === 'plate') {
-    pModel.value='gpt'; pRatio.selectedIndex=1; pLens.selectedIndex=1; pShutter.selectedIndex=0; pStock.selectedIndex=0; pMove.selectedIndex=1; pKelvin.selectedIndex=2;
-    setChips([0,2,4,5]);
-    pSubj.value='STRICTLY ZERO PEOPLE, ZERO HANDS, ZERO SILHOUETTES — clean architectural negative space in center third reserved for actors';
-    pAct.value='static empty 35mm cinema master plate locking exact geometry, horizon line, and practical lighting';
-    pLoc.value='nocturnal European museum gallery with fluted marble columns and dark wet stone floor';
-    pAud.value='';
-  }
-  updateLensUI();
-  compilePrompt();
-}
-function compilePrompt() {
-  const lights = [...document.querySelectorAll('#lightChips .chip.on')].map(c => c.dataset.v);
-  const raw = [pSubj.value, pAct.value, pLoc.value, pAud.value].join(' ').toLowerCase();
-  const bad = SLOP.filter(w => raw.includes(w));
-  if (bad.length) {
-    slopBad.style.display='block'; slopOk.style.display='none';
-    slopBad.innerHTML = '⚠️ Найден AI-слоп: <b>' + bad.join(', ') + '</b> — удали, чтобы не было пластика!';
-  } else {
-    slopBad.style.display='none'; slopOk.style.display='block';
-  }
-  const m = pModel.value;
-  const note = m==='seedance' ? 'Spatial blocking: 3 depth layers + stable Final Frame lock.' : m==='flow' ? 'Unbroken 4-6s take, strict 1+1 rule.' : m==='gpt' ? 'Still 35mm empty production plate, zero text.' : 'Continuous full-bleed 35mm cinema shot with 1:1 continuity.';
-  const parts = [
-    `${pStock.value}, ${pLens.value}, ${pMove.value}, ${pShutter.value}, ${pRatio.value}.`,
-    `SUBJECT: ${pSubj.value.trim()}.`,
-    `ACTION: ${pAct.value.trim()}.`,
-    `LOCATION: ${pLoc.value.trim()}.`,
-    `LIGHTING: ${pKelvin.value}; ${lights.join('; ')}.`,
-    `35MM PHYSICS: honest weathered material physics, realistic skin micro-texture, real contact shadows, gentle optical halation, fine Kodak film grain. ${note}`
-  ];
-  if (pAud.value.trim() && m !== 'gpt') parts.push(`AUDIO: ${pAud.value.trim()}.`);
-  const txt = parts.join('\n\n');
-  pOut.value = txt;
-  pStats.textContent = txt.trim().split(/\s+/).length + ' слов · ' + txt.length + ' симв.';
-  updateArriHud(bad.length);
-}
-
-/* ===== TAB 1B: ANTI-SLOP PROMPT SURGEON ===== */
-function loadSlopExample() {
-  haptic();
-  document.getElementById('surgIn').value =
-    '8k epic hyper-detailed photorealistic render of a man standing on a dark rooftop in rain, Unreal Engine 5, studio beauty lighting, ultra-sharp HDR, masterpiece, trending on artstation';
-  auditPrompt();
-}
-function auditPrompt() {
-  const txt = (document.getElementById('surgIn').value || '').trim();
-  const ring = document.getElementById('scoreRing');
-  const num = document.getElementById('scoreNum');
-  const verd = document.getElementById('scoreVerdict');
-  const sub = document.getElementById('scoreSub');
-  const pills = document.getElementById('surgPills');
-  if (!txt) {
-    num.textContent = '—'; ring.style.borderColor = 'var(--muted)';
-    verd.textContent = 'Вставь промпт для аудита';
-    sub.textContent = 'Проверим оптику, свет, Кельвины, плёнку и наличие AI-слопа.';
-    pills.innerHTML = ''; return;
-  }
-  const low = txt.toLowerCase();
-  const foundSlop = SLOP.filter(w => low.includes(w));
-  const hasLens = /\b(18|24|28|35|40|50|65|85|100|135)\s*mm\b|anamorphic|prime|macro|telephoto/i.test(txt);
-  const hasStock = /arri|kodak|cooke|panavision|35mm|film grain|2383/i.test(txt);
-  const hasKelvin = /\b\d{4}\s*k\b|650nm|negative fill|far-side|skirted|book-light|wet-down/i.test(txt);
-  const hasShutter = /180-degree|45-degree|24\s*fps|shutter|dolly|handheld|locked|rack focus/i.test(txt);
-
-  let score = 52;
-  score -= foundSlop.length * 14;
-  if (hasLens) score += 14;
-  if (hasStock) score += 14;
-  if (hasKelvin) score += 12;
-  if (hasShutter) score += 8;
-  score = Math.max(4, Math.min(100, score));
-
-  num.textContent = score;
-  if (score < 45) {
-    ring.style.borderColor = 'var(--red)'; ring.style.background = 'rgba(235,87,87,0.1)';
-    verd.textContent = 'Пластик / AI-слоп (срочно чистить)';
-    sub.textContent = 'Модель уйдёт в 3D-рендер с восковой кожей. Жми кнопку ниже.';
-  } else if (score < 78) {
-    ring.style.borderColor = 'var(--amber)'; ring.style.background = 'rgba(242,184,75,0.1)';
-    verd.textContent = 'Средний уровень — не хватает кино-физики';
-    sub.textContent = 'Добавь конкретный объектив, Кельвины и выдержку для уровня 35mm.';
-  } else {
-    ring.style.borderColor = 'var(--green)'; ring.style.background = 'rgba(56,193,123,0.1)';
-    verd.textContent = 'Голливуд-стандарт 35mm!';
-    sub.textContent = 'Чистая оптика, физика света и 0 слопа. Можно запускать в рендер.';
-  }
-
-  let html = '';
-  foundSlop.forEach(w => html += `<span class="slop-pill">✕ ${w}</span>`);
-  html += hasLens ? '<span class="good-pill">✓ Оптика</span>' : '<span class="slop-pill">− Нет мм/фикса</span>';
-  html += hasStock ? '<span class="good-pill">✓ Плёнка</span>' : '<span class="slop-pill">− Нет ARRI/Kodak</span>';
-  html += hasKelvin ? '<span class="good-pill">✓ Свет/Кельвины</span>' : '<span class="slop-pill">− Нет Кельвинов</span>';
-  html += hasShutter ? '<span class="good-pill">✓ Камера/Shutter</span>' : '<span class="slop-pill">− Нет выдержки</span>';
-  pills.innerHTML = html;
-}
-function healPrompt() {
-  let txt = (document.getElementById('surgIn').value || '').trim();
-  if (!txt) { loadSlopExample(); txt = document.getElementById('surgIn').value.trim(); }
-  let clean = txt;
-  SLOP.forEach(w => {
-    const re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
-    clean = clean.replace(re, '');
-  });
-  clean = clean.replace(/,\s*,+/g, ',').replace(/\s{2,}/g, ' ').replace(/^[\s,.;:-]+|[\s,.;:-]+$/g, '');
-  const healed =
-    `Shot on ARRI Alexa 35, 35mm anamorphic prime, T2.0, imperceptibly slow 8% dolly push-in, 24fps, 180-degree shutter, Kodak Vision3 500T to 2383 Print LUT.\n\n` +
-    `SCENE: ${clean}.\n\n` +
-    `LIGHTING & 35MM PHYSICS: warm 2100K practical key clashing against cool 6500K ambient shadow, deep sculpted 8:1 negative fill on shadow side, rain-slick wet-down specular reflections, subtle physical atmospheric haze, honest weathered material physics, realistic skin micro-texture, real contact shadows, gentle optical halation, authentic fine 35mm Kodak film grain, strictly full-bleed frame without black bars.`;
-  document.getElementById('surgOut').value = healed;
-  document.getElementById('surgOutWrap').style.display = 'block';
-  hapticOk();
-  showToast('Промпт вылечен до 35mm!');
-}
-
-/* ===== TAB 1C: PERSONAL VAULT ===== */
-function getVault() {
-  try { return JSON.parse(safeStore.get('cu_vault_v2') || '[]'); } catch (e) { return []; }
-}
-function setVault(arr) {
-  safeStore.set('cu_vault_v2', JSON.stringify(arr));
-  document.getElementById('vaultCnt').textContent = arr.length;
-}
-function saveCurrentPrompt() {
-  const arr = getVault();
-  const title = (document.querySelector('.pill.on')?.textContent || '35mm Сборка') + ' · ' + pLens.options[pLens.selectedIndex].dataset.mm;
-  arr.unshift({ id: Date.now(), title, text: pOut.value });
-  if (arr.length > 20) arr.pop();
-  setVault(arr);
-  showToast('Сохранено в сейф ★');
-}
-function delVault(id) {
-  haptic();
-  setVault(getVault().filter(x => x.id !== id));
-  renderVault();
-}
-function renderVault() {
-  const hitsBox = document.getElementById('hitsList');
-  if (hitsBox && !hitsBox.dataset.built) {
-    hitsBox.dataset.built = '1';
-    hitsBox.innerHTML = REAL_HITS.map((h, i) => `
-      <div class="vault-item" style="border-color:rgba(223,188,139,0.28);">
-        <div class="vault-top">
-          <span class="vault-title">${h.title}</span>
-          <button class="pill on" style="padding:4px 10px;font-size:11px;" onclick="copyHit(${i})">📋 1:1</button>
-        </div>
-        <div style="font-family:var(--mono);font-size:9.5px;color:var(--gold);margin-bottom:4px;">${h.tag}</div>
-        <div class="vault-txt">${h.text.replace(/</g,'&lt;')}</div>
-      </div>`).join('');
-  }
-  const arr = getVault();
-  document.getElementById('vaultCnt').textContent = arr.length;
-  const box = document.getElementById('vaultList');
-  if (!arr.length) {
-    box.innerHTML = '<p class="desc" style="text-align:center;padding:8px 0;">Пока пусто. Нажми <b>«★ В сейф»</b> в Конструкторе — твои промпты сохранятся здесь.</p>';
-    return;
-  }
-  box.innerHTML = arr.map((it, idx) => `
-    <div class="vault-item">
-      <div class="vault-top">
-        <span class="vault-title">${it.title}</span>
-        <div style="display:flex;gap:6px;">
-          <button class="pill on" style="padding:4px 10px;font-size:11px;" onclick="copyVault(${idx})">📋 Копировать</button>
-          <button class="pill" style="padding:4px 8px;font-size:11px;color:#FFA2A2;" onclick="delVault(${it.id})">✕</button>
-        </div>
-      </div>
-      <div class="vault-txt">${it.text.replace(/</g,'&lt;')}</div>
-    </div>`).join('');
-}
-function copyHit(idx) {
-  const h = REAL_HITS[idx];
-  if (h) copyText(h.text, 'Промпт из DARK ROSE v3 скопирован!');
-}
-function copyVault(idx) {
-  const it = getVault()[idx];
-  if (it) copyText(it.text, 'Промпт из сейфа скопирован!');
-}
-
-/* ===== TAB 2: CHARACTER CARD + FEATHERED DRAG FACE-BLUR ===== */
-const cv = document.getElementById('cardCanvas');
-const ctx = cv.getContext('2d');
-const cImgs = { p1:null, p2:null, p3:null, o1:null, o2:null };
-let blurPt = null;
-let demoMode = false;
-let draggingBlur = false;
-const RECTS = {
-  p1:{x:34,y:46,w:356,h:484,l:'АНФАС'}, p2:{x:422,y:46,w:356,h:484,l:'ТРИ ЧЕТВЕРТИ'}, p3:{x:810,y:46,w:356,h:484,l:'ПРОФИЛЬ'},
-  o1:{x:34,y:572,w:548,h:688,l:'ОДЕЖДА СПЕРЕДИ'}, o2:{x:618,y:572,w:548,h:688,l:'ОДЕЖДА СЗАДИ'}
-};
-function loadCardImg(k, inp) {
-  const f = inp.files && inp.files[0]; if (!f) return;
-  demoMode = false;
-  const rd = new FileReader();
-  rd.onload = e => {
-    const im = new Image();
-    im.onload = () => {
-      cImgs[k] = im;
-      document.getElementById('ub-' + k).classList.add('loaded');
-      if (k === 'o1' && !blurPt) autoBlur(); else renderCard();
-      hapticOk();
-    };
-    im.src = e.target.result;
-  };
-  rd.readAsDataURL(f);
-}
-function loadDemoCard() {
-  demoMode = true;
-  blurPt = { x: RECTS.o1.x + RECTS.o1.w*0.5, y: RECTS.o1.y + RECTS.o1.h*0.16, r: 54 };
-  document.getElementById('cRad').value = 54;
-  document.getElementById('radLbl').textContent = '54 px';
-  renderCard();
-  showToast('Демо включено — двигай овал пальцем!');
-}
-function drawDemoSilhouette(k, r) {
-  const cx = r.x + r.w/2;
-  ctx.fillStyle = '#5E5953';
-  ctx.fillRect(r.x, r.y, r.w, r.h);
-  const g = ctx.createRadialGradient(cx, r.y + r.h*0.35, 20, cx, r.y + r.h*0.45, r.w*0.75);
-  g.addColorStop(0, '#78726B'); g.addColorStop(1, '#4E4A45');
-  ctx.fillStyle = g; ctx.fillRect(r.x, r.y, r.w, r.h);
-  if (k.startsWith('p')) {
-    ctx.fillStyle = '#181A20';
-    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.92, r.w*0.36, r.h*0.28, 0, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = '#C8A086';
-    ctx.fillRect(cx - 24, r.y + r.h*0.58, 48, 60);
-    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.41, 78, 102, 0, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#1A1614';
-    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.26, 84, 52, 0, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('1:1 FACE LOCK', cx, r.y + r.h - 24); ctx.textAlign = 'left';
-  } else {
-    ctx.fillStyle = '#C8A086';
-    ctx.beginPath(); ctx.ellipse(cx, r.y + r.h*0.16, 44, 56, 0, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#16181F';
-    ctx.beginPath();
-    ctx.moveTo(cx - 95, r.y + r.h*0.27); ctx.lineTo(cx + 95, r.y + r.h*0.27);
-    ctx.lineTo(cx + 125, r.y + r.h*0.88); ctx.lineTo(cx - 125, r.y + r.h*0.88);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(223,188,139,0.5)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = '700 18px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(k === 'o1' ? 'FACE-BLUR ЗДЕСЬ ↑' : 'СИЛУЭТ СО СПИНЫ', cx, r.y + r.h - 28); ctx.textAlign = 'left';
-  }
-}
-function drawCover(im, r) {
-  const ir = im.width / im.height, rr = r.w / r.h;
-  let sx=0, sy=0, sw=im.width, sh=im.height;
-  if (ir > rr) { sw = im.height * rr; sx = (im.width - sw) / 2; }
-  else { sh = im.width / rr; sy = (im.height - sh) * 0.22; }
-  ctx.drawImage(im, sx, sy, sw, sh, r.x, r.y, r.w, r.h);
-}
-function sampleSkin(x, y, r) {
-  try {
-    const d = ctx.getImageData(Math.max(0,Math.round(x-r*0.3)), Math.max(0,Math.round(y-r*0.3)), Math.max(4,Math.round(r*0.6)), Math.max(4,Math.round(r*0.6))).data;
-    let sr=0,sg=0,sb=0,n=0;
-    for (let i=0;i<d.length;i+=16){sr+=d[i];sg+=d[i+1];sb+=d[i+2];n++;}
-    if (n) return [Math.round(sr/n), Math.round(sg/n), Math.round(sb/n)];
-  } catch (e) {}
-  return [190, 146, 120];
-}
-function renderCard() {
-  const bg = cBg.value, dark = bg === '#13161D';
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, cv.width, cv.height);
-  if (cTitle.value.trim()) {
-    ctx.fillStyle = dark ? '#DFBC8B' : '#181A1F';
-    ctx.font = '700 20px sans-serif';
-    ctx.fillText(cTitle.value.trim(), 34, 31);
-  }
-  ctx.fillStyle = dark ? 'rgba(223,188,139,0.55)' : 'rgba(24,26,31,0.45)';
-  ctx.font = '700 14px monospace'; ctx.textAlign = 'right';
-  ctx.fillText('CHUPRIKOV STUDIO · 1200×1312', cv.width - 34, 30); ctx.textAlign = 'left';
-
-  for (const [k, r] of Object.entries(RECTS)) {
-    ctx.fillStyle = dark ? '#1E222B' : '#6A655F';
-    ctx.fillRect(r.x, r.y, r.w, r.h);
-    if (cImgs[k]) drawCover(cImgs[k], r);
-    else if (demoMode) drawDemoSilhouette(k, r);
-    else {
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2; ctx.strokeRect(r.x+1,r.y+1,r.w-2,r.h-2);
-      ctx.fillStyle = 'rgba(255,255,255,0.58)'; ctx.font = '700 22px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(r.l, r.x+r.w/2, r.y+r.h/2); ctx.textAlign = 'left';
-    }
-    if (k === 'o1' && blurPt) {
-      const [sr, sg, sb] = (cImgs.o1 || demoMode) ? sampleSkin(blurPt.x, blurPt.y, blurPt.r) : [190,146,120];
-      ctx.save();
-      ctx.translate(blurPt.x, blurPt.y);
-      ctx.scale(0.82, 1.12);
-      const grad = ctx.createRadialGradient(0, 0, blurPt.r * 0.45, 0, 0, blurPt.r * 1.15);
-      grad.addColorStop(0, `rgba(${sr},${sg},${sb},1)`);
-      grad.addColorStop(0.75, `rgba(${sr},${sg},${sb},0.94)`);
-      grad.addColorStop(1, `rgba(${sr},${sg},${sb},0)`);
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(0, 0, blurPt.r * 1.15, 0, Math.PI*2); ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = dark ? '#C8CDD8' : '#181A1F';
-    ctx.font = '700 15px sans-serif';
-    ctx.fillText(r.l, r.x, r.y + r.h + 22);
-  }
-}
-function autoBlur() {
-  blurPt = { x: RECTS.o1.x + RECTS.o1.w*0.5, y: RECTS.o1.y + RECTS.o1.h*0.14, r: +cRad.value };
-  renderCard(); haptic();
-}
-function moveBlurFromEvent(e) {
-  const b = cv.getBoundingClientRect();
-  const x = (e.clientX - b.left) * (cv.width / b.width), y = (e.clientY - b.top) * (cv.height / b.height);
-  const o = RECTS.o1;
-  if (x >= o.x && x <= o.x+o.w && y >= o.y && y <= o.y+o.h) {
-    blurPt = { x, y, r: +cRad.value }; renderCard(); return true;
-  }
-  return false;
-}
-cv.addEventListener('pointerdown', e => {
-  if (moveBlurFromEvent(e)) { draggingBlur = true; cv.setPointerCapture(e.pointerId); haptic(); }
-});
-cv.addEventListener('pointermove', e => { if (draggingBlur) moveBlurFromEvent(e); });
-cv.addEventListener('pointerup', () => { draggingBlur = false; });
-cv.addEventListener('pointercancel', () => { draggingBlur = false; });
-
-function downloadCard() {
-  const url = cv.toDataURL('image/png');
-  const wrap = document.getElementById('mobileSaveWrap');
-  const img = document.getElementById('mobileSaveImg');
-  if (wrap && img) { img.src = url; wrap.style.display = 'block'; }
-  try {
-    const a = document.createElement('a');
-    a.download = 'CHUPRIKOV_Character_Card_1200x1312.png';
-    a.href = url; document.body.appendChild(a); a.click(); a.remove();
-  } catch (e) {}
-  showToast('Карточка PNG готова!');
-}
-
-document.querySelectorAll('#ovChips .chip').forEach(c => c.addEventListener('click', () => {
-  haptic(); c.classList.toggle('on'); buildOv();
-}));
-function buildOv() {
-  const flags = [...document.querySelectorAll('#ovChips .chip.on')].map(c => c.dataset.k);
-  const bf = flags.includes('barefoot') ? ', 100% BAREFOOT (zero boots, zero socks)' : '';
-  const solo = flags.includes('solo') ? ' SOLO-HERO LOCK: upload ONLY this actor reference for solo shots.' : '';
-  const rc = flags.includes('rightclean') ? ' RIGHT arm and shoulder stay completely clean bare skin with ZERO tattoos.' : '';
-  ovOut.value = `CRITICAL WARDROBE OVERRIDE: COMPLETELY IGNORE the ${ovIgn.value.trim()} on the bottom panels of @Image1! Throughout this scene @Image1 wears ONLY ${ovNew.value.trim()}${bf}. TATTOO LOCK: ${ovTat.value.trim()}.${rc}${solo}`;
-}
-
-/* ===== TAB 3A: FFMPEG 2K/4K VULKAN ===== */
-function buildFF() {
-  const m = uMode.value, cas = uCas.value, gr = uGrain.value, inp = uIn.value.trim() || 'input.mp4';
-  const grainPart = gr === '0' ? '' : `,noise=c0s=${gr}:c0f=t+u`;
-  let cmd = '';
-  if (m === '2k_916' || m === '2k_169') {
-    const dim = m === '2k_916' ? 'w=1440:h=2560' : 'w=2560:h=1440';
-    cmd = `ffmpeg -y -init_hw_device vulkan -i "${inp}" -vf "libplacebo=${dim}:format=yuv420p:upscaler=ewa_lanczossharp:downscaler=hermite:deband=true:deband_iterations=2:deband_threshold=2.2:deband_radius=12:custom_shader_path='C\\:/shaders/ArtCNN_C4F32.glsl',cas=strength=${cas},eq=contrast=1.03:saturation=1.04:gamma=0.99${grainPart}" -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "OUT_2K_ArtCNN.mp4"`;
-  } else if (m === '4k_916') {
-    cmd = `ffmpeg -y -init_hw_device vulkan -i "${inp}" -vf "libplacebo=w=2160:h=3840:format=yuv420p:upscaler=ewa_lanczossharp:downscaler=hermite:custom_shader_path='C\\:/shaders/FSRCNNX_x2_16-0-4-1.glsl',cas=strength=0.14" -c:v libx264 -preset fast -crf 16 -profile:v high -level:v 5.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart "OUT_4K_FSRCNNX.mp4"`;
-  } else if (m === 'reels') {
-    cmd = `ffmpeg -y -i "${inp}" -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -b:v 14M -maxrate 16M -bufsize 28M -profile:v high -level:v 4.2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -ar 48000 -movflags +faststart "REELS_1080p_14M.mp4"`;
-  } else {
-    cmd = `# Zero-Drift 0.000s склейка по точному номеру кадра (24 fps) без acrossfade-дрейфа:\nffmpeg -y -i seg1.mp4 -i seg2.mp4 -filter_complex "[0:v]trim=start_frame=0:end_frame=120,setpts=PTS-STARTPTS[v0];[0:a]atrim=0:5.000,afade=t=out:st=4.985:d=0.015,asetpts=PTS-STARTPTS[a0];[1:v]trim=start_frame=0:end_frame=96,setpts=PTS-STARTPTS[v1];[1:a]atrim=0:4.000,afade=t=in:st=0:d=0.015,asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]" -map "[v]" -map "[a]" -c:v libx264 -crf 15 -c:a aac -b:a 256k -movflags +faststart "MASTER_ZERO_DRIFT.mp4"`;
-  }
-  ffOut.value = cmd;
-}
-
-/* ===== TAB 3B: KELVIN SIMULATOR + PROD CALC ===== */
-const KELVINS = [
-  { tag:'CONFLICT PAIR · 01', bg:'linear-gradient(135deg,#993814 0%,#1B283A 55%,#0C1726 100%)', title:'2100K Огонь / Камин vs 6500K Ночной дождь', sub:'Максимальный цветовой контраст Голливуда: тёплый практический источник бьёт по лицу, холодный шторм держит глубину.', code:'warm 2100K practical amber firelight clashing against cold 6500K stormy night rain, deep 8:1 negative fill, wet-down specular asphalt' },
-  { tag:'CONFLICT PAIR · 02', bg:'linear-gradient(135deg,#284D47 0%,#151A22 55%,#7A1420 100%)', title:'5400K Паркинг vs 650nm Рубин', sub:'Эстетика Drive / John Wick: техногенные лампы бетонного гаража + режущие красные фонари или глаза робота.', code:'cool 5400K overhead industrial fluorescent tubes (+subtle cyan) contrasted with blazing 650nm ruby-red LED accents, wet concrete puddles' },
-  { tag:'CONFLICT PAIR · 03', bg:'linear-gradient(135deg,#9E671E 0%,#181E2B 55%,#0E131D 100%)', title:'2800K Музейный спот vs 6200K Сланцевая ночь', sub:'Люкс, арсенал, ограбление галереи: узкий верхний свет выхватывает центр (Skirted Top-Light), стены тонут в тьме.', code:'tightly skirted 2800K warm museum tungsten pin-spot isolating center subject against deep 6200K slate nocturnal shadows, pinpoint catchlights' },
-  { tag:'NATURALISM · 04', bg:'linear-gradient(135deg,#4F6070 0%,#242D38 60%,#12161D 100%)', title:'5600K Пасмурное северное окно (A24)', sub:'Максимальный реализм лиц, кожи и татуировок без глянца. Идеально для пробуждения и диалогов.', code:'soft overcast 5600K natural northern window far-side key light, gentle book-light shadow roll-off, authentic skin pores and honest linen texture' },
-  { tag:'CINEMA WARMTH · 05', bg:'linear-gradient(135deg,#B88635 0%,#472E14 60%,#16100A 100%)', title:'3200K Золотой час + пыль в лучах', sub:'Тёплые косые лучи низкого солнца через дымку — кинематографическая ностальгия и объём воздуха.', code:'low golden-hour 3200K raking sunlight shafts cutting through physical atmospheric haze and floating micro-dust, warm Kodak 5247 halation' },
-  { tag:'TENSION / VFX · 06', bg:'linear-gradient(135deg,#8F1522 0%,#191015 58%,#0B0C10 100%)', title:'650nm Рубиновые лазеры / Тревога', sub:'Режим тревоги, прорыв в дыму, горящие глаза титанового робота и резкие контровые контуры.', code:'piercing 650nm ruby-red laser beams cutting through swirling volumetric haze, harsh specular edge rim glints on brushed titanium, 45-degree crisp action shutter' }
-];
-function setKelvin(idx, el) {
-  haptic();
-  document.querySelectorAll('#kBar .k-item').forEach(x => x.classList.remove('on'));
-  if (el) el.classList.add('on');
-  const k = KELVINS[idx];
-  document.getElementById('kMon').style.background = k.bg;
-  document.getElementById('kMonTag').textContent = k.tag;
-  document.getElementById('kMonTitle').textContent = k.title;
-  document.getElementById('kMonSub').textContent = k.sub;
-  document.getElementById('kMonCode').textContent = k.code;
-}
-function updateCalc() {
-  const sec = +document.getElementById('calcSec').value;
-  document.getElementById('calcSecLbl').textContent = sec + ' сек';
-  const plates = Math.max(4, Math.round(sec / 3.2));
-  const acts = Math.max(1, Math.ceil(sec / 38));
-  const patch = Math.max(4, Math.round(sec * 0.24));
-  document.getElementById('cPlates').textContent = plates;
-  document.getElementById('cActs').textContent = acts + (acts === 1 ? ' акт' : acts < 5 ? ' акта' : ' актов');
-  document.getElementById('cPatches').textContent = '~' + patch + 'с';
-  document.getElementById('cTip').textContent = sec <= 25
-    ? 'Короткий сниппет: хватит 1 плотного акта + 1–2 точечных патча по 4с на главный крупняк.'
-    : `Оптимум: ${acts} длинных акта задают скелет и ритм, а ~${patch}с хирургических патчей доводят лица и сложную физику до 100%.`;
-}
-
-/* INIT */
-updateLensUI();
-compilePrompt();
-renderCard();
-buildOv();
-buildFF();
-setKelvin(0, document.querySelector('#kBar .k-item'));
-updateCalc();
-renderVault();
-
-/* Deep-link tab router (#tab=build|surgeon|vault|cards|upscale|kelvin|studio) */
-(function applyRoute() {
-  const m = (location.hash || '').match(/tab=([a-z]+)/i);
-  if (!m) return;
-  const r = m[1].toLowerCase();
-  const navs = document.querySelectorAll('.nav-btn');
-  if (r === 'surgeon') { goSub('p', 'surgeon', document.querySelectorAll('#v-prompts .seg-btn')[1]); loadSlopExample(); }
-  else if (r === 'vault') { goSub('p', 'vault', document.querySelectorAll('#v-prompts .seg-btn')[2]); }
-  else if (r === 'cards') { goTab('v-cards', navs[1]); loadDemoCard(); }
-  else if (r === 'upscale') { goTab('v-upscale', navs[2]); }
-  else if (r === 'kelvin') { goTab('v-upscale', navs[2]); goSub('u', 'kelvin', document.querySelectorAll('#v-upscale .seg-btn')[1]); }
-  else if (r === 'studio') { goTab('v-studio', navs[3]); }
-})();
-</script>
+      updateBrief();
+    })();
+  </script>
 </body>
 </html>
