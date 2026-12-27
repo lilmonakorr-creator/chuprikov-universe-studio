@@ -386,79 +386,6 @@
       box-shadow: 0 0 8px var(--tally);
     }
 
-    /* Director Secret X-RAY Toggle Pill & Technical HUD */
-    .xray-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 9px;
-      border: 1px solid rgba(110, 232, 255, 0.3);
-      background: rgba(5, 8, 12, 0.84);
-      font-family: var(--f-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: rgba(162, 238, 255, 0.85);
-      transition: all 0.24s var(--ease);
-    }
-    .xray-pill:hover { border-color: #72efff; color: #ffffff; }
-    .xray-pill.is-on {
-      background: #6eefff;
-      color: #02090d;
-      border-color: #6eefff;
-      box-shadow: 0 0 18px rgba(110, 239, 255, 0.55);
-      font-weight: 500;
-    }
-
-    .xray-hud {
-      position: fixed;
-      left: var(--pad-x);
-      top: calc(clamp(56px, 7.6vh, 74px) + env(safe-area-inset-top, 0px));
-      z-index: 285;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 8px 12px;
-      border-left: 2px solid #6eefff;
-      background: rgba(3, 12, 18, 0.78);
-      font-family: var(--f-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #9af3ff;
-      font-variant-numeric: tabular-nums;
-      opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 0.32s ease, transform 0.38s var(--ease);
-    }
-    body.is-xray .xray-hud { opacity: 1; transform: translateY(0); }
-    body.is-autopilot.is-xray .xray-hud { top: calc(clamp(82px, 10.5vh, 100px) + env(safe-area-inset-top, 0px)); }
-    .xray-hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff; }
-    .xray-hud-left { display: inline-flex; align-items: center; gap: 8px; }
-    #xrayFps { white-space: nowrap; flex-shrink: 0; color: #6eefff; }
-    .xray-dot { width: 6px; height: 6px; border-radius: 50%; background: #6eefff; box-shadow: 0 0 10px #6eefff; animation: blink 1.2s ease-in-out infinite; }
-    .xray-spec { color: rgba(154, 243, 255, 0.86); font-size: 9px; letter-spacing: 0.12em; }
-    .xray-frame {
-      position: fixed;
-      inset: 14px;
-      z-index: 245;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background:
-        linear-gradient(#6eefff, #6eefff) left top / 18px 1px no-repeat,
-        linear-gradient(#6eefff, #6eefff) left top / 1px 18px no-repeat,
-        linear-gradient(#6eefff, #6eefff) right top / 18px 1px no-repeat,
-        linear-gradient(#6eefff, #6eefff) right top / 1px 18px no-repeat,
-        linear-gradient(#6eefff, #6eefff) left bottom / 18px 1px no-repeat,
-        linear-gradient(#6eefff, #6eefff) left bottom / 1px 18px no-repeat,
-        linear-gradient(#6eefff, #6eefff) right bottom / 18px 1px no-repeat,
-        linear-gradient(#6eefff, #6eefff) right bottom / 1px 18px no-repeat;
-    }
-    body.is-xray .xray-frame { opacity: 0.65; }
-
     .lang-switch {
       display: inline-flex;
       align-items: center;
@@ -572,11 +499,11 @@
       transition: opacity 0.42s var(--ease), transform 0.52s var(--ease), visibility 0.42s ease;
     }
     .station-overlay.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
-    .station-overlay button,
-    .station-overlay a,
-    .station-overlay form,
-    .station-overlay input,
-    .station-overlay select { pointer-events: auto; }
+    .station-overlay.is-visible button,
+    .station-overlay.is-visible a,
+    .station-overlay.is-visible form,
+    .station-overlay.is-visible input,
+    .station-overlay.is-visible select { pointer-events: auto; }
 
     .title-mask { overflow: hidden; padding-bottom: 4px; }
     .kinetic-el { transition: transform 0.46s var(--ease), opacity 0.32s ease; will-change: transform, opacity; }
@@ -851,14 +778,19 @@
     }
     .lab-book-btn:hover { background: #ffffff; }
 
-    /* Station 08: Contact Portal Overlay */
+    /* Station 07 & 08 Continuous Scroll-Locked Velvet Dissolve (Zero Snap!) */
+    #overlay-lab, #overlay-contact {
+      transition: none;
+      will-change: opacity, transform;
+    }
     .contact-overlay {
       justify-content: center;
       padding-top: calc(clamp(66px, 8.2vh, 92px) + env(safe-area-inset-top, 0px));
       padding-bottom: calc(clamp(20px, 3vh, 32px) + env(safe-area-inset-bottom, 0px));
-      background: radial-gradient(ellipse 72% 65% at 50% 50%, rgba(2, 2, 3, 0.72), rgba(2, 2, 3, 0.96) 100%);
+      background: radial-gradient(ellipse 74% 66% at 50% 50%, rgba(2, 2, 3, calc(var(--contact-veil, 0) * 0.74)), rgba(2, 2, 3, calc(var(--contact-veil, 0) * 0.96)) 100%);
     }
-    .contact-shell { width: min(1060px, 100%); padding-right: clamp(0px, 7vw, 110px); }
+    .contact-shell { width: min(1060px, 100%); padding-right: clamp(0px, 7vw, 110px); will-change: opacity, transform; }
+    .contact-col-l, .contact-col-r { will-change: opacity, transform; }
     .contact-h2 {
       margin: 0 0 clamp(18px, 3vh, 30px);
       font-family: var(--f-display);
@@ -1348,7 +1280,7 @@
     @media (max-width: 900px) {
       /* 3400px native runway = gentle swipe stops on each world, 1 vigorous native flick sails cleanly to bottom! */
       .flight-runway { height: 3400px; }
-      .telemetry-bar, .hud-nav-btn, .waypoint-rail, .autopilot-pill, .xray-pill { display: none; }
+      .telemetry-bar, .hud-nav-btn, .waypoint-rail, .autopilot-pill { display: none; }
 
       .hud-header { padding: calc(11px + env(safe-area-inset-top, 0px)) 16px 8px; }
       .brand-avatar { width: 25px; height: 25px; }
@@ -1469,9 +1401,6 @@
       .brief-input { font-size: 14px; padding: 5px 0 7px; }
       .btn-send-tg { width: 100%; text-align: center; }
 
-      .xray-hud { top: calc(94px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px; padding: 6px 10px; font-size: 8.5px; }
-      body.is-autopilot.is-xray .xray-hud { top: calc(114px + env(safe-area-inset-top, 0px)); }
-      .xray-spec { font-size: 8px; }
       .ba-tab { padding: 6px 8px; font-size: 9px; }
       .ba-tag { font-size: 8px; padding: 4px 7px; top: 8px; }
       .ba-tag-l { left: 8px; }
@@ -1503,14 +1432,6 @@
   <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
   <div class="cine-bar cine-bar-bot" aria-hidden="true"></div>
   <div class="cine-rec" id="cineRec" aria-hidden="true"><span class="tally"></span><span id="cineTc">REC · 00:00:00:00 · 24FPS</span></div>
-  <div class="xray-frame" aria-hidden="true"></div>
-  <div class="xray-hud" id="xrayHud" aria-hidden="true">
-    <div class="xray-hud-top">
-      <span class="xray-hud-left"><span class="xray-dot"></span><span id="xrayTitle">X-RAY · BLENDER / 35MM WIREFRAME · [X]</span></span>
-      <span id="xrayFps">60 FPS · FOV 50°</span>
-    </div>
-    <div class="xray-spec" id="xraySpec">35MM EMPTY PLATE · BLENDER PREVIS · 1:1 LOCK · -15 LUFS</div>
-  </div>
 
   <!-- Fast Emblem Optical Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -1554,7 +1475,6 @@
         <span class="ap-dot"></span>
         <span id="deskAutoTxt">Auto-Fly</span>
       </button>
-      <button type="button" class="xray-pill" id="deskXrayBtn" data-cursor="link" title="Director X-Ray Wireframe [X]">X-RAY</button>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button type="button" class="lang-opt is-active" data-set-lang="en" data-cursor="link">EN</button>
         <button type="button" class="lang-opt" data-set-lang="ru" data-cursor="link">RU</button>
@@ -1583,7 +1503,6 @@
     <div class="mob-status-row">
       <span class="mob-status-left"><span class="tally"></span><span id="mobStationLbl">00 · EMBLEM</span></span>
       <span class="mob-status-right">
-        <button type="button" class="mob-mini-pill" id="mobXrayBtn">X-RAY</button>
         <button type="button" class="mob-mini-pill" id="mobAutoBtn">◎ TOUR</button>
         <button type="button" class="mob-mini-pill" id="mobIndexBtn">ALL 06 ▾</button>
         <button type="button" class="mob-mini-pill" id="mobEdgeJump" title="Jump to bottom / top">↓</button>
@@ -1672,7 +1591,7 @@
       <h2 class="contact-h2" id="contactH2">Initiate a <em>project.</em></h2>
 
       <div class="contact-grid">
-        <div>
+        <div class="contact-col-l" id="contactColL">
           <div class="direct-list">
             <a class="direct-row" href="https://t.me/LiLMonako" target="_blank" rel="noopener" data-cursor="link">
               <span class="direct-k">Telegram</span>
@@ -1697,7 +1616,7 @@
           </p>
         </div>
 
-        <form class="brief-form" id="briefForm">
+        <form class="brief-form contact-col-r" id="briefForm">
           <div class="est-row">
             <span class="est-lbl" id="estLblFmt">01 · Format</span>
             <div class="est-pills est-pills-4" id="estFmtRow">
@@ -1925,18 +1844,6 @@
               ]
             }
           },
-          xrayTitle: 'X-RAY · BLENDER / 35MM TELEMETRY · [X]',
-          xraySpecs: [
-            'THREE.JS GLSL CHROME SHADER · 96-SEG BEVEL · ANALYTICAL SPRING',
-            '35MM EMPTY PLATE · BLENDER VOLUMETRIC FOG · 4K · -15 LUFS',
-            'ANAMORPHIC 35MM · MOJAVE LIGHTING LOCK · 10-CAST CONTINUITY',
-            '26 LOCKED SCENES · 1:1 LIKENESS ENGINE · WET ROOFTOP SHADER',
-            '5-DAY TURNAROUND · PRACTICAL FIRE LIGHT MATCH · 4K STEREO',
-            'PERSISTENT IP CHARACTER LOCK · ARCTIC GI · SERIES PIPELINE',
-            'MACRO 85MM · STOP-MOTION ARC SPARKS · TACTILE FOLEY MIX',
-            'TORUS-KNOT (2,3) · GPU VERTEX DISPLACEMENT · WIREFRAME CORE',
-            'DIRECT COMMISSION · 3-TAP SCOPE & TIMELINE ENGINE'
-          ],
           baKicker: 'PIPELINE BREAKDOWN · 35MM EMPTY PLATE → 4K MASTER',
           baTagBefore: 'BEFORE · EMPTY 35MM PLATE',
           baTagAfter: 'AFTER · 4K LOCKED MASTER',
@@ -2020,18 +1927,6 @@
               ]
             }
           },
-          xrayTitle: 'X-RAY · BLENDER / 35MM ТЕЛЕМЕТРИЯ · [X]',
-          xraySpecs: [
-            'THREE.JS GLSL ХРОМ-ШЕЙДЕР · 96-СЕГ ФАСКА · ГИДРОПРУЖИНА',
-            '35MM ПУСТОЙ ПЛЕЙТ · BLENDER ОБЪЁМНЫЙ СВЕТ · 4K · -15 LUFS',
-            'АНАМОРФОТ 35MM · СВЕТ ПУСТЫНИ МОХАВЕ · 10 АКТЁРОВ В КАДРЕ',
-            '26 СЦЕН БЕЗ ДРЕЙФА · 1:1 ФИКСАЦИЯ ЛИЦ · НОЧНОЙ ДОЖДЬ 4K',
-            'СРОК 5 ДНЕЙ · ЖИВОЙ ОГОНЬ И БАЛАНС СВЕТА · 4K СТЕРЕО',
-            'СЕРИЙНЫЙ IP-ПЕРСОНАЖ · АРКТИЧЕСКИЙ GI · 4K ПАЙПЛАЙН',
-            'МАКРО 85MM · STOP-MOTION ИСКРЫ СВАРКИ · ТАКТИЛЬНЫЙ ФОЛИ',
-            'ТОР-УЗЕЛ (2,3) · GPU ВЕРШИННАЯ ВОЛНА · ГОЛОГРАММА-СЕТКА',
-            'ПРЯМОЙ ЗАКАЗ · КАЛЬКУЛЯТОР СРОКА И БЮДЖЕТА В 3 ТАПА'
-          ],
           baKicker: 'РАЗБОР ПАЙПЛАЙНА · ПУСТОЙ 35MM ПЛЕЙТ → ФИНАЛ 4K',
           baTagBefore: 'ДО · ПУСТОЙ 35MM ПЛЕЙТ',
           baTagAfter: 'ПОСЛЕ · ФИНАЛ 4K',
@@ -2179,31 +2074,6 @@
       let userMutedExplicitly = false;
       let autoPilotOn = false;
       let autoPhaseTimer = 0;
-      let xrayOn = false;
-
-      /* ==================== 1B. SECRET DIRECTOR X-RAY MODE ([X] / HUD TOGGLE) ==================== */
-      const deskXrayBtn = document.getElementById('deskXrayBtn');
-      const mobXrayBtn = document.getElementById('mobXrayBtn');
-      const xrayTitleEl = document.getElementById('xrayTitle');
-      const xraySpecEl = document.getElementById('xraySpec');
-      const xrayFpsEl = document.getElementById('xrayFps');
-
-      function syncXrayUI() {
-        document.body.classList.toggle('is-xray', xrayOn);
-        if (deskXrayBtn) deskXrayBtn.classList.toggle('is-on', xrayOn);
-        if (mobXrayBtn) mobXrayBtn.classList.toggle('is-on', xrayOn);
-        if (xrayTitleEl) xrayTitleEl.textContent = isMobileBoot ? 'X-RAY · 35MM / 3D' : I18N[lang].xrayTitle;
-        if (xraySpecEl) xraySpecEl.textContent = I18N[lang].xraySpecs[activeStationIdx] || I18N[lang].xraySpecs[0];
-      }
-      function setXray(on, fromGesture = false) {
-        xrayOn = !!on;
-        haptic('confirm', fromGesture);
-        tickSound(xrayOn ? 980 : 420, 0.075, 0.055);
-        syncXrayUI();
-      }
-      window.__setXray = (v) => setXray(v, false);
-      if (deskXrayBtn) deskXrayBtn.addEventListener('click', () => setXray(!xrayOn, true));
-      if (mobXrayBtn) mobXrayBtn.addEventListener('click', () => setXray(!xrayOn, true));
 
       /* ==================== 1C. 35MM PLATE -> 4K INTERACTIVE BEFORE/AFTER BREAKDOWN ==================== */
       const BA_MEDIA = [
@@ -2830,7 +2700,6 @@
         setBaEl('baTagAfter', t.baTagAfter);
         setBaEl('baBookBtn', t.baBook);
         selectBaShot(baShotIdx);
-        syncXrayUI();
 
         document.getElementById('contactKicker').textContent = t.contactKicker;
         document.getElementById('contactH2').innerHTML = t.contactH2;
@@ -3028,7 +2897,6 @@
           return;
         }
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-        if (e.code === 'KeyX' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setXray(!xrayOn, true); return; }
         if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); warpToStation(Math.min(N_SEG, activeStationIdx + 1)); }
         if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); warpToStation(Math.max(0, activeStationIdx - 1)); }
         if (e.key === 'Enter' && activeStationIdx >= 1 && activeStationIdx <= 6) { openTheaterById(activeFilmObj.id); }
@@ -3096,7 +2964,6 @@
         if (bestIdx === activeStationIdx) return;
         activeStationIdx = bestIdx;
         syncEdgeJumpUI();
-        if (xraySpecEl) xraySpecEl.textContent = I18N[lang].xraySpecs[bestIdx] || I18N[lang].xraySpecs[0];
         const st = STATIONS[bestIdx];
         targetFogColor.set(st.fog);
         targetNebColor.set(st.neb);
@@ -3115,8 +2982,7 @@
 
         overlayPortal.classList.toggle('is-visible', st.type === 'portal');
         overlayFilm.classList.toggle('is-visible', st.type === 'film');
-        overlayLab.classList.toggle('is-visible', st.type === 'lab');
-        overlayContact.classList.toggle('is-visible', st.type === 'contact');
+        // Note: overlayLab & overlayContact are driven continuously frame-by-frame in animate() for velvet cinema dissolve!
 
         if (st.type === 'film') {
           activeFilmObj = WORLD_FILMS[st.filmIdx];
@@ -3379,8 +3245,7 @@
           uTex: { value: emblemTex },
           uTime: { value: 0 },
           uLook: { value: new THREE.Vector2(0, 0) },
-          uGlide: { value: 0 },
-          uXray: { value: 0 }
+          uGlide: { value: 0 }
         };
         loader.load('media/brand_emblem_1024.webp', (hiTex) => {
           hiTex.colorSpace = THREE.SRGBColorSpace;
@@ -3400,7 +3265,7 @@
             }
           `,
           fragmentShader: `
-            uniform sampler2D uTex; uniform float uTime; uniform vec2 uLook; uniform float uGlide; uniform float uXray;
+            uniform sampler2D uTex; uniform float uTime; uniform vec2 uLook; uniform float uGlide;
             varying vec2 vUv; varying vec3 vWorldPos; varying vec3 vWorldNormal;
             void main() {
               vec3 base = texture2D(uTex, vUv).rgb;
@@ -3436,14 +3301,6 @@
               col += grazeTint * fresnel * (0.45 + chromeMask * 1.05 + uGlide * 0.65);
               col += vec3(0.98, 0.96, 1.0) * (anamorphicStreak + starCore);
               col += vec3(0.96, 0.95, 0.93) * edgeBevel * 0.55;
-
-              if (uXray > 0.01) {
-                float gx = smoothstep(0.92, 1.0, abs(sin(vUv.x * 37.7)));
-                float gy = smoothstep(0.92, 1.0, abs(sin(vUv.y * 37.7)));
-                float scan = exp(-pow((fract(vUv.y - uTime * 0.35) - 0.5) * 18.0, 2.0));
-                vec3 bp = vec3(0.03, 0.16, 0.24) + vec3(0.32, 0.92, 1.0) * (luma * 0.9 + (gx + gy) * 0.24 + scan * 0.55 + fresnel * 0.9);
-                col = mix(col, bp, uXray);
-              }
 
               gl_FragColor = vec4(clamp(col, 0.0, 1.38), 1.0);
             }
@@ -3603,7 +3460,7 @@
           const posterTex = loadTex(f.poster);
           const screenUniforms = {
             uTex: { value: posterTex }, uWarp: { value: 0 }, uHover: { value: 0 },
-            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }, uXray: { value: 0 }
+            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }
           };
           const screenMat = new THREE.ShaderMaterial({
             uniforms: screenUniforms,
@@ -3616,7 +3473,7 @@
               }
             `,
             fragmentShader: `
-              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook; uniform float uXray;
+              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook;
               varying vec2 vUv;
               void main() {
                 float ca = 0.0005 + uWarp * 0.0085 + uHover * 0.003;
@@ -3628,17 +3485,6 @@
                 float sheen = exp(-pow((diag - uLook.x * 0.45 - sin(uTime * 0.45) * 0.25) * 9.0, 2.0));
                 col += vec3(0.96, 0.98, 1.0) * sheen * (0.045 + uHover * 0.075);
                 col *= (1.0 + uHover * 0.09);
-                if (uXray > 0.01) {
-                  float luma = dot(col, vec3(0.299, 0.587, 0.114));
-                  float lR = dot(texture2D(uTex, clamp(vUv + vec2(0.005, 0.0), 0.001, 0.999)).rgb, vec3(0.3, 0.6, 0.1));
-                  float lU = dot(texture2D(uTex, clamp(vUv + vec2(0.0, 0.007), 0.001, 0.999)).rgb, vec3(0.3, 0.6, 0.1));
-                  float edge = clamp((abs(luma - lR) + abs(luma - lU)) * 9.0, 0.0, 1.0);
-                  float scan = exp(-pow((fract(vUv.y + uTime * 0.28) - 0.5) * 26.0, 2.0));
-                  float thirds = step(0.992, max(1.0 - abs(vUv.x - 0.333) * 2.0, 1.0 - abs(vUv.x - 0.666) * 2.0))
-                               + step(0.992, max(1.0 - abs(vUv.y - 0.333) * 2.0, 1.0 - abs(vUv.y - 0.666) * 2.0));
-                  vec3 xCol = vec3(0.02, 0.09, 0.14) + vec3(0.22, 0.86, 1.0) * (luma * 0.55 + edge * 0.95 + scan * 0.65) + vec3(0.85, 0.98, 1.0) * min(1.0, thirds) * 0.32;
-                  col = mix(col, xCol, uXray);
-                }
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
@@ -3649,13 +3495,6 @@
           mesh.userData = { filmId: f.id, filmIdx: i };
           grp.add(mesh);
           filmMeshes.push(mesh);
-
-          // Real 3D Blender-style polygon topology wireframe overlay (zero draw cost when X-RAY is OFF!)
-          const wireMatScreen = new THREE.MeshBasicMaterial({ color: 0x6eefff, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
-          const wireOverlay = new THREE.Mesh(screenGeo, wireMatScreen);
-          wireOverlay.position.z = 0.04;
-          wireOverlay.visible = false;
-          grp.add(wireOverlay);
 
           const borderMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 });
           const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sw + 0.12, sh + 0.12)), borderMat);
@@ -3704,7 +3543,7 @@
           }
 
           filmScreens.push({
-            film: f, group: grp, mesh, wireOverlay, wireMatScreen, brackets, uniforms: screenUniforms, borderMat, bracketMat,
+            film: f, group: grp, mesh, brackets, uniforms: screenUniforms, borderMat, bracketMat,
             posterTex, videoTex: null, vidEl: document.getElementById(f.vidDom),
             videoActive: false, lastVidTime: -1, curVol: 0, hoverVal: 0, baseX: xPos, baseY: yPos, baseRotY
           });
@@ -3720,7 +3559,7 @@
         labGroup.add(reactorCoreGrp);
 
         const coreUniforms = {
-          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 }, uXray: { value: 0 },
+          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 },
           uAccent: { value: new THREE.Color('#3da2ff') },
           uAccent2: { value: new THREE.Color('#9ce6ff') }
         };
@@ -3738,7 +3577,7 @@
             }
           `,
           fragmentShader: `
-            uniform float uTime; uniform float uPulse; uniform float uXray; uniform vec3 uAccent; uniform vec3 uAccent2;
+            uniform float uTime; uniform float uPulse; uniform vec3 uAccent; uniform vec3 uAccent2;
             varying vec3 vNormal; varying vec3 vViewPos;
             void main() {
               vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
@@ -3752,10 +3591,6 @@
               vec3 coat = mix(uAccent, uAccent2, smoothstep(-1.0, 1.0, R.x + sin(uTime) * 0.4));
               col += coat * (fres * (0.98 + uPulse * 0.95) + rimSpec * 0.68);
               col += mercury * pow(fres, 4.0) * 0.9;
-              if (uXray > 0.01) {
-                vec3 xCol = vec3(0.02, 0.14, 0.22) + vec3(0.45, 0.96, 1.0) * (fres * 1.85 + s1 * 0.35);
-                col = mix(col, xCol, uXray);
-              }
               gl_FragColor = vec4(col, 1.0);
             }
           `
@@ -3973,12 +3808,13 @@
           camera.updateProjectionMatrix();
         });
 
-        /* ---- G. REAL-TIME 120FPS HYDRAULIC SPRING FLIGHT LOOP ---- */
-        let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0, xrayVal = 0;
-        let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now(), fpsSmooth = 60, fpsHudAcc = 0;
-        const xrayNebCol = new THREE.Color('#072636');
-        const gateColNormal = new THREE.Color(0xf4f0e8);
-        const gateColXray = new THREE.Color(0x6eefff);
+        const contactShellEl = document.querySelector('.contact-shell');
+        const contactColL = document.getElementById('contactColL');
+        const contactColR = document.getElementById('briefForm');
+        const baseLabY = isMobile ? 2.25 : 0.72;
+        const baseReactorScale = isMobile ? 0.78 : 1.12;
+        let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
+        let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
 
         function damp(cur, tgt, rate, dt) {
           return cur + (tgt - cur) * (1 - Math.exp(-rate * dt));
@@ -3991,15 +3827,6 @@
           if (theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
 
           const t = nowTs * 0.001;
-          xrayVal = damp(xrayVal, xrayOn ? 1 : 0, 6.0, dt);
-          fpsSmooth = damp(fpsSmooth, 1 / Math.max(dt, 0.004), 3.0, dt);
-          if (xrayOn && xrayFpsEl) {
-            fpsHudAcc += dt;
-            if (fpsHudAcc >= 0.25) {
-              fpsHudAcc = 0;
-              xrayFpsEl.textContent = `${Math.round(fpsSmooth)} FPS · FOV ${camera.fov.toFixed(0)}°`;
-            }
-          }
 
           // Zero-DOM-thrash In-Memory Auto-Pilot Cruise + Live 24fps Cinema Timecode!
           let rawFrac;
@@ -4030,9 +3857,10 @@
             rawFrac = Math.max(0, Math.min(1, window.scrollY / maxScroll()));
           }
 
-          // Exact Analytical Critically Damped Hydraulic Spring (silk acceleration & zero overshoot at 60/120/240Hz!)
+          // Exact Analytical Critically Damped Hydraulic Spring (extra velvet arrival into Contact finale!)
           const targetPos = cinemaDwellStation(rawFrac * N_SEG);
-          const omega = autoPilotOn ? 3.8 : (isMobile ? 7.2 : 5.6);
+          const inFinale = currentPos > 6.85 || targetPos > 7.15;
+          const omega = autoPilotOn ? 3.8 : (inFinale ? (isMobile ? 5.6 : 4.5) : (isMobile ? 7.2 : 5.6));
           const x0 = currentPos - targetPos;
           const expD = Math.exp(-omega * dt);
           const c2 = posVel + omega * x0;
@@ -4051,13 +3879,10 @@
           const cAlpha24 = 1 - Math.exp(-2.4 * dt);
           bgColor.lerp(targetFogColor, cAlpha3);
           scene.fog.color.copy(bgColor);
-          nebUniforms.uColor.value.lerp(xrayOn ? xrayNebCol : targetNebColor, cAlpha24);
+          nebUniforms.uColor.value.lerp(targetNebColor, cAlpha24);
           nebUniforms.uTime.value = t;
           nebUniforms.uWarp.value = warpEnergy;
           nebUniforms.uLook.value.set(lookX, lookY);
-
-          gateMat.color.lerp(xrayOn ? gateColXray : gateColNormal, cAlpha3);
-          gateMat.opacity = 0.11 + xrayVal * 0.19;
 
           ptColorCur.lerp(targetPtColor, cAlpha3);
           gateAccentMat.color.lerp(targetPtColor, cAlpha24);
@@ -4103,7 +3928,6 @@
           emblemFaceUniforms.uTime.value = t;
           emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
           emblemFaceUniforms.uGlide.value = glideBell;
-          emblemFaceUniforms.uXray.value = xrayVal;
           chromeRimUniforms.uTime.value = t;
           chromeRimUniforms.uGlide.value = glideBell;
           emblemHaloUniforms.uTime.value = t;
@@ -4220,9 +4044,6 @@
             fs.uniforms.uHover.value = fs.hoverVal;
             fs.uniforms.uTime.value = t;
             fs.uniforms.uLook.value.set(lookX, lookY);
-            fs.uniforms.uXray.value = xrayVal;
-            fs.wireOverlay.visible = xrayVal > 0.02;
-            if (fs.wireOverlay.visible) fs.wireMatScreen.opacity = xrayVal * (near ? 0.36 : 0.18);
             fs.borderMat.opacity = 0.2 + (near ? 0.34 : 0) + fs.hoverVal * 0.45 + audioPulse;
             fs.bracketMat.opacity = near ? (0.58 + fs.hoverVal * 0.4 + audioPulse) : 0.16;
             fs.brackets.scale.setScalar(1.0 + fs.hoverVal * 0.045 + audioPulse * 0.08);
@@ -4285,15 +4106,55 @@
           }
           updateWarpWhoosh(warpEnergy, glideBell * (p01 > 0.04 ? 1 : 0), maxFilmAudioFocus);
 
+          // Continuous Scroll-Locked Velvet Cinema Dissolve: Station 07 Lab -> Station 08 Contact Finale!
+          const labIn = smoothstep(6.42, 6.92, currentPos);
+          const labExit = smoothstep(7.08, 7.62, currentPos);
+          const labAlpha = labIn * (1.0 - labExit);
+          if (overlayLab) {
+            overlayLab.style.opacity = labAlpha.toFixed(3);
+            overlayLab.style.visibility = labAlpha > 0.01 ? 'visible' : 'hidden';
+            overlayLab.style.transform = `translate3d(0, ${((1 - labIn) * 26 - labExit * 24).toFixed(1)}px, 0)`;
+            overlayLab.style.pointerEvents = labAlpha > 0.35 ? '' : 'none';
+            overlayLab.classList.toggle('is-visible', labAlpha > 0.35);
+          }
+
+          const contactVeil = smoothstep(7.12, 7.90, currentPos);
+          const contactIn = smoothstep(7.32, 7.94, currentPos);
+          const colLIn = smoothstep(7.32, 7.86, currentPos);
+          const colRIn = smoothstep(7.44, 7.98, currentPos);
+          if (overlayContact) {
+            overlayContact.style.setProperty('--contact-veil', contactVeil.toFixed(3));
+            overlayContact.style.opacity = Math.min(1, contactVeil * 1.35).toFixed(3);
+            overlayContact.style.visibility = contactVeil > 0.01 ? 'visible' : 'hidden';
+            overlayContact.style.transform = 'none';
+            overlayContact.classList.toggle('is-visible', contactIn > 0.35);
+          }
+          if (contactShellEl) {
+            contactShellEl.style.opacity = contactIn.toFixed(3);
+            contactShellEl.style.transform = `translate3d(0, ${((1 - contactIn) * 38).toFixed(1)}px, 0) scale(${(0.975 + 0.025 * contactIn).toFixed(4)})`;
+          }
+          if (contactColL) {
+            contactColL.style.opacity = colLIn.toFixed(3);
+            contactColL.style.transform = `translate3d(0, ${((1 - colLIn) * 22).toFixed(1)}px, 0)`;
+          }
+          if (contactColR) {
+            contactColR.style.opacity = colRIn.toFixed(3);
+            contactColR.style.transform = `translate3d(0, ${((1 - colRIn) * 32).toFixed(1)}px, 0)`;
+          }
+
+          // Graceful 3D Reactor Recession into Deep Space as Contact Finale Dissolves In!
+          const reactorDim = smoothstep(7.10, 7.95, currentPos);
+          labGroup.position.y = baseLabY + reactorDim * (isMobile ? 1.15 : 1.55);
+          reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 - reactorDim * 0.24));
+
           // Update Transforming 3D Gyroscopic Mercury Reactor (Station 07)
           coreUniforms.uTime.value = t;
           coreUniforms.uMorph.value = damp(coreUniforms.uMorph.value, targetMorph, 4.5, dt);
           labPulse = Math.max(0, labPulse - dt * 1.8);
           coreUniforms.uPulse.value = labPulse;
-          coreUniforms.uXray.value = xrayVal;
-          const desiredWire = Math.max(targetWire, xrayVal * 0.9);
+          const desiredWire = targetWire * (1.0 - reactorDim * 0.72);
           wireMat.opacity = damp(wireMat.opacity, desiredWire, 4.5, dt);
-          const curWS = damp(wireCage.scale.x, targetWireScale + xrayVal * 0.08, 4.2, dt);
+          const curWS = damp(wireCage.scale.x, targetWireScale + reactorDim * 0.22, 4.2, dt);
           wireCage.scale.setScalar(curWS);
 
           if (shockProg < 1.0) {
@@ -4322,6 +4183,7 @@
           const labNear = currentZ < -150 && currentZ > -205;
           for (let i = 0; i < labShards.length; i++) {
             const sh = labShards[i];
+            sh.mat.opacity = 0.92 * (1 - reactorDim * 0.85);
             sh.group.position.y = sh.baseY + Math.sin(t * 1.15 + sh.baseAng) * 0.2;
             sh.group.lookAt(camera.position.x, labGroup.position.y + sh.group.position.y, camera.position.z);
             if (!isMobile && labNear && sh.vid && !sh.active) {
