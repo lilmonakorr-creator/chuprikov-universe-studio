@@ -986,6 +986,7 @@
 
   <!-- Hidden Preloaded Video Elements for Live 3D WebGL VideoTextures -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
+    <video id="v-reel" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/hero_reel_bg.mp4"></video>
     <video id="v-dune" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/stage_dune.mp4"></video>
     <video id="v-last-take" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_02_last_take.mp4"></video>
     <video id="v-dark-rose" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_03_dark_rose.mp4"></video>
@@ -1691,17 +1692,42 @@
         labRing2.rotation.set(-Math.PI * 0.42, -0.32, 0.42);
         labGroup.add(labRing2);
 
-        // Floating 3D Darkroom Prints flanking the Chrome Core (Desktop)
+        // Live 3D Orbiting Cinema Shards flanking the Liquid-Chrome Core (Zero static photos!)
+        const labShards = [];
         if (!isMobile) {
-          const printL = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.95), new THREE.MeshBasicMaterial({ map: loadTex('media/cinema_lens.webp'), transparent: true, opacity: 0.56 }));
-          printL.position.set(-5.7, 0.55, 0.4);
-          printL.rotation.y = 0.36;
-          labGroup.add(printL);
+          const shardSpecs = [
+            { vidId: 'v-reel', poster: 'media/poster_02_last_take.webp', x: -5.6, y: 0.65, z: 0.5, rotY: 0.38 },
+            { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', x: 5.2, y: -0.35, z: -0.5, rotY: -0.38 }
+          ];
+          shardSpecs.forEach((sp, idx) => {
+            const sg = new THREE.Group();
+            sg.position.set(sp.x, sp.y, sp.z);
+            sg.rotation.y = sp.rotY;
+            labGroup.add(sg);
 
-          const printR = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 1.95), new THREE.MeshBasicMaterial({ map: loadTex('media/engineering_lab.webp'), transparent: true, opacity: 0.48 }));
-          printR.position.set(5.4, -0.35, -0.6);
-          printR.rotation.y = -0.36;
-          labGroup.add(printR);
+            const pTex = loadTex(sp.poster);
+            const mat = new THREE.MeshBasicMaterial({ map: pTex, transparent: true, opacity: 0.84 });
+            const plane = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 1.86), mat);
+            sg.add(plane);
+
+            const frame = new THREE.LineSegments(
+              new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.42, 1.98)),
+              new THREE.LineBasicMaterial({ color: 0xf2efe9, transparent: true, opacity: 0.36 })
+            );
+            frame.position.z = 0.08;
+            sg.add(frame);
+
+            labShards.push({
+              group: sg,
+              mat,
+              pTex,
+              vTex: null,
+              vid: document.getElementById(sp.vidId),
+              active: false,
+              baseY: sp.y,
+              phase: idx * Math.PI
+            });
+          });
         }
 
         let targetMorph = 0, targetWire = 0.08, labSpin = 0.45;
@@ -1875,7 +1901,7 @@
             }
           }
 
-          // Update Full-Screen 3D Liquid-Chrome Core (Station 07)
+          // Update Full-Screen 3D Liquid-Chrome Core + Live Orbiting Video Shards (Station 07)
           coreUniforms.uTime.value = t;
           coreUniforms.uMorph.value += (targetMorph - coreUniforms.uMorph.value) * Math.min(1, dt * 4.5);
           wireMat.opacity += (targetWire - wireMat.opacity) * Math.min(1, dt * 4.5);
@@ -1884,6 +1910,36 @@
           wireCage.rotation.y -= dt * labSpin * 0.65;
           labRing1.rotation.z += dt * 0.35;
           labRing2.rotation.z -= dt * 0.48;
+
+          const labNear = currentZ < -150 && currentZ > -205;
+          for (let i = 0; i < labShards.length; i++) {
+            const sh = labShards[i];
+            sh.group.position.y = sh.baseY + Math.sin(t * 1.1 + sh.phase) * 0.22;
+            if (labNear && sh.vid && !sh.active) {
+              sh.active = true;
+              if (!sh.vid.getAttribute('src') && sh.vid.dataset.src) {
+                sh.vid.setAttribute('src', sh.vid.dataset.src);
+                sh.vid.load();
+              }
+              sh.vid.play().catch(() => {});
+              if (!sh.vTex) {
+                const vt = new THREE.VideoTexture(sh.vid);
+                vt.minFilter = THREE.LinearFilter;
+                vt.magFilter = THREE.LinearFilter;
+                vt.colorSpace = THREE.SRGBColorSpace;
+                sh.vTex = vt;
+              }
+            } else if (!labNear && sh.active && sh.vid) {
+              sh.active = false;
+              sh.vid.pause();
+              sh.mat.map = sh.pTex;
+              sh.mat.needsUpdate = true;
+            }
+            if (sh.active && sh.vTex && sh.vid && sh.vid.readyState >= 2) {
+              if (sh.mat.map !== sh.vTex) { sh.mat.map = sh.vTex; sh.mat.needsUpdate = true; }
+              sh.vTex.needsUpdate = true;
+            }
+          }
 
           updateStationHUD(currentZ);
           renderer.render(scene, camera);
