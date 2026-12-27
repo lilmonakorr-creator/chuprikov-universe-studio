@@ -789,6 +789,7 @@
       padding-bottom: calc(clamp(20px, 3vh, 32px) + env(safe-area-inset-bottom, 0px));
       background: linear-gradient(102deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.88)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.62)) 48%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.22)) 100%);
     }
+    .contact-overlay.is-visible { pointer-events: auto; }
     .contact-shell { width: min(1060px, 100%); padding-right: clamp(0px, 7vw, 110px); will-change: opacity, transform; }
     .contact-col-l, .contact-col-r { will-change: opacity, transform; }
     .contact-h2 {
@@ -1389,25 +1390,48 @@
 
       .contact-overlay {
         justify-content: flex-start;
-        padding-top: calc(96px + env(safe-area-inset-top, 0px));
+        padding-top: calc(102px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
         overflow-y: auto;
+        overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch;
-        background: linear-gradient(180deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.28)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.80)) 44%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.90)) 100%);
+        background: linear-gradient(180deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.30)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.82)) 40%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.92)) 100%);
       }
-      .contact-shell { padding-right: 0; padding-bottom: 34px; }
-      .contact-h2 { font-size: 40px; margin-bottom: 12px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 14px; }
-      .direct-row { padding: 8px 0; }
-      .direct-v { font-size: 14.5px; }
-      .brief-form { gap: 10px; padding: 13px 14px; }
-      .est-pills-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .est-pill { padding: 7px 5px; font-size: 9px; }
-      .est-quote-bar { padding: 9px 11px; }
-      .est-quote-price { font-size: 20px; }
-      .est-quote-days { font-size: 9px; }
-      .brief-two { grid-template-columns: 1fr; gap: 9px; }
-      .brief-input { font-size: 14px; padding: 5px 0 7px; }
-      .btn-send-tg { width: 100%; text-align: center; }
+      .contact-shell { padding-right: 0; padding-bottom: 24px; }
+      .contact-h2 { font-size: 34px; margin-bottom: 8px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 10px; }
+      .direct-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        border-top: 0;
+      }
+      .direct-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 7px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(5, 6, 11, 0.68);
+      }
+      .direct-row:hover { padding-left: 9px; }
+      .direct-k { font-size: 8.5px; }
+      .direct-v { font-size: 12px; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .billing-tiny { margin-top: 7px; font-size: 8.5px; line-height: 1.45; }
+      .brief-form { gap: 8px; padding: 11px 12px; }
+      .est-row { gap: 4px; }
+      .est-lbl { font-size: 8.5px; }
+      .est-pills-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+      .est-pills-3, .est-pills-2 { gap: 5px; }
+      .est-pill { padding: 6px 4px; font-size: 8.5px; }
+      .est-quote-bar { padding: 8px 10px; }
+      .est-quote-price { font-size: 19px; }
+      .est-quote-days { font-size: 8.5px; }
+      .brief-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .brief-field label { font-size: 8.5px; }
+      .brief-input { font-size: 13px; padding: 4px 0 5px; }
+      .brief-btns { gap: 8px 12px; padding-top: 2px; }
+      .btn-send-tg { width: 100%; padding: 11px 14px; font-size: 12.5px; text-align: center; }
 
       .ba-tab { padding: 6px 8px; font-size: 9px; }
       .ba-tag { font-size: 8px; padding: 4px 7px; top: 8px; }
@@ -1430,11 +1454,10 @@
 </head>
 <body>
   <span class="font-preload" aria-hidden="true">ВОЙТИ ВСЕЛЕННУЮ КИНОШНЫЙ ПРОДАКШН БИТВА АРЕНЕ ЗАПУСТИТЬ</span>
-  <!-- Hidden iOS Safari 17.4+ Taptic Engine Switch (fires native iPhone haptic tick inside user gestures!) -->
-  <div style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true">
+  <!-- In-Viewport iOS 17.4–18+ Safari/WebView Taptic Engine Switch (must stay inside viewport without pointer-events:none!) -->
+  <label id="iosHapticLbl" for="iosHaptic" aria-hidden="true" style="position:fixed;right:2px;bottom:2px;width:2px;height:2px;opacity:0.001;clip-path:inset(50%);overflow:hidden;z-index:-1;">
     <input type="checkbox" id="iosHaptic" switch tabindex="-1" />
-    <label for="iosHaptic" id="iosHapticLbl"></label>
-  </div>
+  </label>
   <div class="viewport-vignette" aria-hidden="true"></div>
   <div class="warp-flare" id="warpFlare" aria-hidden="true"></div>
   <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
@@ -1772,27 +1795,35 @@
       let lastHapticTs = 0;
       let camRecoil = 0;
 
-      // Dual-Engine Tactile Haptic System:
-      // 1) Android Chrome / Telegram WebView -> crisp navigator.vibrate patterns
-      // 2) iPhone iOS Safari 17.4+ -> native Apple Taptic Engine via hidden <input type="checkbox" switch>
-      // 3) Subtle optical camera micro-recoil on major impacts (desktop + mobile!)
+      // Dual-Engine Tactile Haptic System (Android Vibration + iOS 17.4–18+ Native Taptic Engine + Optical Recoil)
+      function fireIosSwitch() {
+        if (!iosHapticLbl) return;
+        try { iosHapticLbl.click(); } catch {}
+      }
       function haptic(kind = 'tick', fromGesture = false) {
         const now = performance.now();
-        const minGap = kind === 'spin' ? 58 : 28;
+        const minGap = kind === 'spin' ? 54 : 26;
         if (now - lastHapticTs < minGap) return;
         lastHapticTs = now;
         if (kind === 'thud') camRecoil = Math.min(1.0, camRecoil + 0.85);
         try {
           if (typeof navigator.vibrate === 'function') {
-            if (kind === 'thud') navigator.vibrate([14, 22, 10]);
-            else if (kind === 'confirm') navigator.vibrate([10, 24, 14]);
-            else if (kind === 'spin') navigator.vibrate(5);
-            else navigator.vibrate(typeof kind === 'number' ? kind : 9);
-          } else if (isIOSLike && fromGesture && iosHapticLbl) {
-            iosHapticLbl.click();
+            if (kind === 'thud') navigator.vibrate([24, 24, 16]);
+            else if (kind === 'confirm') navigator.vibrate([16, 20, 18]);
+            else if (kind === 'spin') navigator.vibrate(10);
+            else navigator.vibrate(typeof kind === 'number' ? kind : 16);
+          } else if (isIOSLike && fromGesture) {
+            fireIosSwitch();
           }
         } catch {}
       }
+      // Guarantee real synchronous Taptic / vibration pulse on every interactive touch across iOS & Android
+      document.addEventListener('click', (ev) => {
+        if (ev.target && ev.target.id === 'iosHaptic') return;
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, [role="button"]')) {
+          haptic('tick', true);
+        }
+      }, true);
 
       /* ==================== 1. BILINGUAL EN / RU DICTIONARY & LIVING WORLD CATALOG ==================== */
       const I18N = {
@@ -3026,8 +3057,8 @@
         if (typeof THREE === 'undefined' || !canvas) return;
         const isMobile = isMobileBoot;
         const rawDPR = window.devicePixelRatio || 1;
-        const cappedPR = Math.min(rawDPR, isMobile ? 1.25 : 1.5);
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile && rawDPR <= 1.25, powerPreference: 'high-performance' });
+        const cappedPR = Math.min(rawDPR, 2.0);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(cappedPR);
         renderer.setSize(window.innerWidth, window.innerHeight, false);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -3258,21 +3289,18 @@
         emblemHalo.position.z = -emblemDepth * 0.85;
         emblemGroup.add(emblemHalo);
 
-        // Instant 51KB emblem first-frame, seamlessly upgraded to 1024px razor master onLoad (0ms blank risk!)
-        const emblemTex = loader.load('media/brand_avatar.webp');
+        // Full 1254px razor master emblem loaded directly with mipmaps + max anisotropy (0 jagged edges!)
+        const emblemTex = loader.load('media/brand_emblem_1024.webp');
         emblemTex.colorSpace = THREE.SRGBColorSpace;
-        emblemTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        emblemTex.minFilter = THREE.LinearMipmapLinearFilter;
+        emblemTex.magFilter = THREE.LinearFilter;
+        emblemTex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
         const emblemFaceUniforms = {
           uTex: { value: emblemTex },
           uTime: { value: 0 },
           uLook: { value: new THREE.Vector2(0, 0) },
           uGlide: { value: 0 }
         };
-        loader.load('media/brand_emblem_1024.webp', (hiTex) => {
-          hiTex.colorSpace = THREE.SRGBColorSpace;
-          hiTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          emblemFaceUniforms.uTex.value = hiTex;
-        });
         const emblemFaceMat = new THREE.ShaderMaterial({
           uniforms: emblemFaceUniforms,
           vertexShader: `
@@ -3289,15 +3317,26 @@
             uniform sampler2D uTex; uniform float uTime; uniform vec2 uLook; uniform float uGlide;
             varying vec2 vUv; varying vec3 vWorldPos; varying vec3 vWorldNormal;
             void main() {
-              vec3 base = texture2D(uTex, vUv).rgb;
+              // 4D Internal Optical Parallax Depth beneath the curved sapphire crystal dome!
+              vec2 centered = vUv - 0.5;
+              float rad = length(centered) * 2.0;
+              float depthMask = smoothstep(0.98, 0.15, rad);
+              vec2 pUv = clamp(vUv + vec2(-uLook.x, -uLook.y) * 0.022 * depthMask, 0.002, 0.998);
+              // Subtle 4D chromatic optical dispersion at grazing viewing angles
+              float ca = (0.0012 + uGlide * 0.0045) * rad;
+              float lr = texture2D(uTex, clamp(pUv + vec2(ca, 0.0), 0.002, 0.998)).r;
+              float lg = texture2D(uTex, pUv).g;
+              float lb = texture2D(uTex, clamp(pUv - vec2(ca, 0.0), 0.002, 0.998)).b;
+              // Deep jet-obsidian blacks + silky high-contrast silver chrome
+              vec3 base = vec3(lr, lg, lb);
               float luma = dot(base, vec3(0.299, 0.587, 0.114));
-              float chromeMask = smoothstep(0.14, 0.68, luma);
+              float chromeMask = smoothstep(0.18, 0.72, luma);
 
               vec3 N = normalize(vWorldNormal);
               vec3 V = normalize(cameraPosition - vWorldPos);
               float fresnel = pow(1.0 - max(abs(dot(N, V)), 0.001), 2.35);
 
-              float diag = (vUv.x - 0.5) * 0.92 + (vUv.y - 0.5) * 0.42;
+              float diag = centered.x * 0.92 + centered.y * 0.42;
               float sweepCenter = sin(uTime * 0.68) * 0.48 + uLook.x * 0.36 + (uGlide - 0.35) * 1.15;
               float bandMain = exp(-pow((diag - sweepCenter) * 7.2, 2.0));
               float bandSharp = exp(-pow((diag - sweepCenter) * 20.0, 2.0));
@@ -3305,37 +3344,84 @@
               float bandCool = exp(-pow((diag - sweepCenter + 0.055) * 10.0, 2.0));
               float sweep2 = exp(-pow((diag + sweepCenter * 0.75) * 9.5, 2.0)) * (0.28 + uGlide * 0.72);
 
-              vec2 starD = vUv - vec2(0.57, 0.515);
-              float starPulse = 0.65 + 0.35 * sin(uTime * 2.6) + bandMain * 0.85 + uGlide * 0.85;
-              float anamorphicStreak = exp(-abs(starD.y) * 58.0) * exp(-abs(starD.x) * 4.2) * 0.44 * starPulse;
-              float starCore = exp(-length(starD) * 26.0) * 0.54 * starPulse;
+              vec2 starD = pUv - vec2(0.57, 0.515);
+              float starPulse = 0.68 + 0.32 * sin(uTime * 2.6) + bandMain * 0.85 + uGlide * 0.85;
+              float anamorphicStreak = exp(-abs(starD.y) * 58.0) * exp(-abs(starD.x) * 4.0) * 0.44 * starPulse;
+              float starCore = exp(-length(starD) * 26.0) * 0.56 * starPulse;
 
-              float rad = length(vUv - 0.5) * 2.0;
-              float edgeBevel = smoothstep(0.91, 0.995, rad) * (0.55 + fresnel * 1.1 + uGlide * 0.5);
+              float edgeBevel = smoothstep(0.90, 0.995, rad) * (0.55 + fresnel * 1.1 + uGlide * 0.5);
 
-              vec3 col = base * 1.06;
-              col += vec3(1.0, 0.98, 0.94) * (bandMain * 0.42 + bandSharp * 0.55) * (0.26 + chromeMask * 0.95);
-              col += vec3(1.0, 0.64, 0.34) * bandWarm * (0.14 + chromeMask * 0.34) * (0.65 + uGlide * 0.85);
-              col += vec3(0.68, 0.88, 1.0) * bandCool * (0.12 + chromeMask * 0.30);
-              col += vec3(0.95, 0.92, 0.88) * sweep2 * chromeMask * 0.42;
-              vec3 grazeTint = mix(vec3(0.88, 0.92, 1.0), vec3(1.0, 0.72, 0.44), uGlide);
-              col += grazeTint * fresnel * (0.45 + chromeMask * 1.05 + uGlide * 0.65);
-              col += vec3(0.98, 0.96, 1.0) * (anamorphicStreak + starCore);
-              col += vec3(0.96, 0.95, 0.93) * edgeBevel * 0.55;
+              vec3 col = base * 1.03;
+              col += vec3(1.0, 0.98, 0.95) * (bandMain * 0.32 + bandSharp * 0.48) * (0.18 + chromeMask * 0.85);
+              col += vec3(1.0, 0.66, 0.36) * bandWarm * (0.10 + chromeMask * 0.28) * (0.65 + uGlide * 0.85);
+              col += vec3(0.68, 0.90, 1.0) * bandCool * (0.10 + chromeMask * 0.26);
+              col += vec3(0.95, 0.94, 0.92) * sweep2 * chromeMask * 0.35;
+              vec3 grazeTint = mix(vec3(0.84, 0.92, 1.0), vec3(1.0, 0.72, 0.44), uGlide);
+              col += grazeTint * fresnel * (0.38 + chromeMask * 0.85 + uGlide * 0.55);
+              col += vec3(0.98, 0.97, 1.0) * (anamorphicStreak + starCore);
+              col += vec3(0.96, 0.96, 0.95) * edgeBevel * 0.48;
 
-              gl_FragColor = vec4(clamp(col, 0.0, 1.38), 1.0);
+              gl_FragColor = vec4(clamp(col, 0.0, 1.25), 1.0);
             }
           `
         });
 
-        const emblemFront = new THREE.Mesh(new THREE.CircleGeometry(emblemR, 96), emblemFaceMat);
+        const emblemFront = new THREE.Mesh(new THREE.CircleGeometry(emblemR, 128), emblemFaceMat);
         emblemFront.position.z = emblemDepth * 0.5 + 0.004;
         emblemGroup.add(emblemFront);
 
-        const emblemBack = new THREE.Mesh(new THREE.CircleGeometry(emblemR, 96), emblemFaceMat);
+        const emblemBack = new THREE.Mesh(new THREE.CircleGeometry(emblemR, 128), emblemFaceMat);
         emblemBack.rotation.y = Math.PI;
         emblemBack.position.z = -emblemDepth * 0.5 - 0.004;
         emblemGroup.add(emblemBack);
+
+        // 4D Curved Sapphire-Crystal Optical Glass Dome over Front & Back Face (real watch-crystal refraction & specular caustics!)
+        const crystalDomeUniforms = { uTime: { value: 0 }, uGlide: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) } };
+        const crystalDomeMat = new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: crystalDomeUniforms,
+          vertexShader: `
+            varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vLocal;
+            void main() {
+              vLocal = position;
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime, uGlide; uniform vec2 uLook;
+            varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vLocal;
+            void main() {
+              vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
+              float ndv = max(dot(N, V), 0.0);
+              float fres = pow(1.0 - ndv, 3.2);
+              vec3 L1 = normalize(vec3(0.55 + uLook.x * 0.45, 0.78 - uLook.y * 0.35, 0.65));
+              vec3 L2 = normalize(vec3(-0.68, -0.42, 0.55));
+              float spec1 = pow(max(dot(R, L1), 0.0), 34.0) * 0.62;
+              float spec2 = pow(max(dot(R, L2), 0.0), 18.0) * 0.24;
+              // Thin-film sapphire prism dispersion along crystal rim
+              vec3 prism = 0.5 + 0.5 * cos(6.2831 * (fres * 0.55 + uTime * 0.07 + vec3(0.0, 0.16, 0.34)));
+              vec3 col = mix(vec3(0.86, 0.93, 1.0), prism, 0.42) * fres * (0.48 + uGlide * 0.55)
+                       + vec3(1.0, 0.99, 0.97) * spec1
+                       + vec3(0.65, 0.88, 1.0) * spec2;
+              float alpha = clamp(fres * 0.55 + spec1 + spec2, 0.0, 0.88);
+              gl_FragColor = vec4(col, alpha);
+            }
+          `
+        });
+        const domeGeo = new THREE.SphereGeometry(emblemR * 0.995, 72, 24, 0, Math.PI * 2, 0, Math.PI * 0.5);
+        const emblemDomeFront = new THREE.Mesh(domeGeo, crystalDomeMat);
+        emblemDomeFront.rotation.x = Math.PI * 0.5;
+        emblemDomeFront.scale.set(1, 0.22, 1);
+        emblemDomeFront.position.z = emblemDepth * 0.5 + 0.008;
+        emblemGroup.add(emblemDomeFront);
+
+        const emblemDomeBack = new THREE.Mesh(domeGeo, crystalDomeMat);
+        emblemDomeBack.rotation.x = -Math.PI * 0.5;
+        emblemDomeBack.scale.set(1, 0.22, 1);
+        emblemDomeBack.position.z = -emblemDepth * 0.5 - 0.008;
+        emblemGroup.add(emblemDomeBack);
 
         const chromeRimUniforms = { uTime: { value: 0 }, uGlide: { value: 0 } };
         const chromeRimMat = new THREE.ShaderMaterial({
@@ -3430,20 +3516,48 @@
         const breakRing = new THREE.Mesh(new THREE.RingGeometry(emblemR * 0.96, emblemR * 1.04, 64), breakRingMat);
         emblemGroup.add(breakRing);
 
-        // Saturn-like Glittering Platinum Micro-Spark Ring orbiting Daniil's 3D Chrome Emblem!
-        const edCount = isMobile ? 95 : 180;
+        // 3rd Counter-Tilted 4D Holographic Sapphire-Chrome Ring + Soft Bokeh Diamond Stardust (zero square pixels!)
+        const emRing3Grp = new THREE.Group();
+        emRing3Grp.add(new THREE.Mesh(
+          new THREE.TorusGeometry(emblemR * 1.56, 0.0085, 10, 112),
+          new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending })
+        ));
+        emRing3Grp.rotation.set(Math.PI * 0.18, 0.62, 0.48);
+        emblemGroup.add(emRing3Grp);
+
+        const edCount = isMobile ? 110 : 210;
         const edPos = new Float32Array(edCount * 3);
+        const edSize = new Float32Array(edCount);
         for (let i = 0; i < edCount; i++) {
-          const ang = (i / edCount) * Math.PI * 2 + Math.random() * 0.2;
-          const rad = emblemR * (1.16 + Math.random() * 0.42);
+          const ang = (i / edCount) * Math.PI * 2 + Math.random() * 0.25;
+          const rad = emblemR * (1.14 + Math.random() * 0.46);
           edPos[i * 3] = Math.cos(ang) * rad;
           edPos[i * 3 + 1] = Math.sin(ang) * rad;
-          edPos[i * 3 + 2] = (Math.random() - 0.5) * 0.24;
+          edPos[i * 3 + 2] = (Math.random() - 0.5) * 0.34;
+          edSize[i] = 0.65 + Math.random() * 1.55;
         }
         const edGeo = new THREE.BufferGeometry();
         edGeo.setAttribute('position', new THREE.BufferAttribute(edPos, 3));
-        const emblemDust = new THREE.Points(edGeo, new THREE.PointsMaterial({
-          color: 0xffe4be, size: isMobile ? 0.045 : 0.055, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending
+        edGeo.setAttribute('aSize', new THREE.BufferAttribute(edSize, 1));
+        const emblemDust = new THREE.Points(edGeo, new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: { uPR: { value: cappedPR } },
+          vertexShader: `
+            attribute float aSize; uniform float uPR;
+            void main() {
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              gl_PointSize = aSize * (14.0 / max(-mv.z, 2.0)) * uPR;
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            void main() {
+              float d = length(gl_PointCoord - 0.5);
+              if (d > 0.5) discard;
+              float g = pow(1.0 - d * 2.0, 2.4);
+              gl_FragColor = vec4(mix(vec3(1.0, 0.89, 0.75), vec3(1.0), g * 0.65), g * 0.82);
+            }
+          `
         }));
         emblemDust.rotation.set(Math.PI * 0.37, 0.2, -0.22);
         emblemGroup.add(emblemDust);
@@ -3501,11 +3615,12 @@
                 float r = texture2D(uTex, clamp(vUv + vec2(ca, 0.0), 0.001, 0.999)).r;
                 float g = texture2D(uTex, vUv).g;
                 float b = texture2D(uTex, clamp(vUv - vec2(ca, 0.0), 0.001, 0.999)).b;
-                vec3 col = (vec3(r, g, b) - 0.5) * 1.08 + 0.52;
+                // True 1:1 cinema exposure preserving deep blacks + rich candle shadow detail
+                vec3 col = (vec3(r, g, b) - 0.5) * 1.03 + 0.515;
                 float diag = (vUv.x - 0.5) * 0.9 + (vUv.y - 0.5) * 0.4;
                 float sheen = exp(-pow((diag - uLook.x * 0.45 - sin(uTime * 0.45) * 0.25) * 9.0, 2.0));
-                col += vec3(0.96, 0.98, 1.0) * sheen * (0.045 + uHover * 0.075);
-                col *= (1.0 + uHover * 0.09);
+                col += vec3(0.96, 0.98, 1.0) * sheen * (0.038 + uHover * 0.065);
+                col *= (1.0 + uHover * 0.07);
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
@@ -4129,6 +4244,9 @@
           emblemFaceUniforms.uTime.value = t;
           emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
           emblemFaceUniforms.uGlide.value = glideBell;
+          crystalDomeUniforms.uTime.value = t;
+          crystalDomeUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
+          crystalDomeUniforms.uGlide.value = glideBell;
           chromeRimUniforms.uTime.value = t;
           chromeRimUniforms.uGlide.value = glideBell;
           emblemHaloUniforms.uTime.value = t;
@@ -4137,9 +4255,12 @@
           const ringExp = 1.0 + emblemShift * 0.58;
           emRing1.scale.setScalar(ringExp);
           emRing2Grp.scale.setScalar(ringExp);
+          emRing3Grp.scale.setScalar(ringExp);
           emblemDust.scale.setScalar(ringExp);
           emRing1.rotation.z = t * 0.28 + emblemShift * 1.1;
           emRing2Grp.rotation.z = -t * 0.36 - emblemShift * 1.25;
+          emRing3Grp.rotation.y = t * 0.24 + emblemShift * 0.9;
+          emRing3Grp.rotation.x = Math.PI * 0.18 + Math.sin(t * 0.5) * 0.14;
           emblemDust.rotation.z = t * 0.16 + emblemShift * 0.85;
           orb1.lookAt(camera.position);
           orb2.lookAt(camera.position);
