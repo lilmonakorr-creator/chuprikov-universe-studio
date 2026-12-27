@@ -386,6 +386,79 @@
       box-shadow: 0 0 8px var(--tally);
     }
 
+    /* Director Secret X-RAY Toggle Pill & Technical HUD */
+    .xray-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border: 1px solid rgba(110, 232, 255, 0.3);
+      background: rgba(5, 8, 12, 0.84);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(162, 238, 255, 0.85);
+      transition: all 0.24s var(--ease);
+    }
+    .xray-pill:hover { border-color: #72efff; color: #ffffff; }
+    .xray-pill.is-on {
+      background: #6eefff;
+      color: #02090d;
+      border-color: #6eefff;
+      box-shadow: 0 0 18px rgba(110, 239, 255, 0.55);
+      font-weight: 500;
+    }
+
+    .xray-hud {
+      position: fixed;
+      left: var(--pad-x);
+      top: calc(clamp(56px, 7.6vh, 74px) + env(safe-area-inset-top, 0px));
+      z-index: 285;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 12px;
+      border-left: 2px solid #6eefff;
+      background: rgba(3, 12, 18, 0.78);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9af3ff;
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.32s ease, transform 0.38s var(--ease);
+    }
+    body.is-xray .xray-hud { opacity: 1; transform: translateY(0); }
+    body.is-autopilot.is-xray .xray-hud { top: calc(clamp(82px, 10.5vh, 100px) + env(safe-area-inset-top, 0px)); }
+    .xray-hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #ffffff; }
+    .xray-hud-left { display: inline-flex; align-items: center; gap: 8px; }
+    #xrayFps { white-space: nowrap; flex-shrink: 0; color: #6eefff; }
+    .xray-dot { width: 6px; height: 6px; border-radius: 50%; background: #6eefff; box-shadow: 0 0 10px #6eefff; animation: blink 1.2s ease-in-out infinite; }
+    .xray-spec { color: rgba(154, 243, 255, 0.86); font-size: 9px; letter-spacing: 0.12em; }
+    .xray-frame {
+      position: fixed;
+      inset: 14px;
+      z-index: 245;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background:
+        linear-gradient(#6eefff, #6eefff) left top / 18px 1px no-repeat,
+        linear-gradient(#6eefff, #6eefff) left top / 1px 18px no-repeat,
+        linear-gradient(#6eefff, #6eefff) right top / 18px 1px no-repeat,
+        linear-gradient(#6eefff, #6eefff) right top / 1px 18px no-repeat,
+        linear-gradient(#6eefff, #6eefff) left bottom / 18px 1px no-repeat,
+        linear-gradient(#6eefff, #6eefff) left bottom / 1px 18px no-repeat,
+        linear-gradient(#6eefff, #6eefff) right bottom / 18px 1px no-repeat,
+        linear-gradient(#6eefff, #6eefff) right bottom / 1px 18px no-repeat;
+    }
+    body.is-xray .xray-frame { opacity: 0.65; }
+
     .lang-switch {
       display: inline-flex;
       align-items: center;
@@ -751,6 +824,20 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .lab-action-row { display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+    .lab-ba-btn {
+      padding: 12px 14px;
+      border: 1px solid rgba(130, 225, 255, 0.36);
+      background: rgba(6, 12, 18, 0.86);
+      color: #d7f6ff;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .lab-ba-btn:hover { background: #6eefff; color: #02090d; border-color: #6eefff; }
     .lab-book-btn {
       width: 100%;
       padding: 12px 16px;
@@ -824,31 +911,87 @@
       color: var(--ink-muted);
     }
 
-    .brief-form { display: flex; flex-direction: column; gap: 15px; }
-    .brief-field { display: flex; flex-direction: column; gap: 5px; }
-    .brief-field label {
+    .brief-form { display: flex; flex-direction: column; gap: 11px; }
+    .est-row { display: flex; flex-direction: column; gap: 5px; }
+    .est-lbl {
       font-family: var(--f-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-    .brief-input, .brief-select {
+    .est-pills { display: grid; gap: 6px; }
+    .est-pills-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .est-pills-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .est-pills-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .est-pill {
+      padding: 7px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(8, 8, 12, 0.72);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(243, 240, 234, 0.74);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s var(--ease);
+    }
+    .est-pill:hover { border-color: rgba(255, 255, 255, 0.55); color: #ffffff; }
+    .est-pill.is-active { background: #f3f0ea; color: #020203; border-color: #f3f0ea; font-weight: 500; }
+    .est-quote-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(110, 239, 255, 0.06));
+      transition: border-color 0.25s ease;
+    }
+    .est-quote-bar.is-pop { border-color: #6eefff; }
+    .est-quote-price {
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(21px, 2vw, 27px);
+      color: #ffffff;
+      line-height: 1.05;
+    }
+    .est-quote-days {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9af3ff;
+      white-space: nowrap;
+    }
+    .brief-two { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 12px; }
+    .brief-field { display: flex; flex-direction: column; gap: 4px; }
+    .brief-field label {
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .brief-input {
       width: 100%;
       background: transparent;
       border: 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.26);
-      padding: 7px 0 9px;
+      padding: 6px 0 7px;
       color: #ffffff;
       font-family: var(--f-body);
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
       border-radius: 0;
     }
-    .brief-select option { background: #08080a; color: #f3f0ea; }
     .brief-input::placeholder { color: rgba(243, 240, 234, 0.34); }
-    .brief-input:focus, .brief-select:focus { border-bottom-color: #ffffff; }
-    .brief-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 6px; }
+    .brief-input:focus { border-bottom-color: #ffffff; }
+    .brief-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 4px; }
     .btn-send-tg {
       padding: 13px 22px;
       background: #f3f0ea;
@@ -1089,11 +1232,123 @@
       text-transform: uppercase;
     }
 
+    /* ======================== 35MM PLATE -> 4K INTERACTIVE BEFORE/AFTER MODAL ======================== */
+    .ba-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 8200;
+      background: #020204;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) var(--pad-x) calc(16px + env(safe-area-inset-bottom, 0px));
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease), visibility 0.3s ease;
+    }
+    .ba-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .ba-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ba-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ba-tab {
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(8, 8, 12, 0.8);
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(243, 240, 234, 0.72);
+      transition: all 0.22s ease;
+    }
+    .ba-tab.is-active { background: #f3f0ea; color: #020203; border-color: #f3f0ea; font-weight: 500; }
+    .ba-stage-wrap {
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ba-stage {
+      position: relative;
+      width: min(100%, calc((100dvh - 230px) * 16 / 9), 1120px);
+      aspect-ratio: 16 / 9;
+      background: #050507;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+    .ba-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-img-before { clip-path: inset(0 50% 0 0); will-change: clip-path; }
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: #ffffff;
+      box-shadow: 0 0 18px rgba(110, 239, 255, 0.85), 0 0 4px #ffffff;
+      pointer-events: none;
+      will-change: left;
+    }
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      background: #f3f0ea;
+      color: #020203;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.85), 0 0 18px rgba(110, 239, 255, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ba-tag {
+      position: absolute;
+      top: 12px;
+      padding: 5px 10px;
+      background: rgba(2, 2, 4, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f3f0ea;
+      pointer-events: none;
+    }
+    .ba-tag-l { left: 12px; border-color: rgba(110, 239, 255, 0.5); color: #9af3ff; }
+    .ba-tag-r { right: 12px; }
+    .ba-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ba-cap { margin: 0; font-size: 13px; color: var(--ink-muted); max-width: 680px; line-height: 1.45; }
+
     /* ======================== MOBILE-FIRST FLAGSHIP UX (<= 900px) ======================== */
     @media (max-width: 900px) {
       /* 3400px native runway = gentle swipe stops on each world, 1 vigorous native flick sails cleanly to bottom! */
       .flight-runway { height: 3400px; }
-      .telemetry-bar, .hud-nav-btn, .waypoint-rail, .autopilot-pill { display: none; }
+      .telemetry-bar, .hud-nav-btn, .waypoint-rail, .autopilot-pill, .xray-pill { display: none; }
 
       .hud-header { padding: calc(11px + env(safe-area-inset-top, 0px)) 16px 8px; }
       .brand-avatar { width: 25px; height: 25px; }
@@ -1189,22 +1444,40 @@
       .lab-rates { width: 100%; min-width: 0; padding: 10px 13px; gap: 6px; }
       .lab-rate-row { font-size: 12px; padding-bottom: 6px; gap: 10px; }
       .lab-rate-row strong { font-size: 17px; }
-      .lab-book-btn { padding: 11px 14px; font-size: 12.5px; }
+      .lab-action-row { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .lab-ba-btn { padding: 11px 8px; font-size: 9px; letter-spacing: 0.08em; text-align: center; }
+      .lab-book-btn { padding: 11px 10px; font-size: 12px; }
 
       .contact-overlay {
         justify-content: flex-start;
-        padding-top: calc(98px + env(safe-area-inset-top, 0px));
+        padding-top: calc(96px + env(safe-area-inset-top, 0px));
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
       }
-      .contact-shell { padding-right: 0; padding-bottom: 28px; }
-      .contact-h2 { font-size: 44px; margin-bottom: 14px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 18px; }
-      .direct-row { padding: 9px 0; }
-      .direct-v { font-size: 15px; }
-      .brief-form { gap: 11px; }
-      .brief-input, .brief-select { font-size: 14px; padding: 6px 0 8px; }
+      .contact-shell { padding-right: 0; padding-bottom: 34px; }
+      .contact-h2 { font-size: 40px; margin-bottom: 12px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 14px; }
+      .direct-row { padding: 8px 0; }
+      .direct-v { font-size: 14.5px; }
+      .brief-form { gap: 10px; }
+      .est-pills-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .est-pill { padding: 7px 5px; font-size: 9px; }
+      .est-quote-bar { padding: 9px 11px; }
+      .est-quote-price { font-size: 20px; }
+      .est-quote-days { font-size: 9px; }
+      .brief-two { grid-template-columns: 1fr; gap: 9px; }
+      .brief-input { font-size: 14px; padding: 5px 0 7px; }
       .btn-send-tg { width: 100%; text-align: center; }
+
+      .xray-hud { top: calc(94px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px; padding: 6px 10px; font-size: 8.5px; }
+      body.is-autopilot.is-xray .xray-hud { top: calc(114px + env(safe-area-inset-top, 0px)); }
+      .xray-spec { font-size: 8px; }
+      .ba-tab { padding: 6px 8px; font-size: 9px; }
+      .ba-tag { font-size: 8px; padding: 4px 7px; top: 8px; }
+      .ba-tag-l { left: 8px; }
+      .ba-tag-r { right: 8px; }
+      .ba-knob { width: 38px; height: 38px; margin: -19px 0 0 -19px; font-size: 11px; }
+      .ba-cap { font-size: 11.5px; }
 
       .idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .idx-title { font-size: 20px; }
@@ -1230,6 +1503,14 @@
   <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
   <div class="cine-bar cine-bar-bot" aria-hidden="true"></div>
   <div class="cine-rec" id="cineRec" aria-hidden="true"><span class="tally"></span><span id="cineTc">REC · 00:00:00:00 · 24FPS</span></div>
+  <div class="xray-frame" aria-hidden="true"></div>
+  <div class="xray-hud" id="xrayHud" aria-hidden="true">
+    <div class="xray-hud-top">
+      <span class="xray-hud-left"><span class="xray-dot"></span><span id="xrayTitle">X-RAY · BLENDER / 35MM WIREFRAME · [X]</span></span>
+      <span id="xrayFps">60 FPS · FOV 50°</span>
+    </div>
+    <div class="xray-spec" id="xraySpec">35MM EMPTY PLATE · BLENDER PREVIS · 1:1 LOCK · -15 LUFS</div>
+  </div>
 
   <!-- Fast Emblem Optical Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -1273,6 +1554,7 @@
         <span class="ap-dot"></span>
         <span id="deskAutoTxt">Auto-Fly</span>
       </button>
+      <button type="button" class="xray-pill" id="deskXrayBtn" data-cursor="link" title="Director X-Ray Wireframe [X]">X-RAY</button>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button type="button" class="lang-opt is-active" data-set-lang="en" data-cursor="link">EN</button>
         <button type="button" class="lang-opt" data-set-lang="ru" data-cursor="link">RU</button>
@@ -1301,6 +1583,7 @@
     <div class="mob-status-row">
       <span class="mob-status-left"><span class="tally"></span><span id="mobStationLbl">00 · EMBLEM</span></span>
       <span class="mob-status-right">
+        <button type="button" class="mob-mini-pill" id="mobXrayBtn">X-RAY</button>
         <button type="button" class="mob-mini-pill" id="mobAutoBtn">◎ TOUR</button>
         <button type="button" class="mob-mini-pill" id="mobIndexBtn">ALL 06 ▾</button>
         <button type="button" class="mob-mini-pill" id="mobEdgeJump" title="Jump to bottom / top">↓</button>
@@ -1374,7 +1657,10 @@
           <button type="button" class="lab-rate-row" data-rate-idx="1" data-cursor="link"><span id="rateL2">Music Video / Visual</span><strong id="rateP2">From $900</strong></button>
           <button type="button" class="lab-rate-row" data-rate-idx="2" data-cursor="link"><span id="rateL3">Animated Series / IP</span><strong id="rateP3">From $1,500</strong></button>
         </div>
-        <button type="button" class="lab-book-btn" id="labBookBtn" data-warp-idx="8" data-cursor="link">Initiate a Project ↓</button>
+        <div class="lab-action-row">
+          <button type="button" class="lab-ba-btn" id="labBaBtn" data-cursor="link">◧ 35mm Before / After</button>
+          <button type="button" class="lab-book-btn" id="labBookBtn" data-warp-idx="8" data-cursor="link">Initiate a Project ↓</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1412,20 +1698,46 @@
         </div>
 
         <form class="brief-form" id="briefForm">
-          <div class="brief-field">
-            <label for="briefScope" id="lblScope">Discipline</label>
-            <select id="briefScope" class="brief-select"></select>
+          <div class="est-row">
+            <span class="est-lbl" id="estLblFmt">01 · Format</span>
+            <div class="est-pills est-pills-4" id="estFmtRow">
+              <button type="button" class="est-pill is-active" data-est-fmt="film" data-cursor="link">4K Film</button>
+              <button type="button" class="est-pill" data-est-fmt="music" data-cursor="link">Music Video</button>
+              <button type="button" class="est-pill" data-est-fmt="tech" data-cursor="link">3D / AI App</button>
+              <button type="button" class="est-pill" data-est-fmt="launch" data-cursor="link">Film + 3D</button>
+            </div>
           </div>
-          <div class="brief-field">
-            <label for="briefName" id="lblName">Name / Brand</label>
-            <input id="briefName" class="brief-input" type="text" placeholder="Alex — Founder at Studio" />
+          <div class="est-row">
+            <span class="est-lbl" id="estLblScale">02 · Scale / Length</span>
+            <div class="est-pills est-pills-3" id="estScaleRow">
+              <button type="button" class="est-pill is-active" data-est-scale="0" data-cursor="link">15–30s</button>
+              <button type="button" class="est-pill" data-est-scale="1" data-cursor="link">45–60s</button>
+              <button type="button" class="est-pill" data-est-scale="2" data-cursor="link">Series / IP</button>
+            </div>
           </div>
-          <div class="brief-field">
-            <label for="briefNote" id="lblNote">Brief &amp; Target Date</label>
-            <input id="briefNote" class="brief-input" type="text" placeholder="30s 4K launch film + 3D site, needed in 2 weeks" />
+          <div class="est-row">
+            <span class="est-lbl" id="estLblSpeed">03 · Turnaround</span>
+            <div class="est-pills est-pills-2" id="estSpeedRow">
+              <button type="button" class="est-pill is-active" data-est-speed="std" data-cursor="link">Standard · 7–10d</button>
+              <button type="button" class="est-pill" data-est-speed="rush" data-cursor="link">Rush · 3–5d (+25%)</button>
+            </div>
+          </div>
+          <div class="est-quote-bar" id="estQuoteBar">
+            <strong class="est-quote-price" id="estQuotePrice">~ $1,200 – $1,600</strong>
+            <span class="est-quote-days" id="estQuoteDays">7–10 DAYS</span>
+          </div>
+          <div class="brief-two">
+            <div class="brief-field">
+              <label for="briefName" id="lblName">Name / Brand</label>
+              <input id="briefName" class="brief-input" type="text" placeholder="Alex — Founder" />
+            </div>
+            <div class="brief-field">
+              <label for="briefNote" id="lblNote">Brief &amp; Target Date</label>
+              <input id="briefNote" class="brief-input" type="text" placeholder="30s 4K launch film, 2 weeks" />
+            </div>
           </div>
           <div class="brief-btns">
-            <button type="submit" class="btn-send-tg" id="btnSendTg" data-cursor="link">Send in Telegram ↗</button>
+            <button type="submit" class="btn-send-tg" id="btnSendTg" data-cursor="link">Send Quote in Telegram ↗</button>
             <button type="button" class="btn-ghost-link" id="sendEmailBtn" data-cursor="link">Send via Email</button>
             <button type="button" class="btn-ghost-link" id="btnWarpStart" data-warp-idx="0" data-cursor="link">↺ Warp to Emblem</button>
           </div>
@@ -1444,6 +1756,7 @@
     <div class="idx-footer">
       <div class="idx-foot-btns">
         <button type="button" class="warp-btn" id="idxPlayReel">▶ Watch 00:18 Showreel</button>
+        <button type="button" class="btn-step" id="idxOpenBa">◧ 35mm Before / After</button>
         <button type="button" class="btn-step" id="idxGoLab">07 · Lab &amp; Rates</button>
         <button type="button" class="btn-step" id="idxGoContact">08 · Brief</button>
       </div>
@@ -1487,10 +1800,37 @@
         <p class="theater-desc" id="theaterDesc">Stereo master</p>
       </div>
       <div class="theater-nav">
+        <button type="button" id="theaterBaBtn" data-cursor="link">◧ 35mm Breakdown</button>
         <button type="button" id="theaterPrev" data-cursor="link">← Prev</button>
         <button type="button" id="theaterNext" data-cursor="link">Next →</button>
         <button type="button" id="theaterBook" data-cursor="link">Commission ↗</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Interactive 35mm Empty Plate -> Final 4K Before/After Breakdown Modal -->
+  <div class="ba-modal" id="baModal" role="dialog" aria-modal="true" aria-label="35mm Plate to 4K Breakdown">
+    <div class="ba-top">
+      <span class="theater-kicker" id="baKicker">PIPELINE BREAKDOWN · 35MM EMPTY PLATE → 4K MASTER</span>
+      <button type="button" class="theater-close" id="baClose" data-cursor="link">Close [ESC]</button>
+    </div>
+    <div class="ba-tabs" id="baTabs">
+      <button type="button" class="ba-tab is-active" data-ba-shot="0" data-cursor="link">01 · Council Room (10 Cast)</button>
+      <button type="button" class="ba-tab" data-ba-shot="1" data-cursor="link">02 · Sunset Gas Blast</button>
+      <button type="button" class="ba-tab" data-ba-shot="2" data-cursor="link">03 · Director's Desk</button>
+    </div>
+    <div class="ba-stage-wrap">
+      <div class="ba-stage" id="baStage">
+        <img class="ba-img ba-img-after" id="baImgAfter" alt="Final 4K locked frame" />
+        <img class="ba-img ba-img-before" id="baImgBefore" alt="Empty 35mm lighting plate" />
+        <span class="ba-tag ba-tag-l" id="baTagBefore">BEFORE · EMPTY 35MM PLATE</span>
+        <span class="ba-tag ba-tag-r" id="baTagAfter">AFTER · 4K LOCKED MASTER</span>
+        <div class="ba-divider" id="baDivider"><span class="ba-knob">⇄</span></div>
+      </div>
+    </div>
+    <div class="ba-foot">
+      <p class="ba-cap" id="baCap">Architecture, lens &amp; candle bounce are locked on an empty 35mm plate before casting 10 actors into the identical light.</p>
+      <button type="button" class="warp-btn" id="baBookBtn" data-cursor="link">Book This Pipeline ↗</button>
     </div>
   </div>
 
@@ -1554,53 +1894,73 @@
           labHintMob: '⇄ Swipe 3D core to spin · Tap for shockwave',
           labBtns: ['01 · Film Direction', '02 · Creative Engineering', '03 · Full Launch'],
           labBtnsMob: ['01 · Film', '02 · WebGL / AI', '03 · Launch'],
+          labBa: '◧ 35mm Before / After',
           labBook: 'Initiate a Project ↓',
           labModes: {
             cinema: {
               title: '35mm AI Cinema',
               desc: 'Commercials, music videos, and animated series built on locked 35mm plates, Blender previs, and 1:1 likeness continuity.',
               rates: [
-                ['Commercial / Launch Film', 'From $1,200', 0],
-                ['Music Video / Visual', 'From $900', 1],
-                ['Animated Series / IP', 'From $1,500', 2]
+                ['Commercial / Launch Film', 'From $1,200', 'film', 0],
+                ['Music Video / Visual', 'From $900', 'music', 0],
+                ['Animated Series / IP', 'From $1,500', 'film', 2]
               ]
             },
             systems: {
               title: 'Creative Engineering',
               desc: 'Three.js / WebGL launch experiences, custom AI web apps, Telegram Mini Apps, and autonomous 24/7 cloud lead & publishing agents.',
               rates: [
-                ['3D WebGL Launch Site', 'From $700', 3],
-                ['Telegram Mini App / Bot', 'From $700', 4],
-                ['24/7 Cloud AI Pipeline', 'From $900', 4]
+                ['3D WebGL Launch Site', 'From $700', 'tech', 1],
+                ['Telegram Mini App / Bot', 'From $700', 'tech', 0],
+                ['24/7 Cloud AI Pipeline', 'From $900', 'tech', 2]
               ]
             },
             hybrid: {
               title: 'Full Launch Universe',
               desc: 'One studio directing the flagship 4K launch film AND engineering the interactive 3D showcase and bot funnel behind it.',
               rates: [
-                ['4K Launch Film + 3D Site', 'From $1,800', 5],
-                ['Artist Drop: Clip + App', 'From $1,400', 5],
-                ['Brand Universe (Film + AI)', 'From $2,500', 5]
+                ['4K Launch Film + 3D Site', 'From $1,800', 'launch', 1],
+                ['Artist Drop: Clip + App', 'From $1,400', 'launch', 0],
+                ['Brand Universe (Film + AI)', 'From $2,500', 'launch', 2]
               ]
             }
           },
+          xrayTitle: 'X-RAY · BLENDER / 35MM TELEMETRY · [X]',
+          xraySpecs: [
+            'THREE.JS GLSL CHROME SHADER · 96-SEG BEVEL · ANALYTICAL SPRING',
+            '35MM EMPTY PLATE · BLENDER VOLUMETRIC FOG · 4K · -15 LUFS',
+            'ANAMORPHIC 35MM · MOJAVE LIGHTING LOCK · 10-CAST CONTINUITY',
+            '26 LOCKED SCENES · 1:1 LIKENESS ENGINE · WET ROOFTOP SHADER',
+            '5-DAY TURNAROUND · PRACTICAL FIRE LIGHT MATCH · 4K STEREO',
+            'PERSISTENT IP CHARACTER LOCK · ARCTIC GI · SERIES PIPELINE',
+            'MACRO 85MM · STOP-MOTION ARC SPARKS · TACTILE FOLEY MIX',
+            'TORUS-KNOT (2,3) · GPU VERTEX DISPLACEMENT · WIREFRAME CORE',
+            'DIRECT COMMISSION · 3-TAP SCOPE & TIMELINE ENGINE'
+          ],
+          baKicker: 'PIPELINE BREAKDOWN · 35MM EMPTY PLATE → 4K MASTER',
+          baTagBefore: 'BEFORE · EMPTY 35MM PLATE',
+          baTagAfter: 'AFTER · 4K LOCKED MASTER',
+          baBook: 'Book This Pipeline ↗',
+          baBtnTheater: '◧ 35mm Breakdown',
+          baShots: [
+            { tab: '01 · Council Room (10 Cast)', cap: 'Architecture, lens & candle bounce are locked on an empty 35mm plate before injecting 10 characters into the identical light.' },
+            { tab: '02 · Sunset Gas Blast', cap: 'Empty Mojave location & manhole explosion plate locked first — then 4 airborne stunt fighters integrated with matched sun rim.' },
+            { tab: '03 · Director’s Desk', cap: 'Hero seated at the exact pre-lit velvet throne & script dossier — zero background drift or warping between cuts.' }
+          ],
+          estLblFmt: '01 · Format', estLblScale: '02 · Scale / Length', estLblSpeed: '03 · Turnaround',
+          estFmts: { film: '4K Film', music: 'Music Video', tech: '3D / AI App', launch: 'Film + 3D' },
+          estScalesFilm: ['15–30s', '45–60s', 'Series / IP'],
+          estScalesTech: ['Bot / Mini App', '3D WebGL Site', 'Full AI System'],
+          estSpeeds: { std: 'Standard · 7–10d', rush: 'Rush · 3–5d (+25%)' },
           contactKicker: 'Direct Commission · Worldwide',
           contactH2: 'Initiate a <em>project.</em>',
           dirEmailK: 'Email',
           dirThird: ['Contra (US)', 'contra.com/chuprikov ↗', 'https://contra.com/chuprikov'],
           dirFourth: ['X / Twitter', '@DaniilChuprikov ↗', 'https://x.com/DaniilChuprikov'],
           billing: 'USD Card · Official B2B Invoice · USDC / USDT · 50&nbsp;/&nbsp;50 Split<br />Turnaround 5–10 days · Direct response inside 12 hours',
-          lblScope: 'Discipline', lblName: 'Name / Brand', lblNote: 'Brief & Target Date',
-          phName: 'Alex — Founder at Studio', phNote: '30s 4K launch film + 3D site, needed in 2 weeks',
-          scopes: [
-            '4K Commercial / Launch Film (from $1,200)',
-            '4K Music Video / Artist Visual (from $900)',
-            'Animated IP / Episodic Series (from $1,500)',
-            '3D WebGL Launch Site / AI Web App (from $700)',
-            'Telegram Mini App / Autonomous AI Agent (from $700)',
-            'Full Launch: 4K Film + 3D Site (from $1,400)'
-          ],
-          sendTg: 'Send in Telegram ↗', sendEmail: 'Send via Email', warpStart: '↺ Warp to Emblem',
+          lblName: 'Name / Brand', lblNote: 'Brief & Target Date',
+          phName: 'Alex — Founder', phNote: '30s 4K launch film, 2 weeks',
+          sendTg: 'Send Quote in Telegram ↗', sendEmail: 'Send via Email', warpStart: '↺ Warp to Emblem',
           thClose: 'Close [ESC]', thPrev: '← Prev', thNext: 'Next →', thBook: 'Commission ↗',
           briefPrefix: 'Hi Daniil — reaching out via Chuprikov Universe.'
         },
@@ -1629,55 +1989,75 @@
           labHintMob: '⇄ Свайпни 3D-ядро · Тап — импульс',
           labBtns: ['01 · Кино и Режиссура', '02 · WebGL и AI-Софт', '03 · Полный запуск'],
           labBtnsMob: ['01 · Кино', '02 · Софт / 3D', '03 · Запуск'],
+          labBa: '◧ 35mm До / После',
           labBook: 'Запустить проект ↓',
           labModes: {
             cinema: {
               title: 'Киношный AI-продакшн',
               desc: 'Рекламные ролики, музыкальные клипы и анимационные сериалы на базе 35mm-плейтов, Blender-превиза и 1:1 фиксации внешности.',
               rates: [
-                ['Реклама / Промо-ролик 4K', 'от 75 000 ₽', 0],
-                ['Клип / Сниппет 4K', 'от 60 000 ₽', 1],
-                ['Сериал / 3D-анимация IP', 'от 110 000 ₽', 2]
+                ['Реклама / Промо-ролик 4K', 'от 75 000 ₽', 'film', 0],
+                ['Клип / Сниппет 4K', 'от 60 000 ₽', 'music', 0],
+                ['Сериал / 3D-анимация IP', 'от 110 000 ₽', 'film', 2]
               ]
             },
             systems: {
               title: 'WebGL, Боты и AI-Софт',
               desc: 'Интерактивные 3D-сайты на Three.js, кастомные AI-приложения, Telegram Mini Apps и автономные 24/7 агенты в облаке.',
               rates: [
-                ['3D WebGL-сайт под ключ', 'от 50 000 ₽', 3],
-                ['Telegram Mini App / Бот', 'от 50 000 ₽', 4],
-                ['Автономный AI-агент 24/7', 'от 65 000 ₽', 4]
+                ['3D WebGL-сайт под ключ', 'от 50 000 ₽', 'tech', 1],
+                ['Telegram Mini App / Бот', 'от 50 000 ₽', 'tech', 0],
+                ['Автономный AI-агент 24/7', 'от 65 000 ₽', 'tech', 2]
               ]
             },
             hybrid: {
               title: 'Кино + Продукт под ключ',
               desc: 'Одна студия снимает флагманский 4K-ролик и сразу собирает 3D-сайт, воронку и бота, которые превращают просмотры в продажи.',
               rates: [
-                ['4K-ролик + 3D-сайт запуска', 'от 120 000 ₽', 5],
-                ['Релиз артиста: Клип + App', 'от 95 000 ₽', 5],
-                ['Вселенная бренда под ключ', 'от 165 000 ₽', 5]
+                ['4K-ролик + 3D-сайт запуска', 'от 120 000 ₽', 'launch', 1],
+                ['Релиз артиста: Клип + App', 'от 95 000 ₽', 'launch', 0],
+                ['Вселенная бренда под ключ', 'от 165 000 ₽', 'launch', 2]
               ]
             }
           },
+          xrayTitle: 'X-RAY · BLENDER / 35MM ТЕЛЕМЕТРИЯ · [X]',
+          xraySpecs: [
+            'THREE.JS GLSL ХРОМ-ШЕЙДЕР · 96-СЕГ ФАСКА · ГИДРОПРУЖИНА',
+            '35MM ПУСТОЙ ПЛЕЙТ · BLENDER ОБЪЁМНЫЙ СВЕТ · 4K · -15 LUFS',
+            'АНАМОРФОТ 35MM · СВЕТ ПУСТЫНИ МОХАВЕ · 10 АКТЁРОВ В КАДРЕ',
+            '26 СЦЕН БЕЗ ДРЕЙФА · 1:1 ФИКСАЦИЯ ЛИЦ · НОЧНОЙ ДОЖДЬ 4K',
+            'СРОК 5 ДНЕЙ · ЖИВОЙ ОГОНЬ И БАЛАНС СВЕТА · 4K СТЕРЕО',
+            'СЕРИЙНЫЙ IP-ПЕРСОНАЖ · АРКТИЧЕСКИЙ GI · 4K ПАЙПЛАЙН',
+            'МАКРО 85MM · STOP-MOTION ИСКРЫ СВАРКИ · ТАКТИЛЬНЫЙ ФОЛИ',
+            'ТОР-УЗЕЛ (2,3) · GPU ВЕРШИННАЯ ВОЛНА · ГОЛОГРАММА-СЕТКА',
+            'ПРЯМОЙ ЗАКАЗ · КАЛЬКУЛЯТОР СРОКА И БЮДЖЕТА В 3 ТАПА'
+          ],
+          baKicker: 'РАЗБОР ПАЙПЛАЙНА · ПУСТОЙ 35MM ПЛЕЙТ → ФИНАЛ 4K',
+          baTagBefore: 'ДО · ПУСТОЙ 35MM ПЛЕЙТ',
+          baTagAfter: 'ПОСЛЕ · ФИНАЛ 4K',
+          baBook: 'Заказать такую съёмку ↗',
+          baBtnTheater: '◧ До / После',
+          baShots: [
+            { tab: '01 · Зал Совета (10 актёров)', cap: 'Сначала фиксируем архитектуру, оптику и свет свечей на пустом 35mm-плейте — затем вживляем 10 героев в тот же свет без дрейфа.' },
+            { tab: '02 · Взрыв на АЗС (VFX)', cap: 'Локация в пустыне и взрыв люка залочены на базовом плейте — затем в кадр вписаны 4 бойца с идеальным закатным контровым.' },
+            { tab: '03 · Стол режиссёра', cap: 'Герой посажен в то же бархатное кресло с папкой и фото — фон, свечи и стаканы остаются на месте до миллиметра.' }
+          ],
+          estLblFmt: '01 · Формат', estLblScale: '02 · Масштаб / Хрон', estLblSpeed: '03 · Срочность',
+          estFmts: { film: '4K Ролик', music: 'Клип / Сниппет', tech: '3D / AI-Софт', launch: 'Кино + Сайт' },
+          estScalesFilm: ['15–30 сек', '45–60 сек', 'Сериал / IP'],
+          estScalesTech: ['Бот / Mini App', '3D WebGL-сайт', 'AI-система 24/7'],
+          estSpeeds: { std: 'Стандарт · 7–10 дн', rush: 'Срочно · 3–5 дн (+25%)' },
           contactKicker: 'Прямой заказ · РФ и весь мир',
           contactH2: 'Запустить <em>проект.</em>',
           dirEmailK: 'Почта',
           dirThird: ['Портфолио TG', '@ChuprikovStudio ↗', 'https://t.me/ChuprikovStudio'],
           dirFourth: ['Канал R&D', '@chuprikov_universe ↗', 'https://t.me/chuprikov_universe'],
           billing: 'Карта РФ / СБП / ИП · USD-инвойс · USDC / USDT · 50&nbsp;/&nbsp;50<br />Срок 5–10 дней · Отвечаю лично в течение 12 часов',
-          lblScope: 'Задача', lblName: 'Имя / Бренд / Артист', lblNote: 'Идея и желаемый срок',
-          phName: 'Макс — бренд / артист / студия', phNote: 'Ролик 30 сек в 4K + 3D-сайт, нужен запуск через 2 недели',
-          scopes: [
-            'Рекламный / промо-ролик 4K (от 75 000 ₽)',
-            'Музыкальный клип / сниппет 4K (от 60 000 ₽)',
-            'Анимационный сериал / персонаж 4K (от 110 000 ₽)',
-            '3D WebGL-сайт / AI-приложение (от 50 000 ₽)',
-            'Telegram Mini App / автономный AI-агент (от 50 000 ₽)',
-            'Полный запуск: Ролик + 3D-сайт (от 95 000 ₽)'
-          ],
-          sendTg: 'Написать в Telegram ↗', sendEmail: 'Отправить на почту', warpStart: '↺ К эмблеме',
+          lblName: 'Имя / Бренд', lblNote: 'Идея и дедлайн',
+          phName: 'Макс — бренд / артист', phNote: 'Ролик 30 сек в 4K + 3D-сайт, через 2 недели',
+          sendTg: 'Отправить расчёт в TG ↗', sendEmail: 'Отправить на почту', warpStart: '↺ К эмблеме',
           thClose: 'Закрыть [ESC]', thPrev: '← Пред', thNext: 'След →', thBook: 'Заказать ↗',
-          briefPrefix: 'Привет, Даниил! Пишу с сайта Chuprikov Universe.'
+          briefPrefix: 'Привет, Даниил! Собрал расчёт на сайте Chuprikov Universe.'
         }
       };
 
@@ -1776,7 +2156,7 @@
         { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#110403', neb: '#7a1c0d', pt: '#ff6438', weather: 3, rgb: '230, 59, 32' },
         { idx: 5, camZ: -116.6, type: 'film', filmIdx: 4, fog: '#030816', neb: '#153a7a', pt: '#b8dcff', weather: 4, rgb: '57, 132, 255' },
         { idx: 6, camZ: -142.6, type: 'film', filmIdx: 5, fog: '#040717', neb: '#1c3e88', pt: '#78b8ff', weather: 5, rgb: '87, 148, 255' },
-        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#04040a', neb: '#2e2230', pt: '#f4f0e8', weather: 0, rgb: '240, 236, 230' },
+        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#030812', neb: '#10355c', pt: '#a6e6ff', weather: 0, rgb: '110, 239, 255' },
         { idx: 8, camZ: -196.0, type: 'contact', fog: '#020203', neb: '#18181f', pt: '#f4f0e8', weather: 0, rgb: '240, 236, 230' }
       ];
       const N_SEG = STATIONS.length - 1;
@@ -1799,6 +2179,232 @@
       let userMutedExplicitly = false;
       let autoPilotOn = false;
       let autoPhaseTimer = 0;
+      let xrayOn = false;
+
+      /* ==================== 1B. SECRET DIRECTOR X-RAY MODE ([X] / HUD TOGGLE) ==================== */
+      const deskXrayBtn = document.getElementById('deskXrayBtn');
+      const mobXrayBtn = document.getElementById('mobXrayBtn');
+      const xrayTitleEl = document.getElementById('xrayTitle');
+      const xraySpecEl = document.getElementById('xraySpec');
+      const xrayFpsEl = document.getElementById('xrayFps');
+
+      function syncXrayUI() {
+        document.body.classList.toggle('is-xray', xrayOn);
+        if (deskXrayBtn) deskXrayBtn.classList.toggle('is-on', xrayOn);
+        if (mobXrayBtn) mobXrayBtn.classList.toggle('is-on', xrayOn);
+        if (xrayTitleEl) xrayTitleEl.textContent = isMobileBoot ? 'X-RAY · 35MM / 3D' : I18N[lang].xrayTitle;
+        if (xraySpecEl) xraySpecEl.textContent = I18N[lang].xraySpecs[activeStationIdx] || I18N[lang].xraySpecs[0];
+      }
+      function setXray(on, fromGesture = false) {
+        xrayOn = !!on;
+        haptic('confirm', fromGesture);
+        tickSound(xrayOn ? 980 : 420, 0.075, 0.055);
+        syncXrayUI();
+      }
+      window.__setXray = (v) => setXray(v, false);
+      if (deskXrayBtn) deskXrayBtn.addEventListener('click', () => setXray(!xrayOn, true));
+      if (mobXrayBtn) mobXrayBtn.addEventListener('click', () => setXray(!xrayOn, true));
+
+      /* ==================== 1C. 35MM PLATE -> 4K INTERACTIVE BEFORE/AFTER BREAKDOWN ==================== */
+      const BA_MEDIA = [
+        { before: 'media/ba_01_before.webp', after: 'media/ba_01_after.webp' },
+        { before: 'media/ba_02_before.webp', after: 'media/ba_02_after.webp' },
+        { before: 'media/ba_03_before.webp', after: 'media/ba_03_after.webp' }
+      ];
+      const baModal = document.getElementById('baModal');
+      const baStage = document.getElementById('baStage');
+      const baImgBefore = document.getElementById('baImgBefore');
+      const baImgAfter = document.getElementById('baImgAfter');
+      const baDivider = document.getElementById('baDivider');
+      let baShotIdx = 0;
+      let baPct = 50;
+      let baDragging = false;
+      let baLastTickBucket = 5;
+
+      function setBaPosition(pct, withHaptic = false) {
+        baPct = Math.max(2, Math.min(98, pct));
+        if (baImgBefore) baImgBefore.style.clipPath = `inset(0 ${(100 - baPct).toFixed(2)}% 0 0)`;
+        if (baDivider) baDivider.style.left = `${baPct.toFixed(2)}%`;
+        if (withHaptic) {
+          const b = Math.floor(baPct / 10);
+          if (b !== baLastTickBucket) { baLastTickBucket = b; haptic('spin', true); }
+        }
+      }
+
+      function selectBaShot(idx) {
+        baShotIdx = Math.max(0, Math.min(BA_MEDIA.length - 1, idx));
+        const m = BA_MEDIA[baShotIdx];
+        const t = I18N[lang];
+        if (baImgBefore) baImgBefore.src = m.before;
+        if (baImgAfter) baImgAfter.src = m.after;
+        document.querySelectorAll('[data-ba-shot]').forEach((b, i) => {
+          b.classList.toggle('is-active', i === baShotIdx);
+          if (t.baShots[i]) b.textContent = t.baShots[i].tab;
+        });
+        const capEl = document.getElementById('baCap');
+        if (capEl && t.baShots[baShotIdx]) capEl.textContent = t.baShots[baShotIdx].cap;
+      }
+
+      function openBaModal(shotIdx = 0) {
+        if (autoPilotOn) setAutoPilot(false);
+        haptic('confirm', true);
+        tickSound(720, 0.05, 0.05);
+        selectBaShot(shotIdx);
+        baModal.classList.add('is-open');
+        document.body.classList.add('modal-open');
+        // Signature director demo wipe sweep (20% -> 56%) so cast materializes smoothly on open!
+        setBaPosition(20, false);
+        if (!reducedMotion) {
+          const start = performance.now();
+          const dur = 760;
+          const sweep = (now) => {
+            if (baDragging || !baModal.classList.contains('is-open')) return;
+            const p = Math.min(1, (now - start) / dur);
+            const ease = 1 - Math.pow(1 - p, 3);
+            setBaPosition(20 + 36 * ease, false);
+            if (p < 1) requestAnimationFrame(sweep);
+          };
+          requestAnimationFrame(sweep);
+        } else {
+          setBaPosition(50, false);
+        }
+      }
+      function closeBaModal() {
+        baModal.classList.remove('is-open');
+        if (!theater.classList.contains('is-open') && !indexDrawer.classList.contains('is-open')) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+      window.__openBaModal = openBaModal;
+
+      if (baStage) {
+        const updateFromClientX = (cx, withHaptic) => {
+          const rect = baStage.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          setBaPosition(((cx - rect.left) / rect.width) * 100, withHaptic);
+        };
+        baStage.addEventListener('pointerdown', (e) => {
+          baDragging = true;
+          baStage.setPointerCapture?.(e.pointerId);
+          updateFromClientX(e.clientX, true);
+        });
+        baStage.addEventListener('pointermove', (e) => {
+          if (!baDragging) return;
+          updateFromClientX(e.clientX, true);
+        });
+        const stopBaDrag = () => { baDragging = false; };
+        baStage.addEventListener('pointerup', stopBaDrag);
+        baStage.addEventListener('pointercancel', stopBaDrag);
+      }
+      document.querySelectorAll('[data-ba-shot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('tick', true);
+          tickSound(800, 0.035, 0.04);
+          selectBaShot(Number(btn.dataset.baShot));
+        });
+      });
+      document.getElementById('baClose')?.addEventListener('click', closeBaModal);
+      document.getElementById('baBookBtn')?.addEventListener('click', () => {
+        haptic('confirm', true);
+        closeBaModal();
+        warpToStation(8);
+      });
+      baModal?.addEventListener('click', (e) => { if (e.target === baModal) closeBaModal(); });
+      document.getElementById('labBaBtn')?.addEventListener('click', () => openBaModal(0));
+      document.getElementById('idxOpenBa')?.addEventListener('click', () => { closeIndexDrawer(); openBaModal(0); });
+      document.getElementById('theaterBaBtn')?.addEventListener('click', () => { closeTheater(); openBaModal(0); });
+
+      /* ==================== 1D. SMART 3-TAP BUDGET & TIMELINE ESTIMATOR (STATION 08) ==================== */
+      const EST_RATES = {
+        film:   { usd: [[1200, 1600], [1800, 2600], [2500, 4200]], rub: [[75000, 105000], [115000, 165000], [160000, 260000]] },
+        music:  { usd: [[900, 1300],  [1400, 2000], [2200, 3400]], rub: [[60000, 85000],  [90000, 130000],  [145000, 220000]] },
+        tech:   { usd: [[700, 1100],  [900, 1500],  [1400, 2400]], rub: [[50000, 75000],  [65000, 105000],  [95000, 160000]] },
+        launch: { usd: [[1400, 1900], [1800, 2700], [2500, 4000]], rub: [[95000, 130000], [120000, 180000], [165000, 260000]] }
+      };
+      let estFmt = 'film', estScale = 0, estSpeed = 'std';
+
+      function formatQuoteMoney(val, isRu) {
+        const rounded = isRu ? Math.round(val / 5000) * 5000 : Math.round(val / 50) * 50;
+        const s = String(rounded).replace(/\B(?=(\d{3})+(?!\d))/g, isRu ? ' ' : ',');
+        return isRu ? `${s} ₽` : `$${s}`;
+      }
+
+      function computeEstimate() {
+        const isRu = lang === 'ru';
+        const tbl = EST_RATES[estFmt] || EST_RATES.film;
+        const pair = (isRu ? tbl.rub : tbl.usd)[estScale] || (isRu ? tbl.rub[0] : tbl.usd[0]);
+        const mul = estSpeed === 'rush' ? 1.25 : 1.0;
+        const lo = formatQuoteMoney(pair[0] * mul, isRu);
+        const hi = formatQuoteMoney(pair[1] * mul, isRu);
+        const days = estSpeed === 'rush'
+          ? (isRu ? '3–5 дней' : '3–5 days')
+          : (estScale === 2 ? (isRu ? '10–14 дней' : '10–14 days') : (isRu ? '7–10 дней' : '7–10 days'));
+        const t = I18N[lang];
+        const scaleLabels = estFmt === 'tech' ? t.estScalesTech : t.estScalesFilm;
+        return {
+          priceText: `~ ${lo} – ${hi}`,
+          daysText: days.toUpperCase(),
+          fmtLabel: t.estFmts[estFmt],
+          scaleLabel: scaleLabels[estScale] || scaleLabels[0],
+          speedLabel: t.estSpeeds[estSpeed]
+        };
+      }
+
+      function renderEstimator(pop = false) {
+        const t = I18N[lang];
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('estLblFmt', t.estLblFmt);
+        setTxt('estLblScale', t.estLblScale);
+        setTxt('estLblSpeed', t.estLblSpeed);
+
+        document.querySelectorAll('[data-est-fmt]').forEach((b) => {
+          const k = b.dataset.estFmt;
+          b.classList.toggle('is-active', k === estFmt);
+          if (t.estFmts[k]) b.textContent = t.estFmts[k];
+        });
+        const scLabels = estFmt === 'tech' ? t.estScalesTech : t.estScalesFilm;
+        document.querySelectorAll('[data-est-scale]').forEach((b) => {
+          const i = Number(b.dataset.estScale);
+          b.classList.toggle('is-active', i === estScale);
+          if (scLabels[i]) b.textContent = scLabels[i];
+        });
+        document.querySelectorAll('[data-est-speed]').forEach((b) => {
+          const k = b.dataset.estSpeed;
+          b.classList.toggle('is-active', k === estSpeed);
+          if (t.estSpeeds[k]) b.textContent = t.estSpeeds[k];
+        });
+
+        const q = computeEstimate();
+        setTxt('estQuotePrice', q.priceText);
+        setTxt('estQuoteDays', q.daysText);
+        const bar = document.getElementById('estQuoteBar');
+        if (pop && bar) {
+          bar.classList.add('is-pop');
+          setTimeout(() => bar.classList.remove('is-pop'), 260);
+        }
+      }
+
+      document.querySelectorAll('[data-est-fmt]').forEach((b) => {
+        b.addEventListener('click', () => {
+          haptic('tick', true); tickSound(780, 0.035, 0.04);
+          estFmt = b.dataset.estFmt;
+          renderEstimator(true);
+        });
+      });
+      document.querySelectorAll('[data-est-scale]').forEach((b) => {
+        b.addEventListener('click', () => {
+          haptic('tick', true); tickSound(820, 0.035, 0.04);
+          estScale = Number(b.dataset.estScale);
+          renderEstimator(true);
+        });
+      });
+      document.querySelectorAll('[data-est-speed]').forEach((b) => {
+        b.addEventListener('click', () => {
+          haptic('tick', true); tickSound(860, 0.035, 0.04);
+          estSpeed = b.dataset.estSpeed;
+          renderEstimator(true);
+        });
+      });
 
       /* ==================== 2. FAST EMBLEM PRELOADER ==================== */
       const preloader = document.getElementById('preloader');
@@ -2136,8 +2742,11 @@
           tickSound(760, 0.045, 0.05);
           const idx = Number(btn.dataset.rateIdx);
           const r = (I18N[lang].labModes[labModeKey]?.rates || [])[idx];
-          const sel = document.getElementById('briefScope');
-          if (r && sel && sel.options[r[2]]) sel.selectedIndex = r[2];
+          if (r) {
+            if (r[2]) estFmt = r[2];
+            if (typeof r[3] === 'number') estScale = r[3];
+            renderEstimator(true);
+          }
           const noteEl = document.getElementById('briefNote');
           if (r && noteEl && !noteEl.value.trim()) noteEl.value = `${r[0]} (${r[1]})`;
           warpToStation(8);
@@ -2203,10 +2812,25 @@
         document.getElementById('labBtnCinema').textContent = lBtns[0];
         document.getElementById('labBtnSystems').textContent = lBtns[1];
         document.getElementById('labBtnHybrid').textContent = lBtns[2];
+        const labBaBtn = document.getElementById('labBaBtn');
+        if (labBaBtn) labBaBtn.textContent = t.labBa;
+        const idxOpenBa = document.getElementById('idxOpenBa');
+        if (idxOpenBa) idxOpenBa.textContent = t.labBa;
+        const thBaBtn = document.getElementById('theaterBaBtn');
+        if (thBaBtn) thBaBtn.textContent = t.baBtnTheater;
         document.getElementById('labBookBtn').textContent = t.labBook;
         document.getElementById('labTitle').textContent = t.labModes[labModeKey].title;
         document.getElementById('labDesc').textContent = t.labModes[labModeKey].desc;
         renderLabRates(false);
+
+        const setBaEl = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+        setBaEl('baKicker', t.baKicker);
+        setBaEl('baClose', t.thClose);
+        setBaEl('baTagBefore', t.baTagBefore);
+        setBaEl('baTagAfter', t.baTagAfter);
+        setBaEl('baBookBtn', t.baBook);
+        selectBaShot(baShotIdx);
+        syncXrayUI();
 
         document.getElementById('contactKicker').textContent = t.contactKicker;
         document.getElementById('contactH2').innerHTML = t.contactH2;
@@ -2221,15 +2845,11 @@
         row4.href = t.dirFourth[2];
         document.getElementById('billingNote').innerHTML = t.billing;
 
-        document.getElementById('lblScope').textContent = t.lblScope;
         document.getElementById('lblName').textContent = t.lblName;
         document.getElementById('lblNote').textContent = t.lblNote;
         document.getElementById('briefName').placeholder = t.phName;
         document.getElementById('briefNote').placeholder = t.phNote;
-        const sel = document.getElementById('briefScope');
-        const prevIdx = Math.max(0, sel.selectedIndex);
-        sel.innerHTML = t.scopes.map((s) => `<option value="${s}">${s}</option>`).join('');
-        sel.selectedIndex = Math.min(prevIdx, t.scopes.length - 1);
+        renderEstimator(false);
 
         document.getElementById('btnSendTg').textContent = t.sendTg;
         document.getElementById('sendEmailBtn').textContent = t.sendEmail;
@@ -2393,6 +3013,10 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        if (baModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeBaModal();
+          return;
+        }
         if (indexDrawer.classList.contains('is-open')) {
           if (e.key === 'Escape') closeIndexDrawer();
           return;
@@ -2404,6 +3028,7 @@
           return;
         }
         if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+        if (e.code === 'KeyX' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setXray(!xrayOn, true); return; }
         if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); warpToStation(Math.min(N_SEG, activeStationIdx + 1)); }
         if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); warpToStation(Math.max(0, activeStationIdx - 1)); }
         if (e.key === 'Enter' && activeStationIdx >= 1 && activeStationIdx <= 6) { openTheaterById(activeFilmObj.id); }
@@ -2428,9 +3053,9 @@
       document.getElementById('filmHudNext').addEventListener('click', () => warpToStation(Math.min(N_SEG, activeStationIdx + 1)));
 
       const LAB_PARAMS = {
-        cinema:  { morph: 0.0,  wire: 0.06, wireScale: 1.0,  accent: '#f07828', accent2: '#e63b20', spin: 0.55, neb: '#422014' },
-        systems: { morph: 1.0,  wire: 0.58, wireScale: 1.24, accent: '#3da2ff', accent2: '#9ce6ff', spin: 1.15, neb: '#10355c' },
-        hybrid:  { morph: 0.65, wire: 0.34, wireScale: 1.14, accent: '#ff4d2e', accent2: '#6ec4ff', spin: 1.55, neb: '#4a1b38' }
+        cinema:  { morph: 0.78, wire: 0.58, wireScale: 1.24, accent: '#3da2ff', accent2: '#9ce6ff', spin: 0.92, neb: '#10355c' },
+        systems: { morph: 1.0,  wire: 0.76, wireScale: 1.32, accent: '#00e5ff', accent2: '#c8f7ff', spin: 1.35, neb: '#082c42' },
+        hybrid:  { morph: 0.92, wire: 0.62, wireScale: 1.26, accent: '#ff6a2b', accent2: '#5cc8ff', spin: 1.50, neb: '#321834' }
       };
 
       let labCtrl = null;
@@ -2471,6 +3096,7 @@
         if (bestIdx === activeStationIdx) return;
         activeStationIdx = bestIdx;
         syncEdgeJumpUI();
+        if (xraySpecEl) xraySpecEl.textContent = I18N[lang].xraySpecs[bestIdx] || I18N[lang].xraySpecs[0];
         const st = STATIONS[bestIdx];
         targetFogColor.set(st.fog);
         targetNebColor.set(st.neb);
@@ -2753,7 +3379,8 @@
           uTex: { value: emblemTex },
           uTime: { value: 0 },
           uLook: { value: new THREE.Vector2(0, 0) },
-          uGlide: { value: 0 }
+          uGlide: { value: 0 },
+          uXray: { value: 0 }
         };
         loader.load('media/brand_emblem_1024.webp', (hiTex) => {
           hiTex.colorSpace = THREE.SRGBColorSpace;
@@ -2773,7 +3400,7 @@
             }
           `,
           fragmentShader: `
-            uniform sampler2D uTex; uniform float uTime; uniform vec2 uLook; uniform float uGlide;
+            uniform sampler2D uTex; uniform float uTime; uniform vec2 uLook; uniform float uGlide; uniform float uXray;
             varying vec2 vUv; varying vec3 vWorldPos; varying vec3 vWorldNormal;
             void main() {
               vec3 base = texture2D(uTex, vUv).rgb;
@@ -2809,6 +3436,14 @@
               col += grazeTint * fresnel * (0.45 + chromeMask * 1.05 + uGlide * 0.65);
               col += vec3(0.98, 0.96, 1.0) * (anamorphicStreak + starCore);
               col += vec3(0.96, 0.95, 0.93) * edgeBevel * 0.55;
+
+              if (uXray > 0.01) {
+                float gx = smoothstep(0.92, 1.0, abs(sin(vUv.x * 37.7)));
+                float gy = smoothstep(0.92, 1.0, abs(sin(vUv.y * 37.7)));
+                float scan = exp(-pow((fract(vUv.y - uTime * 0.35) - 0.5) * 18.0, 2.0));
+                vec3 bp = vec3(0.03, 0.16, 0.24) + vec3(0.32, 0.92, 1.0) * (luma * 0.9 + (gx + gy) * 0.24 + scan * 0.55 + fresnel * 0.9);
+                col = mix(col, bp, uXray);
+              }
 
               gl_FragColor = vec4(clamp(col, 0.0, 1.38), 1.0);
             }
@@ -2968,7 +3603,7 @@
           const posterTex = loadTex(f.poster);
           const screenUniforms = {
             uTex: { value: posterTex }, uWarp: { value: 0 }, uHover: { value: 0 },
-            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }
+            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }, uXray: { value: 0 }
           };
           const screenMat = new THREE.ShaderMaterial({
             uniforms: screenUniforms,
@@ -2981,7 +3616,7 @@
               }
             `,
             fragmentShader: `
-              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook;
+              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook; uniform float uXray;
               varying vec2 vUv;
               void main() {
                 float ca = 0.0005 + uWarp * 0.0085 + uHover * 0.003;
@@ -2989,20 +3624,38 @@
                 float g = texture2D(uTex, vUv).g;
                 float b = texture2D(uTex, clamp(vUv - vec2(ca, 0.0), 0.001, 0.999)).b;
                 vec3 col = (vec3(r, g, b) - 0.5) * 1.08 + 0.52;
-                // Subtle physical optical museum-glass specular ribbon reacting to tilt/hover!
                 float diag = (vUv.x - 0.5) * 0.9 + (vUv.y - 0.5) * 0.4;
                 float sheen = exp(-pow((diag - uLook.x * 0.45 - sin(uTime * 0.45) * 0.25) * 9.0, 2.0));
                 col += vec3(0.96, 0.98, 1.0) * sheen * (0.045 + uHover * 0.075);
                 col *= (1.0 + uHover * 0.09);
+                if (uXray > 0.01) {
+                  float luma = dot(col, vec3(0.299, 0.587, 0.114));
+                  float lR = dot(texture2D(uTex, clamp(vUv + vec2(0.005, 0.0), 0.001, 0.999)).rgb, vec3(0.3, 0.6, 0.1));
+                  float lU = dot(texture2D(uTex, clamp(vUv + vec2(0.0, 0.007), 0.001, 0.999)).rgb, vec3(0.3, 0.6, 0.1));
+                  float edge = clamp((abs(luma - lR) + abs(luma - lU)) * 9.0, 0.0, 1.0);
+                  float scan = exp(-pow((fract(vUv.y + uTime * 0.28) - 0.5) * 26.0, 2.0));
+                  float thirds = step(0.992, max(1.0 - abs(vUv.x - 0.333) * 2.0, 1.0 - abs(vUv.x - 0.666) * 2.0))
+                               + step(0.992, max(1.0 - abs(vUv.y - 0.333) * 2.0, 1.0 - abs(vUv.y - 0.666) * 2.0));
+                  vec3 xCol = vec3(0.02, 0.09, 0.14) + vec3(0.22, 0.86, 1.0) * (luma * 0.55 + edge * 0.95 + scan * 0.65) + vec3(0.85, 0.98, 1.0) * min(1.0, thirds) * 0.32;
+                  col = mix(col, xCol, uXray);
+                }
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
           });
 
-          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh, isMobile ? 8 : 16, isMobile ? 4 : 8), screenMat);
+          const screenGeo = new THREE.PlaneGeometry(sw, sh, isMobile ? 8 : 14, isMobile ? 4 : 8);
+          const mesh = new THREE.Mesh(screenGeo, screenMat);
           mesh.userData = { filmId: f.id, filmIdx: i };
           grp.add(mesh);
           filmMeshes.push(mesh);
+
+          // Real 3D Blender-style polygon topology wireframe overlay (zero draw cost when X-RAY is OFF!)
+          const wireMatScreen = new THREE.MeshBasicMaterial({ color: 0x6eefff, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
+          const wireOverlay = new THREE.Mesh(screenGeo, wireMatScreen);
+          wireOverlay.position.z = 0.04;
+          wireOverlay.visible = false;
+          grp.add(wireOverlay);
 
           const borderMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 });
           const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sw + 0.12, sh + 0.12)), borderMat);
@@ -3051,27 +3704,27 @@
           }
 
           filmScreens.push({
-            film: f, group: grp, mesh, brackets, uniforms: screenUniforms, borderMat, bracketMat,
+            film: f, group: grp, mesh, wireOverlay, wireMatScreen, brackets, uniforms: screenUniforms, borderMat, bracketMat,
             posterTex, videoTex: null, vidEl: document.getElementById(f.vidDom),
             videoActive: false, lastVidTime: -1, curVol: 0, hoverVal: 0, baseX: xPos, baseY: yPos, baseRotY
           });
         });
 
-        /* ---- E. STATION 07 · TRANSFORMING 3D GYROSCOPIC MERCURY REACTOR ---- */
+        /* ---- E. STATION 07 · SIGNATURE HOLOGRAPHIC WIREFRAME MERCURY REACTOR ---- */
         const labGroup = new THREE.Group();
-        labGroup.position.set(0, isMobile ? 2.3 : 0.72, -181.5);
+        labGroup.position.set(0, isMobile ? 2.25 : 0.72, -181.5);
         scene.add(labGroup);
 
         const reactorCoreGrp = new THREE.Group();
-        reactorCoreGrp.scale.setScalar(isMobile ? 0.68 : 1.0);
+        reactorCoreGrp.scale.setScalar(isMobile ? 0.78 : 1.12);
         labGroup.add(reactorCoreGrp);
 
         const coreUniforms = {
-          uTime: { value: 0 }, uMorph: { value: 0 }, uPulse: { value: 0 },
-          uAccent: { value: new THREE.Color('#f07828') },
-          uAccent2: { value: new THREE.Color('#e63b20') }
+          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 }, uXray: { value: 0 },
+          uAccent: { value: new THREE.Color('#3da2ff') },
+          uAccent2: { value: new THREE.Color('#9ce6ff') }
         };
-        const knotGeo = new THREE.TorusKnotGeometry(1.42, 0.36, isMobile ? 76 : 128, isMobile ? 18 : 28, 2, 3);
+        const knotGeo = new THREE.TorusKnotGeometry(1.50, 0.38, isMobile ? 76 : 128, isMobile ? 18 : 28, 2, 3);
         const coreMat = new THREE.ShaderMaterial({
           uniforms: coreUniforms,
           vertexShader: `
@@ -3085,7 +3738,7 @@
             }
           `,
           fragmentShader: `
-            uniform float uTime; uniform float uPulse; uniform vec3 uAccent; uniform vec3 uAccent2;
+            uniform float uTime; uniform float uPulse; uniform float uXray; uniform vec3 uAccent; uniform vec3 uAccent2;
             varying vec3 vNormal; varying vec3 vViewPos;
             void main() {
               vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
@@ -3099,6 +3752,10 @@
               vec3 coat = mix(uAccent, uAccent2, smoothstep(-1.0, 1.0, R.x + sin(uTime) * 0.4));
               col += coat * (fres * (0.98 + uPulse * 0.95) + rimSpec * 0.68);
               col += mercury * pow(fres, 4.0) * 0.9;
+              if (uXray > 0.01) {
+                vec3 xCol = vec3(0.02, 0.14, 0.22) + vec3(0.45, 0.96, 1.0) * (fres * 1.85 + s1 * 0.35);
+                col = mix(col, xCol, uXray);
+              }
               gl_FragColor = vec4(col, 1.0);
             }
           `
@@ -3106,8 +3763,9 @@
         const chromeCore = new THREE.Mesh(knotGeo, coreMat);
         reactorCoreGrp.add(chromeCore);
 
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, wireframe: true, transparent: true, opacity: 0.06 });
-        const wireCage = new THREE.Mesh(new THREE.TorusKnotGeometry(1.52, 0.42, isMobile ? 48 : 68, 10, 2, 3), wireMat);
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, wireframe: true, transparent: true, opacity: 0.58 });
+        const wireCage = new THREE.Mesh(new THREE.TorusKnotGeometry(1.58, 0.44, isMobile ? 48 : 68, 10, 2, 3), wireMat);
+        wireCage.scale.setScalar(1.24);
         reactorCoreGrp.add(wireCage);
 
         const innerPrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.66, 0), new THREE.MeshBasicMaterial({ color: 0xf3f0ea, wireframe: true, transparent: true, opacity: 0.45 }));
@@ -3128,12 +3786,12 @@
         gimbal1.rotation.set(0.55, 0.3, -0.25);
         reactorCoreGrp.add(gimbal1);
 
-        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0xf07828, transparent: true, opacity: 0.58 });
+        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0x3da2ff, transparent: true, opacity: 0.62 });
         const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.014, 10, 96), labRing2Mat);
         gimbal2.rotation.set(-0.72, 0.48, 0.35);
         reactorCoreGrp.add(gimbal2);
 
-        const labRing3Mat = new THREE.MeshBasicMaterial({ color: 0xe63b20, transparent: true, opacity: 0.36 });
+        const labRing3Mat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, transparent: true, opacity: 0.42 });
         const gimbal3 = new THREE.Mesh(new THREE.TorusGeometry(3.65, 0.01, 10, 96), labRing3Mat);
         gimbal3.rotation.set(1.15, -0.5, 0.6);
         reactorCoreGrp.add(gimbal3);
@@ -3170,7 +3828,7 @@
               { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.48, h: 2.48 },
               { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.48, h: 2.48 }
             ];
-        const orbitRadius = isMobile ? 2.7 : 5.45;
+        const orbitRadius = isMobile ? 3.05 : 5.85;
         shardList.forEach((sp, idx) => {
           const ang = (idx / shardList.length) * Math.PI * 2 + 0.4;
           const sg = new THREE.Group();
@@ -3258,7 +3916,7 @@
           }, { passive: true });
         }
 
-        let targetMorph = 0, targetWire = 0.06, targetWireScale = 1.0, labSpin = 0.55;
+        let targetMorph = 0.78, targetWire = 0.58, targetWireScale = 1.24, labSpin = 0.92;
         labCtrl = {
           setMode(m) {
             targetMorph = m.morph; targetWire = m.wire; targetWireScale = m.wireScale || 1.0; labSpin = m.spin;
@@ -3300,7 +3958,7 @@
         }
 
         canvas.addEventListener('click', (e) => {
-          if (dragDist > 12 || theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || activeStationIdx === 8) return;
+          if (dragDist > 12 || theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open') || activeStationIdx === 8) return;
           const nx = (e.clientX / window.innerWidth) * 2 - 1;
           const ny = -(e.clientY / window.innerHeight) * 2 + 1;
           raycaster.setFromCamera(new THREE.Vector2(nx, ny), camera);
@@ -3316,8 +3974,11 @@
         });
 
         /* ---- G. REAL-TIME 120FPS HYDRAULIC SPRING FLIGHT LOOP ---- */
-        let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
-        let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
+        let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0, xrayVal = 0;
+        let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now(), fpsSmooth = 60, fpsHudAcc = 0;
+        const xrayNebCol = new THREE.Color('#072636');
+        const gateColNormal = new THREE.Color(0xf4f0e8);
+        const gateColXray = new THREE.Color(0x6eefff);
 
         function damp(cur, tgt, rate, dt) {
           return cur + (tgt - cur) * (1 - Math.exp(-rate * dt));
@@ -3327,9 +3988,18 @@
           requestAnimationFrame(animate);
           const dt = Math.min(0.033, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
           lastFrameTs = nowTs;
-          if (theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open')) return;
+          if (theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
 
           const t = nowTs * 0.001;
+          xrayVal = damp(xrayVal, xrayOn ? 1 : 0, 6.0, dt);
+          fpsSmooth = damp(fpsSmooth, 1 / Math.max(dt, 0.004), 3.0, dt);
+          if (xrayOn && xrayFpsEl) {
+            fpsHudAcc += dt;
+            if (fpsHudAcc >= 0.25) {
+              fpsHudAcc = 0;
+              xrayFpsEl.textContent = `${Math.round(fpsSmooth)} FPS · FOV ${camera.fov.toFixed(0)}°`;
+            }
+          }
 
           // Zero-DOM-thrash In-Memory Auto-Pilot Cruise + Live 24fps Cinema Timecode!
           let rawFrac;
@@ -3381,10 +4051,13 @@
           const cAlpha24 = 1 - Math.exp(-2.4 * dt);
           bgColor.lerp(targetFogColor, cAlpha3);
           scene.fog.color.copy(bgColor);
-          nebUniforms.uColor.value.lerp(targetNebColor, cAlpha24);
+          nebUniforms.uColor.value.lerp(xrayOn ? xrayNebCol : targetNebColor, cAlpha24);
           nebUniforms.uTime.value = t;
           nebUniforms.uWarp.value = warpEnergy;
           nebUniforms.uLook.value.set(lookX, lookY);
+
+          gateMat.color.lerp(xrayOn ? gateColXray : gateColNormal, cAlpha3);
+          gateMat.opacity = 0.11 + xrayVal * 0.19;
 
           ptColorCur.lerp(targetPtColor, cAlpha3);
           gateAccentMat.color.lerp(targetPtColor, cAlpha24);
@@ -3430,6 +4103,7 @@
           emblemFaceUniforms.uTime.value = t;
           emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
           emblemFaceUniforms.uGlide.value = glideBell;
+          emblemFaceUniforms.uXray.value = xrayVal;
           chromeRimUniforms.uTime.value = t;
           chromeRimUniforms.uGlide.value = glideBell;
           emblemHaloUniforms.uTime.value = t;
@@ -3546,6 +4220,9 @@
             fs.uniforms.uHover.value = fs.hoverVal;
             fs.uniforms.uTime.value = t;
             fs.uniforms.uLook.value.set(lookX, lookY);
+            fs.uniforms.uXray.value = xrayVal;
+            fs.wireOverlay.visible = xrayVal > 0.02;
+            if (fs.wireOverlay.visible) fs.wireMatScreen.opacity = xrayVal * (near ? 0.36 : 0.18);
             fs.borderMat.opacity = 0.2 + (near ? 0.34 : 0) + fs.hoverVal * 0.45 + audioPulse;
             fs.bracketMat.opacity = near ? (0.58 + fs.hoverVal * 0.4 + audioPulse) : 0.16;
             fs.brackets.scale.setScalar(1.0 + fs.hoverVal * 0.045 + audioPulse * 0.08);
@@ -3610,11 +4287,13 @@
 
           // Update Transforming 3D Gyroscopic Mercury Reactor (Station 07)
           coreUniforms.uTime.value = t;
-          coreUniforms.uMorph.value += (targetMorph - coreUniforms.uMorph.value) * Math.min(1, dt * 4.5);
+          coreUniforms.uMorph.value = damp(coreUniforms.uMorph.value, targetMorph, 4.5, dt);
           labPulse = Math.max(0, labPulse - dt * 1.8);
           coreUniforms.uPulse.value = labPulse;
-          wireMat.opacity += (targetWire - wireMat.opacity) * Math.min(1, dt * 4.5);
-          const curWS = wireCage.scale.x + (targetWireScale - wireCage.scale.x) * Math.min(1, dt * 4.2);
+          coreUniforms.uXray.value = xrayVal;
+          const desiredWire = Math.max(targetWire, xrayVal * 0.9);
+          wireMat.opacity = damp(wireMat.opacity, desiredWire, 4.5, dt);
+          const curWS = damp(wireCage.scale.x, targetWireScale + xrayVal * 0.08, 4.2, dt);
           wireCage.scale.setScalar(curWS);
 
           if (shockProg < 1.0) {
@@ -3688,21 +4367,20 @@
 
       if (typeof THREE !== 'undefined') init3DUniverse();
 
-      /* ==================== 11. BILINGUAL DIRECT BRIEF LAUNCHER ==================== */
+      /* ==================== 11. BILINGUAL DIRECT BRIEF & 3-TAP QUOTE LAUNCHER ==================== */
       const briefForm = document.getElementById('briefForm');
-      const briefScope = document.getElementById('briefScope');
       const briefName = document.getElementById('briefName');
       const briefNote = document.getElementById('briefNote');
       const sendEmailBtn = document.getElementById('sendEmailBtn');
 
       function buildBrief() {
-        const sc = briefScope.value;
+        const q = computeEstimate();
         const nm = briefName.value.trim();
         const nt = briefNote.value.trim();
         if (lang === 'ru') {
-          return `${I18N.ru.briefPrefix}\nЗадача: ${sc}${nm ? `\nОт: ${nm}` : ''}${nt ? `\nДетали: ${nt}` : ''}`;
+          return `${I18N.ru.briefPrefix}\nФормат: ${q.fmtLabel} (${q.scaleLabel})\nСрок: ${q.speedLabel}\nОриентир: ${q.priceText} (${q.daysText.toLowerCase()})${nm ? `\nОт: ${nm}` : ''}${nt ? `\nДетали: ${nt}` : ''}`;
         }
-        return `${I18N.en.briefPrefix}\nScope: ${sc}${nm ? `\nFrom: ${nm}` : ''}${nt ? `\nNotes: ${nt}` : ''}`;
+        return `${I18N.en.briefPrefix}\nFormat: ${q.fmtLabel} (${q.scaleLabel})\nTurnaround: ${q.speedLabel}\nEstimate: ${q.priceText} (${q.daysText.toLowerCase()})${nm ? `\nFrom: ${nm}` : ''}${nt ? `\nNotes: ${nt}` : ''}`;
       }
 
       briefForm.addEventListener('submit', (e) => {
@@ -3711,7 +4389,8 @@
         window.open(`https://t.me/LiLMonako?text=${encodeURIComponent(buildBrief())}`, '_blank', 'noopener');
       });
       sendEmailBtn.addEventListener('click', () => {
-        const subj = lang === 'ru' ? `Заявка CHUPRIKOV — ${briefScope.value}` : `Commission — ${briefScope.value}`;
+        const q = computeEstimate();
+        const subj = lang === 'ru' ? `Заявка CHUPRIKOV — ${q.fmtLabel} (${q.priceText})` : `Commission — ${q.fmtLabel} (${q.priceText})`;
         window.location.href = `mailto:lilmonakorr@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildBrief())}`;
       });
     })();
