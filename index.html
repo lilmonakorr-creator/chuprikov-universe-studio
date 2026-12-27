@@ -114,6 +114,60 @@
       will-change: opacity, transform;
     }
 
+    /* 2.39:1 Cinemascope Letterbox Bars & Live REC Timecode during Auto-Pilot Cinema Tour! */
+    .cine-bar {
+      position: fixed;
+      left: 0; right: 0;
+      height: 0;
+      background: #010102;
+      z-index: 280;
+      pointer-events: none;
+      transition: height 0.65s var(--ease);
+    }
+    .cine-bar-top { top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .cine-bar-bot { bottom: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    body.is-autopilot .cine-bar { height: clamp(18px, 3.2vh, 34px); }
+
+    .cine-rec {
+      position: fixed;
+      left: var(--pad-x);
+      top: calc(clamp(56px, 7.6vh, 74px) + env(safe-area-inset-top, 0px));
+      z-index: 290;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 240, 234, 0.72);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.4s ease, transform 0.45s var(--ease);
+    }
+    body.is-autopilot .cine-rec { opacity: 1; transform: translateY(0); }
+
+    /* Tactile Optical Touch / Click Ripple Ring */
+    .touch-ripple {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 240, 224, 0.85);
+      box-shadow: 0 0 18px rgba(245, 210, 160, 0.45);
+      pointer-events: none;
+      z-index: 240;
+      transform: scale(0.4);
+      opacity: 0.95;
+      animation: rippleOut 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(6.5); opacity: 0; }
+    }
+
     /* Hidden Cyrillic Font Preloader (zero flicker on EN->RU toggle!) */
     .font-preload {
       position: fixed;
@@ -1119,6 +1173,8 @@
       .idx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .idx-title { font-size: 20px; }
       .idx-actions { flex-direction: column; gap: 5px; }
+      .cine-rec { top: calc(92px + env(safe-area-inset-top, 0px)); font-size: 8.5px; }
+      body.is-autopilot .cine-bar { height: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1131,6 +1187,9 @@
   <div class="film-grain" aria-hidden="true"></div>
   <div class="viewport-vignette" aria-hidden="true"></div>
   <div class="warp-flare" id="warpFlare" aria-hidden="true"></div>
+  <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
+  <div class="cine-bar cine-bar-bot" aria-hidden="true"></div>
+  <div class="cine-rec" id="cineRec" aria-hidden="true"><span class="tally"></span><span id="cineTc">REC · 00:00:00:00 · 24FPS</span></div>
 
   <!-- Fast Emblem Optical Preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -1269,9 +1328,9 @@
       </div>
       <div class="lab-right">
         <div class="lab-rates">
-          <div class="lab-rate-row"><span id="rateL1">Commercial / Launch Film</span><strong id="rateP1">From $1,500</strong></div>
-          <div class="lab-rate-row"><span id="rateL2">Music Video / Visual</span><strong id="rateP2">From $1,200</strong></div>
-          <div class="lab-rate-row"><span id="rateL3">WebGL Site / AI App / Bot</span><strong id="rateP3">From $900</strong></div>
+          <div class="lab-rate-row"><span id="rateL1">Commercial / Launch Film</span><strong id="rateP1">From $1,200</strong></div>
+          <div class="lab-rate-row"><span id="rateL2">Music Video / Visual</span><strong id="rateP2">From $900</strong></div>
+          <div class="lab-rate-row"><span id="rateL3">WebGL Site / AI App / Bot</span><strong id="rateP3">From $700</strong></div>
         </div>
         <button type="button" class="lab-book-btn" id="labBookBtn" data-warp-idx="8" data-cursor="link">Initiate a Project ↓</button>
       </div>
@@ -1357,9 +1416,9 @@
   <!-- Native Scroll Runway -->
   <div class="flight-runway" id="flightRunway"></div>
 
-  <!-- Hidden Preloaded Video Elements -->
+  <!-- Hidden Preloaded Video Elements (World 01 pre-warmed for instant frame-0 ignition!) -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
-    <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_01_dune.mp4"></video>
+    <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_01_dune.mp4" src="media/loop_01_dune.mp4"></video>
     <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_02_last_take.mp4"></video>
     <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4"></video>
     <video id="v-last-dinner" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_last_dinner.mp4"></video>
@@ -1439,9 +1498,9 @@
             }
           },
           rates: [
-            ['Commercial / Launch Film', 'From $1,500'],
-            ['Music Video / Visual', 'From $1,200'],
-            ['WebGL Site / AI App / Bot', 'From $900']
+            ['Commercial / Launch Film', 'From $1,200'],
+            ['Music Video / Visual', 'From $900'],
+            ['WebGL Site / AI App / Bot', 'From $700']
           ],
           contactKicker: 'Direct Commission · Worldwide',
           contactH2: 'Initiate a <em>project.</em>',
@@ -1452,11 +1511,11 @@
           lblScope: 'Discipline', lblName: 'Name / Brand', lblNote: 'Brief & Target Date',
           phName: 'Alex — Founder at Studio', phNote: '30s 4K launch film + 3D site, needed in 2 weeks',
           scopes: [
-            '4K Commercial / Launch Film (from $1,500)',
-            '4K Music Video / Artist Visual (from $1,200)',
-            'Animated IP / Episodic Series (from $2,000)',
-            '3D WebGL Launch Site / AI Web App (from $900)',
-            'Telegram Mini App / Autonomous AI Agent (from $900)'
+            '4K Commercial / Launch Film (from $1,200)',
+            '4K Music Video / Artist Visual (from $900)',
+            'Animated IP / Episodic Series (from $1,500)',
+            '3D WebGL Launch Site / AI Web App (from $700)',
+            'Telegram Mini App / Autonomous AI Agent (from $700)'
           ],
           sendTg: 'Send in Telegram ↗', sendEmail: 'Send via Email', warpStart: '↺ Warp to Emblem',
           thClose: 'Close [ESC]', thPrev: '← Prev', thNext: 'Next →', thBook: 'Commission ↗',
@@ -1502,9 +1561,9 @@
             }
           },
           rates: [
-            ['Реклама / Промо-ролик 4K', 'от 95 000 ₽'],
-            ['Клип / Сниппет 4K', 'от 80 000 ₽'],
-            ['3D-сайт / Бот / Mini App', 'от 65 000 ₽']
+            ['Реклама / Промо-ролик 4K', 'от 75 000 ₽'],
+            ['Клип / Сниппет 4K', 'от 60 000 ₽'],
+            ['3D-сайт / Бот / Mini App', 'от 50 000 ₽']
           ],
           contactKicker: 'Прямой заказ · РФ и весь мир',
           contactH2: 'Запустить <em>проект.</em>',
@@ -1515,11 +1574,11 @@
           lblScope: 'Задача', lblName: 'Имя / Бренд / Артист', lblNote: 'Идея и желаемый срок',
           phName: 'Макс — бренд / артист / студия', phNote: 'Ролик 30 сек в 4K + 3D-сайт, нужен запуск через 2 недели',
           scopes: [
-            'Рекламный / промо-ролик 4K (от 95 000 ₽)',
-            'Музыкальный клип / сниппет 4K (от 80 000 ₽)',
-            'Анимационный сериал / персонаж 4K (от 140 000 ₽)',
-            '3D WebGL-сайт / AI-приложение (от 65 000 ₽)',
-            'Telegram Mini App / автономный AI-агент (от 65 000 ₽)'
+            'Рекламный / промо-ролик 4K (от 75 000 ₽)',
+            'Музыкальный клип / сниппет 4K (от 60 000 ₽)',
+            'Анимационный сериал / персонаж 4K (от 110 000 ₽)',
+            '3D WebGL-сайт / AI-приложение (от 50 000 ₽)',
+            'Telegram Mini App / автономный AI-агент (от 50 000 ₽)'
           ],
           sendTg: 'Написать в Telegram ↗', sendEmail: 'Отправить на почту', warpStart: '↺ К эмблеме',
           thClose: 'Закрыть [ESC]', thPrev: '← Пред', thNext: 'След →', thBook: 'Заказать ↗',
@@ -1786,9 +1845,14 @@
         if (portalAutoBtn) portalAutoBtn.textContent = autoPilotOn ? t.portalAutoOn : t.portalAutoOff;
       }
 
+      let autoElapsed = 0;
+      const cineTcEl = document.getElementById('cineTc');
+
       function setAutoPilot(on) {
         autoPilotOn = !!on;
         autoPhaseTimer = 0;
+        if (autoPilotOn) autoElapsed = 0;
+        document.body.classList.toggle('is-autopilot', autoPilotOn);
         syncAutoPilotUI();
         if (autoPilotOn) {
           enableAudio();
@@ -1796,6 +1860,16 @@
           haptic(12);
           if (window.scrollY / maxScroll() > 0.96) window.scrollTo(0, 0);
         }
+      }
+
+      function spawnTouchRipple(x, y) {
+        if (reducedMotion) return;
+        const el = document.createElement('span');
+        el.className = 'touch-ripple';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 500);
       }
 
       [deskAutoBtn, mobAutoBtn, portalAutoBtn].forEach((b) => {
@@ -2577,6 +2651,24 @@
         const breakRing = new THREE.Mesh(new THREE.RingGeometry(emblemR * 0.96, emblemR * 1.04, 64), breakRingMat);
         emblemGroup.add(breakRing);
 
+        // Saturn-like Glittering Platinum Micro-Spark Ring orbiting Daniil's 3D Chrome Emblem!
+        const edCount = isMobile ? 95 : 180;
+        const edPos = new Float32Array(edCount * 3);
+        for (let i = 0; i < edCount; i++) {
+          const ang = (i / edCount) * Math.PI * 2 + Math.random() * 0.2;
+          const rad = emblemR * (1.16 + Math.random() * 0.42);
+          edPos[i * 3] = Math.cos(ang) * rad;
+          edPos[i * 3 + 1] = Math.sin(ang) * rad;
+          edPos[i * 3 + 2] = (Math.random() - 0.5) * 0.24;
+        }
+        const edGeo = new THREE.BufferGeometry();
+        edGeo.setAttribute('position', new THREE.BufferAttribute(edPos, 3));
+        const emblemDust = new THREE.Points(edGeo, new THREE.PointsMaterial({
+          color: 0xffe4be, size: isMobile ? 0.045 : 0.055, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending
+        }));
+        emblemDust.rotation.set(Math.PI * 0.37, 0.2, -0.22);
+        emblemGroup.add(emblemDust);
+
         /* ---- D. STATIONS 01–06 · INTERACTIVE 3D CINEMA MONOLITHS WITH OPTICAL GLASS SHEEN & AUTOFOCUS BRACKETS ---- */
         const filmMeshes = [];
         const filmScreens = [];
@@ -2857,6 +2949,7 @@
           dragLastX = e.clientX;
           dragLastY = e.clientY;
           dragDist = 0;
+          spawnTouchRipple(e.clientX, e.clientY);
           if (activeStationIdx === 7) {
             dragMode = 'lab';
             triggerShockwave();
@@ -2958,8 +3051,16 @@
           const dt = Math.min(0.05, clock.getDelta() || 0.016);
           const t = clock.getElapsedTime();
 
-          // Autonomous Director's Auto-Pilot Cruise!
+          // Autonomous Director's Auto-Pilot Cruise + Live 24fps Cinema Timecode!
           if (autoPilotOn) {
+            autoElapsed += dt;
+            if (cineTcEl) {
+              const totalF = Math.floor(autoElapsed * 24);
+              const ff = String(totalF % 24).padStart(2, '0');
+              const ss = String(Math.floor(autoElapsed) % 60).padStart(2, '0');
+              const mm = String(Math.floor(autoElapsed / 60) % 60).padStart(2, '0');
+              cineTcEl.textContent = `REC · 00:${mm}:${ss}:${ff} · 24FPS`;
+            }
             const ms = maxScroll();
             const fracNow = window.scrollY / ms;
             // Slower loving cruise near stations, brisk exhilarating glide between them
@@ -3051,8 +3152,10 @@
           const ringExp = 1.0 + emblemShift * 0.58;
           emRing1.scale.setScalar(ringExp);
           emRing2Grp.scale.setScalar(ringExp);
+          emblemDust.scale.setScalar(ringExp);
           emRing1.rotation.z = t * 0.28 + emblemShift * 1.1;
           emRing2Grp.rotation.z = -t * 0.36 - emblemShift * 1.25;
+          emblemDust.rotation.z = t * 0.16 + emblemShift * 0.85;
           orb1.lookAt(camera.position);
           orb2.lookAt(camera.position);
 
