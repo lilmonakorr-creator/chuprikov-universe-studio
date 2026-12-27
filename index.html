@@ -787,7 +787,7 @@
       justify-content: center;
       padding-top: calc(clamp(66px, 8.2vh, 92px) + env(safe-area-inset-top, 0px));
       padding-bottom: calc(clamp(20px, 3vh, 32px) + env(safe-area-inset-bottom, 0px));
-      background: radial-gradient(ellipse 74% 66% at 50% 50%, rgba(2, 2, 3, calc(var(--contact-veil, 0) * 0.74)), rgba(2, 2, 3, calc(var(--contact-veil, 0) * 0.96)) 100%);
+      background: linear-gradient(102deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.88)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.62)) 48%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.22)) 100%);
     }
     .contact-shell { width: min(1060px, 100%); padding-right: clamp(0px, 7vw, 110px); will-change: opacity, transform; }
     .contact-col-l, .contact-col-r { will-change: opacity, transform; }
@@ -843,7 +843,14 @@
       color: var(--ink-muted);
     }
 
-    .brief-form { display: flex; flex-direction: column; gap: 11px; }
+    .brief-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 18px 20px;
+      background: rgba(4, 5, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
     .est-row { display: flex; flex-direction: column; gap: 5px; }
     .est-lbl {
       font-family: var(--f-mono);
@@ -880,10 +887,10 @@
       gap: 12px;
       padding: 10px 14px;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(110, 239, 255, 0.06));
-      transition: border-color 0.25s ease;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 190, 102, 0.09));
+      transition: border-color 0.28s ease;
     }
-    .est-quote-bar.is-pop { border-color: #6eefff; }
+    .est-quote-bar.is-pop { border-color: var(--est-accent, #ffbe66); }
     .est-quote-price {
       font-family: var(--f-serif);
       font-style: italic;
@@ -897,7 +904,7 @@
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #9af3ff;
+      color: var(--est-accent, #ffca74);
       white-space: nowrap;
     }
     .brief-two { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 12px; }
@@ -1385,13 +1392,14 @@
         padding-top: calc(96px + env(safe-area-inset-top, 0px));
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
+        background: linear-gradient(180deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.28)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.80)) 44%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.90)) 100%);
       }
       .contact-shell { padding-right: 0; padding-bottom: 34px; }
       .contact-h2 { font-size: 40px; margin-bottom: 12px; }
       .contact-grid { grid-template-columns: 1fr; gap: 14px; }
       .direct-row { padding: 8px 0; }
       .direct-v { font-size: 14.5px; }
-      .brief-form { gap: 10px; }
+      .brief-form { gap: 10px; padding: 13px 14px; }
       .est-pills-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .est-pill { padding: 7px 5px; font-size: 9px; }
       .est-quote-bar { padding: 9px 11px; }
@@ -1809,8 +1817,8 @@
           nextWorld: 'Next ↓',
           enterLab: 'Lab ↓',
           cursorWatch: 'WATCH 4K',
-          labHintDesk: '⇄ Drag black hole to tilt · Click for gravity pulse',
-          labHintMob: '⇄ Swipe black hole · Tap for pulse',
+          labHintDesk: '⇄ Orbit 360° in 3D · Click — gravity wave · Hold — supernova',
+          labHintMob: '⇄ Orbit in 3D · Tap — pulse · Hold — supernova',
           labBtns: ['01 · Film Direction', '02 · Creative Engineering', '03 · Full Launch'],
           labBtnsMob: ['01 · Film', '02 · WebGL / AI', '03 · Launch'],
           labBa: '◧ 35mm Before / After',
@@ -1892,8 +1900,8 @@
           nextWorld: 'Дальше ↓',
           enterLab: 'Лаб ↓',
           cursorWatch: 'СМОТРЕТЬ 4K',
-          labHintDesk: '⇄ Крути чёрную дыру · Клик — гравитационный импульс',
-          labHintMob: '⇄ Свайпни чёрную дыру · Тап — импульс',
+          labHintDesk: '⇄ Крути 360° в 3D · Клик — волна · Зажми — сверхновая',
+          labHintMob: '⇄ Вращай в 3D · Тап — импульс · Зажми — сверхновая',
           labBtns: ['01 · Кино и Режиссура', '02 · WebGL и AI-Софт', '03 · Полный запуск'],
           labBtnsMob: ['01 · Кино', '02 · Софт / 3D', '03 · Запуск'],
           labBa: '◧ 35mm До / После',
@@ -1969,8 +1977,8 @@
           vidDom: 'v-dune',
           z: -24, xDesk: -1.55, yDesk: 0.25, rotY: 0.14, w: 7.4, h: 4.16,
           color: '#e58834',
-          en: { num: '01 / 06 · 16:9 · 4K', title: 'Dune Arena — Ep. 02', kicker: '01 · NARRATIVE SPEC · 16:9 · 4K', sub: 'Colosseum god-rays, volumetric smoke & twin-blade duel' },
-          ru: { num: '01 / 06 · 16:9 · 4K', title: 'Битва на Арене — Эп. 02', kicker: '01 · КИНО-СПЕК · 16:9 · 4K', sub: 'Пролёт в чашу Колизея, лучи света, дым и дуэль с кинжалами' },
+          en: { num: '01 / 06 · 16:9 · 4K', title: 'Dune Arena — Ep. 02', kicker: '01 · NARRATIVE SPEC · 16:9 · 4K', sub: 'Titan Shiva lightning storm, golden vortex portal & Colosseum duel' },
+          ru: { num: '01 / 06 · 16:9 · 4K', title: 'Битва на Арене — Эп. 02', kicker: '01 · КИНО-СПЕК · 16:9 · 4K', sub: 'Титан Шива в молниях, портал чёрной дыры и битва в Колизее' },
           video: 'media/work_01_dune.mp4',
           loop: 'media/loop_01_dune.mp4',
           poster: 'media/poster_01_dune.webp'
@@ -2248,9 +2256,16 @@
         setTxt('estQuotePrice', q.priceText);
         setTxt('estQuoteDays', q.daysText);
         const bar = document.getElementById('estQuoteBar');
-        if (pop && bar) {
-          bar.classList.add('is-pop');
-          setTimeout(() => bar.classList.remove('is-pop'), 260);
+        const accentMap = { film: '#ffbe66', music: '#ff6f52', tech: '#6eefff', launch: '#ff965a' };
+        if (bar) {
+          bar.style.setProperty('--est-accent', accentMap[estFmt] || '#ffbe66');
+          if (pop) {
+            bar.classList.add('is-pop');
+            setTimeout(() => bar.classList.remove('is-pop'), 260);
+          }
+        }
+        if (pop && labCtrl && activeStationIdx >= 7) {
+          labCtrl.setContactPreset(estFmt, estSpeed, true);
         }
       }
 
@@ -2921,9 +2936,15 @@
       document.getElementById('filmHudNext').addEventListener('click', () => warpToStation(Math.min(N_SEG, activeStationIdx + 1)));
 
       const LAB_PARAMS = {
-        cinema:  { inner: '#ffbe66', outer: '#c94310', wire: 0.0,  wireScale: 1.0,  speed: 0.95, neb: '#3d1d0b' },
-        systems: { inner: '#72e6ff', outer: '#1452e6', wire: 0.34, wireScale: 1.18, speed: 1.45, neb: '#082545' },
-        hybrid:  { inner: '#ff8a3d', outer: '#2d7dff', wire: 0.16, wireScale: 1.10, speed: 1.85, neb: '#2b1436' }
+        cinema:  { deep: '#450902', mid: '#e04e0e', hot: '#ffca72', core: '#fffaf0', jet: 0.0,  speed: 1.0,  neb: '#3d1c0a' },
+        systems: { deep: '#041240', mid: '#0d6bff', hot: '#6cf0ff', core: '#f4feff', jet: 0.95, speed: 1.42, neb: '#072448' },
+        hybrid:  { deep: '#1e043c', mid: '#c41874', hot: '#ff8e54', core: '#eef8ff', jet: 1.05, speed: 1.78, neb: '#280a3d' }
+      };
+      const EST_BH_PRESETS = {
+        film:   LAB_PARAMS.cinema,
+        music:  { deep: '#3b0308', mid: '#c9162e', hot: '#ff7b47', core: '#fff3eb', jet: 0.28, speed: 1.18, neb: '#3a0b12' },
+        tech:   LAB_PARAMS.systems,
+        launch: LAB_PARAMS.hybrid
       };
 
       let labCtrl = null;
@@ -2991,6 +3012,10 @@
           revealKineticText(document.getElementById('filmHudTitle'), loc.title);
           revealKineticText(document.getElementById('filmHudSub'), loc.sub);
           document.getElementById('filmHudNext').textContent = st.filmIdx < WORLD_FILMS.length - 1 ? I18N[lang].nextWorld : I18N[lang].enterLab;
+        } else if (st.type === 'contact' && labCtrl) {
+          labCtrl.setContactPreset(estFmt, estSpeed, false);
+        } else if (st.type === 'lab' && labCtrl) {
+          labCtrl.setMode(LAB_PARAMS[labModeKey], false);
         }
       }
 
@@ -3549,204 +3574,299 @@
           });
         });
 
-        /* ---- E. STATION 07 · INTERSTELLAR BLACK HOLE «GARGANTUA» (7-LAYER RELATIVISTIC GLSL CORE) ---- */
+        /* ---- E. STATION 07 & 08 FINALE · TRUE GPU RAYMARCHED RELATIVISTIC BLACK HOLE «GARGANTUA V9.0» ---- */
         const labGroup = new THREE.Group();
-        labGroup.position.set(0, isMobile ? 2.25 : 0.72, -181.5);
+        labGroup.position.set(0, isMobile ? 2.32 : 0.62, -181.5);
         scene.add(labGroup);
 
         const reactorCoreGrp = new THREE.Group();
-        reactorCoreGrp.scale.setScalar(isMobile ? 0.64 : 1.0);
+        reactorCoreGrp.scale.setScalar(isMobile ? 0.58 : 1.0);
         labGroup.add(reactorCoreGrp);
 
-        // Shared smooth color targets for the 3 Lab modes
-        const bhInnerTarget = new THREE.Color('#ffbe66');
-        const bhOuterTarget = new THREE.Color('#c94310');
-        const bhInnerCur = new THREE.Color('#ffbe66');
-        const bhOuterCur = new THREE.Color('#c94310');
+        // Smooth 4-stop blackbody thermal palette targets (Interstellar Gold / Quantum Sapphire / Supernova / Crimson)
+        const bhDeepTarget = new THREE.Color('#450902'), bhDeepCur = new THREE.Color('#450902');
+        const bhMidTarget  = new THREE.Color('#e04e0e'), bhMidCur  = new THREE.Color('#e04e0e');
+        const bhHotTarget  = new THREE.Color('#ffca72'), bhHotCur  = new THREE.Color('#ffca72');
+        const bhCoreTarget = new THREE.Color('#fffaf0'), bhCoreCur = new THREE.Color('#fffaf0');
 
-        // 1) Event Horizon Sphere: absolute pitch-black void + razor-thin white-hot Einstein Photon Ring
-        const horizonUniforms = {
-          uInner: { value: bhInnerCur },
-          uPulse: { value: 0 },
-          uFade: { value: 1 }
+        const bhRotMat = new THREE.Matrix3();
+        const bhRotMat4 = new THREE.Matrix4();
+        const bhEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+
+        const BH_QUAD_W = 18.8, BH_QUAD_H = 11.6;
+        const bhUniforms = {
+          uTime: { value: 0 },
+          uAspect: { value: BH_QUAD_W / BH_QUAD_H },
+          uFovScale: { value: 0.56 },
+          uRot: { value: bhRotMat },
+          uDeep: { value: bhDeepCur },
+          uMid: { value: bhMidCur },
+          uHot: { value: bhHotCur },
+          uCore: { value: bhCoreCur },
+          uSpeed: { value: 1.0 },
+          uJet: { value: 0.0 },
+          uPulse: { value: 0.0 },
+          uOverdrive: { value: 0.0 },
+          uFade: { value: 1.0 }
         };
-        const eventHorizon = new THREE.Mesh(
-          new THREE.SphereGeometry(1.36, isMobile ? 48 : 64, isMobile ? 36 : 48),
+
+        const BH_STEPS = isMobile ? 40 : 44;
+        const BH_FBM_OCT = isMobile ? 3 : 4;
+        const bhQuad = new THREE.Mesh(
+          new THREE.PlaneGeometry(BH_QUAD_W, BH_QUAD_H),
           new THREE.ShaderMaterial({
-            uniforms: horizonUniforms,
+            transparent: true,
+            depthWrite: false,
+            depthTest: true,
+            blending: THREE.CustomBlending,
+            blendEquation: THREE.AddEquation,
+            blendSrc: THREE.OneFactor,
+            blendDst: THREE.OneMinusSrcAlphaFactor,
+            uniforms: bhUniforms,
             vertexShader: `
-              varying vec3 vNormal; varying vec3 vViewPos;
+              varying vec2 vUv;
               void main() {
-                vec4 mv = modelViewMatrix * vec4(position, 1.0);
-                vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
-                gl_Position = projectionMatrix * mv;
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
               }
             `,
             fragmentShader: `
-              uniform vec3 uInner; uniform float uPulse; uniform float uFade;
-              varying vec3 vNormal; varying vec3 vViewPos;
-              void main() {
-                vec3 N = normalize(vNormal), V = normalize(vViewPos);
-                float ndv = max(dot(N, V), 0.0);
-                float rim = pow(1.0 - ndv, 6.2);
-                float razor = pow(1.0 - ndv, 16.0);
-                vec3 col = mix(uInner, vec3(1.0, 0.98, 0.94), razor * 0.9) * (rim * (1.25 + uPulse * 1.4) + razor * 1.8) * uFade;
-                gl_FragColor = vec4(col, 1.0);
-              }
-            `
-          })
-        );
-        reactorCoreGrp.add(eventHorizon);
-
-        // 2) Camera-Facing Gravitational Lensing Vertical Light-Bend Arch (Interstellar bent rear accretion halo!)
-        const lensUniforms = {
-          uTime: { value: 0 },
-          uInner: { value: bhInnerCur },
-          uOuter: { value: bhOuterCur },
-          uSpeed: { value: 0.95 },
-          uPulse: { value: 0 },
-          uFade: { value: 1 }
-        };
-        const lensingHalo = new THREE.Mesh(
-          new THREE.PlaneGeometry(9.6, 9.6),
-          new THREE.ShaderMaterial({
-            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-            uniforms: lensUniforms,
-            vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-            fragmentShader: `
-              uniform float uTime; uniform vec3 uInner; uniform vec3 uOuter; uniform float uSpeed; uniform float uPulse; uniform float uFade;
+              precision highp float;
+              uniform float uTime, uAspect, uFovScale, uSpeed, uJet, uPulse, uOverdrive, uFade;
+              uniform mat3 uRot;
+              uniform vec3 uDeep, uMid, uHot, uCore;
               varying vec2 vUv;
+
+              float hash21(vec2 p) {
+                p = fract(p * vec2(234.34, 435.345));
+                p += dot(p, p + 34.23);
+                return fract(p.x * p.y);
+              }
+
+              float vnoise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                float a = hash21(i);
+                float b = hash21(i + vec2(1.0, 0.0));
+                float c = hash21(i + vec2(0.0, 1.0));
+                float d = hash21(i + vec2(1.0, 1.0));
+                return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+              }
+
+              float fbm(vec2 p) {
+                float v = 0.0, a = 0.52;
+                mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+                for (int i = 0; i < ${BH_FBM_OCT}; i++) {
+                  v += a * vnoise(p);
+                  p = rot * p * 2.04 + vec2(17.1, 31.7);
+                  a *= 0.5;
+                }
+                return v;
+              }
+
+              vec3 thermalRamp(float temp) {
+                float t = clamp(temp, 0.0, 2.2);
+                vec3 c = mix(vec3(0.0), uDeep, smoothstep(0.0, 0.30, t));
+                c = mix(c, uMid,  smoothstep(0.24, 0.72, t));
+                c = mix(c, uHot,  smoothstep(0.62, 1.24, t));
+                c = mix(c, uCore, smoothstep(1.12, 1.95, t));
+                return c;
+              }
+
+              vec3 acesFilm(vec3 x) {
+                return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+              }
+
+              vec4 sampleAccretion(vec3 hitP, vec3 rayDir, float jetEff) {
+                float r = length(hitP.xz);
+                if (r < 1.88 || r > 8.65) return vec4(0.0);
+                float rn = clamp((r - 1.88) / 6.77, 0.0, 1.0);
+                float ang = atan(hitP.z, hitP.x);
+                float spd = (0.72 + uSpeed * 0.42) * (1.0 + uOverdrive * 1.45);
+
+                float p0 = fract(uTime * 0.11 * spd);
+                float p1 = fract(uTime * 0.11 * spd + 0.5);
+                float blend = abs(2.0 * p0 - 1.0);
+
+                float shear = 3.1 / pow(max(r * 0.38, 0.42), 1.22);
+                float rigid = uTime * 0.26 * spd;
+                float a0 = ang + rigid + p0 * shear;
+                float a1 = ang + rigid + p1 * shear;
+
+                float lr = log(r) * 3.15;
+                vec2 uv0 = vec2(cos(a0), sin(a0)) * (1.65 + rn * 2.15) + vec2(lr * 0.85, -lr * 0.45);
+                vec2 uv1 = vec2(cos(a1), sin(a1)) * (1.65 + rn * 2.15) + vec2(lr * 0.85, -lr * 0.45);
+
+                float n0 = fbm(uv0 * 1.4);
+                float n1 = fbm(uv1 * 1.4);
+                float turb = mix(n0, n1, blend);
+
+                float rRing = sin(r * 4.4 - turb * 5.2 + uTime * 0.55) * 0.5 + 0.5;
+                float dustLane = smoothstep(0.18, 0.78, turb * 0.72 + rRing * 0.38);
+                float filament = pow(clamp(turb * 0.65 + rRing * 0.52, 0.0, 1.0), 1.45);
+
+                float innerEnv = smoothstep(0.0, 0.065, rn);
+                float outerEnv = pow(1.0 - smoothstep(0.08, 1.0, rn), 2.05);
+                float iscoHot = exp(-rn * 7.2) * 1.65;
+
+                vec3 gasVel = normalize(vec3(hitP.z, 0.0, -hitP.x));
+                float dopp = dot(gasVel, -rayDir);
+                float beam = pow(clamp(1.0 + dopp * 0.55, 0.36, 2.02), 1.75);
+
+                float shockWave = exp(-pow((rn - (1.0 - uPulse) * 0.92) * 7.5, 2.0)) * uPulse * 1.95;
+
+                float dens = (filament * 1.15 * dustLane + iscoHot + shockWave + uOverdrive * 0.32 * innerEnv) * innerEnv * outerEnv;
+                float temp = (0.34 + filament * 0.92 + iscoHot * 0.95 + shockWave * 0.75 + uOverdrive * 0.38) * (0.68 + 0.52 * beam);
+                vec3 col = thermalRamp(temp) * (dens * beam * (1.28 + uOverdrive * 0.48 + jetEff * 0.14));
+                float alpha = clamp(dens * (0.72 + beam * 0.25), 0.0, 0.96);
+                return vec4(col, alpha);
+              }
+
+              vec3 sampleLensedStars(vec3 d, float minR) {
+                vec2 sph = vec2(atan(d.z, d.x) * 14.0, asin(clamp(d.y, -1.0, 1.0)) * 14.0);
+                vec2 id = floor(sph);
+                vec2 gv = fract(sph) - 0.5;
+                float h = hash21(id);
+                float star = 0.0;
+                if (h > 0.86) {
+                  vec2 off = (vec2(hash21(id + 11.3), hash21(id + 27.9)) - 0.5) * 0.65;
+                  float dist = length(gv - off);
+                  float br = (h - 0.86) / 0.14;
+                  star = smoothstep(0.085, 0.008, dist) * br * br * 1.5;
+                }
+                float mag = 1.0 + exp(-max(0.0, minR - 1.52) * 2.2) * 2.4;
+                vec3 starCol = mix(uHot, vec3(0.92, 0.96, 1.0), 0.68);
+                return starCol * star * mag;
+              }
+
               void main() {
-                vec2 p = (vUv - 0.5) * 9.6;
-                float r = length(p);
-                if (r < 1.24 || r > 4.75) discard;
-                float ang = atan(p.y, p.x);
-                float doppler = 0.74 + 0.46 * smoothstep(-3.0, 3.0, -p.x);
-                // Razor Einstein photon ring hugging r = 1.40
-                float photonRing = exp(-pow((r - 1.40) * 16.0, 2.0)) * (1.55 + uPulse * 1.2);
-                // Bent relativistic plasma streams arching OVER the top & UNDER the bottom of the black hole!
-                float flow = sin(ang * 3.0 - uTime * (1.1 + uSpeed * 0.45) + r * 3.8) * 0.5 + 0.5;
-                float flow2 = sin(ang * 6.0 + uTime * 1.6 - r * 7.2) * 0.5 + 0.5;
-                float streak = 0.58 + 0.42 * (flow * 0.65 + flow2 * 0.35);
+                vec2 uvC = (vUv - 0.5) * 2.0;
+                float qEdge = smoothstep(1.0, 0.68, length(uvC * vec2(0.96, 1.02)));
+                if (qEdge <= 0.001 || uFade <= 0.001) discard;
 
-                float upMask = smoothstep(-0.22, 0.72, p.y / max(r, 0.01));
-                float upArch = exp(-pow((r - 1.56) * 2.15, 2.0)) * upMask * streak * 1.08;
-                float upOuter = exp(-pow((r - 2.05) * 1.45, 2.0)) * upMask * (0.45 + 0.55 * flow) * 0.44;
+                vec2 p = vec2(uvC.x * uAspect, uvC.y);
+                vec3 ro = uRot * vec3(0.0, 0.0, 12.2);
+                vec3 rd = normalize(uRot * normalize(vec3(p * uFovScale, -1.0)));
 
-                float lowMask = smoothstep(-0.12, 0.75, -p.y / max(r, 0.01));
-                float lowArch = exp(-pow((r - 1.50) * 2.65, 2.0)) * lowMask * streak * 0.78;
+                vec3 pos = ro;
+                vec3 dir = rd;
+                vec3 hVec = cross(pos, dir);
+                float h2 = dot(hVec, hVec);
 
-                // Soft cosmic aura + subtle equatorial anamorphic gleam
-                float aura = exp(-max(0.0, r - 1.38) * 1.15) * 0.24;
-                float anam = exp(-abs(p.y) * 13.0) * exp(-abs(p.x) * 0.34) * (0.34 + uPulse * 0.45);
+                float jitter = hash21(gl_FragCoord.xy + fract(uTime) * 13.7) * 0.24;
+                pos += dir * jitter * 0.28;
 
-                float edgeCut = smoothstep(1.28, 1.38, r) * smoothstep(4.75, 2.9, r);
-                float total = (photonRing + upArch + upOuter + lowArch + aura + anam) * doppler * edgeCut * uFade;
+                vec3 accCol = vec3(0.0);
+                float trans = 1.0;
+                float minR = 99.0;
+                bool hitHorizon = false;
+                float jetEff = clamp(uJet + uOverdrive * 1.05, 0.0, 1.6);
+                float warpG = 1.5 + uOverdrive * 0.14;
 
-                vec3 hot = vec3(1.0, 0.97, 0.91);
-                vec3 col = mix(uOuter, uInner, clamp((upArch + lowArch) * 0.75 + photonRing * 0.6 + 0.2, 0.0, 1.0));
-                col = mix(col, hot, clamp(photonRing * 0.72 + anam * 0.65 + uPulse * 0.35, 0.0, 1.0));
-                gl_FragColor = vec4(col * total * 1.15, clamp(total, 0.0, 1.0));
+                for (int i = 0; i < ${BH_STEPS}; i++) {
+                  float r2 = dot(pos, pos);
+                  float r = sqrt(r2);
+                  minR = min(minR, r);
+
+                  if (r < 1.03) {
+                    hitHorizon = true;
+                    break;
+                  }
+                  if (r > 20.0 && dot(pos, dir) > 0.0) {
+                    break;
+                  }
+
+                  float stepLen = clamp((r - 0.90) * 0.195, 0.048, 0.88);
+                  float invR5 = 1.0 / (r2 * r2 * r);
+                  float pulseG = warpG + uPulse * 0.11 * sin(r * 2.6 - (1.0 - uPulse) * 8.5);
+                  vec3 acc = -pulseG * h2 * pos * invR5;
+                  dir = normalize(dir + acc * stepLen);
+                  vec3 nextPos = pos + dir * stepLen;
+
+                  if (pos.y * nextPos.y <= 0.0) {
+                    float tHit = abs(pos.y) / (abs(pos.y) + abs(nextPos.y) + 1e-5);
+                    vec3 hitP = mix(pos, nextPos, tHit);
+                    vec4 disc = sampleAccretion(hitP, dir, jetEff);
+                    if (disc.a > 0.001) {
+                      accCol += trans * disc.rgb;
+                      trans *= (1.0 - disc.a * 0.82);
+                    }
+                  }
+
+                  if (r < 3.2) {
+                    float cGlow = exp(-max(0.0, r - 1.32) * 2.55) * stepLen * (0.046 + uOverdrive * 0.042 + uPulse * 0.04);
+                    accCol += trans * mix(uMid, uHot, exp(-max(0.0, r - 1.35) * 1.6)) * cGlow;
+                  }
+
+                  pos = nextPos;
+                }
+
+                // Hair-thin incandescent Einstein Photon Ring hugging the exact shadow boundary!
+                float photonRing = exp(-pow((minR - 1.505) * 19.0, 2.0)) * (1.2 + uPulse * 1.15 + uOverdrive * 0.95);
+                accCol += trans * mix(uHot, uCore, 0.78) * photonRing * (hitHorizon ? 0.35 : 1.0);
+
+                // Silky Analytical Twin Relativistic Polar Plasma Jets (zero stepping dots, 100% smooth quasar beam!)
+                if (jetEff > 0.02) {
+                  float rdXZ2 = dot(rd.xz, rd.xz) + 1e-4;
+                  float tAxis = clamp(-dot(ro.xz, rd.xz) / rdXZ2, 0.0, 24.0);
+                  vec3 pAxis = ro + rd * tAxis;
+                  float axisDist = length(pAxis.xz);
+                  float absY = abs(pAxis.y);
+                  if (absY > 1.35 && absY < 10.5) {
+                    float coneW = 0.24 + (absY - 1.35) * 0.092;
+                    float coreBeam = exp(-pow(axisDist / (coneW * 0.42), 2.0));
+                    float sheath = exp(-pow(axisDist / (coneW * 1.48), 2.0)) * 0.48;
+                    float stream = 0.62 + 0.38 * fbm(vec2(absY * 0.45 - uTime * (1.7 + uSpeed * 0.7), axisDist * 2.4));
+                    float yEnv = smoothstep(1.35, 2.75, absY) * smoothstep(10.5, 3.6, absY);
+                    float occl = hitHorizon ? 0.0 : 1.0;
+                    vec3 jCol = mix(uMid, uHot, clamp(sheath + coreBeam, 0.0, 1.0));
+                    jCol = mix(jCol, uCore, coreBeam * 0.82);
+                    accCol += trans * jCol * (coreBeam * 0.95 + sheath) * stream * yEnv * jetEff * occl;
+                  }
+                }
+
+                float starLuma = 0.0;
+                if (!hitHorizon) {
+                  vec3 lStars = sampleLensedStars(dir, minR);
+                  accCol += trans * lStars;
+                  starLuma = max(lStars.r, max(lStars.g, lStars.b));
+                }
+
+                float anam = exp(-abs(p.y) * 17.5) * exp(-abs(p.x + 0.35) * 1.4) * (0.18 + uPulse * 0.40 + uOverdrive * 0.36);
+                accCol += mix(uHot, uCore, 0.65) * anam;
+
+                vec3 finalRgb = acesFilm(accCol * 1.08);
+                float luma = max(finalRgb.r, max(finalRgb.g, finalRgb.b));
+
+                float outAlpha = hitHorizon ? 1.0 : clamp(max(1.0 - trans, luma * 0.92) + starLuma * 0.5, 0.0, 1.0);
+                float mask = qEdge * uFade;
+                gl_FragColor = vec4(finalRgb * mask, outAlpha * mask);
               }
             `
           })
         );
-        reactorCoreGrp.add(lensingHalo);
+        bhQuad.renderOrder = 2;
+        reactorCoreGrp.add(bhQuad);
 
-        // 3) Tilted 3D Swirling Relativistic Accretion Disc Assembly (front sweeps crisply across equator like Interstellar!)
-        const discTiltGrp = new THREE.Group();
-        discTiltGrp.rotation.set(-Math.PI * 0.455, 0, -0.13);
-        reactorCoreGrp.add(discTiltGrp);
-
-        const discUniforms = {
-          uTime: { value: 0 },
-          uInner: { value: bhInnerCur },
-          uOuter: { value: bhOuterCur },
-          uSpeed: { value: 0.95 },
-          uPulse: { value: 0 },
-          uFade: { value: 1 }
-        };
-        const makeDiscMat = (opacityMul = 1.0) => new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-          uniforms: { ...discUniforms, uOpMul: { value: opacityMul } },
-          vertexShader: `
-            varying vec3 vLocalPos;
-            void main() {
-              vLocalPos = position;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            }
-          `,
-          fragmentShader: `
-            uniform float uTime; uniform vec3 uInner; uniform vec3 uOuter; uniform float uSpeed; uniform float uPulse; uniform float uFade; uniform float uOpMul;
-            varying vec3 vLocalPos;
-            void main() {
-              float r = length(vLocalPos.xy);
-              float rn = clamp((r - 1.38) / 3.75, 0.0, 1.0);
-              float ang = atan(vLocalPos.y, vLocalPos.x);
-              // Silky smooth fluid Keplerian gas turbulence (zero moire aliasing at grazing cinema angles!)
-              float w = uTime * (0.95 + uSpeed * 0.55) * (1.25 / (0.45 + rn));
-              float swirl = ang - w - log(max(r, 0.35)) * 2.6;
-              float g1 = sin(swirl * 2.0 + sin(r * 2.4 - uTime * 0.9) * 1.1) * 0.5 + 0.5;
-              float g2 = sin(swirl * 3.0 - r * 3.4 + uTime * 1.25 + g1 * 1.4) * 0.5 + 0.5;
-              float g3 = cos(swirl * 5.0 + r * 4.2 - uTime * 1.65) * 0.5 + 0.5;
-              float gas = 0.28 + 0.72 * (g1 * 0.52 + g2 * 0.34 + g3 * 0.14);
-
-              float innerFade = smoothstep(0.0, 0.06, rn);
-              float outerFade = pow(1.0 - smoothstep(0.12, 1.0, rn), 2.25);
-              float innerHot = exp(-rn * 7.5);
-              float doppler = 0.68 + 0.56 * smoothstep(-3.8, 3.8, -vLocalPos.x);
-              float pulseWave = exp(-pow((rn - (1.0 - uPulse)) * 6.5, 2.0)) * uPulse * 1.35;
-
-              float intensity = (gas * 0.94 + innerHot * 1.35 + pulseWave) * innerFade * outerFade * doppler * uFade * uOpMul;
-              vec3 hotCore = vec3(1.0, 0.97, 0.91);
-              vec3 col = mix(uOuter, uInner, clamp(gas * 0.68 + innerHot * 1.1 + doppler * 0.22, 0.0, 1.0));
-              col = mix(col, hotCore, clamp(innerHot * 0.85 + pow(gas, 2.6) * 0.42 * doppler + pulseWave * 0.45, 0.0, 1.0));
-              gl_FragColor = vec4(col * intensity * 1.32, clamp(intensity, 0.0, 1.0));
-            }
-          `
-        });
-
-        const mainDisc = new THREE.Mesh(new THREE.RingGeometry(1.38, 5.15, isMobile ? 96 : 128, 6), makeDiscMat(1.0));
-        discTiltGrp.add(mainDisc);
-
-        // 4) Secondary Volumetric Thickness Veil tilted slightly off-axis
-        const veilDisc = new THREE.Mesh(new THREE.RingGeometry(1.38, 3.35, isMobile ? 64 : 96, 4), makeDiscMat(0.46));
-        veilDisc.rotation.x = 0.065;
-        veilDisc.rotation.y = -0.045;
-        discTiltGrp.add(veilDisc);
-
-        // 5) Subtle Geodesic Gravity Coordinate Shell (0 on pure Cinema gold, blooms on 02 WebGL Quantum mode!)
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0x72e6ff, wireframe: true, transparent: true, opacity: 0.0 });
-        const wireCage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.88, 2), wireMat);
-        reactorCoreGrp.add(wireCage);
-
-        // 6) Precision Machined Equatorial Gravity Calibration Ring + Shockwave Pulse Ring
-        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0xffbe66, transparent: true, opacity: 0.22 });
-        const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(4.65, 0.011, 8, 96), labRing2Mat);
-        discTiltGrp.add(gimbal2);
-
-        const shockMat = new THREE.MeshBasicMaterial({ color: 0xffdfb0, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-        const shockRing = new THREE.Mesh(new THREE.RingGeometry(1.42, 1.56, 64), shockMat);
-        discTiltGrp.add(shockRing);
-
-        // 7) 3D Soft Bokeh Plasma Dust Vortex orbiting in the disc plane (round glowing motes, zero squares!)
-        const vCount = isMobile ? 190 : 440;
+        // Subtle 3D Soft Bokeh Relativistic Stardust orbiting in deep space around Gargantua
+        const vCount = isMobile ? 130 : 300;
         const vPos = new Float32Array(vCount * 3);
         const vSize = new Float32Array(vCount);
         for (let i = 0; i < vCount; i++) {
-          const rad = 1.75 + Math.pow(Math.random(), 1.35) * 3.85;
+          const rad = 3.1 + Math.pow(Math.random(), 1.25) * 5.2;
           const ang = Math.random() * Math.PI * 2;
           vPos[i * 3] = Math.cos(ang) * rad;
-          vPos[i * 3 + 1] = Math.sin(ang) * rad;
-          vPos[i * 3 + 2] = (Math.random() - 0.5) * (0.14 + (rad - 1.7) * 0.14);
-          vSize[i] = 0.7 + Math.random() * 1.8;
+          vPos[i * 3 + 1] = (Math.random() - 0.5) * (0.45 + (rad - 3.0) * 0.25);
+          vPos[i * 3 + 2] = Math.sin(ang) * rad;
+          vSize[i] = 0.65 + Math.random() * 1.65;
         }
         const vGeo = new THREE.BufferGeometry();
         vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
         vGeo.setAttribute('aSize', new THREE.BufferAttribute(vSize, 1));
         const vortexUniforms = {
-          uCol: { value: new THREE.Color(0xffdfa8) },
-          uOp: { value: 0.82 },
+          uCol: { value: new THREE.Color('#ffca72') },
+          uOp: { value: 0.65 },
           uPR: { value: cappedPR }
         };
         const vortexMat = new THREE.ShaderMaterial({
@@ -3756,7 +3876,7 @@
             attribute float aSize; uniform float uPR;
             void main() {
               vec4 mv = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = aSize * (18.0 / max(-mv.z, 2.0)) * uPR;
+              gl_PointSize = aSize * (16.0 / max(-mv.z, 2.0)) * uPR;
               gl_Position = projectionMatrix * mv;
             }
           `,
@@ -3765,54 +3885,57 @@
             void main() {
               float d = length(gl_PointCoord - 0.5);
               if (d > 0.5) discard;
-              float g = pow(1.0 - d * 2.0, 2.2);
-              gl_FragColor = vec4(mix(uCol, vec3(1.0), g * 0.55), g * uOp);
+              float g = pow(1.0 - d * 2.0, 2.3);
+              gl_FragColor = vec4(mix(uCol, vec3(1.0), g * 0.5), g * uOp);
             }
           `
         });
         const vortexPts = new THREE.Points(vGeo, vortexMat);
-        discTiltGrp.add(vortexPts);
+        vortexPts.rotation.set(0.18, 0, -0.14);
+        vortexPts.renderOrder = 3;
+        reactorCoreGrp.add(vortexPts);
 
+        // Wide Tilted Outer 4K Film Orbit (never covers the Black Hole core!)
         const orbitRingGrp = new THREE.Group();
+        orbitRingGrp.rotation.set(0.22, 0, -0.11);
         labGroup.add(orbitRingGrp);
         const labShards = [];
         const shardList = isMobile
           ? [
-              { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.72, h: 0.96 },
-              { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 0.92, h: 1.54 },
-              { vidId: null, poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 0.92, h: 1.54 }
+              { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.56, h: 0.88 },
+              { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 0.84, h: 1.42 },
+              { vidId: null, poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 0.84, h: 1.42 }
             ]
           : [
-              { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.85, h: 1.6 },
-              { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.85, h: 1.6 },
-              { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.48, h: 2.48 },
-              { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.48, h: 2.48 }
+              { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.65, h: 1.49 },
+              { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.65, h: 1.49 },
+              { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.38, h: 2.32 },
+              { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.38, h: 2.32 }
             ];
-        const orbitRadius = isMobile ? 3.65 : 6.45;
+        const orbitRadius = isMobile ? 4.55 : 7.65;
         shardList.forEach((sp, idx) => {
-          const ang = (idx / shardList.length) * Math.PI * 2 + 0.4;
+          const ang = (idx / shardList.length) * Math.PI * 2 + 0.55;
           const sg = new THREE.Group();
-          sg.position.set(Math.cos(ang) * orbitRadius, (idx % 2 === 0 ? 0.35 : -0.32), Math.sin(ang) * orbitRadius);
+          sg.position.set(Math.cos(ang) * orbitRadius, (idx % 2 === 0 ? 0.55 : -0.45), Math.sin(ang) * orbitRadius);
           orbitRingGrp.add(sg);
 
           const pTex = loadTex(sp.poster);
-          const mat = new THREE.MeshBasicMaterial({ map: pTex, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+          const mat = new THREE.MeshBasicMaterial({ map: pTex, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
           const plane = new THREE.Mesh(new THREE.PlaneGeometry(sp.w, sp.h), mat);
           plane.userData = { filmId: sp.filmId, isShard: true };
           sg.add(plane);
           filmMeshes.push(plane);
 
-          const frame = new THREE.LineSegments(
-            new THREE.EdgesGeometry(new THREE.PlaneGeometry(sp.w + 0.1, sp.h + 0.1)),
-            new THREE.LineBasicMaterial({ color: 0xf3f0ea, transparent: true, opacity: 0.45 })
-          );
-          frame.position.z = 0.06;
+          const frameMat = new THREE.LineBasicMaterial({ color: 0xf3f0ea, transparent: true, opacity: 0.42 });
+          const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sp.w + 0.08, sp.h + 0.08)), frameMat);
+          frame.position.z = 0.05;
           sg.add(frame);
 
           labShards.push({
-            group: sg, mat, pTex, vTex: null,
+            group: sg, plane, frame, mat, frameMat, pTex, vTex: null,
             vid: sp.vidId ? document.getElementById(sp.vidId) : null,
-            active: false, lastVidTime: -1, baseAng: ang, baseY: sg.position.y
+            active: false, lastVidTime: -1, baseAng: ang, baseY: sg.position.y,
+            tmpWorld: new THREE.Vector3()
           });
         });
 
@@ -3820,15 +3943,20 @@
         let targetLookX = 0, targetLookY = 0, lookX = 0, lookY = 0;
         let emblemSpinAng = 0, emblemSpinVel = 0;
         let dragMode = null, dragLastX = 0, dragLastY = 0, dragDist = 0;
-        let labSpinVel = 0, labTiltX = 0, labTiltZ = 0, labPulse = 0, shockProg = 1.0, breakProg = 1.0, brokeEmblem = false;
+        let bhYaw = 0, bhPitch = 0, bhYawVel = 0, bhHoldActive = false, bhOverdrive = 0, bhHoldTimer = null;
+        let labSpinVel = 0, labPulse = 0, breakProg = 1.0, brokeEmblem = false;
+        let bhDebugLock = false;
+        window.__setBhOrbit = (yaw, pitch, od = 0) => {
+          bhDebugLock = true;
+          bhYaw = yaw; bhPitch = pitch; bhOverdrive = od;
+        };
 
         let spinHapticAcc = 0;
 
-        function triggerShockwave(fromGesture = false) {
-          labPulse = 1.0;
-          shockProg = 0.0;
+        function triggerShockwave(fromGesture = false, power = 1.0) {
+          labPulse = Math.max(labPulse, power);
           haptic('thud', fromGesture);
-          tickSound(84, 0.24, 0.14, true);
+          tickSound(68, 0.34, 0.16, true);
         }
 
         canvas.addEventListener('pointerdown', (e) => {
@@ -3837,9 +3965,18 @@
           dragDist = 0;
           spinHapticAcc = 0;
           spawnTouchRipple(e.clientX, e.clientY);
-          if (activeStationIdx === 7) {
+          if (activeStationIdx === 7 || activeStationIdx === 8) {
             dragMode = 'lab';
-            triggerShockwave(true);
+            bhDebugLock = false;
+            triggerShockwave(true, 0.95);
+            clearTimeout(bhHoldTimer);
+            bhHoldTimer = setTimeout(() => {
+              if (dragMode === 'lab' && dragDist < 16) {
+                bhHoldActive = true;
+                haptic('thud', true);
+                tickSound(52, 0.45, 0.16, true);
+              }
+            }, 220);
           } else if (activeStationIdx === 0) {
             dragMode = 'emblem';
             haptic('tick', true);
@@ -3853,7 +3990,8 @@
           const dx = e.clientX - dragLastX;
           const dy = e.clientY - dragLastY;
           dragDist += Math.hypot(dx, dy);
-          spinHapticAcc += Math.abs(dx);
+          if (dragDist > 16 && bhHoldTimer) { clearTimeout(bhHoldTimer); bhHoldTimer = null; }
+          spinHapticAcc += Math.abs(dx) + Math.abs(dy) * 0.5;
           if (spinHapticAcc >= 26) {
             spinHapticAcc = 0;
             haptic('spin', true);
@@ -3861,14 +3999,23 @@
           dragLastX = e.clientX;
           dragLastY = e.clientY;
           if (dragMode === 'lab') {
-            labSpinVel += dx * 0.01;
-            labTiltX = Math.max(-0.26, Math.min(0.28, labTiltX + dy * 0.0025));
-            labTiltZ = Math.max(-0.32, Math.min(0.32, labTiltZ - dx * 0.002));
+            bhYawVel += dx * 0.0045;
+            labSpinVel += dx * 0.008;
+            bhPitch = Math.max(-0.82, Math.min(1.06, bhPitch + dy * 0.0052));
           } else if (dragMode === 'emblem') {
             emblemSpinVel += dx * 0.013;
           }
         });
-        window.addEventListener('pointerup', () => { dragMode = null; });
+        const releasePointer = () => {
+          if (bhHoldTimer) { clearTimeout(bhHoldTimer); bhHoldTimer = null; }
+          if (bhHoldActive) {
+            bhHoldActive = false;
+            triggerShockwave(true, 1.35);
+          }
+          dragMode = null;
+        };
+        window.addEventListener('pointerup', releasePointer);
+        window.addEventListener('pointercancel', releasePointer);
 
         if (isMobile && window.DeviceOrientationEvent) {
           window.addEventListener('deviceorientation', (ev) => {
@@ -3878,18 +4025,24 @@
           }, { passive: true });
         }
 
-        let targetWire = 0.0, targetWireScale = 1.0, labSpeed = 0.95;
+        let targetJet = 0.0, labSpeed = 1.0;
+        function applyBhPalette(m, withPulse = true, speedMul = 1.0) {
+          if (!m) return;
+          targetJet = m.jet || 0.0;
+          labSpeed = (m.speed || 1.0) * speedMul;
+          if (withPulse) triggerShockwave(false, 1.0);
+          bhDeepTarget.set(m.deep);
+          bhMidTarget.set(m.mid);
+          bhHotTarget.set(m.hot);
+          bhCoreTarget.set(m.core);
+          vortexUniforms.uCol.value.set(m.hot);
+          if (m.neb && activeStationIdx >= 7) targetNebColor.set(m.neb);
+        }
         labCtrl = {
-          setMode(m) {
-            targetWire = m.wire; targetWireScale = m.wireScale || 1.0; labSpeed = m.speed || 0.95;
-            triggerShockwave();
-            bhInnerTarget.set(m.inner);
-            bhOuterTarget.set(m.outer);
-            labRing2Mat.color.set(m.inner);
-            wireMat.color.set(m.inner);
-            shockMat.color.set(m.inner);
-            vortexUniforms.uCol.value.set(m.inner);
-            if (m.neb && activeStationIdx === 7) targetNebColor.set(m.neb);
+          setMode(m, withPulse = true) { applyBhPalette(m, withPulse, 1.0); },
+          setContactPreset(fmtKey, speedKey, withPulse = true) {
+            const p = EST_BH_PRESETS[fmtKey] || LAB_PARAMS.cinema;
+            applyBhPalette(p, withPulse, speedKey === 'rush' ? 1.48 : 1.0);
           }
         };
 
@@ -3938,8 +4091,8 @@
         const contactShellEl = document.querySelector('.contact-shell');
         const contactColL = document.getElementById('contactColL');
         const contactColR = document.getElementById('briefForm');
-        const baseLabY = isMobile ? 2.25 : 0.72;
-        const baseReactorScale = isMobile ? 0.64 : 1.0;
+        const baseLabY = isMobile ? 2.32 : 0.62;
+        const baseReactorScale = isMobile ? 0.58 : 1.0;
         let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
         let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
 
@@ -4219,8 +4372,8 @@
                 fs.vidEl.volume = 0;
               }
             }
-            // Upload VideoTexture to GPU ONLY when decoded video frame actually advances (24fps -> 60% less GPU upload!)
-            if (fs.videoActive && fs.videoTex && fs.vidEl && fs.vidEl.readyState >= 2) {
+            // Upload VideoTexture to GPU ONLY when decoded video frame is actually painted (zero black flash!)
+            if (fs.videoActive && fs.videoTex && fs.vidEl && fs.vidEl.readyState >= 3 && fs.vidEl.currentTime > 0.04) {
               if (fs.uniforms.uTex.value !== fs.videoTex) {
                 fs.uniforms.uTex.value = fs.videoTex;
                 fs.videoTex.needsUpdate = true;
@@ -4269,96 +4422,111 @@
             contactColR.style.transform = `translate3d(0, ${((1 - colRIn) * 32).toFixed(1)}px, 0)`;
           }
 
-          // Graceful 3D Gargantua Recession into Deep Space as Contact Finale Dissolves In!
-          const reactorDim = smoothstep(7.10, 7.95, currentPos);
-          const bhFade = 1.0 - reactorDim * 0.85;
-          labGroup.position.y = baseLabY + reactorDim * (isMobile ? 1.15 : 1.55);
-          reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 - reactorDim * 0.22));
+          // Monumental Living Gargantua Finale: stays anchored ahead of camera & glides into Station 08 backdrop!
+          const labAppear = smoothstep(5.85, 6.62, currentPos);
+          labGroup.visible = labAppear > 0.005;
+          if (labGroup.visible) {
+            const contactBlend = smoothstep(7.05, 7.95, currentPos);
+            const shardExit = smoothstep(7.04, 7.48, currentPos);
+            const bhFade = labAppear * (1.0 - contactBlend * (isMobile ? 0.20 : 0.08));
 
-          // Update Interstellar Black Hole «Gargantua» (Station 07)
-          bhInnerCur.lerp(bhInnerTarget, cAlpha3);
-          bhOuterCur.lerp(bhOuterTarget, cAlpha3);
-          labPulse = Math.max(0, labPulse - dt * 1.45);
+            // Keep Gargantua anchored in front of camera as we glide from Station 07 (-172) to Station 08 (-196)!
+            const targetLabZ = currentPos <= 7.0 ? -181.5 : (currentZ - (9.5 + contactBlend * (isMobile ? 1.35 : 1.55)));
+            labGroup.position.x = (isMobile ? 0.35 : 3.55) * contactBlend;
+            labGroup.position.y = baseLabY + contactBlend * (isMobile ? 0.56 : -0.18);
+            labGroup.position.z = targetLabZ;
+            reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 + contactBlend * (isMobile ? 0.16 : 0.28)));
+            bhUniforms.uFovScale.value = (isMobile ? 0.58 : 0.56) - contactBlend * 0.12;
 
-          horizonUniforms.uPulse.value = labPulse;
-          horizonUniforms.uFade.value = bhFade;
+            // Smooth 4-stop blackbody morph + Overdrive / Pulse physics
+            bhDeepCur.lerp(bhDeepTarget, cAlpha3);
+            bhMidCur.lerp(bhMidTarget, cAlpha3);
+            bhHotCur.lerp(bhHotTarget, cAlpha3);
+            bhCoreCur.lerp(bhCoreTarget, cAlpha3);
 
-          lensUniforms.uTime.value = t;
-          lensUniforms.uSpeed.value = damp(lensUniforms.uSpeed.value, labSpeed, 3.5, dt);
-          lensUniforms.uPulse.value = labPulse;
-          lensUniforms.uFade.value = bhFade;
-          lensingHalo.lookAt(camera.position);
-
-          discUniforms.uTime.value = t;
-          discUniforms.uSpeed.value = lensUniforms.uSpeed.value;
-          discUniforms.uPulse.value = labPulse;
-          discUniforms.uFade.value = bhFade;
-
-          const desiredWire = targetWire * bhFade;
-          wireMat.opacity = damp(wireMat.opacity, desiredWire, 4.5, dt);
-          wireCage.visible = wireMat.opacity > 0.005;
-          if (wireCage.visible) {
-            wireCage.scale.setScalar(damp(wireCage.scale.x, targetWireScale, 4.0, dt));
-            wireCage.rotation.y += dt * 0.35;
-            wireCage.rotation.x += dt * 0.16;
-          }
-
-          if (shockProg < 1.0) {
-            shockProg = Math.min(1.0, shockProg + dt * 1.45);
-            shockRing.scale.setScalar(1.0 + shockProg * 3.1);
-            shockMat.opacity = (1.0 - shockProg) * 0.78 * bhFade;
-          } else {
-            shockMat.opacity = 0;
-          }
-
-          labSpinVel *= Math.pow(0.08, dt);
-          if (!dragMode) {
-            labTiltX = damp(labTiltX, 0, 2.8, dt);
-            labTiltZ = damp(labTiltZ, 0, 2.8, dt);
-          }
-          discTiltGrp.rotation.x = -Math.PI * 0.455 + labTiltX - lookY * 0.09 + Math.sin(t * 0.45) * 0.018;
-          discTiltGrp.rotation.z = -0.13 + labTiltZ - lookX * 0.11;
-          vortexPts.rotation.z -= dt * (0.48 + labSpeed * 0.25 + labPulse * 1.2) + labSpinVel * dt * 1.8;
-          vortexUniforms.uOp.value = 0.82 * bhFade;
-          labRing2Mat.opacity = 0.22 * bhFade;
-          orbitRingGrp.rotation.y += dt * 0.18 + labSpinVel * dt * 1.4;
-
-          const labNear = currentZ < -150 && currentZ > -205;
-          for (let i = 0; i < labShards.length; i++) {
-            const sh = labShards[i];
-            sh.mat.opacity = 0.92 * (1 - reactorDim * 0.85);
-            sh.group.position.y = sh.baseY + Math.sin(t * 1.15 + sh.baseAng) * 0.2;
-            sh.group.lookAt(camera.position.x, labGroup.position.y + sh.group.position.y, camera.position.z);
-            if (!isMobile && labNear && sh.vid && !sh.active) {
-              sh.active = true;
-              if (!sh.vid.getAttribute('src') && sh.vid.dataset.src) {
-                sh.vid.setAttribute('src', sh.vid.dataset.src);
-                sh.vid.load();
-              }
-              sh.vid.play().catch(() => {});
-              if (!sh.vTex) {
-                const vt = new THREE.VideoTexture(sh.vid);
-                vt.minFilter = THREE.LinearFilter;
-                vt.magFilter = THREE.LinearFilter;
-                vt.colorSpace = THREE.SRGBColorSpace;
-                sh.vTex = vt;
-              }
-            } else if ((!labNear || isMobile) && sh.active && sh.vid) {
-              sh.active = false;
-              sh.lastVidTime = -1;
-              sh.vid.pause();
-              sh.mat.map = sh.pTex;
-              sh.mat.needsUpdate = true;
+            labPulse = Math.max(0, labPulse - dt * 1.25);
+            if (!bhDebugLock) {
+              bhOverdrive = damp(bhOverdrive, bhHoldActive ? 1.0 : 0.0, bhHoldActive ? 3.2 : 4.5, dt);
+              bhYaw += bhYawVel * dt * 2.4 + dt * (0.045 + contactBlend * 0.03);
+              bhYawVel *= Math.pow(0.14, dt);
+              if (!dragMode) bhPitch = damp(bhPitch, 0, 0.55, dt);
             }
-            if (sh.active && sh.vTex && sh.vid && sh.vid.readyState >= 2) {
-              if (sh.mat.map !== sh.vTex) {
-                sh.mat.map = sh.vTex;
-                sh.mat.needsUpdate = true;
-                sh.vTex.needsUpdate = true;
-                sh.lastVidTime = sh.vid.currentTime;
-              } else if (Math.abs(sh.vid.currentTime - sh.lastVidTime) > 0.001) {
-                sh.vTex.needsUpdate = true;
-                sh.lastVidTime = sh.vid.currentTime;
+            labSpinVel *= Math.pow(0.10, dt);
+
+            const basePitch = 0.165 - contactBlend * 0.055;
+            const effPitch = basePitch + bhPitch - lookY * 0.16;
+            const effYaw = bhYaw + lookX * 0.26;
+            const effRoll = -0.15 - contactBlend * 0.08 - lookX * 0.08;
+            bhEuler.set(-effPitch, effYaw, effRoll, 'YXZ');
+            bhRotMat4.makeRotationFromEuler(bhEuler);
+            bhRotMat.setFromMatrix4(bhRotMat4);
+
+            bhUniforms.uTime.value = t;
+            bhUniforms.uSpeed.value = damp(bhUniforms.uSpeed.value, labSpeed, 3.2, dt);
+            bhUniforms.uJet.value = damp(bhUniforms.uJet.value, targetJet, 3.2, dt);
+            bhUniforms.uPulse.value = labPulse;
+            bhUniforms.uOverdrive.value = bhOverdrive;
+            bhUniforms.uFade.value = bhFade;
+            bhQuad.lookAt(camera.position);
+
+            vortexPts.rotation.y -= dt * (0.24 + labSpeed * 0.16 + bhOverdrive * 0.75) + labSpinVel * dt * 1.2;
+            vortexUniforms.uOp.value = 0.65 * bhFade;
+
+            orbitRingGrp.rotation.y += dt * 0.17 + labSpinVel * dt * 1.15;
+            const shardsVisible = shardExit < 0.98;
+            orbitRingGrp.visible = shardsVisible;
+            const labNear = currentZ < -150 && currentZ > -186 && shardsVisible;
+            if (shardsVisible) {
+              for (let i = 0; i < labShards.length; i++) {
+                const sh = labShards[i];
+                sh.group.position.y = sh.baseY + Math.sin(t * 1.1 + sh.baseAng) * 0.18;
+                sh.group.getWorldPosition(sh.tmpWorld);
+                // Keep Gargantua's face 100% unobstructed: cards behind BH are genuinely occluded by Event Horizon; cards crossing in front fade cleanly to 0!
+                const inFrontOfCore = sh.tmpWorld.z > labGroup.position.z + 0.3;
+                const centerDist = Math.abs(sh.tmpWorld.x - labGroup.position.x);
+                const centerClear = smoothstep(isMobile ? 2.4 : 3.85, isMobile ? 3.85 : 5.75, centerDist);
+                const op = 0.92 * labAppear * (1.0 - shardExit) * centerClear;
+                sh.plane.visible = op > 0.02;
+                sh.frame.visible = op > 0.02;
+                sh.mat.opacity = op;
+                sh.frameMat.opacity = 0.42 * op;
+                const roOrder = inFrontOfCore ? 4 : 1;
+                sh.plane.renderOrder = roOrder;
+                sh.frame.renderOrder = roOrder;
+                sh.group.lookAt(camera.position.x, sh.tmpWorld.y, camera.position.z);
+
+                if (!isMobile && labNear && sh.vid && !sh.active) {
+                  sh.active = true;
+                  if (!sh.vid.getAttribute('src') && sh.vid.dataset.src) {
+                    sh.vid.setAttribute('src', sh.vid.dataset.src);
+                    sh.vid.load();
+                  }
+                  sh.vid.play().catch(() => {});
+                  if (!sh.vTex) {
+                    const vt = new THREE.VideoTexture(sh.vid);
+                    vt.minFilter = THREE.LinearFilter;
+                    vt.magFilter = THREE.LinearFilter;
+                    vt.colorSpace = THREE.SRGBColorSpace;
+                    sh.vTex = vt;
+                  }
+                } else if ((!labNear || isMobile) && sh.active && sh.vid) {
+                  sh.active = false;
+                  sh.lastVidTime = -1;
+                  sh.vid.pause();
+                  sh.mat.map = sh.pTex;
+                  sh.mat.needsUpdate = true;
+                }
+                if (sh.active && sh.vTex && sh.vid && sh.vid.readyState >= 2) {
+                  if (sh.mat.map !== sh.vTex) {
+                    sh.mat.map = sh.vTex;
+                    sh.mat.needsUpdate = true;
+                    sh.vTex.needsUpdate = true;
+                    sh.lastVidTime = sh.vid.currentTime;
+                  } else if (Math.abs(sh.vid.currentTime - sh.lastVidTime) > 0.001) {
+                    sh.vTex.needsUpdate = true;
+                    sh.lastVidTime = sh.vid.currentTime;
+                  }
+                }
               }
             }
           }
@@ -4366,6 +4534,11 @@
           updateStationHUD(currentPos, currentZ);
           renderer.render(scene, camera);
         }
+
+        // Pre-compile all WebGL shaders (incl. raymarched Gargantua) at boot so scrolling into Station 07 has 0ms hitch!
+        labGroup.visible = true;
+        renderer.compile(scene, camera);
+        labGroup.visible = false;
 
         requestAnimationFrame(animate);
       }
