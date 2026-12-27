@@ -984,15 +984,14 @@
   <!-- Native Scroll Runway -->
   <div class="flight-runway" id="flightRunway"></div>
 
-  <!-- Hidden Preloaded Video Elements for Live 3D WebGL VideoTextures -->
+  <!-- Hidden Preloaded Video Elements for Live 3D WebGL VideoTextures (Frame-0 Juicy Action Loops!) -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
-    <video id="v-reel" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/hero_reel_bg.mp4"></video>
-    <video id="v-dune" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/stage_dune.mp4"></video>
-    <video id="v-last-take" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_02_last_take.mp4"></video>
-    <video id="v-dark-rose" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_03_dark_rose.mp4"></video>
-    <video id="v-last-dinner" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_04_last_dinner.mp4"></video>
-    <video id="v-pengu" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_05_pengu.mp4"></video>
-    <video id="v-rage" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/work_06_rage_lego.mp4"></video>
+    <video id="v-dune" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_01_dune.mp4"></video>
+    <video id="v-last-take" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_02_last_take.mp4"></video>
+    <video id="v-dark-rose" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4"></video>
+    <video id="v-last-dinner" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_last_dinner.mp4"></video>
+    <video id="v-pengu" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4"></video>
+    <video id="v-rage" muted loop playsinline crossorigin="anonymous" preload="none" data-src="media/loop_06_rage.mp4"></video>
   </div>
 
   <!-- Borderless 100vw Cinema Screening Theater -->
@@ -1303,17 +1302,17 @@
         cinema: {
           title: '35mm AI Cinema',
           desc: 'Commercials, music videos, and animated series built on locked empty 35mm plates, Blender camera previs, and 1:1 likeness continuity.',
-          morph: 0.0, wire: 0.08, accent: '#e63b20', spin: 0.45
+          morph: 0.0, wire: 0.06, accent: '#f07828', accent2: '#e63b20', spin: 0.55
         },
         systems: {
           title: 'Creative Engineering',
           desc: 'Three.js / WebGL launch experiences, custom AI web apps, Telegram Mini Apps, and autonomous 24/7 cloud lead & publishing agents.',
-          morph: 1.0, wire: 0.42, accent: '#4d92ff', spin: 0.85
+          morph: 1.0, wire: 0.52, accent: '#4da0ff', accent2: '#9ce6ff', spin: 1.05
         },
         hybrid: {
           title: 'Full Launch Universe',
           desc: 'One studio directing the flagship 4K launch film AND engineering the interactive 3D showcase and bot funnel behind it.',
-          morph: 0.48, wire: 0.25, accent: '#f2efe9', spin: 1.15
+          morph: 0.55, wire: 0.28, accent: '#ff4d2e', accent2: '#6ec4ff', spin: 1.35
         }
       };
 
@@ -1550,13 +1549,15 @@
               uniform float uHover;
               varying vec2 vUv;
               void main() {
-                // Real-time RGB chromatic dispersion when warping fast or hovering!
-                float ca = 0.0005 + uWarp * 0.0085 + uHover * 0.003;
+                // Real-time RGB chromatic dispersion + rich theatrical contrast pop
+                float ca = 0.0006 + uWarp * 0.009 + uHover * 0.0032;
                 float r = texture2D(uTex, clamp(vUv + vec2(ca, 0.0), 0.001, 0.999)).r;
                 float g = texture2D(uTex, vUv).g;
                 float b = texture2D(uTex, clamp(vUv - vec2(ca, 0.0), 0.001, 0.999)).b;
-                vec3 col = vec3(r, g, b) * (1.0 + uHover * 0.08);
-                gl_FragColor = vec4(col, 1.0);
+                vec3 col = vec3(r, g, b);
+                col = (col - 0.5) * 1.08 + 0.52;
+                col *= (1.0 + uHover * 0.1);
+                gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
           });
@@ -1610,46 +1611,40 @@
           });
         });
 
-        /* ---- E. STATION 07 · FULL-SCREEN 3D LIQUID-CHROME LAB CORE (Z = -181.5) ---- */
+        /* ---- E. STATION 07 · 3D GYROSCOPIC MERCURY REACTOR + 360° ORBITING LIVE VIDEO RING (Z = -181.5) ---- */
         const labGroup = new THREE.Group();
-        labGroup.position.set(0, isMobile ? 2.15 : 0.65, -181.5);
+        labGroup.position.set(0, isMobile ? 1.85 : 0.72, -181.5);
         scene.add(labGroup);
 
+        const reactorScale = isMobile ? 0.72 : 1.0;
+        const reactorCoreGrp = new THREE.Group();
+        reactorCoreGrp.scale.setScalar(reactorScale);
+        labGroup.add(reactorCoreGrp);
+
+        // 1. Sculptural Iridescent Liquid-Mercury Torus Knot (Sharp mirror chrome + anamorphic lens coating!)
         const coreUniforms = {
           uTime: { value: 0 },
           uMorph: { value: 0 },
-          uAccent: { value: new THREE.Color('#e63b20') }
+          uPulse: { value: 0 },
+          uAccent: { value: new THREE.Color('#f07828') },
+          uAccent2: { value: new THREE.Color('#e63b20') }
         };
+        const knotGeo = new THREE.TorusKnotGeometry(1.42, 0.36, isMobile ? 96 : 128, isMobile ? 20 : 28, 2, 3);
         const coreMat = new THREE.ShaderMaterial({
           uniforms: coreUniforms,
           vertexShader: `
             uniform float uTime;
             uniform float uMorph;
+            uniform float uPulse;
             varying vec3 vNormal;
             varying vec3 vViewPos;
-            varying float vDisp;
-            float hash(vec3 p) {
-              p = fract(p * 0.3183099 + 0.1); p *= 17.0;
-              return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-            }
-            float noise(vec3 x) {
-              vec3 i = floor(x), f = fract(x);
-              f = f * f * (3.0 - 2.0 * f);
-              return mix(
-                mix(mix(hash(i+vec3(0,0,0)), hash(i+vec3(1,0,0)), f.x),
-                    mix(hash(i+vec3(0,1,0)), hash(i+vec3(1,1,0)), f.x), f.y),
-                mix(mix(hash(i+vec3(0,0,1)), hash(i+vec3(1,0,1)), f.x),
-                    mix(hash(i+vec3(0,1,1)), hash(i+vec3(1,1,1)), f.x), f.y), f.z);
-            }
+            varying vec3 vWorldPos;
             void main() {
-              float n1 = noise(normal * 2.5 + vec3(uTime * 0.5, -uTime * 0.35, uTime * 0.25));
-              float org = (n1 - 0.5) * 0.52;
-              float fac = sin(position.x * 4.5 + uTime * 2.2) * sin(position.y * 4.5 - uTime * 1.6) * 0.24;
-              float d = mix(org, fac, uMorph);
-              vDisp = d;
-              vec3 np = position + normal * d;
+              float wave = sin(position.x * 3.8 + uTime * 2.4) * cos(position.y * 3.8 - uTime * 1.9) * (0.045 + uMorph * 0.065 + uPulse * 0.14);
+              vec3 np = position + normal * wave;
               vec4 mv = modelViewMatrix * vec4(np, 1.0);
               vViewPos = -mv.xyz;
+              vWorldPos = np;
               vNormal = normalize(normalMatrix * normal);
               gl_Position = projectionMatrix * mv;
             }
@@ -1657,87 +1652,169 @@
           fragmentShader: `
             uniform float uTime;
             uniform float uMorph;
+            uniform float uPulse;
             uniform vec3 uAccent;
+            uniform vec3 uAccent2;
             varying vec3 vNormal;
             varying vec3 vViewPos;
-            varying float vDisp;
+            varying vec3 vWorldPos;
             void main() {
               vec3 N = normalize(vNormal);
               vec3 V = normalize(vViewPos);
               vec3 R = reflect(-V, N);
-              float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-              float band = smoothstep(0.16, 0.88, sin(R.y * 5.2 + R.x * 2.4 + uTime * 0.4) * 0.5 + 0.5);
-              float spec = pow(max(dot(R, normalize(vec3(0.55, 0.85, 0.45))), 0.0), 14.0);
-              vec3 col = mix(vec3(0.04, 0.042, 0.05), vec3(0.96, 0.95, 0.92), band * 0.72 + spec * 0.95);
-              col += vec3(0.95) * fres * 0.85;
-              col += uAccent * (fres * (0.32 + uMorph * 0.28));
-              col += vec3(vDisp * 0.28);
+              float ndv = max(dot(N, V), 0.0);
+              float fres = pow(1.0 - ndv, 2.6);
+
+              // Razor-sharp studio mercury softbox reflections (deep obsidian + liquid mirror highlights!)
+              float s1 = smoothstep(0.62, 0.94, sin(R.y * 9.0 + R.x * 4.5 + uTime * 0.7) * 0.5 + 0.5);
+              float s2 = smoothstep(0.75, 0.98, cos(R.x * 11.0 - R.z * 5.0 - uTime * 0.55) * 0.5 + 0.5);
+              float keySpec = pow(max(dot(R, normalize(vec3(0.5, 0.85, 0.45))), 0.0), 22.0);
+              float rimSpec = pow(max(dot(R, normalize(vec3(-0.75, -0.35, 0.55))), 0.0), 10.0);
+
+              vec3 obsidian = vec3(0.025, 0.026, 0.032);
+              vec3 mercury = vec3(0.97, 0.96, 0.94);
+              vec3 col = mix(obsidian, mercury, s1 * 0.82 + s2 * 0.45 + keySpec * 1.1);
+
+              // Iridescent anamorphic cinema lens-coating edge dispersion!
+              vec3 coat = mix(uAccent, uAccent2, smoothstep(-1.0, 1.0, R.x + sin(uTime) * 0.4));
+              col += coat * (fres * (0.95 + uPulse * 0.9) + rimSpec * 0.65);
+              col += mercury * pow(fres, 4.0) * 0.9;
               gl_FragColor = vec4(col, 1.0);
             }
           `
         });
-        const chromeCore = new THREE.Mesh(new THREE.IcosahedronGeometry(isMobile ? 1.55 : 2.15, isMobile ? 28 : 44), coreMat);
-        labGroup.add(chromeCore);
+        const chromeCore = new THREE.Mesh(knotGeo, coreMat);
+        reactorCoreGrp.add(chromeCore);
 
-        const wireMat = new THREE.MeshBasicMaterial({ color: 0xf2efe9, wireframe: true, transparent: true, opacity: 0.08 });
-        const wireCage = new THREE.Mesh(new THREE.IcosahedronGeometry(isMobile ? 2.0 : 2.75, 2), wireMat);
-        labGroup.add(wireCage);
+        // 2. Sculptural Wireframe Neural Lattice overlay hugging the Torus Knot (flares in Engineering / Full Launch!)
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0x9ce6ff, wireframe: true, transparent: true, opacity: 0.06 });
+        const wireCage = new THREE.Mesh(new THREE.TorusKnotGeometry(1.52, 0.42, 72, 12, 2, 3), wireMat);
+        reactorCoreGrp.add(wireCage);
 
-        const labRing1 = new THREE.Mesh(new THREE.TorusGeometry(isMobile ? 2.5 : 3.45, 0.016, 12, 128), new THREE.MeshBasicMaterial({ color: 0xf2efe9, transparent: true, opacity: 0.52 }));
-        labRing1.rotation.set(Math.PI * 0.4, 0.2, -0.3);
-        labGroup.add(labRing1);
+        // 3. Inner Faceted Diamond/Prism Core glowing inside the Knot center
+        const innerPrismMat = new THREE.MeshBasicMaterial({ color: 0xf2efe9, wireframe: true, transparent: true, opacity: 0.45 });
+        const innerPrism = new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0), innerPrismMat);
+        reactorCoreGrp.add(innerPrism);
 
-        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0xe63b20, transparent: true, opacity: 0.45 });
-        const labRing2 = new THREE.Mesh(new THREE.TorusGeometry(isMobile ? 2.85 : 3.9, 0.012, 12, 128), labRing2Mat);
-        labRing2.rotation.set(-Math.PI * 0.42, -0.32, 0.42);
-        labGroup.add(labRing2);
-
-        // Live 3D Orbiting Cinema Shards flanking the Liquid-Chrome Core (Zero static photos!)
-        const labShards = [];
-        if (!isMobile) {
-          const shardSpecs = [
-            { vidId: 'v-reel', poster: 'media/poster_02_last_take.webp', x: -5.6, y: 0.65, z: 0.5, rotY: 0.38 },
-            { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', x: 5.2, y: -0.35, z: -0.5, rotY: -0.38 }
-          ];
-          shardSpecs.forEach((sp, idx) => {
-            const sg = new THREE.Group();
-            sg.position.set(sp.x, sp.y, sp.z);
-            sg.rotation.y = sp.rotY;
-            labGroup.add(sg);
-
-            const pTex = loadTex(sp.poster);
-            const mat = new THREE.MeshBasicMaterial({ map: pTex, transparent: true, opacity: 0.84 });
-            const plane = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 1.86), mat);
-            sg.add(plane);
-
-            const frame = new THREE.LineSegments(
-              new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.42, 1.98)),
-              new THREE.LineBasicMaterial({ color: 0xf2efe9, transparent: true, opacity: 0.36 })
-            );
-            frame.position.z = 0.08;
-            sg.add(frame);
-
-            labShards.push({
-              group: sg,
-              mat,
-              pTex,
-              vTex: null,
-              vid: document.getElementById(sp.vidId),
-              active: false,
-              baseY: sp.y,
-              phase: idx * Math.PI
-            });
-          });
+        // 4. 3-Axis Precision Cinema Camera Gimbal Gyroscope with Optical Notches
+        const gimbal1 = new THREE.Group();
+        const gRing1 = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.018, 12, 128), new THREE.MeshBasicMaterial({ color: 0xf2efe9, transparent: true, opacity: 0.62 }));
+        gimbal1.add(gRing1);
+        // 24 radial cinema aperture tick notches on Gimbal 1
+        const tickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+        const tickGeo = new THREE.BoxGeometry(0.018, 0.16, 0.018);
+        for (let k = 0; k < 24; k++) {
+          const ang = (k / 24) * Math.PI * 2;
+          const tk = new THREE.Mesh(tickGeo, tickMat);
+          tk.position.set(Math.cos(ang) * 2.74, Math.sin(ang) * 2.74, 0);
+          tk.rotation.z = ang + Math.PI * 0.5;
+          gimbal1.add(tk);
         }
+        gimbal1.rotation.set(0.55, 0.3, -0.25);
+        reactorCoreGrp.add(gimbal1);
 
-        let targetMorph = 0, targetWire = 0.08, labSpin = 0.45;
+        const labRing2Mat = new THREE.MeshBasicMaterial({ color: 0xf07828, transparent: true, opacity: 0.58 });
+        const gimbal2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.014, 12, 128), labRing2Mat);
+        gimbal2.rotation.set(-0.72, 0.48, 0.35);
+        reactorCoreGrp.add(gimbal2);
+
+        const labRing3Mat = new THREE.MeshBasicMaterial({ color: 0xe63b20, transparent: true, opacity: 0.36 });
+        const gimbal3 = new THREE.Mesh(new THREE.TorusGeometry(3.65, 0.01, 12, 128), labRing3Mat);
+        gimbal3.rotation.set(1.15, -0.5, 0.6);
+        reactorCoreGrp.add(gimbal3);
+
+        // 5. Spiraling 3D Reactor Vortex Energy Particles
+        const vCount = isMobile ? 160 : 380;
+        const vPos = new Float32Array(vCount * 3);
+        for (let i = 0; i < vCount; i++) {
+          const rad = 2.0 + Math.random() * 2.6;
+          const ang = Math.random() * Math.PI * 2;
+          vPos[i * 3] = Math.cos(ang) * rad;
+          vPos[i * 3 + 1] = (Math.random() - 0.5) * 2.2;
+          vPos[i * 3 + 2] = Math.sin(ang) * rad;
+        }
+        const vGeo = new THREE.BufferGeometry();
+        vGeo.setAttribute('position', new THREE.BufferAttribute(vPos, 3));
+        const vortexMat = new THREE.PointsMaterial({ color: 0xf2efe9, size: 0.045, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending });
+        const vortexPts = new THREE.Points(vGeo, vortexMat);
+        reactorCoreGrp.add(vortexPts);
+
+        // 6. 360° ORBITING RING OF LIVE 3D VIDEO MONITORS (Visible on Desktop, Split Pane AND Mobile!)
+        const orbitRingGrp = new THREE.Group();
+        labGroup.add(orbitRingGrp);
+        const labShards = [];
+        const shardList = isMobile
+          ? [
+              { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.1, h: 1.18 },
+              { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.1, h: 1.18 }
+            ]
+          : [
+              { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.85, h: 1.6 },
+              { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.85, h: 1.6 },
+              { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.48, h: 2.48 },
+              { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.48, h: 2.48 }
+            ];
+        const orbitRadius = isMobile ? 3.25 : 5.45;
+        shardList.forEach((sp, idx) => {
+          const ang = (idx / shardList.length) * Math.PI * 2 + 0.4;
+          const sg = new THREE.Group();
+          sg.position.set(Math.cos(ang) * orbitRadius, (idx % 2 === 0 ? 0.55 : -0.45), Math.sin(ang) * orbitRadius);
+          orbitRingGrp.add(sg);
+
+          const pTex = loadTex(sp.poster);
+          const mat = new THREE.MeshBasicMaterial({ map: pTex, transparent: true, opacity: 0.92, side: THREE.DoubleSide });
+          const plane = new THREE.Mesh(new THREE.PlaneGeometry(sp.w, sp.h), mat);
+          plane.userData = { filmId: sp.filmId, isShard: true };
+          sg.add(plane);
+          filmMeshes.push(plane);
+
+          const frame = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.PlaneGeometry(sp.w + 0.1, sp.h + 0.1)),
+            new THREE.LineBasicMaterial({ color: 0xf2efe9, transparent: true, opacity: 0.45 })
+          );
+          frame.position.z = 0.06;
+          sg.add(frame);
+
+          labShards.push({
+            group: sg,
+            mat,
+            pTex,
+            vTex: null,
+            vid: document.getElementById(sp.vidId),
+            active: false,
+            baseAng: ang,
+            baseY: sg.position.y
+          });
+        });
+
+        // Interactive Drag-to-Spin + Click Shockwave Impulse on Station 07!
+        let labDrag = false, labDragX = 0, labSpinVel = 0, labPulse = 0;
+        canvas.addEventListener('pointerdown', (e) => {
+          if (activeStationIdx !== 7) return;
+          labDrag = true;
+          labDragX = e.clientX;
+          labPulse = 1.0;
+          tickSound(540, 0.05, 0.05);
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!labDrag) return;
+          labSpinVel += (e.clientX - labDragX) * 0.008;
+          labDragX = e.clientX;
+        });
+        window.addEventListener('pointerup', () => { labDrag = false; });
+
+        let targetMorph = 0, targetWire = 0.06, labSpin = 0.55;
         labCtrl = {
           setMode(m) {
             targetMorph = m.morph;
             targetWire = m.wire;
             labSpin = m.spin;
+            labPulse = 1.0;
             coreUniforms.uAccent.value.set(m.accent);
+            coreUniforms.uAccent2.value.set(m.accent2 || m.accent);
             labRing2Mat.color.set(m.accent);
+            labRing3Mat.color.set(m.accent2 || m.accent);
+            wireMat.color.set(m.accent2 || '#ffffff');
           }
         };
 
@@ -1846,20 +1923,22 @@
           pRing1.rotation.z = t * 0.22;
           pRing2.rotation.z = -t * 0.3;
 
-          // 3D Raycast Hover Detection on nearby film screens (Desktop)
+          // 3D Raycast Hover Detection on nearby film screens & orbiting video shards (Desktop)
           hoveredFilmScreen = null;
-          if (finePtr && activeStationIdx >= 1 && activeStationIdx <= 6) {
+          let hoveredAnyFilm = false;
+          if (finePtr && activeStationIdx >= 1 && activeStationIdx <= 7) {
             raycaster.setFromCamera(mouseNDC, camera);
             const hits = raycaster.intersectObjects(filmMeshes, false);
             if (hits.length > 0 && hits[0].distance < 34) {
-              hoveredFilmScreen = filmScreens[hits[0].object.userData.filmIdx];
+              hoveredAnyFilm = true;
+              const fIdx = hits[0].object.userData.filmIdx;
+              if (fIdx !== undefined) hoveredFilmScreen = filmScreens[fIdx];
             }
           }
           if (finePtr && cursor) {
-            const isW = Boolean(hoveredFilmScreen);
-            cursor.classList.toggle('is-watch', isW);
-            if (isW && cursorLbl) cursorLbl.textContent = 'WATCH 4K';
-            canvas.style.cursor = isW ? 'pointer' : 'default';
+            cursor.classList.toggle('is-watch', hoveredAnyFilm);
+            if (hoveredAnyFilm && cursorLbl) cursorLbl.textContent = 'WATCH 4K';
+            canvas.style.cursor = hoveredAnyFilm ? 'pointer' : (activeStationIdx === 7 ? 'grab' : 'default');
           }
 
           // Live VideoTexture proximity activation (plays video ONLY on screens near camera -> 60fps!)
@@ -1901,20 +1980,35 @@
             }
           }
 
-          // Update Full-Screen 3D Liquid-Chrome Core + Live Orbiting Video Shards (Station 07)
+          // Update 3D Gyroscopic Mercury Reactor + 360° Orbiting Live Video Ring (Station 07)
           coreUniforms.uTime.value = t;
           coreUniforms.uMorph.value += (targetMorph - coreUniforms.uMorph.value) * Math.min(1, dt * 4.5);
+          labPulse = Math.max(0, labPulse - dt * 1.8);
+          coreUniforms.uPulse.value = labPulse;
           wireMat.opacity += (targetWire - wireMat.opacity) * Math.min(1, dt * 4.5);
-          chromeCore.rotation.y += dt * labSpin;
-          chromeCore.rotation.x = Math.sin(t * 0.4) * 0.22;
-          wireCage.rotation.y -= dt * labSpin * 0.65;
-          labRing1.rotation.z += dt * 0.35;
-          labRing2.rotation.z -= dt * 0.48;
+
+          labSpinVel *= Math.pow(0.08, dt);
+          const spinStep = dt * labSpin + labSpinVel * dt * 2.2;
+          chromeCore.rotation.y += spinStep;
+          chromeCore.rotation.x += dt * 0.24;
+          wireCage.rotation.y = chromeCore.rotation.y;
+          wireCage.rotation.x = chromeCore.rotation.x;
+          innerPrism.rotation.y -= dt * 1.1;
+          innerPrism.rotation.z += dt * 0.85;
+
+          gimbal1.rotation.z += dt * (0.42 + labSpin * 0.25);
+          gimbal1.rotation.x = 0.55 + Math.sin(t * 0.55) * 0.25;
+          gimbal2.rotation.y -= dt * (0.55 + labSpin * 0.3);
+          gimbal3.rotation.x += dt * (0.38 + labSpin * 0.2);
+          vortexPts.rotation.y += dt * (0.32 + labPulse * 1.2);
+
+          orbitRingGrp.rotation.y += dt * 0.22 + labSpinVel * dt * 1.4;
 
           const labNear = currentZ < -150 && currentZ > -205;
           for (let i = 0; i < labShards.length; i++) {
             const sh = labShards[i];
-            sh.group.position.y = sh.baseY + Math.sin(t * 1.1 + sh.phase) * 0.22;
+            sh.group.position.y = sh.baseY + Math.sin(t * 1.15 + sh.baseAng) * 0.24;
+            sh.group.lookAt(camera.position.x, labGroup.position.y + sh.group.position.y, camera.position.z);
             if (labNear && sh.vid && !sh.active) {
               sh.active = true;
               if (!sh.vid.getAttribute('src') && sh.vid.dataset.src) {
@@ -1943,6 +2037,10 @@
 
           updateStationHUD(currentZ);
           renderer.render(scene, camera);
+          if (!preDone) {
+            if (preloaderPct) preloaderPct.textContent = '100%';
+            setTimeout(closePreloader, 260);
+          }
         }
         animate();
       }
