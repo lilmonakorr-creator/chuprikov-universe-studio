@@ -4,34 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHUPRIKOV STUDIO — AI Cinema, Music Videos &amp; Creative Systems</title>
-  <meta name="description" content="Independent production &amp; creative engineering studio. 4K AI cinema, music videos, commercials, original animation IP, and custom AI systems shipped in days." />
-  <meta property="og:title" content="CHUPRIKOV STUDIO — Cinema, Music &amp; Intelligent Machines" />
-  <meta property="og:description" content="4K AI music videos, commercials, original animation IP, and custom AI apps &amp; autonomous agents. Worldwide remote." />
+  <meta name="description" content="Independent production &amp; creative engineering studio. Directed like 35mm cinema. Engineered like software. 4K music videos, Dune-grade IMAX worlds, original animation IP, and custom AI systems." />
+  <meta property="og:title" content="CHUPRIKOV STUDIO — Directed Like Film. Engineered Like Software." />
+  <meta property="og:description" content="4K AI cinema, music videos, commercials, original animation IP, and custom AI software &amp; autonomous agents. Worldwide remote." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/media/hero_poster.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#090908" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090908'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23F0ECE4' stroke-opacity='0.28' stroke-width='2'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23D9381E'/%3E%3Ctext x='15' y='45' fill='%23F0ECE4' font-family='Georgia,serif' font-size='34' font-style='italic'%3EC%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#080807" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080807'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%23EFECE4' stroke-opacity='0.28' stroke-width='2'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23D9381E'/%3E%3Ctext x='15' y='45' fill='%23EFECE4' font-family='Georgia,serif' font-size='34' font-style='italic'%3EC%3C/text%3E%3C/svg%3E" />
 
+  <!-- Fontshare Luxury Studio Typefaces + Editorial Serif + Technical Mono -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3 + ScrollTrigger + Lenis Inertial Smooth Scroll -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 
   <style>
     :root {
-      --bg: #090908;
-      --surface: #100F0D;
-      --surface-2: #161512;
-      --ink: #F0ECE4;
-      --ink-2: #9A958B;
-      --ink-3: #5D5952;
-      --line: rgba(240, 236, 228, 0.11);
-      --line-strong: rgba(240, 236, 228, 0.26);
+      --bg: #080807;
+      --surface: #0F0E0C;
+      --surface-2: #171512;
+      --ink: #EFECE4;
+      --ink-2: #9B958B;
+      --ink-3: #5E5A53;
+      --line: rgba(239, 236, 228, 0.11);
+      --line-strong: rgba(239, 236, 228, 0.28);
       --tally: #D9381E;
+      --gold: #C8A97E;
       --ease-film: cubic-bezier(0.16, 1, 0.3, 1);
-      --font-wordmark: 'Syne', sans-serif;
+      --font-display: 'Clash Display', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
       --margin: clamp(18px, 3.6vw, 56px);
     }
@@ -41,7 +50,6 @@
     html {
       background: var(--bg);
       color: var(--ink);
-      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -59,18 +67,6 @@
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
     img, video { display: block; max-width: 100%; }
 
-    /* Tactile 35mm darkroom film grain */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.04;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Typography helpers */
     .mono {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -81,48 +77,206 @@
 
     .container {
       width: 100%;
-      max-width: 1560px;
+      max-width: 1580px;
       margin: 0 auto;
       padding-left: var(--margin);
       padding-right: var(--margin);
     }
 
+    /* 35mm Photochemical Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.045;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
     /* ============================================================
-       HEADER
+       2.39:1 ANAMORPHIC OPENING CURTAIN
+       ============================================================ */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .curtain-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50.5%;
+      background: #050504;
+      will-change: transform;
+    }
+
+    .curtain-top { top: 0; transform-origin: top; border-bottom: 1px solid rgba(239, 236, 228, 0.12); }
+    .curtain-bot { bottom: 0; transform-origin: bottom; border-top: 1px solid rgba(239, 236, 228, 0.12); }
+
+    .curtain-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--ink);
+    }
+
+    .curtain-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 28px;
+      min-width: 44px;
+      text-align: right;
+      color: var(--gold);
+    }
+
+    .curtain.is-done { display: none; }
+
+    /* ============================================================
+       CUSTOM CINEMA VIEWFINDER CURSOR (Desktop pointer:fine only)
+       ============================================================ */
+    .cinema-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 130;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 0.25s ease;
+    }
+
+    .cursor-ring {
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 236, 228, 0.62);
+      background: rgba(8, 8, 7, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 0.35s var(--ease-film),
+        height 0.35s var(--ease-film),
+        margin 0.35s var(--ease-film),
+        background 0.35s var(--ease-film),
+        border-color 0.35s var(--ease-film);
+    }
+
+    .cursor-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.25s var(--ease-film), transform 0.25s var(--ease-film);
+      white-space: nowrap;
+    }
+
+    .cinema-cursor.is-active .cursor-ring {
+      width: 82px;
+      height: 82px;
+      margin: -41px 0 0 -41px;
+      background: rgba(8, 8, 7, 0.78);
+      backdrop-filter: blur(8px);
+      border-color: var(--ink);
+    }
+
+    .cinema-cursor.is-active .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ============================================================
+       MORPHING ARCHITECTURAL HEADER HUD (with rolling nav links)
        ============================================================ */
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 60;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      background: rgba(9, 9, 8, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 70;
+      padding: 16px var(--margin) 0;
+      pointer-events: none;
+      transition: padding 0.45s var(--ease-film);
     }
 
-    .header-inner {
+    .site-header.is-scrolled {
+      padding-top: 10px;
+    }
+
+    .header-capsule {
+      pointer-events: auto;
+      max-width: 1580px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
+      position: relative;
+      border: 1px solid rgba(239, 236, 228, 0.09);
+      background: rgba(8, 8, 7, 0.36);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        height 0.45s var(--ease-film),
+        background 0.45s var(--ease-film),
+        border-color 0.45s var(--ease-film),
+        box-shadow 0.45s var(--ease-film);
+    }
+
+    .site-header.is-scrolled .header-capsule {
+      height: 52px;
+      background: rgba(11, 10, 9, 0.86);
+      border-color: rgba(239, 236, 228, 0.18);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-scroll-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .header-scroll-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tally);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
 
     .brand {
       display: inline-flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 9px;
       white-space: nowrap;
     }
 
     .brand-name {
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: 15px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 16px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
@@ -132,25 +286,56 @@
       font-size: 10px;
     }
 
+    .chapter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    /* Rolling clip-text nav links */
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
-    .nav-links a {
-      color: var(--ink-2);
-      transition: color 0.3s var(--ease-film);
+    .roll-link {
       position: relative;
-      padding: 4px 0;
+      display: inline-flex;
+      overflow: hidden;
+      height: 18px;
+      line-height: 18px;
+      color: var(--ink-2);
     }
 
-    .nav-links a:hover { color: var(--ink); }
+    .roll-link span {
+      display: block;
+      transition: transform 0.42s var(--ease-film), color 0.3s;
+    }
+
+    .roll-link::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      color: var(--ink);
+      transition: transform 0.42s var(--ease-film);
+    }
+
+    .roll-link:hover span,
+    .roll-link:hover::after {
+      transform: translateY(-100%);
+    }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .status-pill {
@@ -167,16 +352,16 @@
       border-radius: 50%;
       background: var(--tally);
       display: inline-block;
-      animation: tallyPulse 2.4s ease-in-out infinite;
+      animation: tallyPulse 2.2s ease-in-out infinite;
     }
 
     @keyframes tallyPulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.28; }
+      50% { opacity: 0.25; }
     }
 
     .btn-header {
-      padding: 8px 14px;
+      padding: 8px 15px;
       border: 1px solid var(--line-strong);
       color: var(--ink);
       transition: background 0.35s var(--ease-film), color 0.35s var(--ease-film), border-color 0.35s var(--ease-film);
@@ -189,12 +374,10 @@
       border-color: var(--ink);
     }
 
-    .mobile-subnav {
-      display: none;
-    }
+    .mobile-subnav { display: none; }
 
     /* ============================================================
-       HERO / FULL-BLEED CINEMA SHOWREEL
+       HERO / FULL-BLEED DUNE IMAX SHOWREEL
        ============================================================ */
     .hero {
       position: relative;
@@ -202,35 +385,36 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding-top: 78px;
-      padding-bottom: clamp(28px, 4vh, 48px);
+      padding-top: 96px;
+      padding-bottom: clamp(28px, 4.5vh, 52px);
       overflow: hidden;
       border-bottom: 1px solid var(--line);
     }
 
     .hero-media {
       position: absolute;
-      inset: 0;
+      inset: -4% 0;
       z-index: 0;
       overflow: hidden;
-      background: #060605;
+      background: #060504;
+      will-change: transform;
     }
 
     .hero-video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
-      filter: contrast(1.04) saturate(0.95) brightness(0.76);
-      transform: scale(1.01);
+      object-position: center 45%;
+      filter: contrast(1.06) saturate(0.96) brightness(0.76);
+      transform: scale(1.02);
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(9, 9, 8, 0.72) 0%, rgba(9, 9, 8, 0.16) 36%, rgba(9, 9, 8, 0.36) 66%, rgba(9, 9, 8, 0.94) 100%),
-        radial-gradient(ellipse at center, transparent 42%, rgba(9, 9, 8, 0.56) 100%);
+        linear-gradient(180deg, rgba(8, 8, 7, 0.72) 0%, rgba(8, 8, 7, 0.14) 36%, rgba(8, 8, 7, 0.28) 62%, rgba(8, 8, 7, 0.96) 100%),
+        radial-gradient(ellipse at center, transparent 38%, rgba(8, 8, 7, 0.54) 100%);
     }
 
     .hero-top {
@@ -240,69 +424,83 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 16px;
-      padding-top: 12px;
-      color: rgba(240, 236, 228, 0.78);
+      padding-top: 10px;
+      color: rgba(239, 236, 228, 0.76);
     }
 
-    .hero-top-center {
-      text-align: center;
+    .hero-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       color: var(--ink);
+      padding: 6px 12px;
+      border: 1px solid rgba(239, 236, 228, 0.16);
+      background: rgba(8, 8, 7, 0.44);
+      backdrop-filter: blur(8px);
     }
 
-    .hero-top-right {
-      text-align: right;
-    }
+    .hero-top-right { text-align: right; }
 
     .hero-bottom {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.62fr);
       gap: 32px;
       align-items: end;
       margin-top: auto;
-      padding-top: 120px;
+      padding-top: 110px;
     }
 
     .hero-title {
       margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(2.15rem, 5.25vw, 5.15rem);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.55rem, 6.2vw, 6rem);
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      word-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
-    .hero-title em {
+    .line-mask {
       display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+
+    .line-inner {
+      display: block;
+      will-change: transform;
+    }
+
+    .hero-title em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 400;
       text-transform: none;
-      letter-spacing: -0.015em;
-      font-size: clamp(2.9rem, 7.1vw, 6.95rem);
-      line-height: 0.92;
-      color: #E2DDD2;
-      margin-top: 6px;
+      letter-spacing: -0.012em;
+      font-size: clamp(3.3rem, 8vw, 7.8rem);
+      line-height: 0.88;
+      color: #E7DFD1;
     }
 
     .hero-side {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 22px;
+      gap: 24px;
       text-align: right;
     }
 
     .hero-lead {
       margin: 0;
-      max-width: 380px;
-      font-size: 14px;
+      max-width: 390px;
+      font-size: 14.5px;
       line-height: 1.65;
-      color: rgba(240, 236, 228, 0.76);
-      font-weight: 300;
+      color: rgba(239, 236, 228, 0.78);
+      font-weight: 400;
     }
 
     .hero-actions {
@@ -316,11 +514,11 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 22px;
+      padding: 15px 24px;
       background: var(--ink);
       color: var(--bg);
       border: 1px solid var(--ink);
-      transition: background 0.35s var(--ease-film), color 0.35s var(--ease-film);
+      transition: background 0.35s var(--ease-film), color 0.35s var(--ease-film), transform 0.35s var(--ease-film);
     }
 
     .btn-primary:hover {
@@ -332,16 +530,16 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 22px;
-      background: rgba(9, 9, 8, 0.52);
+      padding: 15px 24px;
+      background: rgba(8, 8, 7, 0.56);
       color: var(--ink);
       border: 1px solid var(--line-strong);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       transition: background 0.35s var(--ease-film), border-color 0.35s var(--ease-film);
     }
 
     .btn-ghost:hover {
-      background: rgba(240, 236, 228, 0.1);
+      background: rgba(239, 236, 228, 0.12);
       border-color: var(--ink);
     }
 
@@ -351,7 +549,7 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background: rgba(240, 236, 228, 0.12);
+      background: rgba(239, 236, 228, 0.1);
       z-index: 5;
     }
 
@@ -359,14 +557,13 @@
       height: 100%;
       width: 0%;
       background: var(--tally);
-      transition: width 0.12s linear;
     }
 
     /* ============================================================
-       SECTION CHROME
+       SECTIONS & REVEAL HEADERS
        ============================================================ */
     section {
-      padding: clamp(64px, 8.5vw, 124px) 0;
+      padding: clamp(68px, 8.5vw, 132px) 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -376,21 +573,20 @@
       align-items: end;
       gap: 24px;
       padding-bottom: 24px;
-      margin-bottom: clamp(32px, 4vw, 56px);
+      margin-bottom: clamp(32px, 4.2vw, 58px);
       border-bottom: 1px solid var(--line);
     }
 
-    .section-index {
-      color: var(--ink-3);
-    }
+    .section-index { color: var(--ink-3); }
 
     .section-title {
       margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(1.6rem, 3.2vw, 3rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3.6vw, 3.4rem);
+      line-height: 0.98;
+      letter-spacing: 0.015em;
+      word-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -399,13 +595,14 @@
       font-style: italic;
       font-weight: 400;
       text-transform: none;
-      letter-spacing: -0.01em;
-      font-size: 1.16em;
-      color: #D7D1C5;
+      letter-spacing: 0;
+      font-size: 1.15em;
+      color: #DDD5C7;
+      margin-left: 0.14em;
     }
 
     /* ============================================================
-       SELECTED WORK — SEPARATE WIDESCREEN & VERTICAL SHELVES
+       SELECTED WORK — 16:9 + 9:16 MUSEUM ARCHIVE
        ============================================================ */
     .filter-bar {
       display: flex;
@@ -417,15 +614,12 @@
     .filter-btn {
       color: var(--ink-2);
       padding: 6px 0;
-      border-bottom: 1px solid transparent;
+      border-bottom: 1.5px solid transparent;
       transition: color 0.3s var(--ease-film), border-color 0.3s var(--ease-film);
     }
 
     .filter-btn:hover { color: var(--ink); }
-    .filter-btn.active {
-      color: var(--ink);
-      border-bottom-color: var(--tally);
-    }
+    .filter-btn.active { color: var(--ink); border-bottom-color: var(--tally); }
 
     .shelf-label {
       display: flex;
@@ -435,15 +629,13 @@
       color: var(--ink-2);
     }
 
-    /* Shelf A: 16:9 Widescreen Cinema Plates */
     .shelf-wide {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(18px, 2.2vw, 32px);
-      margin-bottom: clamp(44px, 5vw, 72px);
+      margin-bottom: clamp(46px, 5.2vw, 76px);
     }
 
-    /* Shelf B: 9:16 Vertical Cinema Quartet (identical museum height!) */
     .shelf-vertical {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -476,32 +668,28 @@
     .frame-wide { aspect-ratio: 16 / 9; }
     .frame-vertical { aspect-ratio: 9 / 16; }
 
-    .work-poster,
+    .work-poster {
+      position: absolute;
+      inset: -6% 0;
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      will-change: transform;
+      transition: filter 0.6s var(--ease-film);
+    }
+
     .work-preview {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .work-poster {
-      transition: transform 0.8s var(--ease-film), opacity 0.45s var(--ease-film);
-    }
-
-    .work-card:hover .work-poster {
-      transform: scale(1.03);
-    }
-
-    .work-preview {
       opacity: 0;
       transition: opacity 0.45s var(--ease-film);
       pointer-events: none;
     }
 
-    .work-card.is-playing .work-preview {
-      opacity: 1;
-    }
+    .work-card.is-playing .work-preview { opacity: 1; }
 
     .work-overlay {
       position: absolute;
@@ -510,7 +698,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 14px;
-      background: linear-gradient(180deg, rgba(9, 9, 8, 0.48) 0%, transparent 32%, transparent 68%, rgba(9, 9, 8, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(8, 8, 7, 0.52) 0%, transparent 32%, transparent 66%, rgba(8, 8, 7, 0.76) 100%);
       pointer-events: none;
     }
 
@@ -518,17 +706,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: rgba(240, 236, 228, 0.82);
+      color: rgba(239, 236, 228, 0.85);
     }
 
     .work-play-tag {
       align-self: flex-end;
-      padding: 6px 10px;
-      background: rgba(9, 9, 8, 0.78);
-      border: 1px solid rgba(240, 236, 228, 0.24);
+      padding: 6px 11px;
+      background: rgba(8, 8, 7, 0.8);
+      border: 1px solid rgba(239, 236, 228, 0.25);
       color: var(--ink);
       opacity: 0;
-      transform: translateY(6px);
+      transform: translateY(8px);
       transition: opacity 0.35s var(--ease-film), transform 0.35s var(--ease-film);
     }
 
@@ -539,9 +727,8 @@
     }
 
     .work-caption {
-      padding-top: 14px;
+      padding: 15px 0;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -558,9 +745,9 @@
 
     .work-name {
       margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(14px, 1.15vw, 17px);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(15px, 1.2vw, 18px);
       letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--ink);
@@ -568,123 +755,300 @@
 
     .work-meta-sub {
       color: var(--ink-2);
-      font-size: 12.5px;
-      font-weight: 300;
+      font-size: 13px;
+      font-weight: 400;
     }
 
     /* ============================================================
-       TWO DISCIPLINES (MOVING IMAGE + CREATIVE SYSTEMS)
+       SCROLL-SCRUBBED STUDIO MANIFESTO + MARQUEE
        ============================================================ */
-    .disciplines-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(24px, 3vw, 48px);
+    .manifesto-sec {
+      padding: clamp(72px, 10vw, 150px) 0;
+      background: linear-gradient(180deg, var(--bg) 0%, #0D0C0A 50%, var(--bg) 100%);
     }
 
-    .discipline-panel {
+    .manifesto-kicker {
+      color: var(--gold);
+      margin-bottom: 26px;
+    }
+
+    .manifesto-text {
+      margin: 0;
+      max-width: 1240px;
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5.1vw, 4.9rem);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .manifesto-word {
+      display: inline-block;
+      opacity: 0.22;
+      transition: opacity 0.15s linear;
+    }
+
+    .manifesto-word.is-italic {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .marquee-strip {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      padding: 16px 0;
+    }
+
+    .marquee-track {
       display: flex;
-      flex-direction: column;
+      width: max-content;
+      gap: 44px;
+      animation: marqueeRoll 34s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-track span {
+      color: var(--ink-2);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .marquee-track span::after {
+      content: '·';
+      color: var(--tally);
+    }
+
+    @keyframes marqueeRoll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       DIVISION PARIS HOVER-PLATE CAPABILITIES ROSTER
+       ============================================================ */
+    .roster-wrap {
+      position: relative;
+      border-top: 1px solid var(--line);
+    }
+
+    .roster-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1.35fr) minmax(0, 1fr) 110px 135px 32px;
+      align-items: center;
+      gap: 18px;
+      padding: clamp(20px, 2.3vw, 28px) 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      transition: background 0.35s var(--ease-film), padding-left 0.4s var(--ease-film);
+    }
+
+    .roster-row:hover {
+      background: rgba(239, 236, 228, 0.03);
+      padding-left: 18px;
+    }
+
+    .roster-num { color: var(--ink-3); }
+
+    .roster-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.1rem, 1.75vw, 1.65rem);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      word-spacing: 0.07em;
+      color: var(--ink);
+    }
+
+    .roster-sub {
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .roster-turn { color: var(--ink-3); }
+    .roster-price { color: var(--ink); text-align: right; }
+    .roster-arrow {
+      color: var(--ink-2);
+      text-align: right;
+      transition: transform 0.35s var(--ease-film), color 0.3s;
+    }
+
+    .roster-row:hover .roster-arrow {
+      transform: translateX(5px);
+      color: var(--ink);
+    }
+
+    /* Floating hover preview plate (Desktop pointer:fine) */
+    .hover-plate {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      aspect-ratio: 16 / 10;
+      z-index: 65;
+      pointer-events: none;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: #070706;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translate3d(-400px, -400px, 0) scale(0.92) rotate(-2deg);
+      transition: opacity 0.32s var(--ease-film);
+    }
+
+    .hover-plate.is-visible { opacity: 1; }
+
+    .hover-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ============================================================
+       CREATIVE SYSTEMS LAB (LIVE INTERACTIVE ARCHITECTURE SWITCHER)
+       ============================================================ */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(24px, 3.6vw, 56px);
+      align-items: stretch;
+    }
+
+    .systems-visual-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .discipline-visual {
+    .systems-img-wrap {
       position: relative;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
-      background: #070706;
     }
 
-    .discipline-visual img {
+    .systems-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.9s var(--ease-film);
     }
 
-    .discipline-panel:hover .discipline-visual img {
-      transform: scale(1.03);
-    }
+    .systems-visual-card:hover .systems-img-wrap img { transform: scale(1.04); }
 
-    .discipline-visual-tag {
-      position: absolute;
-      left: 16px;
-      bottom: 14px;
-      padding: 5px 10px;
-      background: rgba(9, 9, 8, 0.8);
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-    }
-
-    .discipline-body {
-      padding: clamp(22px, 2.5vw, 34px);
+    .systems-caption {
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .systems-caption p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .systems-console {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .console-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .console-tab {
+      padding: 16px 14px;
+      border-right: 1px solid var(--line);
+      color: var(--ink-2);
+      text-align: left;
+      transition: background 0.3s, color 0.3s;
+      position: relative;
+    }
+
+    .console-tab:last-child { border-right: none; }
+    .console-tab:hover { color: var(--ink); background: rgba(239, 236, 228, 0.03); }
+    .console-tab.active {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+    .console-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--tally);
+    }
+
+    .console-body {
+      padding: clamp(22px, 2.8vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
       flex: 1;
     }
 
-    .discipline-title {
+    .console-title {
       margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(1.35rem, 2vw, 2rem);
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 2.1vw, 1.95rem);
       text-transform: uppercase;
+      letter-spacing: 0.02em;
+      word-spacing: 0.07em;
     }
 
-    .discipline-desc {
+    .console-desc {
       margin: 0;
-      color: var(--ink-2);
       font-size: 14px;
+      color: var(--ink-2);
       line-height: 1.65;
-      font-weight: 300;
     }
 
-    .rate-list {
-      display: flex;
-      flex-direction: column;
+    .console-specs {
       border-top: 1px solid var(--line);
-      margin-top: auto;
     }
 
-    .rate-row {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 0;
+    .console-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
       border-bottom: 1px solid var(--line);
-      text-align: left;
-      transition: padding-left 0.35s var(--ease-film), color 0.3s var(--ease-film);
+      font-size: 12.5px;
     }
 
-    .rate-row:hover {
-      padding-left: 8px;
-      color: var(--ink);
-    }
+    .console-spec-row span:first-child { color: var(--ink-3); }
+    .console-spec-row span:last-child { color: var(--ink); text-align: right; }
 
-    .rate-service {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--ink);
+    .console-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 6px;
     }
-
-    .rate-time {
-      color: var(--ink-3);
-    }
-
-    .rate-price {
-      color: var(--ink-2);
-      text-align: right;
-      min-width: 96px;
-    }
-
-    .rate-row:hover .rate-price { color: var(--ink); }
 
     /* ============================================================
-       MEASURABLE PROOF / OPTICAL STANDARD
+       OPTICAL PROOF & COMMISSION DESK
        ============================================================ */
     .proof-grid {
       display: grid;
@@ -701,18 +1065,15 @@
       flex-direction: column;
       gap: 14px;
       background: var(--bg);
+      transition: background 0.35s var(--ease-film);
     }
+
+    .proof-cell:hover { background: var(--surface); }
 
     .proof-metric {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 3.2vw, 3.3rem);
-      line-height: 0.96;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-    }
-
-    .proof-heading {
-      margin: 0;
+      font-size: clamp(2.3rem, 3.4vw, 3.6rem);
+      line-height: 0.94;
       color: var(--ink);
     }
 
@@ -721,52 +1082,8 @@
       font-size: 13.5px;
       line-height: 1.62;
       color: var(--ink-2);
-      font-weight: 300;
     }
 
-    /* ============================================================
-       PROCESS — 4 CRISP EDITORIAL LINES
-       ============================================================ */
-    .process-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .process-row {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 0.95fr) minmax(0, 1.35fr) 120px;
-      gap: 20px;
-      align-items: baseline;
-      padding: clamp(20px, 2.2vw, 28px) 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .process-step { color: var(--ink-3); }
-
-    .process-name {
-      margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(1rem, 1.35vw, 1.25rem);
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-    }
-
-    .process-text {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--ink-2);
-      font-weight: 300;
-    }
-
-    .process-time {
-      text-align: right;
-      color: var(--ink-2);
-    }
-
-    /* ============================================================
-       COMMISSION DESK
-       ============================================================ */
     .commission-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -777,30 +1094,20 @@
     .commission-pitch {
       margin: 0 0 28px 0;
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 3.5vw, 3.4rem);
-      line-height: 1.04;
-      letter-spacing: -0.015em;
+      font-size: clamp(2.1rem, 3.7vw, 3.6rem);
+      line-height: 1.03;
       color: var(--ink);
     }
 
-    .commission-pitch em {
-      color: var(--ink-2);
-      font-style: italic;
-    }
+    .commission-pitch em { color: var(--ink-2); font-style: italic; }
 
-    .payment-block {
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .payment-block { border-top: 1px solid var(--line); }
 
     .payment-row {
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      padding: 8px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
       font-size: 13px;
     }
@@ -814,40 +1121,22 @@
       padding: clamp(22px, 2.8vw, 36px);
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
-    .desk-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .desk-group { display: flex; flex-direction: column; gap: 10px; }
     .desk-label { color: var(--ink-2); }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .chip-btn {
       padding: 9px 14px;
       border: 1px solid var(--line);
       color: var(--ink-2);
-      transition: border-color 0.25s var(--ease-film), color 0.25s var(--ease-film), background 0.25s var(--ease-film);
+      transition: all 0.25s var(--ease-film);
     }
 
-    .chip-btn:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-
-    .chip-btn.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
+    .chip-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+    .chip-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
     .desk-input {
       width: 100%;
@@ -858,7 +1147,7 @@
       font-family: var(--font-sans);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.25s var(--ease-film);
+      transition: border-color 0.25s;
     }
 
     .desk-input::placeholder { color: var(--ink-3); }
@@ -871,38 +1160,24 @@
       color: var(--ink-2);
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.6;
+      line-height: 1.62;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .desk-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
+    .desk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .desk-actions .btn-primary,
-    .desk-actions .btn-ghost {
-      justify-content: center;
-      text-align: center;
-    }
+    .desk-actions .btn-ghost { justify-content: center; text-align: center; }
 
     .desk-payline {
       color: var(--ink-3);
       text-align: center;
-      padding-top: 2px;
       font-size: 10px;
       letter-spacing: 0.12em;
     }
 
-    /* ============================================================
-       FOOTER
-       ============================================================ */
-    .site-footer {
-      padding: 32px 0 42px;
-    }
-
+    /* FOOTER */
+    .site-footer { padding: 34px 0 46px; }
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -911,18 +1186,8 @@
       gap: 16px;
       color: var(--ink-3);
     }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-
-    .footer-links a {
-      color: var(--ink-2);
-      transition: color 0.25s;
-    }
-
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer-links a { color: var(--ink-2); transition: color 0.25s; }
     .footer-links a:hover { color: var(--ink); }
 
     /* ============================================================
@@ -931,9 +1196,9 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(6, 6, 5, 0.96);
-      backdrop-filter: blur(18px);
+      z-index: 120;
+      background: rgba(5, 5, 4, 0.96);
+      backdrop-filter: blur(20px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -943,19 +1208,16 @@
       transition: opacity 0.35s var(--ease-film), visibility 0.35s var(--ease-film);
     }
 
-    .lightbox.open {
-      opacity: 1;
-      visibility: visible;
-    }
+    .lightbox.open { opacity: 1; visibility: visible; }
 
     .lightbox-shell {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1340px;
       max-height: 92svh;
       background: var(--surface);
       border: 1px solid var(--line-strong);
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.72fr);
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.72fr);
       overflow: hidden;
     }
 
@@ -965,13 +1227,12 @@
     }
 
     .lightbox-stage {
-      background: #040404;
+      background: #030303;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 360px;
       max-height: 86svh;
-      position: relative;
     }
 
     .lightbox-video {
@@ -1007,17 +1268,14 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    .lightbox-close:hover {
-      background: var(--ink);
-      color: var(--bg);
-    }
+    .lightbox-close:hover { background: var(--ink); color: var(--bg); }
 
     .lightbox-title {
       margin: 0;
-      font-family: var(--font-wordmark);
-      font-weight: 700;
-      font-size: clamp(1.3rem, 2vw, 1.9rem);
-      line-height: 1.05;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 2.1vw, 2rem);
+      line-height: 1.04;
       text-transform: uppercase;
     }
 
@@ -1026,14 +1284,9 @@
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--ink-2);
-      font-weight: 300;
     }
 
-    .lightbox-specs {
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-    }
+    .lightbox-specs { border-top: 1px solid var(--line); }
 
     .lightbox-spec-row {
       display: flex;
@@ -1047,22 +1300,14 @@
     .lightbox-spec-row span:first-child { color: var(--ink-3); }
     .lightbox-spec-row span:last-child { color: var(--ink); text-align: right; }
 
-    .lightbox-cta {
-      margin-top: auto;
-      padding-top: 8px;
-    }
+    .lightbox-cta { margin-top: auto; padding-top: 8px; }
+    .lightbox-cta .btn-primary { width: 100%; justify-content: center; }
 
-    .lightbox-cta .btn-primary {
-      width: 100%;
-      justify-content: center;
-    }
-
-    /* Toast */
     .toast {
       position: fixed;
       right: var(--margin);
       bottom: 24px;
-      z-index: 120;
+      z-index: 150;
       padding: 12px 18px;
       background: var(--ink);
       color: var(--bg);
@@ -1071,75 +1316,65 @@
       pointer-events: none;
       transition: opacity 0.3s var(--ease-film), transform 0.3s var(--ease-film);
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     /* ============================================================
        RESPONSIVE
        ============================================================ */
-    @media (max-width: 1120px) {
+    @media (max-width: 1180px) {
+      .chapter-badge { display: none; }
       .shelf-vertical { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .process-row { grid-template-columns: 64px 1fr; gap: 8px 18px; }
-      .process-text { grid-column: 2; }
-      .process-time { grid-column: 2; text-align: left; }
+      .roster-row { grid-template-columns: 56px 1fr auto 24px; }
+      .roster-sub, .roster-turn { display: none; }
+      .systems-grid { grid-template-columns: 1fr; }
       .lightbox-shell,
-      .lightbox-shell.is-vertical {
-        grid-template-columns: 1fr;
-        max-height: 94svh;
-      }
-      .lightbox-stage { max-height: 52svh; min-height: 240px; }
-      .lightbox-video { max-height: 52svh; }
-      .lightbox-info { border-left: none; border-top: 1px solid var(--line); max-height: 40svh; }
+      .lightbox-shell.is-vertical { grid-template-columns: 1fr; max-height: 94svh; }
+      .lightbox-stage { max-height: 50svh; min-height: 240px; }
+      .lightbox-video { max-height: 50svh; }
+      .lightbox-info { border-left: none; border-top: 1px solid var(--line); max-height: 42svh; }
     }
 
     @media (max-width: 860px) {
-      .nav-links, .status-pill { display: none; }
+      .site-header { padding: 0; }
+      .site-header.is-scrolled { padding: 0; }
+      .header-capsule { border-left: none; border-right: none; border-top: none; padding: 0 var(--margin); height: 56px; }
+      .nav-links, .status-pill, .cinema-cursor, .hover-plate { display: none !important; }
       .mobile-subnav {
         position: fixed;
-        top: 58px;
+        top: 56px;
         left: 0;
         right: 0;
-        z-index: 58;
+        z-index: 68;
         height: 38px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding: 0 var(--margin);
-        background: rgba(9, 9, 8, 0.84);
+        background: rgba(8, 8, 7, 0.88);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--line);
       }
-      .mobile-subnav a {
-        color: var(--ink-2);
-        font-size: 10px;
-        letter-spacing: 0.13em;
-        padding: 6px 0;
-      }
-      .mobile-subnav a:active,
-      .mobile-subnav a:hover { color: var(--ink); }
+      .mobile-subnav a { color: var(--ink-2); font-size: 10px; letter-spacing: 0.13em; padding: 6px 0; }
+      .mobile-subnav a:active, .mobile-subnav a:hover { color: var(--ink); }
       .hero { padding-top: 112px; }
-      .hero-top { grid-template-columns: 1fr auto; }
-      .hero-top-center { display: none; }
-      .hero-bottom { grid-template-columns: 1fr; padding-top: 72px; }
+      .hero-top { grid-template-columns: 1fr; gap: 10px; }
+      .hero-top-right { text-align: left; }
+      .hero-bottom { grid-template-columns: 1fr; padding-top: 64px; }
       .hero-side { align-items: flex-start; text-align: left; }
       .hero-actions { justify-content: flex-start; }
       .section-head { grid-template-columns: 1fr; gap: 12px; }
       .filter-bar { justify-content: flex-start; }
       .shelf-wide { grid-template-columns: 1fr; }
-      .disciplines-grid { grid-template-columns: 1fr; }
       .commission-grid { grid-template-columns: 1fr; }
       .desk-actions { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
       .proof-grid { grid-template-columns: 1fr; }
-      .rate-row { grid-template-columns: 1fr auto; }
-      .rate-time { display: none; }
+      .console-tabs { grid-template-columns: 1fr; }
+      .console-tab { border-right: none; border-bottom: 1px solid var(--line); }
       .hero-actions { width: 100%; }
       .hero-actions .btn-primary,
       .hero-actions .btn-ghost { width: 100%; justify-content: center; }
@@ -1148,29 +1383,65 @@
       .shelf-vertical .work-top-meta { font-size: 9px; letter-spacing: 0.08em; }
       .shelf-vertical .work-top-meta span:last-child { display: none; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .curtain { display: none !important; }
+      .manifesto-word { opacity: 1 !important; }
+      .marquee-track { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-name">CHUPRIKOV</span>
-        <span class="mono brand-sub">STUDIO</span>
-      </a>
+  <!-- 2.39:1 ANAMORPHIC PRELOADER CURTAIN -->
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div id="curtainTop" class="curtain-bar curtain-top"></div>
+    <div id="curtainBot" class="curtain-bar curtain-bot"></div>
+    <div id="curtainHud" class="curtain-hud mono">
+      <span>CHUPRIKOV STUDIO</span>
+      <span id="curtainNum" class="curtain-num">00</span>
+    </div>
+  </div>
+
+  <!-- CUSTOM CINEMA VIEWFINDER CURSOR -->
+  <div id="cinemaCursor" class="cinema-cursor" aria-hidden="true">
+    <div class="cursor-ring"><span id="cursorLabel" class="cursor-label">PLAY</span></div>
+  </div>
+
+  <!-- FLOATING HOVER PLATE FOR CAPABILITIES ROSTER -->
+  <div id="hoverPlate" class="hover-plate" aria-hidden="true">
+    <img id="hoverPlateImg" src="media/poster_01_dune.webp" alt="" />
+  </div>
+
+  <!-- MORPHING ARCHITECTURAL HEADER HUD -->
+  <header id="siteHeader" class="site-header">
+    <div class="header-capsule">
+      <div class="brand-wrap">
+        <a href="#top" class="brand" data-cursor="TOP">
+          <span class="brand-name">CHUPRIKOV</span>
+          <span class="mono brand-sub">STUDIO</span>
+        </a>
+        <div class="mono chapter-badge">
+          <span class="tally-dot"></span>
+          <span id="chapterReadout">01 // SHOWREEL</span>
+        </div>
+      </div>
 
       <nav class="nav-links mono" aria-label="Primary">
-        <a href="#work">Work [06]</a>
-        <a href="#disciplines">Disciplines</a>
-        <a href="#proof">Standard</a>
-        <a href="#commission">Commission</a>
+        <a href="#work" class="roll-link" data-text="WORK [06]" data-cursor="ARCHIVE"><span>WORK [06]</span></a>
+        <a href="#capabilities" class="roll-link" data-text="CAPABILITIES" data-cursor="RATES"><span>CAPABILITIES</span></a>
+        <a href="#systems" class="roll-link" data-text="SYSTEMS LAB" data-cursor="CODE"><span>SYSTEMS LAB</span></a>
+        <a href="#commission" class="roll-link" data-text="COMMISSION" data-cursor="START"><span>COMMISSION</span></a>
       </nav>
 
       <div class="header-right">
-        <span class="mono status-pill"><span class="tally-dot"></span>Available Q1 2027</span>
-        <button class="mono btn-header" type="button" data-open-reel>Watch Reel</button>
+        <span class="mono status-pill"><span class="tally-dot"></span>Q1 2027 · 2 SLOTS</span>
+        <button class="mono btn-header" type="button" data-open-reel data-cursor="REEL">Watch Reel</button>
+      </div>
+
+      <div class="header-scroll-rail" aria-hidden="true">
+        <div id="headerScrollFill" class="header-scroll-fill"></div>
       </div>
     </div>
   </header>
@@ -1178,14 +1449,14 @@
   <!-- MOBILE COMPACT ANCHOR BAR -->
   <nav class="mobile-subnav mono" aria-label="Mobile navigation">
     <a href="#work">Work</a>
-    <a href="#disciplines">Disciplines</a>
-    <a href="#proof">Standard</a>
+    <a href="#capabilities">Rates</a>
+    <a href="#systems">Systems</a>
     <a href="#commission">Commission</a>
   </nav>
 
-  <!-- 01 · HERO / FULL-BLEED CINEMA SHOWREEL -->
-  <section id="top" class="hero">
-    <div class="hero-media">
+  <!-- 01 · FULL-BLEED DUNE IMAX HERO SHOWREEL -->
+  <section id="top" class="hero" data-chapter="01 // SHOWREEL">
+    <div id="heroMedia" class="hero-media">
       <video
         id="heroVideo"
         class="hero-video"
@@ -1201,27 +1472,30 @@
     </div>
 
     <div class="container hero-top mono">
-      <div>Directing Images &amp; Intelligent Systems</div>
-      <div class="hero-top-center">SHOWREEL 2026 // 4K MASTER</div>
+      <div>Directed Like Film · Engineered Like Software</div>
+      <div class="hero-cue">
+        <span class="tally-dot"></span>
+        <span id="heroCueLabel">NOW SCREENING · 01 // DUNE IMAX ARENA</span>
+      </div>
       <div class="hero-top-right"><span id="heroTimecode">00:00:00:00</span> · 24 FPS</div>
     </div>
 
     <div class="container hero-bottom">
       <h1 class="hero-title">
-        Cinema, music &amp;
-        <em>intelligent machines.</em>
+        <span class="line-mask"><span class="line-inner hero-reveal">Cinema, music &amp;</span></span>
+        <span class="line-mask"><span class="line-inner hero-reveal"><em>intelligent machines.</em></span></span>
       </h1>
 
       <div class="hero-side">
-        <p class="hero-lead">
-          Independent AI film direction and creative engineering studio led by Daniil Chuprikov. 4K music videos, brand commercials, original animation IP, and custom AI software.
+        <p class="hero-lead hero-fade">
+          Independent AI film direction and creative engineering studio led by Daniil Chuprikov. 4K music videos, Dune-scale cinema worlds, original animation IP, and custom AI software.
         </p>
-        <div class="hero-actions">
-          <button class="mono btn-ghost" type="button" data-open-reel>
+        <div class="hero-actions hero-fade">
+          <button class="mono btn-ghost" type="button" data-open-reel data-cursor="SOUND ON">
             <span>&#9654;</span>
-            <span>Watch Reel (0:18 · Sound)</span>
+            <span>Watch Reel (0:18 · Score)</span>
           </button>
-          <a href="#commission" class="mono btn-primary">
+          <a href="#commission" class="mono btn-primary" data-cursor="START">
             <span>Start a Project</span>
             <span>&#8594;</span>
           </a>
@@ -1235,11 +1509,11 @@
   </section>
 
   <!-- 02 · SELECTED WORK (SEPARATED 16:9 & 9:16 MUSEUM SHELVES) -->
-  <section id="work">
+  <section id="work" data-chapter="02 // ARCHIVE">
     <div class="container">
       <div class="section-head">
         <div class="mono section-index">01 // ARCHIVE</div>
-        <h2 class="section-title">Selected <em>Work</em></h2>
+        <h2 class="section-title reveal-head">Selected <em>Work</em></h2>
         <div class="filter-bar mono" role="tablist" aria-label="Filter projects">
           <button class="filter-btn active" type="button" data-filter="all">All [06]</button>
           <button class="filter-btn" type="button" data-filter="cinema">Cinema [02]</button>
@@ -1251,15 +1525,33 @@
       <!-- Shelf A: Widescreen 16:9 Cinema Plates -->
       <div class="shelf-label mono" id="shelfWideLabel">
         <span>I · Widescreen Cinema Plates</span>
-        <span>16:9 // 24 FPS // 4K MASTER</span>
+        <span>16:9 // 24 FPS // INTERNATIONAL MASTER</span>
       </div>
       <div class="shelf-wide" id="shelfWide">
-        <article class="work-card" tabindex="0" data-cat="cinema" data-work="last_take">
+        <article class="work-card" tabindex="0" data-cat="cinema" data-work="dune" data-cursor="PLAY">
           <div class="work-frame frame-wide">
-            <img class="work-poster" src="media/poster_01_last_take.webp" alt="The Last Take — 35mm desert muscle car drift still" loading="eager" />
-            <video class="work-preview" data-src="media/work_01_last_take.mp4" muted loop playsinline preload="none"></video>
+            <img class="work-poster parallax-img" src="media/poster_01_dune.webp" alt="Dune Arena IMAX — volumetric god-rays across grand sand arena" loading="eager" />
+            <video class="work-preview" data-src="media/work_01_dune.mp4" muted loop playsinline preload="none"></video>
             <div class="work-overlay mono">
-              <div class="work-top-meta"><span>01 / CINEMA</span><span>16:9 · 0:20</span></div>
+              <div class="work-top-meta"><span>01 / IMAX CINEMA</span><span>16:9 · 0:20</span></div>
+              <span class="work-play-tag">&#9654; SCREEN WITH SCORE</span>
+            </div>
+          </div>
+          <div class="work-caption">
+            <div class="work-caption-row">
+              <h3 class="work-name">Dune — Arena IMAX</h3>
+              <span class="mono" style="color:var(--ink-3)">2026</span>
+            </div>
+            <div class="work-meta-sub">Blender 3D previs to volumetric IMAX arena · Overhead god-rays &amp; dust choreography</div>
+          </div>
+        </article>
+
+        <article class="work-card" tabindex="0" data-cat="cinema" data-work="last_take" data-cursor="PLAY">
+          <div class="work-frame frame-wide">
+            <img class="work-poster parallax-img" src="media/poster_02_last_take.webp" alt="The Last Take — 35mm desert muscle car drift still" loading="eager" />
+            <video class="work-preview" data-src="media/work_02_last_take.mp4" muted loop playsinline preload="none"></video>
+            <div class="work-overlay mono">
+              <div class="work-top-meta"><span>02 / NEO-NOIR</span><span>16:9 · 0:15</span></div>
               <span class="work-play-tag">&#9654; SCREEN WITH SOUND</span>
             </div>
           </div>
@@ -1268,38 +1560,20 @@
               <h3 class="work-name">The Last Take</h3>
               <span class="mono" style="color:var(--ink-3)">2026</span>
             </div>
-            <div class="work-meta-sub">Original 35mm noir short · Directing, camera blocking &amp; desert stunt continuity</div>
-          </div>
-        </article>
-
-        <article class="work-card" tabindex="0" data-cat="cinema" data-work="colosseum">
-          <div class="work-frame frame-wide">
-            <img class="work-poster" src="media/poster_02_colosseum.webp" alt="Colosseum Episode 01 — Roman arena 4K cinema frame" loading="eager" />
-            <video class="work-preview" data-src="media/work_02_colosseum.mp4" muted loop playsinline preload="none"></video>
-            <div class="work-overlay mono">
-              <div class="work-top-meta"><span>02 / SERIES</span><span>16:9 · 4K</span></div>
-              <span class="work-play-tag">&#9654; SCREEN WITH SOUND</span>
-            </div>
-          </div>
-          <div class="work-caption">
-            <div class="work-caption-row">
-              <h3 class="work-name">Colosseum — Ep. 01</h3>
-              <span class="mono" style="color:var(--ink-3)">2026</span>
-            </div>
-            <div class="work-meta-sub">Blender previs to 4K AI cinema episode · Multi-actor arena choreography</div>
+            <div class="work-meta-sub">35mm desert stunt sequence · Guitar, V8 sound design &amp; classic car continuity</div>
           </div>
         </article>
       </div>
 
       <!-- Shelf B: Vertical 9:16 Quartet (Identical Height Museum Contact Sheet) -->
       <div class="shelf-label mono" id="shelfVertLabel">
-        <span>II · Music Videos, Character IP &amp; Commercial Spots</span>
+        <span>II · Music Videos, Original Animation IP &amp; Commercial Spots</span>
         <span>9:16 // 4K VERTICAL MASTER</span>
       </div>
       <div class="shelf-vertical" id="shelfVert">
-        <article class="work-card" tabindex="0" data-cat="music" data-work="dark_rose">
+        <article class="work-card" tabindex="0" data-cat="music" data-work="dark_rose" data-cursor="PLAY">
           <div class="work-frame frame-vertical">
-            <img class="work-poster" src="media/poster_03_dark_rose.webp" alt="Dark Rose: The Golden Record — titanium cyborg noir frame" loading="lazy" />
+            <img class="work-poster parallax-img" src="media/poster_03_dark_rose.webp" alt="Dark Rose — titanium cyborg noir music video frame" loading="eager" />
             <video class="work-preview" data-src="media/work_03_dark_rose.mp4" muted loop playsinline preload="none"></video>
             <div class="work-overlay mono">
               <div class="work-top-meta"><span>03 / MUSIC</span><span>9:16 · 4K</span></div>
@@ -1315,9 +1589,9 @@
           </div>
         </article>
 
-        <article class="work-card" tabindex="0" data-cat="music" data-work="last_dinner">
+        <article class="work-card" tabindex="0" data-cat="music" data-work="last_dinner" data-cursor="PLAY">
           <div class="work-frame frame-vertical">
-            <img class="work-poster" src="media/poster_04_last_dinner.webp" alt="Last Dinner — desert sunset burning cars music visual" loading="lazy" />
+            <img class="work-poster parallax-img" src="media/poster_04_last_dinner.webp" alt="Last Dinner — burning cars at desert dusk music visual" loading="eager" />
             <video class="work-preview" data-src="media/work_04_last_dinner.mp4" muted loop playsinline preload="none"></video>
             <div class="work-overlay mono">
               <div class="work-top-meta"><span>04 / MUSIC</span><span>9:16 · 4K</span></div>
@@ -1329,13 +1603,13 @@
               <h3 class="work-name">Last Dinner</h3>
               <span class="mono" style="color:var(--ink-3)">2026</span>
             </div>
-            <div class="work-meta-sub">Anamorphic music visual · Dusk table &amp; helicopter tarmac lighting</div>
+            <div class="work-meta-sub">Anamorphic music visual · Dusk table &amp; wet-tarmac lighting</div>
           </div>
         </article>
 
-        <article class="work-card" tabindex="0" data-cat="ip" data-work="pengu">
+        <article class="work-card" tabindex="0" data-cat="ip" data-work="pengu" data-cursor="PLAY">
           <div class="work-frame frame-vertical">
-            <img class="work-poster" src="media/poster_05_pengu.webp" alt="Pengu Episode 07 — 4K original animated penguin king" loading="lazy" />
+            <img class="work-poster parallax-img" src="media/poster_05_pengu.webp" alt="Pengu Episode 07 — 4K original animated penguin king" loading="eager" />
             <video class="work-preview" data-src="media/work_05_pengu.mp4" muted loop playsinline preload="none"></video>
             <div class="work-overlay mono">
               <div class="work-top-meta"><span>05 / ANIMATION IP</span><span>9:16 · 4K</span></div>
@@ -1347,13 +1621,13 @@
               <h3 class="work-name">Pengu — Episode 07</h3>
               <span class="mono" style="color:var(--ink-3)">2026</span>
             </div>
-            <div class="work-meta-sub">4K original animated series · Multi-episode persistent character IP</div>
+            <div class="work-meta-sub">4K original animated series · Multi-episode locked character IP</div>
           </div>
         </article>
 
-        <article class="work-card" tabindex="0" data-cat="ip" data-work="rage_lego">
+        <article class="work-card" tabindex="0" data-cat="ip" data-work="rage_lego" data-cursor="PLAY">
           <div class="work-frame frame-vertical">
-            <img class="work-poster" src="media/poster_06_rage_lego.webp" alt="RAGE Commercial Spot — macro LEGO welding sparks frame" loading="lazy" />
+            <img class="work-poster parallax-img" src="media/poster_06_rage_lego.webp" alt="RAGE Commercial Spot — macro LEGO welding sparks frame" loading="eager" />
             <video class="work-preview" data-src="media/work_06_rage_lego.mp4" muted loop playsinline preload="none"></video>
             <div class="work-overlay mono">
               <div class="work-top-meta"><span>06 / COMMERCIAL</span><span>9:16 · HD</span></div>
@@ -1365,95 +1639,147 @@
               <h3 class="work-name">RAGE — Brand Spot</h3>
               <span class="mono" style="color:var(--ink-3)">2026</span>
             </div>
-            <div class="work-meta-sub">Commercial VFX &amp; identity swap · Macro optical lighting</div>
+            <div class="work-meta-sub">Commercial VFX &amp; identity lock · Macro welding spark physics</div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 03 · TWO DISCIPLINES: MOVING IMAGE + CREATIVE SYSTEMS (VIBE-CODING) -->
-  <section id="disciplines">
+  <!-- 03 · SCROLL-SCRUBBED STUDIO MANIFESTO -->
+  <section id="manifesto" class="manifesto-sec" data-chapter="03 // MANIFESTO">
+    <div class="container">
+      <div class="mono manifesto-kicker">02 // THESIS</div>
+      <p id="manifestoText" class="manifesto-text">
+        Most studios either shoot cinema or write software. We direct 35mm worlds and engineer the intelligent machines behind them — one unit, zero agency bloat.
+      </p>
+    </div>
+  </section>
+
+  <!-- KINETIC STUDIO CREDIT MARQUEE -->
+  <div class="marquee-strip mono" aria-hidden="true">
+    <div class="marquee-track">
+      <span>EMPTY 35MM PLATES</span>
+      <span>BLENDER CLAY &amp; DEPTH PREVIS</span>
+      <span>1:1 FACE &amp; TATTOO LOCK</span>
+      <span>LOCAL VULKAN 4K MASTERING</span>
+      <span>CUSTOM AI WEB PLATFORMS</span>
+      <span>TELEGRAM MINI APPS &amp; BOTS</span>
+      <span>AUTONOMOUS 24/7 AGENTS</span>
+      <span>EMPTY 35MM PLATES</span>
+      <span>BLENDER CLAY &amp; DEPTH PREVIS</span>
+      <span>1:1 FACE &amp; TATTOO LOCK</span>
+      <span>LOCAL VULKAN 4K MASTERING</span>
+      <span>CUSTOM AI WEB PLATFORMS</span>
+      <span>TELEGRAM MINI APPS &amp; BOTS</span>
+      <span>AUTONOMOUS 24/7 AGENTS</span>
+    </div>
+  </div>
+
+  <!-- 04 · DIVISION-STYLE HOVER-PLATE CAPABILITIES & RATES -->
+  <section id="capabilities" data-chapter="04 // CAPABILITIES">
     <div class="container">
       <div class="section-head">
-        <div class="mono section-index">02 // DISCIPLINES</div>
-        <h2 class="section-title">One Studio, <em>Two Crafts</em></h2>
-        <div class="mono" style="color:var(--ink-2)">IMAGES &amp; INTELLIGENT SYSTEMS</div>
+        <div class="mono section-index">03 // CAPABILITIES</div>
+        <h2 class="section-title reveal-head">Roster &amp; <em>Retainers</em></h2>
+        <div class="mono" style="color:var(--ink-2)">HOVER TO PREVIEW · CLICK TO COMMISSION</div>
       </div>
 
-      <div class="disciplines-grid">
-        <!-- Panel 1: Moving Image -->
-        <div class="discipline-panel">
-          <div class="discipline-visual">
-            <img src="media/cinema_lens.webp" alt="Vintage anamorphic cinema prime lens and 35mm negative strip" loading="eager" />
-            <span class="mono discipline-visual-tag">01 // MOVING IMAGE</span>
+      <div class="roster-wrap" id="rosterWrap">
+        <button class="roster-row" type="button" data-img="media/poster_03_dark_rose.webp" data-pick-service="Music Video / Visualizer" data-pick-budget="$1.5K – $3K" data-cursor="SELECT">
+          <span class="mono roster-num">01</span>
+          <span class="roster-title">AI Music Videos &amp; Visualizers</span>
+          <span class="roster-sub">Locked artist likeness, real tattoos &amp; 4K vertical/widescreen delivery</span>
+          <span class="mono roster-turn">5–7 DAYS</span>
+          <span class="mono roster-price">FROM $1,500</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+
+        <button class="roster-row" type="button" data-img="media/poster_01_dune.webp" data-pick-service="Commercial / Launch Film" data-pick-budget="$3K – $6K" data-cursor="SELECT">
+          <span class="mono roster-num">02</span>
+          <span class="roster-title">Commercials &amp; Launch Films</span>
+          <span class="roster-sub">IMAX-grade trailers for brands, AI startups, gaming &amp; Web3 launches</span>
+          <span class="mono roster-turn">5–10 DAYS</span>
+          <span class="mono roster-price">FROM $2,500</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+
+        <button class="roster-row" type="button" data-img="media/poster_05_pengu.webp" data-pick-service="Original Animation IP" data-pick-budget="$3K – $6K" data-cursor="SELECT">
+          <span class="mono roster-num">03</span>
+          <span class="roster-title">Original Animation Series &amp; IP</span>
+          <span class="roster-sub">3×3 character bibles &amp; multi-episode 4K persistent animated worlds</span>
+          <span class="mono roster-turn">7–14 DAYS</span>
+          <span class="mono roster-price">FROM $3,500</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+
+        <button class="roster-row" type="button" data-img="media/cinema_lens.webp" data-pick-service="35mm Editorial Campaign" data-pick-budget="$1.5K – $3K" data-cursor="SELECT">
+          <span class="mono roster-num">04</span>
+          <span class="roster-title">35mm Editorial &amp; Lookbooks</span>
+          <span class="roster-sub">Zero-plastic luxury photography, fashion stills &amp; product key visuals</span>
+          <span class="mono roster-turn">2–4 DAYS</span>
+          <span class="mono roster-price">FROM $900</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+
+        <button class="roster-row" type="button" data-img="media/engineering_lab.webp" data-pick-service="AI Web App / Interactive Site" data-pick-budget="$3K – $6K" data-cursor="SELECT">
+          <span class="mono roster-num">05</span>
+          <span class="roster-title">Interactive Web &amp; AI Software</span>
+          <span class="roster-sub">Awwwards-grade launch sites, interactive AI tools &amp; custom creative apps</span>
+          <span class="mono roster-turn">4–8 DAYS</span>
+          <span class="mono roster-price">FROM $2,000</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+
+        <button class="roster-row" type="button" data-img="media/engineering_lab.webp" data-pick-service="Telegram Mini App / Bot" data-pick-budget="$1.5K – $3K" data-cursor="SELECT">
+          <span class="mono roster-num">06</span>
+          <span class="roster-title">Telegram Mini Apps &amp; AI Agents</span>
+          <span class="roster-sub">Full-stack Telegram bots, autonomous 24/7 cloud workflows &amp; pipelines</span>
+          <span class="mono roster-turn">3–7 DAYS</span>
+          <span class="mono roster-price">FROM $1,500</span>
+          <span class="mono roster-arrow">&#8594;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CREATIVE SYSTEMS LAB (LIVE INTERACTIVE ARCHITECTURE SWITCHER) -->
+  <section id="systems" data-chapter="05 // SYSTEMS LAB">
+    <div class="container">
+      <div class="section-head">
+        <div class="mono section-index">04 // CREATIVE SYSTEMS</div>
+        <h2 class="section-title reveal-head">Software <em>Architecture</em></h2>
+        <div class="mono" style="color:var(--ink-2)">INTERACTIVE BLUEPRINTS · FULL SOURCE OWNERSHIP</div>
+      </div>
+
+      <div class="systems-grid">
+        <div class="systems-visual-card">
+          <div class="systems-img-wrap">
+            <img src="media/engineering_lab.webp" alt="Nocturnal creative engineering and film post-production desk" loading="eager" />
           </div>
-          <div class="discipline-body">
-            <div>
-              <h3 class="discipline-title">AI Cinema &amp; Commercials</h3>
-            </div>
-            <p class="discipline-desc">
-              We direct AI video the way a traditional film unit shoots on 35mm — starting from locked architecture plates, physical lens choices, and 3D camera blocking before rendering a single frame.
+          <div class="systems-caption">
+            <div class="mono" style="color:var(--gold)">BUILT IN-HOUSE · DEPLOYED TO PRODUCTION</div>
+            <p>
+              Beyond cinema, we architect production software for founders, labels, and studios: interactive WebGL/GSAP launch sites, custom Telegram Mini Apps, and autonomous cloud agents that acquire leads and publish content around the clock.
             </p>
-            <div class="rate-list">
-              <button class="rate-row" type="button" data-pick-service="Music Video / Visualizer" data-pick-budget="$1.5K – $3K">
-                <span class="rate-service">Music Videos &amp; Artist Visualizers</span>
-                <span class="mono rate-time">5–7 days</span>
-                <span class="mono rate-price">from $1,500</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="Commercial / Launch Film" data-pick-budget="$3K – $6K">
-                <span class="rate-service">Brand Commercials &amp; Launch Films</span>
-                <span class="mono rate-time">5–10 days</span>
-                <span class="mono rate-price">from $2,500</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="Original Animation IP" data-pick-budget="$3K – $6K">
-                <span class="rate-service">Animated Series &amp; Persistent Character IP</span>
-                <span class="mono rate-time">7–14 days</span>
-                <span class="mono rate-price">from $3,500</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="35mm Editorial Campaign" data-pick-budget="$1.5K – $3K">
-                <span class="rate-service">35mm Editorial &amp; Fashion Lookbooks</span>
-                <span class="mono rate-time">2–4 days</span>
-                <span class="mono rate-price">from $900</span>
-              </button>
-            </div>
+            <div class="mono" style="color:var(--ink-3)">GITHUB ACTIONS · PYTHON · TYPESCRIPT · GSAP · TELEGRAM API · BLENDER</div>
           </div>
         </div>
 
-        <!-- Panel 2: Creative Systems & Vibe-Coding -->
-        <div class="discipline-panel">
-          <div class="discipline-visual">
-            <img src="media/engineering_lab.webp" alt="Nocturnal creative engineering and film post-production desk" loading="eager" />
-            <span class="mono discipline-visual-tag">02 // CREATIVE SYSTEMS</span>
+        <div class="systems-console">
+          <div class="console-tabs mono" role="tablist">
+            <button class="console-tab active" type="button" data-sys="webapp">01 // LAUNCH SITE</button>
+            <button class="console-tab" type="button" data-sys="miniapp">02 // TG MINI APP</button>
+            <button class="console-tab" type="button" data-sys="agent">03 // 24/7 AGENT</button>
           </div>
-          <div class="discipline-body">
-            <div>
-              <h3 class="discipline-title">AI Apps, Bots &amp; Systems</h3>
-            </div>
-            <p class="discipline-desc">
-              The same systems discipline behind our films powers production software. Through rapid prototyping and creative engineering, we ship custom AI web apps, Telegram Mini Apps, autonomous agents, and studio pipelines from concept to live deployment.
-            </p>
-            <div class="rate-list">
-              <button class="rate-row" type="button" data-pick-service="AI Web App / Interactive Site" data-pick-budget="$1.5K – $3K">
-                <span class="rate-service">Interactive Web Apps &amp; Product Launches</span>
-                <span class="mono rate-time">4–7 days</span>
-                <span class="mono rate-price">from $2,000</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="Telegram Mini App / Bot" data-pick-budget="$1.5K – $3K">
-                <span class="rate-service">Telegram Mini Apps &amp; Custom AI Bots</span>
-                <span class="mono rate-time">3–7 days</span>
-                <span class="mono rate-price">from $1,500</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="Autonomous AI Agent / Pipeline" data-pick-budget="$1.5K – $3K">
-                <span class="rate-service">24/7 Autonomous Agents &amp; Content Pipelines</span>
-                <span class="mono rate-time">3–5 days</span>
-                <span class="mono rate-price">from $1,800</span>
-              </button>
-              <button class="rate-row" type="button" data-pick-service="Full Film + Interactive Launch" data-pick-budget="$6K+">
-                <span class="rate-service">Full Launch Bundle (Film + Custom Web App)</span>
-                <span class="mono rate-time">10–14 days</span>
-                <span class="mono rate-price">from $5,500</span>
-              </button>
+          <div class="console-body" id="consoleBody">
+            <div class="mono" id="sysKicker" style="color:var(--gold)">SYSTEM MODULE 01 · FRONTEND &amp; MOTION</div>
+            <h3 class="console-title" id="sysTitle">Awwwards-Grade Interactive Launch</h3>
+            <p class="console-desc" id="sysDesc"></p>
+            <div class="console-specs mono" id="sysSpecs"></div>
+            <div class="console-foot">
+              <span class="mono" id="sysRate" style="color:var(--ink)">FROM $2,000</span>
+              <button id="sysCommissionBtn" class="mono btn-primary" type="button" data-cursor="BUILD">Commission System &#8594;</button>
             </div>
           </div>
         </div>
@@ -1461,108 +1787,70 @@
     </div>
   </section>
 
-  <!-- 04 · MEASURABLE PROOF & OPTICAL STANDARD -->
-  <section id="proof">
+  <!-- 06 · MEASURABLE OPTICAL PROOF -->
+  <section id="proof" data-chapter="05 // STANDARD">
     <div class="container">
       <div class="section-head">
-        <div class="mono section-index">03 // PROOF</div>
-        <h2 class="section-title">Production <em>Standard</em></h2>
+        <div class="mono section-index">05 // STANDARD</div>
+        <h2 class="section-title reveal-head">Production <em>Proof</em></h2>
         <div class="mono" style="color:var(--ink-2)">NO PLASTIC · NO DRIFT · VERIFIABLE SPECS</div>
       </div>
 
       <div class="proof-grid">
         <div class="proof-cell">
           <div class="proof-metric">26</div>
-          <div class="mono proof-heading">Empty 35mm Plates</div>
-          <p class="proof-copy">Every room, rooftop, and lighting setup is built zero-people first so architecture and shadows stay locked across every reverse angle.</p>
+          <div class="mono">Empty 35mm Plates</div>
+          <p class="proof-copy">Every room, arena, and rooftop is built zero-people first so architecture and lighting stay locked across reverse cuts.</p>
         </div>
         <div class="proof-cell">
           <div class="proof-metric">1:1</div>
-          <div class="mono proof-heading">Face &amp; Tattoo Lock</div>
-          <p class="proof-copy">Neutral #7F7972 character sheets with face-blur wardrobe isolation hold real artist facial geometry, hands, and exact tattoos across cuts.</p>
+          <div class="mono">Face &amp; Tattoo Lock</div>
+          <p class="proof-copy">Neutral #7F7972 character sheets with face-blur wardrobe isolation hold exact artist likeness, hands, and real ink.</p>
         </div>
         <div class="proof-cell">
           <div class="proof-metric">4K</div>
-          <div class="mono proof-heading">Neural Broadcast Master</div>
-          <p class="proof-copy">Local Vulkan ArtCNN mastering, deband pass, subtle 35mm organic grain, bt709 color profile, -14 LUFS sound mix, and 0.000s lip-sync assembly.</p>
+          <div class="mono">Neural Broadcast Master</div>
+          <p class="proof-copy">Local Vulkan ArtCNN mastering, deband pass, subtle 35mm organic grain, bt709 color accuracy, and -15 LUFS cinema audio.</p>
         </div>
         <div class="proof-cell">
           <div class="proof-metric">24/7</div>
-          <div class="mono proof-heading">Production AI Systems</div>
-          <p class="proof-copy">Custom Telegram Mini Apps, autonomous cloud lead &amp; media agents, and Blender-to-AI Python toolkits shipped with full source ownership.</p>
+          <div class="mono">Production AI Systems</div>
+          <p class="proof-copy">Custom Telegram Mini Apps, autonomous cloud media &amp; lead agents, and Blender-to-AI Python toolkits delivered with full source.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · PROCESS -->
-  <section id="process">
+  <!-- 07 · COMMISSION DESK -->
+  <section id="commission" data-chapter="06 // COMMISSION">
     <div class="container">
       <div class="section-head">
-        <div class="mono section-index">04 // WORKFLOW</div>
-        <h2 class="section-title">Brief to <em>Master</em></h2>
-        <div class="mono" style="color:var(--ink-2)">FOUR STEPS · FIXED TIMELINE</div>
-      </div>
-
-      <div class="process-list">
-        <div class="process-row">
-          <div class="mono process-step">STEP 01</div>
-          <h3 class="process-name">Brief &amp; Treatment</h3>
-          <p class="process-text">Send your track, product link, or app scope. Within 24 hours you receive a visual treatment or system architecture with a flat USD quote.</p>
-          <div class="mono process-time">24 HOURS</div>
-        </div>
-        <div class="process-row">
-          <div class="mono process-step">STEP 02</div>
-          <h3 class="process-name">Worldbuilding &amp; Lock</h3>
-          <p class="process-text">We build the 3×3 storyboard, empty 35mm location plates, character cards (or clickable UI wireframes) and lock direction with a 50% deposit.</p>
-          <div class="mono process-time">DAYS 1–2</div>
-        </div>
-        <div class="process-row">
-          <div class="mono process-step">STEP 03</div>
-          <h3 class="process-name">Direction &amp; Build</h3>
-          <p class="process-text">Blender camera blocking, scene generation, surgical 4-second retakes, or full-stack code build — reviewed in daily async video drops.</p>
-          <div class="mono process-time">DAYS 3–8</div>
-        </div>
-        <div class="process-row">
-          <div class="mono process-step">STEP 04</div>
-          <h3 class="process-name">4K Master / Live Deploy</h3>
-          <p class="process-text">Final neural 4K finishing, broadcast color and audio mastering (or live cloud deployment &amp; source handover) upon remaining 50% balance.</p>
-          <div class="mono process-time">DELIVERY</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 · COMMISSION DESK -->
-  <section id="commission">
-    <div class="container">
-      <div class="section-head">
-        <div class="mono section-index">05 // COMMISSION</div>
-        <h2 class="section-title">Start a <em>Project</em></h2>
-        <div class="mono" style="color:var(--ink-2)">DIRECT TO DIRECTOR · WORLDWIDE REMOTE</div>
+        <div class="mono section-index">06 // COMMISSION</div>
+        <h2 class="section-title reveal-head">Start a <em>Project</em></h2>
+        <div class="mono" style="color:var(--ink-2)">DIRECT TO DIRECTOR · 24H TREATMENT</div>
       </div>
 
       <div class="commission-grid">
         <div>
           <p class="commission-pitch">
-            Send a track, a product, or a problem. <em>Get a clear treatment and flat quote inside 24 hours.</em>
+            Send a track, a product, or a problem. <em>Receive a sharp treatment and flat quote inside 24 hours.</em>
           </p>
 
           <div class="payment-block">
             <div class="payment-row">
               <span class="mono">TERMS</span>
-              <span>50% deposit on storyboard lock · 50% on final master</span>
+              <span>50% deposit on storyboard / blueprint lock · 50% on final master</span>
             </div>
             <div class="payment-row">
               <span class="mono">USD INVOICE</span>
-              <span>Visa / Mastercard / Apple Pay / Corporate Wire (EasyStaff · Solar Staff · Lava)</span>
+              <span>Visa / Mastercard / Apple Pay / B2B Wire (EasyStaff · Solar Staff · Lava)</span>
             </div>
             <div class="payment-row">
               <span class="mono">CRYPTO</span>
               <span>USDC / USDT (TRC-20 · Solana · TON) — instant settlement</span>
             </div>
             <div class="payment-row">
-              <span class="mono">DIRECT CHANNELS</span>
+              <span class="mono">DIRECT LINE</span>
               <span>Telegram @LiLMonako · Worldwide Async</span>
             </div>
           </div>
@@ -1575,6 +1863,7 @@
               <button class="mono chip-btn active" type="button" data-val="Music Video / Visualizer">Music Video</button>
               <button class="mono chip-btn" type="button" data-val="Commercial / Launch Film">Commercial / Launch</button>
               <button class="mono chip-btn" type="button" data-val="Original Animation IP">Animation IP</button>
+              <button class="mono chip-btn" type="button" data-val="35mm Editorial Campaign">35mm Lookbook</button>
               <button class="mono chip-btn" type="button" data-val="AI Web App / Interactive Site">AI Web App</button>
               <button class="mono chip-btn" type="button" data-val="Telegram Mini App / Bot">TG Mini App / Bot</button>
               <button class="mono chip-btn" type="button" data-val="Autonomous AI Agent / Pipeline">AI Agent</button>
@@ -1601,11 +1890,11 @@
           </div>
 
           <div class="desk-actions">
-            <a id="tgSendBtn" class="mono btn-primary" href="https://t.me/LiLMonako" target="_blank" rel="noopener noreferrer">
+            <a id="tgSendBtn" class="mono btn-primary" href="https://t.me/LiLMonako" target="_blank" rel="noopener noreferrer" data-cursor="SEND">
               <span>Send via Telegram</span>
               <span>&#8599;</span>
             </a>
-            <button id="copyBriefBtn" class="mono btn-ghost" type="button">
+            <button id="copyBriefBtn" class="mono btn-ghost" type="button" data-cursor="COPY">
               <span>Copy Brief for X / Email</span>
             </button>
           </div>
@@ -1622,7 +1911,7 @@
       <div class="footer-links">
         <a href="https://t.me/LiLMonako" target="_blank" rel="noopener noreferrer">Telegram Direct &#8599;</a>
         <a href="https://t.me/ChuprikovStudio" target="_blank" rel="noopener noreferrer">Full Portfolio Archive &#8599;</a>
-        <a href="https://t.me/chuprikov_universe" target="_blank" rel="noopener noreferrer">Lab &amp; Breakdowns &#8599;</a>
+        <a href="https://t.me/chuprikov_universe" target="_blank" rel="noopener noreferrer">Director Lab &#8599;</a>
       </div>
     </div>
   </footer>
@@ -1635,7 +1924,7 @@
       </div>
       <div class="lightbox-info">
         <div class="lightbox-top mono">
-          <span id="lbTag" style="color:var(--ink-2)">00 // SHOWREEL</span>
+          <span id="lbTag" style="color:var(--gold)">00 // SHOWREEL</span>
           <button id="lbClose" class="mono lightbox-close" type="button" aria-label="Close cinema player">ESC &#215;</button>
         </div>
         <h3 id="lbTitle" class="lightbox-title">STUDIO SHOWREEL 2026</h3>
@@ -1652,11 +1941,14 @@
 
   <script>
     (function () {
+      /* ============================================================
+         DATA: 100% REAL WORKS (ZERO RUSSIAN SPEECH — INTERNATIONAL AUDIO)
+         ============================================================ */
       const WORKS = {
         showreel: {
           tag: '00 // STUDIO SHOWREEL',
           title: 'CHUPRIKOV STUDIO — 2026 REEL',
-          desc: 'Eighteen seconds across narrative cinema, 4K music videos, Blender-guided series, and commercial visual work — directed, locked, and finished in-house.',
+          desc: 'Eighteen seconds across Dune-scale IMAX arenas, 35mm neo-noir stunts, 26-scene 4K music videos, and burning-car dusk cinematography — scored with custom darkroom cinema sound design.',
           src: 'media/hero_reel_sound.mp4',
           poster: 'media/hero_poster.webp',
           vertical: false,
@@ -1664,79 +1956,79 @@
           budget: '$3K – $6K',
           specs: [
             ['FORMAT', '16:9 Widescreen · 24 FPS'],
-            ['MASTERING', '4K Neural · bt709 · -15 LUFS'],
-            ['DISCIPLINES', 'Cinema · Music · Animation · VFX'],
+            ['AUDIO', 'Custom Stereo Score · -15 LUFS'],
+            ['DISCIPLINES', 'IMAX Cinema · Music · IP · VFX'],
             ['TURNAROUND', '5 – 10 Days']
           ]
         },
+        dune: {
+          tag: '01 // IMAX CINEMA',
+          title: 'DUNE — ARENA IMAX',
+          desc: 'Monumental widescreen colosseum sequence blocked first in Blender 3D clay & depth passes to lock overhead volumetric god-rays, swirling desert dust, and multi-actor arena blocking.',
+          src: 'media/work_01_dune.mp4',
+          poster: 'media/poster_01_dune.webp',
+          vertical: false,
+          service: 'Commercial / Launch Film',
+          budget: '$6K+',
+          specs: [
+            ['FORMAT', '16:9 Widescreen · 24 FPS'],
+            ['PIPELINE', 'Blender 4.x Previs → HappyWan'],
+            ['SOUND', 'Original Villeneuve-Style Drone Score'],
+            ['TURNAROUND', '8 – 10 Days']
+          ]
+        },
         last_take: {
-          tag: '01 // NARRATIVE CINEMA',
+          tag: '02 // NEO-NOIR SHORT',
           title: 'THE LAST TAKE',
-          desc: 'Original 35mm neo-noir film sequence transitioning from a candlelit boardroom to a vintage desert gas station stunt — maintaining consistent classic muscle cars, wardrobe, and sunlight across every cut.',
-          src: 'media/work_01_last_take.mp4',
-          poster: 'media/poster_01_last_take.webp',
+          desc: '35mm neo-noir desert stunt sequence transitioning from candlelit velvet interiors to a vintage gas station muscle-car drift — complete with original guitar, V8 roar, and gunfire foley.',
+          src: 'media/work_02_last_take.mp4',
+          poster: 'media/poster_02_last_take.webp',
           vertical: false,
           service: 'Commercial / Launch Film',
           budget: '$3K – $6K',
           specs: [
             ['FORMAT', '16:9 Widescreen · 24 FPS'],
             ['PIPELINE', 'Empty 35mm Plates · Anamorphic Lock'],
-            ['ROLE', 'Direction · Camera · Color Grade'],
+            ['SOUND', 'Original Surf-Rock & Stunt Foley'],
             ['TURNAROUND', '6 Days']
-          ]
-        },
-        colosseum: {
-          tag: '02 // ORIGINAL SERIES',
-          title: 'COLOSSEUM — EPISODE 01',
-          desc: 'Widescreen 4K arena sequence blocked first in Blender 3D clay & depth passes to lock spatial choreography, embers, and multi-character eye-lines across 17 continuous shots.',
-          src: 'media/work_02_colosseum.mp4',
-          poster: 'media/poster_02_colosseum.webp',
-          vertical: false,
-          service: 'Commercial / Launch Film',
-          budget: '$6K+',
-          specs: [
-            ['FORMAT', '16:9 · 3840×2160 4K Master'],
-            ['PIPELINE', 'Blender 4.x Previs → HappyWan → ArtCNN'],
-            ['ROLE', 'Full Production & Sound Mix'],
-            ['TURNAROUND', '10 Days']
           ]
         },
         dark_rose: {
           tag: '03 // MUSIC VIDEO',
           title: 'DARK ROSE: THE GOLDEN RECORD',
-          desc: '76-second AI noir music video spanning 26 scenes — rooftop leap, skyscraper reflection VFX, subterranean parking Porsche escape, museum shootout, and real artist face + forearm tattoo lock.',
+          desc: '76-second AI noir music video spanning 26 scenes — rooftop leap, skyscraper reflection VFX, underground Porsche escape, museum shootout, and locked artist face + real forearm tattoos.',
           src: 'media/work_03_dark_rose.mp4',
           poster: 'media/poster_03_dark_rose.webp',
           vertical: true,
           service: 'Music Video / Visualizer',
           budget: '$3K – $6K',
           specs: [
-            ['FORMAT', '9:16 · 2160×3840 4K Vertical'],
+            ['FORMAT', '9:16 · 2160×3840 4K Master'],
             ['IDENTITY LOCK', '26 Empty Plates · 1:1 Face & Tattoos'],
-            ['FINISHING', 'Local Vulkan 4K · 0.000s Lip-Sync'],
+            ['FINISHING', 'Local Vulkan 4K · bt709 Color'],
             ['TURNAROUND', '7 Days']
           ]
         },
         last_dinner: {
           tag: '04 // MUSIC VISUAL',
           title: 'LAST DINNER',
-          desc: 'High-fashion anamorphic music visual built around practical candlelight, burning vehicles at dusk, and wet-tarmac helicopter key lighting with locked artist likeness.',
+          desc: 'High-fashion anamorphic music visual built around practical candlelight, two burning cars at desert dusk, and rain-slick helicopter key lighting with consistent artist likeness.',
           src: 'media/work_04_last_dinner.mp4',
           poster: 'media/poster_04_last_dinner.webp',
           vertical: true,
           service: 'Music Video / Visualizer',
           budget: '$1.5K – $3K',
           specs: [
-            ['FORMAT', '9:16 · 2160×3840 4K Vertical'],
+            ['FORMAT', '9:16 · 2160×3840 4K Master'],
             ['LIGHTING', '2100K Candlelight / 6500K Tarmac'],
-            ['ROLE', 'Direction · Lookdev · Mastering'],
+            ['SOUND', 'Custom Midnight Synth-Noir Score'],
             ['TURNAROUND', '5 Days']
           ]
         },
         pengu: {
-          tag: '05 // ANIMATION IP',
+          tag: '05 // ORIGINAL ANIMATION IP',
           title: 'PENGU — EPISODE 07',
-          desc: 'Feature-grade 4K animated series episode built from a 3×3 master storyboard sheet, keeping costume embroidery, feather shading, and facial acting consistent from scene to scene.',
+          desc: 'Feature-grade 4K animated series episode built from a 3×3 master storyboard sheet, preserving costume embroidery, brass compass props, and facial acting across every cut.',
           src: 'media/work_05_pengu.mp4',
           poster: 'media/poster_05_pengu.webp',
           vertical: true,
@@ -1745,14 +2037,14 @@
           specs: [
             ['FORMAT', '9:16 · 2160×3840 4K Master'],
             ['PIPELINE', '3×3 Storyboard → Persistent Character IP'],
-            ['ROLE', 'Character Bible · Direction · Finish'],
+            ['SOUND', 'Ambient Arctic Wind & Score'],
             ['TURNAROUND', '8 Days']
           ]
         },
         rage_lego: {
           tag: '06 // COMMERCIAL VFX',
           title: 'RAGE — BRAND SPOT',
-          desc: 'Macro-lens commercial spot featuring photorealistic miniature brick textures, practical welding spark physics, and exact brand wordmark lock across dynamic camera moves.',
+          desc: 'Macro-lens commercial spot featuring photorealistic miniature brick textures, practical welding arc sparks, and exact brand wordmark lock across sweeping camera moves.',
           src: 'media/work_06_rage_lego.mp4',
           poster: 'media/poster_06_rage_lego.webp',
           vertical: true,
@@ -1761,16 +2053,77 @@
           specs: [
             ['FORMAT', '9:16 · 1080×1920 Commercial'],
             ['PIPELINE', 'Google Flow Identity & Prop Lock'],
-            ['ROLE', 'Concept · VFX Direction · Grade'],
+            ['SOUND', 'Macro Arc Welding & Sub Impact'],
             ['TURNAROUND', '3 Days']
           ]
         }
       };
 
-      /* 1. Hero Live SMPTE 24fps Timecode + Progress Bar */
+      const SYSTEMS = {
+        webapp: {
+          kicker: 'SYSTEM MODULE 01 · FRONTEND & MOTION',
+          title: 'Awwwards-Grade Interactive Launch',
+          desc: 'Editorial product sites, film microsites, and interactive AI web experiences engineered with Lenis inertial scroll, GSAP ScrollTrigger choreography, embedded 4K web reels, and zero-bloat static hosting.',
+          rate: 'FROM $2,000',
+          service: 'AI Web App / Interactive Site',
+          budget: '$3K – $6K',
+          specs: [
+            ['STACK', 'HTML5 / TypeScript / GSAP / Lenis / WebGL'],
+            ['DELIVERABLES', 'Custom Design + Live Deploy + Full Source'],
+            ['HOSTING', 'Vercel / Cloudflare Pages / GitHub Pages ($0)'],
+            ['TIMELINE', '4 – 8 Days from Blueprint Lock']
+          ]
+        },
+        miniapp: {
+          kicker: 'SYSTEM MODULE 02 · TELEGRAM ECOSYSTEM',
+          title: 'Telegram Mini Apps & Custom Bots',
+          desc: 'Native-feeling Telegram WebApps, onboarding funnels, gated creator stores, payment links (Stars / Crypto / Card), and AI assistant bots wired directly into your backend or CRM.',
+          rate: 'FROM $1,500',
+          service: 'Telegram Mini App / Bot',
+          budget: '$1.5K – $3K',
+          specs: [
+            ['STACK', 'Telegram WebApp SDK · Python · FastAPI / Actions'],
+            ['MONETIZATION', 'USDC / TON · Stripe / Invoice Gateways'],
+            ['UX STANDARD', '60fps Mobile-First Darkroom Interface'],
+            ['TIMELINE', '3 – 7 Days from Scope Lock']
+          ]
+        },
+        agent: {
+          kicker: 'SYSTEM MODULE 03 · AUTONOMOUS OPS',
+          title: '24/7 Cloud AI Agents & Pipelines',
+          desc: 'Autonomous cloud monitors, multi-channel client hunters, automated content & X/Telegram publishers, and Blender/FFmpeg media pipelines running on zero-maintenance serverless schedules.',
+          rate: 'FROM $1,800',
+          service: 'Autonomous AI Agent / Pipeline',
+          budget: '$1.5K – $3K',
+          specs: [
+            ['RUNTIME', 'GitHub Actions / Cloud Workers · 24/7 Cron'],
+            ['ALERTING', 'Real-Time Telegram Bot Reports & 1-Tap Actions'],
+            ['COST PROFILE', 'Zero-Serverless Hosting (~$0/mo Infrastructure)'],
+            ['TIMELINE', '3 – 5 Days from Architecture Lock']
+          ]
+        }
+      };
+
+      /* ============================================================
+         1. SPLIT MANIFESTO INTO SCRUBBABLE WORD SPANS
+         ============================================================ */
+      const manifestoEl = document.getElementById('manifestoText');
+      if (manifestoEl) {
+        const raw = manifestoEl.textContent.trim().split(/\s+/);
+        const italicSet = new Set(['cinema', 'software.', '35mm', 'intelligent', 'machines']);
+        manifestoEl.innerHTML = raw.map(function (w) {
+          const cls = italicSet.has(w.toLowerCase()) ? 'manifesto-word is-italic' : 'manifesto-word';
+          return '<span class="' + cls + '">' + w + '</span>';
+        }).join(' ');
+      }
+
+      /* ============================================================
+         2. LIVE HERO TIMECODE + REAL REEL CHAPTER CUES
+         ============================================================ */
       const heroVideo = document.getElementById('heroVideo');
       const heroTimecode = document.getElementById('heroTimecode');
       const heroProgress = document.getElementById('heroProgress');
+      const heroCueLabel = document.getElementById('heroCueLabel');
 
       function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
       function syncHeroHUD() {
@@ -1781,12 +2134,20 @@
           const frames = Math.floor((t % 1) * 24);
           heroTimecode.textContent = '00:' + pad(mins) + ':' + pad(secs) + ':' + pad(frames);
           heroProgress.style.width = ((t / heroVideo.duration) * 100).toFixed(2) + '%';
+
+          let cue = 'NOW SCREENING · 01 // DUNE IMAX ARENA';
+          if (t >= 14.3) cue = 'NOW SCREENING · 04 // DARK ROSE NOIR';
+          else if (t >= 10.7) cue = 'NOW SCREENING · 03 // LAST DINNER';
+          else if (t >= 7.1) cue = 'NOW SCREENING · 02 // THE LAST TAKE';
+          if (heroCueLabel.textContent !== cue) heroCueLabel.textContent = cue;
         }
         requestAnimationFrame(syncHeroHUD);
       }
       requestAnimationFrame(syncHeroHUD);
 
-      /* 2. Filter Selected Work without breaking aspect-ratio shelves */
+      /* ============================================================
+         3. FILTER SELECTED WORK
+         ============================================================ */
       const filterBtns = document.querySelectorAll('.filter-btn');
       const cards = document.querySelectorAll('.work-card');
       const shelfWide = document.getElementById('shelfWide');
@@ -1799,8 +2160,7 @@
           const f = btn.getAttribute('data-filter');
           filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
           cards.forEach(function (card) {
-            const show = f === 'all' || card.getAttribute('data-cat') === f;
-            card.classList.toggle('is-hidden', !show);
+            card.classList.toggle('is-hidden', !(f === 'all' || card.getAttribute('data-cat') === f));
           });
           const hasWide = shelfWide.querySelectorAll('.work-card:not(.is-hidden)').length > 0;
           const hasVert = shelfVert.querySelectorAll('.work-card:not(.is-hidden)').length > 0;
@@ -1808,10 +2168,13 @@
           shelfWideLabel.style.display = hasWide ? '' : 'none';
           shelfVert.style.display = hasVert ? '' : 'none';
           shelfVertLabel.style.display = hasVert ? '' : 'none';
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
         });
       });
 
-      /* 3. Restraint Hover Video Preview (zero competing autoplay!) */
+      /* ============================================================
+         4. RESTRAINED HOVER VIDEO PREVIEW + LIGHTBOX
+         ============================================================ */
       const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       cards.forEach(function (card) {
         const vid = card.querySelector('.work-preview');
@@ -1833,20 +2196,13 @@
             try { vid.pause(); } catch (e) {}
           });
         }
-
-        function openThis() {
-          openLightbox(card.getAttribute('data-work'));
-        }
+        function openThis() { openLightbox(card.getAttribute('data-work')); }
         card.addEventListener('click', openThis);
         card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openThis();
-          }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openThis(); }
         });
       });
 
-      /* 4. Darkroom Cinema Lightbox */
       const lightbox = document.getElementById('lightbox');
       const lbShell = document.getElementById('lbShell');
       const lbVideo = document.getElementById('lbVideo');
@@ -1857,6 +2213,7 @@
       const lbClose = document.getElementById('lbClose');
       const lbCommission = document.getElementById('lbCommission');
       let currentWork = null;
+      let lenisInstance = null;
 
       function openLightbox(key) {
         const w = WORKS[key];
@@ -1866,13 +2223,14 @@
         lbTitle.textContent = w.title;
         lbDesc.textContent = w.desc;
         lbShell.classList.toggle('is-vertical', !!w.vertical);
-        lbSpecs.innerHTML = w.specs.map(function (row) {
-          return '<div class="lightbox-spec-row"><span>' + row[0] + '</span><span>' + row[1] + '</span></div>';
+        lbSpecs.innerHTML = w.specs.map(function (r) {
+          return '<div class="lightbox-spec-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
         }).join('');
         lbVideo.setAttribute('poster', w.poster);
         lbVideo.setAttribute('src', w.src);
         lbVideo.currentTime = 0;
         if (heroVideo) { try { heroVideo.pause(); } catch (e) {} }
+        if (lenisInstance) { try { lenisInstance.stop(); } catch (e) {} }
         lightbox.classList.add('open');
         lightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -1884,6 +2242,7 @@
         lightbox.classList.remove('open');
         lightbox.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lenisInstance) { try { lenisInstance.start(); } catch (e) {} }
         try { lbVideo.pause(); } catch (e) {}
         lbVideo.removeAttribute('src');
         lbVideo.load();
@@ -1897,14 +2256,47 @@
         btn.addEventListener('click', function () { openLightbox('showreel'); });
       });
       lbClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-      });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
       });
 
-      /* 5. Commission Desk Live Brief Builder */
+      /* ============================================================
+         5. CREATIVE SYSTEMS LAB SWITCHER
+         ============================================================ */
+      const sysTabs = document.querySelectorAll('.console-tab');
+      const sysKicker = document.getElementById('sysKicker');
+      const sysTitle = document.getElementById('sysTitle');
+      const sysDesc = document.getElementById('sysDesc');
+      const sysSpecs = document.getElementById('sysSpecs');
+      const sysRate = document.getElementById('sysRate');
+      const sysCommissionBtn = document.getElementById('sysCommissionBtn');
+      let activeSys = SYSTEMS.webapp;
+
+      function renderSystem(key, animate) {
+        const s = SYSTEMS[key];
+        if (!s) return;
+        activeSys = s;
+        sysTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-sys') === key); });
+        sysKicker.textContent = s.kicker;
+        sysTitle.textContent = s.title;
+        sysDesc.textContent = s.desc;
+        sysRate.textContent = s.rate;
+        sysSpecs.innerHTML = s.specs.map(function (r) {
+          return '<div class="console-spec-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>';
+        }).join('');
+        if (animate && window.gsap) {
+          gsap.fromTo('#consoleBody > *', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power3.out' });
+        }
+      }
+      sysTabs.forEach(function (t) {
+        t.addEventListener('click', function () { renderSystem(t.getAttribute('data-sys'), true); });
+      });
+      renderSystem('webapp', false);
+
+      /* ============================================================
+         6. COMMISSION DESK LIVE BRIEF BUILDER
+         ============================================================ */
       let selService = 'Music Video / Visualizer';
       let selBudget = '$1.5K – $3K';
       const briefInput = document.getElementById('briefInput');
@@ -1921,8 +2313,8 @@
         toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
       }
 
-      function syncChips(containerId, val) {
-        const box = document.getElementById(containerId);
+      function syncChips(id, val) {
+        const box = document.getElementById(id);
         if (!box) return;
         box.querySelectorAll('.chip-btn').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-val') === val);
@@ -1942,6 +2334,11 @@
         briefPreview.textContent = txt;
         tgSendBtn.setAttribute('href', 'https://t.me/LiLMonako?text=' + encodeURIComponent(txt));
         return txt;
+      }
+
+      function scrollToEl(el) {
+        if (lenisInstance) lenisInstance.scrollTo(el, { offset: -64 });
+        else el.scrollIntoView({ behavior: 'smooth' });
       }
 
       document.getElementById('serviceChips').addEventListener('click', function (e) {
@@ -1969,8 +2366,18 @@
           syncChips('serviceChips', selService);
           syncChips('budgetChips', selBudget);
           updateBrief();
-          document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
+          scrollToEl(document.getElementById('commission'));
         });
+      });
+
+      sysCommissionBtn.addEventListener('click', function () {
+        selService = activeSys.service;
+        selBudget = activeSys.budget;
+        syncChips('serviceChips', selService);
+        syncChips('budgetChips', selBudget);
+        briefInput.value = 'Blueprint: ' + activeSys.title;
+        updateBrief();
+        scrollToEl(document.getElementById('commission'));
       });
 
       lbCommission.addEventListener('click', function () {
@@ -1983,7 +2390,7 @@
           updateBrief();
         }
         closeLightbox();
-        document.getElementById('commission').scrollIntoView({ behavior: 'smooth' });
+        scrollToEl(document.getElementById('commission'));
       });
 
       copyBriefBtn.addEventListener('click', function () {
@@ -2004,16 +2411,192 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand('copy');
-          showToast('BRIEF COPIED — READY FOR X OR EMAIL');
-        } catch (e) {
-          showToast('SELECT & COPY THE BRIEF ABOVE');
-        }
+        try { document.execCommand('copy'); showToast('BRIEF COPIED — READY FOR X OR EMAIL'); }
+        catch (e) { showToast('SELECT & COPY THE BRIEF ABOVE'); }
         document.body.removeChild(ta);
       }
 
       updateBrief();
+
+      /* ============================================================
+         7. AWWWARDS MOTION ENGINE (LENIS + GSAP + CURTAIN + CURSOR + HOVER PLATE)
+         ============================================================ */
+      function bootMotion() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const curtain = document.getElementById('curtain');
+        const header = document.getElementById('siteHeader');
+        const scrollFill = document.getElementById('headerScrollFill');
+        const chapterReadout = document.getElementById('chapterReadout');
+
+        // Hard failsafe: curtain ALWAYS clears inside 1.8s even on slow networks
+        setTimeout(function () { if (curtain) curtain.classList.add('is-done'); }, 1800);
+
+        // Scroll header morph + progress rail (works even if CDN blocked!)
+        function onScrollBasic() {
+          const sy = window.scrollY || 0;
+          header.classList.toggle('is-scrolled', sy > 48);
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollFill.style.width = Math.min(100, (sy / max) * 100).toFixed(2) + '%';
+        }
+        window.addEventListener('scroll', onScrollBasic, { passive: true });
+        onScrollBasic();
+
+        // Fallback if GSAP failed to load (offline safety: never hide content!)
+        if (reduced || !window.gsap || !window.ScrollTrigger) {
+          if (curtain) curtain.classList.add('is-done');
+          document.querySelectorAll('.manifesto-word').forEach(function (w) { w.style.opacity = '1'; });
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Lenis smooth scroll synced cleanly to GSAP ticker
+        if (window.Lenis) {
+          lenisInstance = new Lenis({ lerp: 0.085, smoothWheel: true });
+          lenisInstance.on('scroll', function () {
+            ScrollTrigger.update();
+            onScrollBasic();
+          });
+          gsap.ticker.add(function (time) { lenisInstance.raf(time * 1000); });
+          gsap.ticker.lagSmoothing(0);
+
+          document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+              const target = document.querySelector(a.getAttribute('href'));
+              if (target) {
+                e.preventDefault();
+                lenisInstance.scrollTo(target, { offset: -60 });
+              }
+            });
+          });
+        }
+
+        // Opening 2.39:1 Anamorphic Curtain Reveal (fast 0.85s!)
+        const counter = { val: 0 };
+        const numEl = document.getElementById('curtainNum');
+        const tl = gsap.timeline({
+          onComplete: function () {
+            if (curtain) curtain.classList.add('is-done');
+            ScrollTrigger.refresh();
+          }
+        });
+        tl.to(counter, {
+          val: 100,
+          duration: 0.42,
+          ease: 'power2.inOut',
+          onUpdate: function () { if (numEl) numEl.textContent = String(Math.round(counter.val)).padStart(2, '0'); }
+        })
+        .to('#curtainHud', { opacity: 0, duration: 0.18, ease: 'power2.out' })
+        .to('#curtainTop', { scaleY: 0, duration: 0.62, ease: 'power4.inOut' }, '-=0.06')
+        .to('#curtainBot', { scaleY: 0, duration: 0.62, ease: 'power4.inOut' }, '<')
+        .from('.hero-reveal', { yPercent: 108, duration: 0.85, stagger: 0.09, ease: 'power4.out' }, '-=0.40')
+        .from('.hero-fade', { y: 18, opacity: 0, duration: 0.65, stagger: 0.09, ease: 'power3.out' }, '-=0.60');
+
+        // Hero Scroll Parallax
+        gsap.to('#heroMedia', {
+          yPercent: 14,
+          scale: 1.07,
+          ease: 'none',
+          scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
+        });
+
+        // Section Chapter Tracker in Header HUD
+        document.querySelectorAll('section[data-chapter]').forEach(function (sec) {
+          ScrollTrigger.create({
+            trigger: sec,
+            start: 'top 42%',
+            end: 'bottom 42%',
+            onEnter: function () { chapterReadout.textContent = sec.getAttribute('data-chapter'); },
+            onEnterBack: function () { chapterReadout.textContent = sec.getAttribute('data-chapter'); }
+          });
+        });
+
+        // Subtle Internal Scroll Parallax on Film Plates
+        document.querySelectorAll('.parallax-img').forEach(function (img) {
+          gsap.fromTo(img,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: 'none',
+              scrollTrigger: { trigger: img.closest('.work-frame'), start: 'top bottom', end: 'bottom top', scrub: true }
+            }
+          );
+        });
+
+        // Scroll-Scrubbed Word-by-Word Manifesto Illumination
+        const words = document.querySelectorAll('.manifesto-word');
+        if (words.length) {
+          gsap.to(words, {
+            opacity: 1,
+            stagger: 0.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#manifesto',
+              start: 'top 76%',
+              end: 'bottom 58%',
+              scrub: 0.6
+            }
+          });
+        }
+
+        // Editorial Section Header Entrances
+        document.querySelectorAll('.reveal-head').forEach(function (h) {
+          gsap.from(h, {
+            y: 28,
+            opacity: 0,
+            duration: 0.85,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: h, start: 'top 88%', once: true }
+          });
+        });
+
+        // Desktop Custom Cinema Viewfinder Cursor + DIVISION Hover-Plate Roster
+        if (finePointer) {
+          const cursorEl = document.getElementById('cinemaCursor');
+          const cursorLabel = document.getElementById('cursorLabel');
+          const hoverPlate = document.getElementById('hoverPlate');
+          const hoverPlateImg = document.getElementById('hoverPlateImg');
+
+          const qx = gsap.quickTo(cursorEl, 'x', { duration: 0.22, ease: 'power3.out' });
+          const qy = gsap.quickTo(cursorEl, 'y', { duration: 0.22, ease: 'power3.out' });
+          const px = gsap.quickTo(hoverPlate, 'x', { duration: 0.35, ease: 'power3.out' });
+          const py = gsap.quickTo(hoverPlate, 'y', { duration: 0.35, ease: 'power3.out' });
+
+          window.addEventListener('mousemove', function (e) {
+            cursorEl.style.opacity = '1';
+            qx(e.clientX);
+            qy(e.clientY);
+            px(e.clientX + 26);
+            py(e.clientY - 105);
+          });
+
+          document.querySelectorAll('[data-cursor]').forEach(function (el) {
+            el.addEventListener('mouseenter', function () {
+              cursorLabel.textContent = el.getAttribute('data-cursor');
+              cursorEl.classList.add('is-active');
+            });
+            el.addEventListener('mouseleave', function () {
+              cursorEl.classList.remove('is-active');
+            });
+          });
+
+          document.querySelectorAll('.roster-row[data-img]').forEach(function (row) {
+            row.addEventListener('mouseenter', function () {
+              hoverPlateImg.src = row.getAttribute('data-img');
+              hoverPlate.classList.add('is-visible');
+            });
+            row.addEventListener('mouseleave', function () {
+              hoverPlate.classList.remove('is-visible');
+            });
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootMotion);
+      } else {
+        bootMotion();
+      }
     })();
   </script>
 </body>
