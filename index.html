@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="media/favicon.png" />
   <link rel="apple-touch-icon" href="media/apple-touch-icon.png" />
 
-  <!-- Unified A24 / IMAX Poster Typography (Full Native Latin + Cyrillic in 1 Fast Request) -->
+  <!-- Unified A24 / IMAX Poster Typography (Full Native Latin + Cyrillic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -81,7 +81,7 @@
       inset: 0;
       z-index: 40;
       pointer-events: none;
-      opacity: 0.03;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     .viewport-vignette {
@@ -90,28 +90,39 @@
       z-index: 5;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 78% 74% at 50% 48%, rgba(2, 2, 3, 0) 46%, rgba(2, 2, 3, 0.72) 100%),
-        linear-gradient(to bottom, rgba(2, 2, 3, 0.74) 0%, rgba(2, 2, 3, 0) 19%),
-        linear-gradient(to top, rgba(2, 2, 3, 0.94) 0%, rgba(2, 2, 3, 0.48) 26%, rgba(2, 2, 3, 0) 50%);
+        radial-gradient(ellipse 80% 76% at 50% 48%, rgba(2, 2, 3, 0) 46%, rgba(2, 2, 3, 0.7) 100%),
+        linear-gradient(to bottom, rgba(2, 2, 3, 0.72) 0%, rgba(2, 2, 3, 0) 19%),
+        linear-gradient(to top, rgba(2, 2, 3, 0.94) 0%, rgba(2, 2, 3, 0.44) 26%, rgba(2, 2, 3, 0) 50%);
     }
 
-    /* Anamorphic Optical Warp Flare (tinted live to oncoming cinema world!) */
+    /* Anamorphic Optical Warp Flare */
     .warp-flare {
       position: fixed;
       left: 0;
       right: 0;
       top: 46%;
-      height: 180px;
-      margin-top: -90px;
+      height: 190px;
+      margin-top: -95px;
       z-index: 25;
       pointer-events: none;
       opacity: 0;
       transform: scaleX(0.6) scaleY(0.7);
       mix-blend-mode: screen;
       background:
-        linear-gradient(90deg, transparent 0%, rgba(var(--flare-rgb), 0.14) 24%, rgba(255, 252, 245, 0.85) 50%, rgba(var(--flare-rgb), 0.14) 76%, transparent 100%) center / 100% 2px no-repeat,
-        radial-gradient(ellipse 56% 42% at 50% 50%, rgba(var(--flare-rgb), 0.34), transparent 72%);
+        linear-gradient(90deg, transparent 0%, rgba(var(--flare-rgb), 0.16) 22%, rgba(255, 252, 245, 0.88) 50%, rgba(var(--flare-rgb), 0.16) 78%, transparent 100%) center / 100% 2px no-repeat,
+        radial-gradient(ellipse 58% 44% at 50% 50%, rgba(var(--flare-rgb), 0.38), transparent 72%);
       will-change: opacity, transform;
+    }
+
+    /* Hidden Cyrillic Font Preloader (zero flicker on EN->RU toggle!) */
+    .font-preload {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      font-family: var(--f-display);
+      font-weight: 800;
     }
 
     /* ======================== EMBLEM SHUTTER PRELOADER ======================== */
@@ -279,7 +290,7 @@
     .hud-actions {
       display: flex;
       align-items: center;
-      gap: clamp(7px, 1.2vw, 15px);
+      gap: clamp(7px, 1.1vw, 14px);
     }
     .hud-nav-btn {
       font-family: var(--f-mono);
@@ -290,6 +301,42 @@
       transition: color 0.25s ease;
     }
     .hud-nav-btn:hover { color: #ffffff; }
+
+    /* Autonomous Cinema Auto-Pilot Toggle */
+    .autopilot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 5, 8, 0.58);
+      backdrop-filter: blur(10px);
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(243, 240, 234, 0.82);
+      transition: all 0.28s var(--ease);
+    }
+    .autopilot-pill:hover { border-color: #ffffff; color: #ffffff; }
+    .autopilot-pill .ap-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      transition: background-color 0.25s ease;
+    }
+    .autopilot-pill.is-on {
+      background: #f3f0ea;
+      color: #020203;
+      border-color: #f3f0ea;
+    }
+    .autopilot-pill.is-on .ap-dot {
+      background: var(--tally);
+      border-color: var(--tally);
+      box-shadow: 0 0 8px var(--tally);
+    }
 
     .lang-switch {
       display: inline-flex;
@@ -413,22 +460,11 @@
     .station-overlay input,
     .station-overlay select { pointer-events: auto; }
 
-    /* Kinetic Title Mask Reveal */
-    .title-mask {
-      overflow: hidden;
-      padding-bottom: 4px;
-    }
-    .kinetic-el {
-      transition: transform 0.46s var(--ease), opacity 0.32s ease;
-      will-change: transform, opacity;
-    }
-    .kinetic-el.is-out {
-      transform: translateY(105%);
-      opacity: 0;
-      transition: none;
-    }
+    .title-mask { overflow: hidden; padding-bottom: 4px; }
+    .kinetic-el { transition: transform 0.46s var(--ease), opacity 0.32s ease; will-change: transform, opacity; }
+    .kinetic-el.is-out { transform: translateY(105%); opacity: 0; transition: none; }
 
-    /* Station 00: Emblem Portal Hero HUD (A24 / IMAX Poster Display!) */
+    /* Station 00: Emblem Portal Hero HUD */
     .portal-row {
       display: flex;
       align-items: flex-end;
@@ -473,13 +509,13 @@
       gap: 11px;
       padding-right: clamp(0px, 8vw, 118px);
     }
-    .portal-btn-row { display: flex; align-items: center; gap: 10px; }
+    .portal-btn-row { display: flex; align-items: center; gap: 9px; }
     .warp-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 13px 24px;
+      padding: 13px 22px;
       background: #f3f0ea;
       color: #020203;
       font-family: var(--f-body);
@@ -490,18 +526,23 @@
       transition: transform 0.32s var(--ease), background-color 0.25s ease;
     }
     .warp-btn:hover { transform: scale(1.04); background: #ffffff; }
-    .portal-quick-btn {
-      display: none;
-      padding: 13px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(5, 5, 8, 0.62);
+    .portal-auto-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(5, 5, 8, 0.66);
       backdrop-filter: blur(10px);
       font-family: var(--f-mono);
       font-size: 10px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       white-space: nowrap;
+      transition: all 0.28s var(--ease);
     }
+    .portal-auto-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: #ffffff; }
     .scroll-cue {
       font-family: var(--f-mono);
       font-size: 10px;
@@ -630,12 +671,7 @@
       background-clip: text;
       color: transparent;
     }
-    .lab-desc {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.56;
-      color: rgba(243, 240, 234, 0.8);
-    }
+    .lab-desc { margin: 0; font-size: 14px; line-height: 1.56; color: rgba(243, 240, 234, 0.8); }
 
     .lab-right { display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
     .lab-rates {
@@ -822,12 +858,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-    .index-drawer.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
+    .index-drawer.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
     .idx-top {
       display: flex;
       align-items: center;
@@ -856,11 +887,7 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
     .idx-close:hover { background: #ffffff; color: #020203; }
-    .idx-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+    .idx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .idx-card {
       position: relative;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -872,13 +899,7 @@
       transition: border-color 0.25s ease, transform 0.3s var(--ease);
     }
     .idx-card:hover { border-color: rgba(255, 255, 255, 0.65); transform: translateY(-2px); }
-    .idx-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #020203;
-      position: relative;
-    }
+    .idx-thumb { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: #020203; position: relative; }
     .idx-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
     .idx-card:hover .idx-thumb img { transform: scale(1.05); }
     .idx-badge {
@@ -893,26 +914,9 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
-    .idx-body {
-      padding: 11px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-    .idx-title {
-      font-family: var(--f-display);
-      font-size: 24px;
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 0.95;
-    }
-    .idx-actions {
-      display: flex;
-      gap: 8px;
-      padding-top: 6px;
-      margin-top: auto;
-    }
+    .idx-body { padding: 11px 12px 12px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .idx-title { font-family: var(--f-display); font-size: 24px; font-weight: 700; text-transform: uppercase; line-height: 0.95; }
+    .idx-actions { display: flex; gap: 8px; padding-top: 6px; margin-top: auto; }
     .idx-play {
       flex: 1;
       padding: 7px 10px;
@@ -998,7 +1002,7 @@
     /* ======================== MOBILE-FIRST FLAGSHIP UX (<= 900px) ======================== */
     @media (max-width: 900px) {
       .flight-runway { height: 5200px; }
-      .telemetry-bar, .hud-nav-btn, .waypoint-rail { display: none; }
+      .telemetry-bar, .hud-nav-btn, .waypoint-rail, .autopilot-pill { display: none; }
 
       .hud-header { padding: calc(11px + env(safe-area-inset-top, 0px)) 16px 8px; }
       .brand-avatar { width: 25px; height: 25px; }
@@ -1020,12 +1024,7 @@
         gap: 6px;
         pointer-events: none;
       }
-      .mob-seg-row {
-        display: grid;
-        grid-template-columns: repeat(9, 1fr);
-        gap: 4px;
-        pointer-events: auto;
-      }
+      .mob-seg-row { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; pointer-events: auto; }
       .mob-seg { height: 16px; display: flex; align-items: center; }
       .mob-seg i {
         display: block;
@@ -1043,23 +1042,24 @@
         justify-content: space-between;
         font-family: var(--f-mono);
         font-size: 9px;
-        letter-spacing: 0.15em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: rgba(243, 240, 234, 0.58);
+        color: rgba(243, 240, 234, 0.62);
       }
       .mob-status-left { display: inline-flex; align-items: center; gap: 7px; }
-      .mob-index-trigger {
-        pointer-events: auto;
+      .mob-status-right { display: inline-flex; align-items: center; gap: 6px; pointer-events: auto; }
+      .mob-mini-pill {
         padding: 3px 8px;
         border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(5, 5, 8, 0.6);
+        background: rgba(5, 5, 8, 0.64);
         backdrop-filter: blur(8px);
         color: #f3f0ea;
         font-family: var(--f-mono);
         font-size: 9px;
-        letter-spacing: 0.13em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
       }
+      .mob-mini-pill.is-on { background: #f3f0ea; color: #020203; border-color: #f3f0ea; }
 
       .station-overlay {
         padding-left: 16px;
@@ -1078,9 +1078,9 @@
       .portal-h1 { font-size: clamp(46px, 13.5vw, 62px); }
       .portal-cta-col { width: 100%; align-items: flex-start; padding-right: 0; gap: 8px; }
       .portal-btn-row { width: 100%; }
-      .warp-btn { flex: 1; padding: 13px 16px; font-size: 13px; }
-      .portal-quick-btn { display: inline-flex; align-items: center; justify-content: center; }
-      .scroll-cue { font-size: 9px; letter-spacing: 0.12em; }
+      .warp-btn { flex: 1; padding: 13px 14px; font-size: 13px; }
+      .portal-auto-btn { padding: 13px 12px; font-size: 9.5px; }
+      .scroll-cue { font-size: 9px; letter-spacing: 0.11em; }
 
       .film-hud-num { font-size: 9.5px; margin-bottom: 3px; }
       .film-hud-title { font-size: clamp(34px, 10vw, 48px); margin-bottom: 4px; }
@@ -1090,15 +1090,9 @@
       .btn-watch-4k { flex: 1; padding: 13px 14px; font-size: 13px; }
       .btn-step { padding: 13px 13px; }
 
-      /* Compact Mobile Lab HUD leaving top 56% clear for 3D Mercury Reactor */
       .lab-left, .lab-right { max-width: 100%; width: 100%; }
       .lab-gesture-hint { font-size: 9px; margin-bottom: 6px; }
-      .lab-modes {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        margin-bottom: 8px;
-      }
+      .lab-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
       .lab-mode-btn { padding: 7px 6px; font-size: 9px; text-align: center; letter-spacing: 0.08em; }
       .lab-title { font-size: 32px; margin-bottom: 4px; }
       .lab-desc { font-size: 12.5px; line-height: 1.4; }
@@ -1133,6 +1127,7 @@
   </style>
 </head>
 <body>
+  <span class="font-preload" aria-hidden="true">ВОЙТИ ВСЕЛЕННУЮ КИНОШНЫЙ ПРОДАКШН БИТВА АРЕНЕ ЗАПУСТИТЬ</span>
   <div class="film-grain" aria-hidden="true"></div>
   <div class="viewport-vignette" aria-hidden="true"></div>
   <div class="warp-flare" id="warpFlare" aria-hidden="true"></div>
@@ -1168,18 +1163,22 @@
     <div class="telemetry-bar" aria-hidden="true">
       <span class="tally"></span>
       <span id="hudDepth">Z +014.0M · EMBLEM</span>
-      <span id="hudFov">FOV 50°</span>
+      <span id="hudMach">MACH 0.0</span>
     </div>
 
     <div class="hud-actions">
       <button type="button" class="hud-nav-btn" id="navIndex" data-cursor="link">Index (06)</button>
       <button type="button" class="hud-nav-btn" id="navLab" data-warp-idx="7" data-cursor="link">Lab</button>
       <button type="button" class="hud-nav-btn" id="navContact" data-warp-idx="8" data-cursor="link">Contact</button>
+      <button type="button" class="autopilot-pill" id="deskAutoBtn" data-cursor="link">
+        <span class="ap-dot"></span>
+        <span id="deskAutoTxt">Auto-Fly</span>
+      </button>
       <div class="lang-switch" role="group" aria-label="Language switch">
         <button type="button" class="lang-opt is-active" data-set-lang="en" data-cursor="link">EN</button>
         <button type="button" class="lang-opt" data-set-lang="ru" data-cursor="link">RU</button>
       </div>
-      <button type="button" class="hud-reel-pill" id="topReelBtn" data-cursor="link">▶ Reel 00:18</button>
+      <button type="button" class="hud-reel-pill" id="topReelBtn" data-cursor="link">▶ Reel</button>
       <button type="button" class="sfx-btn" id="sfxBtn" data-cursor="link" aria-pressed="false" title="Toggle 3D space soundscape">
         <span class="sfx-eq"><i></i><i></i><i></i></span>
         <span class="sfx-txt" id="sfxTxt">SFX</span>
@@ -1187,7 +1186,7 @@
     </div>
   </header>
 
-  <!-- Mobile Interactive 9-Station Flight Timeline -->
+  <!-- Mobile Interactive 9-Station Flight Timeline + Auto-Fly + All 06 -->
   <div class="mob-station-strip" aria-label="Mobile Flight Progress">
     <div class="mob-seg-row" id="mobSegRow">
       <button type="button" class="mob-seg is-active" data-warp-idx="0" aria-label="Emblem"><i></i></button>
@@ -1202,7 +1201,10 @@
     </div>
     <div class="mob-status-row">
       <span class="mob-status-left"><span class="tally"></span><span id="mobStationLbl">00 · EMBLEM</span></span>
-      <button type="button" class="mob-index-trigger" id="mobIndexBtn">ALL 06 ▾</button>
+      <span class="mob-status-right">
+        <button type="button" class="mob-mini-pill" id="mobAutoBtn">◎ TOUR</button>
+        <button type="button" class="mob-mini-pill" id="mobIndexBtn">ALL 06 ▾</button>
+      </span>
     </div>
   </div>
 
@@ -1229,7 +1231,7 @@
       <div class="portal-cta-col">
         <div class="portal-btn-row">
           <button type="button" class="warp-btn" id="portalCtaBtn" data-warp-idx="1" data-cursor="link">Fly Through 6 Worlds ↓</button>
-          <button type="button" class="portal-quick-btn" id="portalQuickContact" data-warp-idx="8">Brief</button>
+          <button type="button" class="portal-auto-btn" id="portalAutoBtn" data-cursor="link">◎ Auto-Tour</button>
         </div>
         <span class="scroll-cue" id="portalScrollCue">Scroll to glide along the 3D chrome emblem</span>
       </div>
@@ -1355,7 +1357,7 @@
   <!-- Native Scroll Runway -->
   <div class="flight-runway" id="flightRunway"></div>
 
-  <!-- Hidden Preloaded Video Elements (Frame-0 Juicy Action Loops!) -->
+  <!-- Hidden Preloaded Video Elements -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
     <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_01_dune.mp4"></video>
     <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_02_last_take.mp4"></video>
@@ -1387,17 +1389,20 @@
     </div>
   </div>
 
-  <!-- Local Zero-CDN Three.js Engine (0ms guaranteed load worldwide) -->
+  <!-- Local Zero-CDN Three.js Engine -->
   <script src="vendor/three.min.js"></script>
 
   <script>
     (() => {
       const isMobileBoot = window.innerWidth <= 900;
+      const haptic = (ms = 8) => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} };
 
-      /* ==================== 1. BILINGUAL EN / RU DICTIONARY & CATALOG ==================== */
+      /* ==================== 1. BILINGUAL EN / RU DICTIONARY & LIVING WORLD CATALOG ==================== */
       const I18N = {
         en: {
           navIndex: 'Index (06)', navLab: 'Lab', navContact: 'Contact', topReel: '▶ Reel',
+          autoOff: 'Auto-Fly', autoOn: 'Flying…', mobAutoOff: '◎ TOUR', mobAutoOn: '■ STOP',
+          portalAutoOff: '◎ Auto-Tour', portalAutoOn: '■ Stop Tour',
           mobIndexBtn: 'ALL 06 ▾',
           idxHeading: 'All 06 Cinema Worlds', idxPlayReel: '▶ Watch 00:18 Showreel',
           idxGoLab: '07 · Lab & Rates', idxGoContact: '08 · Brief',
@@ -1408,9 +1413,8 @@
           portalKicker: 'AI Cinema & Creative Systems · 4K Studio',
           portalH1: 'Enter the <em>Universe.</em>',
           portalCta: 'Fly Through 6 Worlds ↓',
-          portalQuick: 'Brief',
-          portalCueDesk: 'Scroll to glide along the 3D chrome emblem',
-          portalCueMob: 'Swipe up to glide past emblem · Swipe ⇄ to glint',
+          portalCueDesk: 'Scroll to glide along emblem · Or tap ◎ Auto-Tour',
+          portalCueMob: 'Swipe up to glide past emblem · Swipe ⇄ to spin',
           watch4k: '▶ Watch Full 4K',
           nextWorld: 'Next ↓',
           enterLab: 'Lab ↓',
@@ -1460,6 +1464,8 @@
         },
         ru: {
           navIndex: 'Все (06)', navLab: 'Лаб', navContact: 'Контакты', topReel: '▶ Шоурил',
+          autoOff: 'Авто-полёт', autoOn: 'Летим…', mobAutoOff: '◎ ПОЛЁТ', mobAutoOn: '■ СТОП',
+          portalAutoOff: '◎ Авто-полёт', portalAutoOn: '■ Стоп',
           mobIndexBtn: 'ВСЕ 06 ▾',
           idxHeading: 'Все 06 миров студии', idxPlayReel: '▶ Смотреть шоурил 00:18',
           idxGoLab: '07 · Лаб и цены', idxGoContact: '08 · Заказ',
@@ -1470,9 +1476,8 @@
           portalKicker: 'AI-Кино и Креативный Софт · 4K Продакшн',
           portalH1: 'Войти во <em>Вселенную.</em>',
           portalCta: 'Пролететь 6 миров ↓',
-          portalQuick: 'Заказ',
-          portalCueDesk: 'Крути вниз — пролёт вдоль 3D-эмблемы в миры',
-          portalCueMob: 'Листай вверх — пролёт вдоль эмблемы · Свайп ⇄ блик',
+          portalCueDesk: 'Крути вниз вдоль 3D-эмблемы · Или нажми ◎ Авто-полёт',
+          portalCueMob: 'Листай вверх вдоль эмблемы · Свайп ⇄ крутит монету',
           watch4k: '▶ Смотреть 4K',
           nextWorld: 'Дальше ↓',
           enterLab: 'Лаб ↓',
@@ -1534,7 +1539,7 @@
           id: 'dune',
           vidDom: 'v-dune',
           z: -24, xDesk: -1.55, yDesk: 0.25, rotY: 0.14, w: 7.4, h: 4.16,
-          color: '#e58834', rgb: '229, 136, 52', fog: '#0e0703',
+          color: '#e58834',
           en: { num: '01 / 06 · 16:9 · 4K', title: 'Dune Arena — Ep. 02', kicker: '01 · NARRATIVE SPEC · 16:9 · 4K', sub: 'Colosseum god-rays, volumetric smoke & twin-blade duel' },
           ru: { num: '01 / 06 · 16:9 · 4K', title: 'Битва на Арене — Эп. 02', kicker: '01 · КИНО-СПЕК · 16:9 · 4K', sub: 'Пролёт в чашу Колизея, лучи света, дым и дуэль с кинжалами' },
           video: 'media/work_01_dune.mp4',
@@ -1544,7 +1549,7 @@
           id: 'last-take',
           vidDom: 'v-last-take',
           z: -50, xDesk: 1.6, yDesk: -0.05, rotY: -0.15, w: 7.4, h: 4.16,
-          color: '#d4a15e', rgb: '212, 161, 94', fog: '#0c0804',
+          color: '#d4a15e',
           en: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · DESERT NEO-NOIR · 16:9 · 35MM', sub: 'Mojave V8 muscle-car burnout & fuel-pump shootout' },
           ru: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · НЕОНУАР 35MM · 16:9', sub: 'Дрифт маслкара V8 в пустыне и перестрелка у заправки' },
           video: 'media/work_02_last_take.mp4',
@@ -1554,7 +1559,7 @@
           id: 'dark-rose',
           vidDom: 'v-dark-rose',
           z: -76, xDesk: -1.4, yDesk: 0.2, rotY: 0.16, w: 3.35, h: 5.75,
-          color: '#2aa6a0', rgb: '42, 166, 160', fog: '#030c0c',
+          color: '#2aa6a0',
           en: { num: '03 / 06 · 9:16 · 26 SCENES', title: 'Dark Rose', kicker: '03 · MUSIC VIDEO · 9:16 · 1:1 LOCK', sub: 'Rooftop plunge, tuxedo cyborg shootout & Porsche chase' },
           ru: { num: '03 / 06 · 9:16 · 26 СЦЕН', title: 'Dark Rose', kicker: '03 · КЛИП · 9:16 · 1:1 ЛИЦО И ТАТУ', sub: 'Прыжок с крыши, киборг в искрах и погоня на Porsche 911' },
           video: 'media/work_03_dark_rose.mp4',
@@ -1564,7 +1569,7 @@
           id: 'last-dinner',
           vidDom: 'v-last-dinner',
           z: -102, xDesk: 1.45, yDesk: 0.15, rotY: -0.16, w: 3.35, h: 5.75,
-          color: '#e63b20', rgb: '230, 59, 32', fog: '#100403',
+          color: '#e63b20',
           en: { num: '04 / 06 · 9:16 · 5 DAYS', title: 'Last Dinner', kicker: '04 · ARTIST VISUAL · 9:16 · 4K', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
           ru: { num: '04 / 06 · 9:16 · 5 ДНЕЙ', title: 'Last Dinner', kicker: '04 · ВИЗУАЛ АРТИСТА · 9:16 · 4K', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' },
           video: 'media/work_04_last_dinner.mp4',
@@ -1574,7 +1579,7 @@
           id: 'pengu',
           vidDom: 'v-pengu',
           z: -128, xDesk: -1.4, yDesk: 0.2, rotY: 0.16, w: 3.35, h: 5.75,
-          color: '#3984ff', rgb: '57, 132, 255', fog: '#030814',
+          color: '#3984ff',
           en: { num: '05 / 06 · 9:16 · SERIES IP', title: 'Pengu — Ep. 07', kicker: '05 · ANIMATED SERIES IP · 9:16 · 4K', sub: 'Feature-grade Arctic world with persistent character lock' },
           ru: { num: '05 / 06 · 9:16 · СЕРИАЛ IP', title: 'Pengu — Серия 07', kicker: '05 · 3D/AI-АНИМАЦИЯ · 9:16 · 4K', sub: 'Серийный мультфильм 4K со стабильными персонажами и реквизитом' },
           video: 'media/work_05_pengu.mp4',
@@ -1584,7 +1589,7 @@
           id: 'rage',
           vidDom: 'v-rage',
           z: -154, xDesk: 1.4, yDesk: 0.15, rotY: -0.16, w: 3.35, h: 5.75,
-          color: '#5794ff', rgb: '87, 148, 255', fog: '#040715',
+          color: '#5794ff',
           en: { num: '06 / 06 · 9:16 · COMMERCIAL', title: 'RAGE', kicker: '06 · BRAND COMMERCIAL · 9:16 · 4K', sub: 'Macro stop-motion welding arc sparks & tactile foley' },
           ru: { num: '06 / 06 · 9:16 · РЕКЛАМА', title: 'RAGE', kicker: '06 · РЕКЛАМА БРЕНДА · 9:16 · 4K', sub: 'Макро stop-motion сварка, живые искры и саунд-дизайн' },
           video: 'media/work_06_rage_lego.mp4',
@@ -1593,16 +1598,17 @@
       ];
 
       const WORLD_FILMS = FILMS.slice(1);
+      // weather: 0=stardust, 1=desert gold embers, 2=neon rain, 3=rising fire embers, 4=arctic snow, 5=welding sparks
       const STATIONS = [
-        { idx: 0, camZ: 14.0,   type: 'portal',  fog: '#020203', rgb: '245, 224, 190' },
-        { idx: 1, camZ: -13.2,  type: 'film', filmIdx: 0, fog: '#0e0703', rgb: '229, 136, 52' },
-        { idx: 2, camZ: -39.2,  type: 'film', filmIdx: 1, fog: '#0c0804', rgb: '212, 161, 94' },
-        { idx: 3, camZ: -64.6,  type: 'film', filmIdx: 2, fog: '#030c0c', rgb: '42, 166, 160' },
-        { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#100403', rgb: '230, 59, 32' },
-        { idx: 5, camZ: -116.6, type: 'film', filmIdx: 4, fog: '#030814', rgb: '57, 132, 255' },
-        { idx: 6, camZ: -142.6, type: 'film', filmIdx: 5, fog: '#040715', rgb: '87, 148, 255' },
-        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#040409', rgb: '240, 236, 230' },
-        { idx: 8, camZ: -196.0, type: 'contact', fog: '#020203', rgb: '240, 236, 230' }
+        { idx: 0, camZ: 14.0,   type: 'portal',  fog: '#020203', neb: '#2b241c', pt: '#f4efe6', weather: 0, rgb: '245, 224, 190' },
+        { idx: 1, camZ: -13.2,  type: 'film', filmIdx: 0, fog: '#0f0803', neb: '#7d4414', pt: '#ffbc6b', weather: 1, rgb: '229, 136, 52' },
+        { idx: 2, camZ: -39.2,  type: 'film', filmIdx: 1, fog: '#0d0904', neb: '#6c4b22', pt: '#f2c883', weather: 1, rgb: '212, 161, 94' },
+        { idx: 3, camZ: -64.6,  type: 'film', filmIdx: 2, fog: '#030d0d', neb: '#105452', pt: '#64ece2', weather: 2, rgb: '42, 166, 160' },
+        { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#110403', neb: '#7a1c0d', pt: '#ff6438', weather: 3, rgb: '230, 59, 32' },
+        { idx: 5, camZ: -116.6, type: 'film', filmIdx: 4, fog: '#030816', neb: '#153a7a', pt: '#b8dcff', weather: 4, rgb: '57, 132, 255' },
+        { idx: 6, camZ: -142.6, type: 'film', filmIdx: 5, fog: '#040717', neb: '#1c3e88', pt: '#78b8ff', weather: 5, rgb: '87, 148, 255' },
+        { idx: 7, camZ: -172.0, type: 'lab',     fog: '#04040a', neb: '#2e2230', pt: '#f4f0e8', weather: 0, rgb: '240, 236, 230' },
+        { idx: 8, camZ: -196.0, type: 'contact', fog: '#020203', neb: '#18181f', pt: '#f4f0e8', weather: 0, rgb: '240, 236, 230' }
       ];
       const N_SEG = STATIONS.length - 1;
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1621,6 +1627,8 @@
       let activeFilmObj = WORLD_FILMS[0];
       let labModeKey = 'cinema';
       let sfxOn = false;
+      let autoPilotOn = false;
+      let autoPhaseTimer = 0;
 
       /* ==================== 2. FAST EMBLEM PRELOADER ==================== */
       const preloader = document.getElementById('preloader');
@@ -1657,7 +1665,6 @@
         masterGain.gain.value = 0.0;
         masterGain.connect(audioCtx.destination);
 
-        // Deep Dune/Interstellar Sub-Bass Space Drone (44Hz + 66Hz)
         const droneFilter = audioCtx.createBiquadFilter();
         droneFilter.type = 'lowpass';
         droneFilter.frequency.value = 115;
@@ -1674,7 +1681,6 @@
           osc.start();
         });
 
-        // Velocity-Coupled Warp Air Whoosh (Noise -> Bandpass Filter)
         const bufLen = audioCtx.sampleRate * 2;
         const nBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
         const data = nBuf.getChannelData(0);
@@ -1704,6 +1710,18 @@
         if (!audioCtx || !masterGain) return;
         const target = (sfxOn && !ducked) ? 0.85 : 0.0;
         masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.14);
+      }
+
+      function enableAudio() {
+        if (sfxOn) return;
+        sfxOn = true;
+        if (sfxBtn) { sfxBtn.classList.add('is-on'); sfxBtn.setAttribute('aria-pressed', 'true'); }
+        if (sfxTxt) sfxTxt.textContent = I18N[lang].sfxOn;
+        try {
+          initCinemaAudio();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          setAudioDuck(false);
+        } catch {}
       }
 
       function updateWarpWhoosh(warpVal, glideVal) {
@@ -1751,7 +1769,43 @@
         });
       }
 
-      /* ==================== 4. KINETIC TITLE REVEAL & TELEMETRY SCRAMBLE ==================== */
+      /* ==================== 4. AUTONOMOUS DIRECTOR'S AUTO-PILOT TOUR ==================== */
+      const deskAutoBtn = document.getElementById('deskAutoBtn');
+      const deskAutoTxt = document.getElementById('deskAutoTxt');
+      const mobAutoBtn = document.getElementById('mobAutoBtn');
+      const portalAutoBtn = document.getElementById('portalAutoBtn');
+
+      function syncAutoPilotUI() {
+        const t = I18N[lang];
+        if (deskAutoBtn) deskAutoBtn.classList.toggle('is-on', autoPilotOn);
+        if (deskAutoTxt) deskAutoTxt.textContent = autoPilotOn ? t.autoOn : t.autoOff;
+        if (mobAutoBtn) {
+          mobAutoBtn.classList.toggle('is-on', autoPilotOn);
+          mobAutoBtn.textContent = autoPilotOn ? t.mobAutoOn : t.mobAutoOff;
+        }
+        if (portalAutoBtn) portalAutoBtn.textContent = autoPilotOn ? t.portalAutoOn : t.portalAutoOff;
+      }
+
+      function setAutoPilot(on) {
+        autoPilotOn = !!on;
+        autoPhaseTimer = 0;
+        syncAutoPilotUI();
+        if (autoPilotOn) {
+          enableAudio();
+          tickSound(105, 0.28, 0.14, true);
+          haptic(12);
+          if (window.scrollY / maxScroll() > 0.96) window.scrollTo(0, 0);
+        }
+      }
+
+      [deskAutoBtn, mobAutoBtn, portalAutoBtn].forEach((b) => {
+        if (b) b.addEventListener('click', () => setAutoPilot(!autoPilotOn));
+      });
+      // Immediately hand back manual control on any user wheel / touch drag
+      window.addEventListener('wheel', () => { if (autoPilotOn) setAutoPilot(false); }, { passive: true });
+      window.addEventListener('touchmove', () => { if (autoPilotOn) setAutoPilot(false); }, { passive: true });
+
+      /* ==================== 5. KINETIC TITLE REVEAL & TELEMETRY SCRAMBLE ==================== */
       const SCRAMBLE_CHARS = '0123456789/·XZ#';
       function scrambleText(el, finalText) {
         if (!el) return;
@@ -1784,7 +1838,7 @@
         el.classList.remove('is-out');
       }
 
-      /* ==================== 5. ONE-TAP ALL-6-WORKS INDEX DRAWER ==================== */
+      /* ==================== 6. ONE-TAP ALL-6-WORKS INDEX DRAWER ==================== */
       const indexDrawer = document.getElementById('indexDrawer');
       const idxGrid = document.getElementById('idxGrid');
 
@@ -1817,6 +1871,7 @@
       }
 
       function openIndexDrawer() {
+        if (autoPilotOn) setAutoPilot(false);
         tickSound(740, 0.04, 0.045);
         renderIndexGrid();
         indexDrawer.classList.add('is-open');
@@ -1835,7 +1890,7 @@
       document.getElementById('idxGoLab').addEventListener('click', () => { closeIndexDrawer(); warpToStation(7); });
       document.getElementById('idxGoContact').addEventListener('click', () => { closeIndexDrawer(); warpToStation(8); });
 
-      /* ==================== 6. LANGUAGE SWITCHER (EN / RU) ==================== */
+      /* ==================== 7. LANGUAGE SWITCHER (EN / RU) ==================== */
       const mobStationLbl = document.getElementById('mobStationLbl');
 
       function applyLanguage(newLang) {
@@ -1851,6 +1906,7 @@
         document.getElementById('topReelBtn').textContent = t.topReel;
         document.getElementById('mobIndexBtn').textContent = t.mobIndexBtn;
         if (sfxTxt) sfxTxt.textContent = sfxOn ? t.sfxOn : t.sfxOff;
+        syncAutoPilotUI();
 
         document.getElementById('idxHeading').textContent = t.idxHeading;
         document.getElementById('idxClose').textContent = t.thClose;
@@ -1867,7 +1923,6 @@
         document.getElementById('portalKicker').textContent = t.portalKicker;
         document.getElementById('portalH1').innerHTML = t.portalH1;
         document.getElementById('portalCtaBtn').textContent = t.portalCta;
-        document.getElementById('portalQuickContact').textContent = t.portalQuick;
         document.getElementById('portalScrollCue').textContent = isMobileBoot ? t.portalCueMob : t.portalCueDesk;
 
         document.getElementById('filmHudPlay').textContent = t.watch4k;
@@ -1936,7 +1991,7 @@
         });
       });
 
-      /* ==================== 7. BORDERLESS 100VW CINEMA THEATER ==================== */
+      /* ==================== 8. BORDERLESS 100VW CINEMA THEATER ==================== */
       const theater = document.getElementById('theater');
       const theaterVideo = document.getElementById('theaterVideo');
       const theaterKicker = document.getElementById('theaterKicker');
@@ -1945,6 +2000,7 @@
       let theaterIdx = 0;
 
       function openTheaterById(id) {
+        if (autoPilotOn) setAutoPilot(false);
         const idx = FILMS.findIndex((f) => f.id === id);
         theaterIdx = idx >= 0 ? idx : 0;
         const f = FILMS[theaterIdx];
@@ -1979,7 +2035,7 @@
       document.getElementById('theaterBook').addEventListener('click', () => { closeTheater(); warpToStation(8); });
       theater.addEventListener('click', (e) => { if (e.target === theater) closeTheater(); });
 
-      /* ==================== 8. NON-LINEAR CINEMA DWELL SCROLL ENGINE ==================== */
+      /* ==================== 9. NON-LINEAR CINEMA DWELL SCROLL ENGINE ==================== */
       const runway = document.getElementById('flightRunway');
       function maxScroll() { return Math.max(1, runway.offsetHeight - window.innerHeight); }
 
@@ -1999,6 +2055,7 @@
       }
 
       function warpToStation(stIdx) {
+        if (autoPilotOn) setAutoPilot(false);
         const idx = Math.max(0, Math.min(N_SEG, stIdx));
         tickSound(760, 0.045, 0.05);
         window.scrollTo({ top: Math.round((idx / N_SEG) * maxScroll()), behavior: 'smooth' });
@@ -2032,10 +2089,10 @@
         if (e.key === 'Enter' && activeStationIdx >= 1 && activeStationIdx <= 6) { openTheaterById(activeFilmObj.id); }
       });
 
-      /* ==================== 9. THREE.JS 3D EMBLEM & CINEMA UNIVERSE ==================== */
+      /* ==================== 10. THREE.JS V6.0 LIVING CINEMA UNIVERSE ==================== */
       const canvas = document.getElementById('universeCanvas');
       const hudDepth = document.getElementById('hudDepth');
-      const hudFov = document.getElementById('hudFov');
+      const hudMach = document.getElementById('hudMach');
       const progressFill = document.getElementById('flightProgressFill');
       const warpFlare = document.getElementById('warpFlare');
       const wpBtns = Array.from(document.querySelectorAll('.wp-btn'));
@@ -2051,27 +2108,34 @@
       document.getElementById('filmHudNext').addEventListener('click', () => warpToStation(Math.min(N_SEG, activeStationIdx + 1)));
 
       const LAB_PARAMS = {
-        cinema:  { morph: 0.0,  wire: 0.06, accent: '#f07828', accent2: '#e63b20', spin: 0.55 },
-        systems: { morph: 1.0,  wire: 0.52, accent: '#4da0ff', accent2: '#9ce6ff', spin: 1.05 },
-        hybrid:  { morph: 0.55, wire: 0.28, accent: '#ff4d2e', accent2: '#6ec4ff', spin: 1.35 }
+        cinema:  { morph: 0.0,  wire: 0.06, wireScale: 1.0,  accent: '#f07828', accent2: '#e63b20', spin: 0.55, neb: '#422014' },
+        systems: { morph: 1.0,  wire: 0.58, wireScale: 1.24, accent: '#3da2ff', accent2: '#9ce6ff', spin: 1.15, neb: '#10355c' },
+        hybrid:  { morph: 0.65, wire: 0.34, wireScale: 1.14, accent: '#ff4d2e', accent2: '#6ec4ff', spin: 1.55, neb: '#4a1b38' }
       };
 
       let labCtrl = null;
       const labModeBtns = document.querySelectorAll('.lab-mode-btn');
+      function selectLabMode(modeKey) {
+        const p = LAB_PARAMS[modeKey];
+        if (!p) return;
+        labModeKey = modeKey;
+        labModeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.labMode === modeKey));
+        revealKineticText(document.getElementById('labTitle'), I18N[lang].labModes[modeKey].title);
+        document.getElementById('labDesc').textContent = I18N[lang].labModes[modeKey].desc;
+        if (labCtrl) labCtrl.setMode(p);
+      }
       labModeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          labModeKey = btn.dataset.labMode;
-          const p = LAB_PARAMS[labModeKey];
-          if (!p) return;
           tickSound(820, 0.04, 0.05);
-          labModeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          revealKineticText(document.getElementById('labTitle'), I18N[lang].labModes[labModeKey].title);
-          document.getElementById('labDesc').textContent = I18N[lang].labModes[labModeKey].desc;
-          if (labCtrl) labCtrl.setMode(p);
+          haptic(10);
+          selectLabMode(btn.dataset.labMode);
         });
       });
 
       const targetFogColor = new THREE.Color('#020203');
+      const targetNebColor = new THREE.Color('#2b241c');
+      const targetPtColor = new THREE.Color('#f4efe6');
+      let targetWeatherMode = 0;
 
       function updateStationHUD(stationPos, camZ) {
         const bestIdx = Math.max(0, Math.min(N_SEG, Math.round(stationPos)));
@@ -2085,8 +2149,12 @@
         activeStationIdx = bestIdx;
         const st = STATIONS[bestIdx];
         targetFogColor.set(st.fog);
+        targetNebColor.set(st.neb);
+        targetPtColor.set(st.pt);
+        targetWeatherMode = st.weather;
         document.documentElement.style.setProperty('--flare-rgb', st.rgb);
-        tickSound(bestIdx === 7 ? 95 : 540, bestIdx === 7 ? 0.16 : 0.032, bestIdx === 7 ? 0.1 : 0.03, bestIdx === 7);
+        haptic(7);
+        tickSound(bestIdx === 7 ? 92 : 520, bestIdx === 7 ? 0.18 : 0.032, bestIdx === 7 ? 0.11 : 0.03, bestIdx === 7);
 
         wpBtns.forEach((b, i) => b.classList.toggle('is-active', i === bestIdx));
         mobSegs.forEach((s, i) => {
@@ -2124,16 +2192,17 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.45 : 1.85));
         renderer.setSize(window.innerWidth, window.innerHeight, false);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.1;
+        renderer.toneMappingExposure = 1.12;
 
         const scene = new THREE.Scene();
         const bgColor = new THREE.Color('#020203');
         scene.background = bgColor;
-        scene.fog = new THREE.FogExp2('#020203', isMobile ? 0.0155 : 0.0165);
+        scene.fog = new THREE.FogExp2('#020203', isMobile ? 0.015 : 0.016);
 
         const baseFov = isMobile ? 58 : 50;
-        const camera = new THREE.PerspectiveCamera(baseFov, window.innerWidth / window.innerHeight, 0.1, 220);
+        const camera = new THREE.PerspectiveCamera(baseFov, window.innerWidth / window.innerHeight, 0.1, 230);
         camera.position.set(0, 0, STATIONS[0].camZ);
+        scene.add(camera);
 
         const loader = new THREE.TextureLoader();
         const loadTex = (url) => {
@@ -2143,48 +2212,130 @@
           return t;
         };
 
-        /* ---- A. VOLUMETRIC 3D STARFIELD ---- */
-        const pCount = isMobile ? 540 : 2100;
+        /* ---- A0. VOLUMETRIC PROCEDURAL WORLD NEBULA BACKDROP (ATTACHED TO CAMERA, 1 DRAW CALL!) ---- */
+        const nebUniforms = {
+          uTime: { value: 0 },
+          uColor: { value: new THREE.Color('#2b241c') },
+          uWarp: { value: 0 },
+          uLook: { value: new THREE.Vector2(0, 0) }
+        };
+        const nebPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(2, 2),
+          new THREE.ShaderMaterial({
+            depthTest: false, depthWrite: false,
+            uniforms: nebUniforms,
+            vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
+            fragmentShader: `
+              uniform float uTime; uniform vec3 uColor; uniform float uWarp; uniform vec2 uLook;
+              varying vec2 vUv;
+              float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+              float noise(vec2 p){
+                vec2 i = floor(p), f = fract(p);
+                f = f * f * (3.0 - 2.0 * f);
+                return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                           mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+              }
+              void main() {
+                vec2 p = vUv - 0.5 - uLook * 0.04;
+                float t = uTime * 0.14;
+                float n1 = noise(p * 3.1 + vec2(t, -t * 0.6));
+                float n2 = noise(p * 6.2 - vec2(t * 0.8, t * 0.5) + n1 * 0.7);
+                float cloud = smoothstep(0.18, 0.92, n1 * 0.6 + n2 * 0.4);
+                float rad = exp(-dot(p * vec2(1.15, 1.45), p * vec2(1.15, 1.45)) * 2.2);
+                // Diagonal volumetric cinema god-ray beam
+                float ray = exp(-pow((p.x * 0.75 + p.y * 0.55 - sin(t) * 0.15) * 2.8, 2.0)) * 0.35;
+                vec3 base = vec3(0.008, 0.008, 0.012);
+                vec3 col = base + uColor * (cloud * rad * 0.58 + ray * rad * 0.42 + uWarp * rad * 0.25);
+                gl_FragColor = vec4(col, 1.0);
+              }
+            `
+          })
+        );
+        nebPlane.frustumCulled = false;
+        nebPlane.renderOrder = -100;
+        scene.add(nebPlane);
+
+        /* ---- A1. LIVING WORLD-REACTIVE WEATHER PARTICLES (EMBERS / RAIN / SNOW / SPARKS!) ---- */
+        const pCount = isMobile ? 560 : 2100;
         const pPos = new Float32Array(pCount * 3);
         const pSizes = new Float32Array(pCount);
+        const pSeeds = new Float32Array(pCount);
         for (let i = 0; i < pCount; i++) {
-          const r = 3.6 + Math.random() * 23.0;
+          const r = 3.2 + Math.random() * 23.0;
           const a = Math.random() * Math.PI * 2;
           pPos[i * 3] = Math.cos(a) * r;
-          pPos[i * 3 + 1] = Math.sin(a) * r * 0.76;
+          pPos[i * 3 + 1] = Math.sin(a) * r * 0.78;
           pPos[i * 3 + 2] = 26 - Math.random() * 255;
-          pSizes[i] = 0.65 + Math.random() * 2.1;
+          pSizes[i] = 0.7 + Math.random() * 2.2;
+          pSeeds[i] = Math.random() * 6.283;
         }
         const pGeo = new THREE.BufferGeometry();
         pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
         pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSizes, 1));
+        pGeo.setAttribute('aSeed', new THREE.BufferAttribute(pSeeds, 1));
+        const ptColorCur = new THREE.Color('#f4efe6');
         const pMat = new THREE.ShaderMaterial({
           transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-          uniforms: { uTime: { value: 0 }, uWarp: { value: 0 }, uPR: { value: Math.min(window.devicePixelRatio || 1, 1.8) } },
+          uniforms: {
+            uTime: { value: 0 }, uWarp: { value: 0 },
+            uPR: { value: Math.min(window.devicePixelRatio || 1, 1.8) },
+            uColor: { value: ptColorCur },
+            uWeather: { value: 0 }
+          },
           vertexShader: `
-            attribute float aSize; uniform float uTime; uniform float uWarp; uniform float uPR; varying float vAlpha;
+            attribute float aSize; attribute float aSeed;
+            uniform float uTime; uniform float uWarp; uniform float uPR; uniform float uWeather;
+            varying float vAlpha; varying float vWeather; varying float vSeed;
             void main() {
-              vec3 p = position; p.z += sin(uTime * 0.4 + p.x) * 0.35;
+              vec3 p = position;
+              vWeather = uWeather; vSeed = aSeed;
+              // Weather-reactive kinematics: embers rise, neon rain falls diagonally, snow drifts, sparks jitter!
+              if (uWeather > 1.5 && uWeather < 2.5) {
+                // Neon Rain (Dark Rose)
+                p.y -= mod(uTime * 7.5 + aSeed * 8.0, 22.0) - 11.0;
+                p.x -= mod(uTime * 1.6 + aSeed * 2.0, 4.0) - 2.0;
+              } else if (uWeather > 2.5 && uWeather < 3.5) {
+                // Rising Fire Embers (Last Dinner)
+                p.y += mod(uTime * 2.4 + aSeed * 6.0, 18.0) - 9.0;
+                p.x += sin(uTime * 1.4 + aSeed * 3.0) * 0.8;
+              } else if (uWeather > 3.5 && uWeather < 4.5) {
+                // Arctic Snow (Pengu)
+                p.y -= mod(uTime * 1.8 + aSeed * 7.0, 20.0) - 10.0;
+                p.x += sin(uTime * 0.9 + aSeed * 4.0) * 1.1;
+              } else if (uWeather > 4.5) {
+                // Electric Welding Sparks (RAGE)
+                p.y -= mod(uTime * 4.2 + aSeed * 5.0, 18.0) - 9.0;
+                p.x += cos(uTime * 5.5 + aSeed * 9.0) * 0.45;
+              } else {
+                // Stardust & Desert Embers
+                p.x += sin(uTime * 0.55 + aSeed * 2.0) * (0.4 + uWeather * 0.7);
+                p.y += cos(uTime * 0.45 + aSeed * 2.5) * 0.4;
+              }
               vec4 mv = modelViewMatrix * vec4(p, 1.0);
               float dist = -mv.z;
-              vAlpha = smoothstep(140.0, 22.0, dist) * smoothstep(0.8, 6.0, dist) * (0.48 + uWarp * 0.48);
-              gl_PointSize = aSize * (25.0 / max(dist, 2.0)) * uPR * (1.0 + uWarp * 0.95);
+              float twinkle = 0.65 + 0.35 * sin(uTime * (uWeather > 4.5 ? 12.0 : 2.5) + aSeed * 5.0);
+              vAlpha = smoothstep(140.0, 20.0, dist) * smoothstep(0.8, 5.5, dist) * (0.55 + uWarp * 0.45) * twinkle;
+              gl_PointSize = aSize * (27.0 / max(dist, 2.0)) * uPR * (1.0 + uWarp * 0.95);
               gl_Position = projectionMatrix * mv;
             }
           `,
           fragmentShader: `
-            varying float vAlpha;
+            uniform vec3 uColor; varying float vAlpha; varying float vWeather;
             void main() {
-              float d = length(gl_PointCoord - 0.5);
+              vec2 c = gl_PointCoord - 0.5;
+              // Elongate vertical streak slightly during Dark Rose neon rain!
+              if (vWeather > 1.5 && vWeather < 2.5) c.x *= 2.8;
+              float d = length(c);
               if (d > 0.5) discard;
-              gl_FragColor = vec4(0.96, 0.94, 0.90, pow(1.0 - d * 2.0, 2.2) * vAlpha);
+              float glow = pow(1.0 - d * 2.0, 2.1);
+              gl_FragColor = vec4(mix(uColor, vec3(1.0), glow * 0.45), glow * vAlpha);
             }
           `
         });
         scene.add(new THREE.Points(pGeo, pMat));
 
         /* ---- A2. HYPERSPACE WARP SPEED-STREAKS ---- */
-        const sCount = isMobile ? 54 : 115;
+        const sCount = isMobile ? 56 : 120;
         const streakPos = new Float32Array(sCount * 6);
         const streakBase = [];
         for (let i = 0; i < sCount; i++) {
@@ -2202,16 +2353,26 @@
         const streakMat = new THREE.LineBasicMaterial({ color: 0xf6f3ed, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
         scene.add(new THREE.LineSegments(streakGeo, streakMat));
 
-        /* ---- B. ARCHITECTURAL DEPTH CORRIDOR RINGS ---- */
-        const tunnelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.07 });
-        const stepZ = isMobile ? 19 : 13;
-        for (let z = 0; z >= -202; z -= stepZ) {
-          const ring = new THREE.Mesh(new THREE.RingGeometry(8.2, 8.24, isMobile ? 48 : 64), tunnelMat);
-          ring.position.set(0, 0, z);
-          scene.add(ring);
+        /* ---- B. DILATING 3D OPTICAL ARRI APERTURE GATES (COUNTER-ROTATE & EXPAND AS YOU FLY THROUGH!) ---- */
+        const apertureGates = [];
+        const gateRingGeo = new THREE.RingGeometry(8.15, 8.21, isMobile ? 48 : 64, 1, 0, Math.PI * 1.45);
+        const gateArcGeo = new THREE.RingGeometry(8.45, 8.50, isMobile ? 32 : 48, 1, Math.PI * 0.2, Math.PI * 0.55);
+        const gateMat = new THREE.MeshBasicMaterial({ color: 0xf4f0e8, transparent: true, opacity: 0.11, side: THREE.DoubleSide });
+        const gateAccentMat = new THREE.MeshBasicMaterial({ color: 0xe58834, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
+        const stepZ = isMobile ? 20 : 14;
+        for (let z = -2; z >= -202; z -= stepZ) {
+          const gg = new THREE.Group();
+          gg.position.set(0, 0, z);
+          const m1 = new THREE.Mesh(gateRingGeo, gateMat);
+          const m2 = new THREE.Mesh(gateArcGeo, gateAccentMat);
+          m1.rotation.z = z * 0.12;
+          m2.rotation.z = -z * 0.18;
+          gg.add(m1, m2);
+          scene.add(gg);
+          apertureGates.push({ group: gg, m1, m2, z, dir: (Math.abs(z) % 28 === 0 ? 1 : -1) });
         }
 
-        /* ---- C. STATION 00 · SCULPTED 3D CHROME EMBLEM MONOLITH (1024px RAZOR MASTER!) ---- */
+        /* ---- C. STATION 00 · SCULPTED 3D CHROME EMBLEM + ORBITING STARLIGHT SPARKS + BREAKTHROUGH RING ---- */
         const emblemGroup = new THREE.Group();
         const emblemBaseY = isMobile ? 0.92 : 0.36;
         const emblemZ = 5.2;
@@ -2232,9 +2393,9 @@
               void main() {
                 vec2 p = (vUv - 0.5) * 2.0;
                 float d = length(p);
-                float ringGlow = exp(-pow((d - 0.56) * 6.0, 2.0)) * (0.28 + uGlide * 0.36);
-                float softCore = pow(max(0.0, 1.0 - d), 3.0) * (0.14 + uGlide * 0.16);
-                float flare = exp(-abs(p.y) * 14.0) * exp(-abs(p.x) * 1.4) * (0.16 + uGlide * 0.38);
+                float ringGlow = exp(-pow((d - 0.56) * 6.0, 2.0)) * (0.28 + uGlide * 0.42);
+                float softCore = pow(max(0.0, 1.0 - d), 3.0) * (0.14 + uGlide * 0.18);
+                float flare = exp(-abs(p.y) * 14.0) * exp(-abs(p.x) * 1.4) * (0.18 + uGlide * 0.42);
                 vec3 col = mix(vec3(0.86, 0.90, 1.0), vec3(1.0, 0.72, 0.45), smoothstep(-0.6, 0.8, p.x + sin(uTime * 0.6) * 0.3));
                 gl_FragColor = vec4(col, (ringGlow + softCore + flare) * smoothstep(1.0, 0.7, d));
               }
@@ -2244,7 +2405,8 @@
         emblemHalo.position.z = -emblemDepth * 0.85;
         emblemGroup.add(emblemHalo);
 
-        const emblemTex = loader.load('media/brand_emblem_1024.webp');
+        // Instant 51KB emblem first-frame, seamlessly upgraded to 1024px razor master onLoad (0ms blank risk!)
+        const emblemTex = loader.load('media/brand_avatar.webp');
         emblemTex.colorSpace = THREE.SRGBColorSpace;
         emblemTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         const emblemFaceUniforms = {
@@ -2253,6 +2415,11 @@
           uLook: { value: new THREE.Vector2(0, 0) },
           uGlide: { value: 0 }
         };
+        loader.load('media/brand_emblem_1024.webp', (hiTex) => {
+          hiTex.colorSpace = THREE.SRGBColorSpace;
+          hiTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          emblemFaceUniforms.uTex.value = hiTex;
+        });
         const emblemFaceMat = new THREE.ShaderMaterial({
           uniforms: emblemFaceUniforms,
           vertexShader: `
@@ -2287,8 +2454,8 @@
 
               vec2 starD = vUv - vec2(0.57, 0.515);
               float starPulse = 0.65 + 0.35 * sin(uTime * 2.6) + bandMain * 0.85 + uGlide * 0.85;
-              float anamorphicStreak = exp(-abs(starD.y) * 58.0) * exp(-abs(starD.x) * 4.2) * 0.42 * starPulse;
-              float starCore = exp(-length(starD) * 26.0) * 0.52 * starPulse;
+              float anamorphicStreak = exp(-abs(starD.y) * 58.0) * exp(-abs(starD.x) * 4.2) * 0.44 * starPulse;
+              float starCore = exp(-length(starD) * 26.0) * 0.54 * starPulse;
 
               float rad = length(vUv - 0.5) * 2.0;
               float edgeBevel = smoothstep(0.91, 0.995, rad) * (0.55 + fresnel * 1.1 + uGlide * 0.5);
@@ -2303,7 +2470,7 @@
               col += vec3(0.98, 0.96, 1.0) * (anamorphicStreak + starCore);
               col += vec3(0.96, 0.95, 0.93) * edgeBevel * 0.55;
 
-              gl_FragColor = vec4(clamp(col, 0.0, 1.35), 1.0);
+              gl_FragColor = vec4(clamp(col, 0.0, 1.38), 1.0);
             }
           `
         });
@@ -2357,11 +2524,30 @@
         bevelBack.position.z = -emblemDepth * 0.5;
         emblemGroup.add(bevelBack);
 
+        // Two Orbiting Starlight Light-Orbs circling the emblem rings!
+        const orbShader = (hex) => new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: { uCol: { value: new THREE.Color(hex) } },
+          vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+          fragmentShader: `
+            uniform vec3 uCol; varying vec2 vUv;
+            void main() {
+              vec2 p = (vUv - 0.5) * 2.0;
+              float core = exp(-length(p) * 5.2);
+              float crossFlare = exp(-abs(p.y) * 16.0) * exp(-abs(p.x) * 2.2) * 0.8;
+              gl_FragColor = vec4(mix(uCol, vec3(1.0), core), clamp(core + crossFlare, 0.0, 1.0));
+            }
+          `
+        });
+
         const emRing1 = new THREE.Group();
         emRing1.add(new THREE.Mesh(
           new THREE.TorusGeometry(emblemR * 1.24, 0.014, 10, 96),
           new THREE.MeshBasicMaterial({ color: 0xf4f1eb, transparent: true, opacity: 0.44 })
         ));
+        const orb1 = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), orbShader('#ffffff'));
+        orb1.position.set(emblemR * 1.24, 0, 0);
+        emRing1.add(orb1);
         const emTickGeo = new THREE.BoxGeometry(0.014, 0.14, 0.014);
         const emTickMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.52 });
         const emTickN = isMobile ? 16 : 24;
@@ -2375,14 +2561,23 @@
         emRing1.rotation.set(Math.PI * 0.38, 0.22, -0.2);
         emblemGroup.add(emRing1);
 
-        const emRing2 = new THREE.Mesh(
+        const emRing2Grp = new THREE.Group();
+        emRing2Grp.add(new THREE.Mesh(
           new THREE.TorusGeometry(emblemR * 1.42, 0.011, 10, 96),
           new THREE.MeshBasicMaterial({ color: 0xe64820, transparent: true, opacity: 0.42 })
-        );
-        emRing2.rotation.set(-Math.PI * 0.36, -0.28, 0.34);
-        emblemGroup.add(emRing2);
+        ));
+        const orb2 = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.85), orbShader('#ff8a45'));
+        orb2.position.set(-emblemR * 1.42, 0, 0);
+        emRing2Grp.add(orb2);
+        emRing2Grp.rotation.set(-Math.PI * 0.36, -0.28, 0.34);
+        emblemGroup.add(emRing2Grp);
 
-        /* ---- D. STATIONS 01–06 · FLOATING 3D CINEMA MONOLITHS (MOBILE 16:9 IMAX DENSITY!) ---- */
+        // Breakthrough Optical Pulse Ring triggered as you blast past the emblem into World 01!
+        const breakRingMat = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0, side: THREE.DoubleSide });
+        const breakRing = new THREE.Mesh(new THREE.RingGeometry(emblemR * 0.96, emblemR * 1.04, 64), breakRingMat);
+        emblemGroup.add(breakRing);
+
+        /* ---- D. STATIONS 01–06 · INTERACTIVE 3D CINEMA MONOLITHS WITH OPTICAL GLASS SHEEN & AUTOFOCUS BRACKETS ---- */
         const filmMeshes = [];
         const filmScreens = [];
 
@@ -2413,7 +2608,10 @@
           scene.add(grp);
 
           const posterTex = loadTex(f.poster);
-          const screenUniforms = { uTex: { value: posterTex }, uWarp: { value: 0 }, uHover: { value: 0 }, uTime: { value: 0 } };
+          const screenUniforms = {
+            uTex: { value: posterTex }, uWarp: { value: 0 }, uHover: { value: 0 },
+            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }
+          };
           const screenMat = new THREE.ShaderMaterial({
             uniforms: screenUniforms,
             vertexShader: `
@@ -2425,14 +2623,19 @@
               }
             `,
             fragmentShader: `
-              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; varying vec2 vUv;
+              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook;
+              varying vec2 vUv;
               void main() {
                 float ca = 0.0005 + uWarp * 0.0085 + uHover * 0.003;
                 float r = texture2D(uTex, clamp(vUv + vec2(ca, 0.0), 0.001, 0.999)).r;
                 float g = texture2D(uTex, vUv).g;
                 float b = texture2D(uTex, clamp(vUv - vec2(ca, 0.0), 0.001, 0.999)).b;
                 vec3 col = (vec3(r, g, b) - 0.5) * 1.08 + 0.52;
-                col *= (1.0 + uHover * 0.1);
+                // Subtle physical optical museum-glass specular ribbon reacting to tilt/hover!
+                float diag = (vUv.x - 0.5) * 0.9 + (vUv.y - 0.5) * 0.4;
+                float sheen = exp(-pow((diag - uLook.x * 0.45 - sin(uTime * 0.45) * 0.25) * 9.0, 2.0));
+                col += vec3(0.96, 0.98, 1.0) * sheen * (0.045 + uHover * 0.075);
+                col *= (1.0 + uHover * 0.09);
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
@@ -2461,7 +2664,7 @@
               uniform vec3 uColor; varying vec2 vUv;
               void main(){
                 float d = length((vUv - 0.5) * 2.0);
-                gl_FragColor = vec4(uColor, pow(max(0.0, 1.0 - d), 2.5) * 0.42);
+                gl_FragColor = vec4(uColor, pow(max(0.0, 1.0 - d), 2.5) * 0.44);
               }
             `
           });
@@ -2469,7 +2672,6 @@
           glow.position.z = -0.7;
           grp.add(glow);
 
-          // On mobile 16:9 widescreen worlds, add a subtle glossy obsidian reflection sheen below the screen!
           if (isMobile && isWide) {
             const reflMat = new THREE.ShaderMaterial({
               transparent: true, depthWrite: false,
@@ -2491,13 +2693,13 @@
           }
 
           filmScreens.push({
-            film: f, group: grp, mesh, uniforms: screenUniforms, borderMat, bracketMat,
+            film: f, group: grp, mesh, brackets, uniforms: screenUniforms, borderMat, bracketMat,
             posterTex, videoTex: null, vidEl: document.getElementById(f.vidDom),
             videoActive: false, hoverVal: 0, baseX: xPos, baseY: yPos, baseRotY
           });
         });
 
-        /* ---- E. STATION 07 · 3D GYROSCOPIC MERCURY REACTOR + SHOCKWAVE + ORBITING VIDEO RING ---- */
+        /* ---- E. STATION 07 · TRANSFORMING 3D GYROSCOPIC MERCURY REACTOR ---- */
         const labGroup = new THREE.Group();
         labGroup.position.set(0, isMobile ? 2.3 : 0.72, -181.5);
         scene.add(labGroup);
@@ -2518,7 +2720,7 @@
             uniform float uTime; uniform float uMorph; uniform float uPulse;
             varying vec3 vNormal; varying vec3 vViewPos;
             void main() {
-              float wave = sin(position.x * 3.8 + uTime * 2.4) * cos(position.y * 3.8 - uTime * 1.9) * (0.045 + uMorph * 0.065 + uPulse * 0.14);
+              float wave = sin(position.x * (3.8 + uMorph * 3.0) + uTime * 2.4) * cos(position.y * (3.8 + uMorph * 3.0) - uTime * 1.9) * (0.045 + uMorph * 0.08 + uPulse * 0.16);
               vec4 mv = modelViewMatrix * vec4(position + normal * wave, 1.0);
               vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
               gl_Position = projectionMatrix * mv;
@@ -2529,7 +2731,7 @@
             varying vec3 vNormal; varying vec3 vViewPos;
             void main() {
               vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
-              float fres = pow(1.0 - max(dot(N, V), 0.0), 2.6);
+              float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);
               float s1 = smoothstep(0.62, 0.94, sin(R.y * 9.0 + R.x * 4.5 + uTime * 0.7) * 0.5 + 0.5);
               float s2 = smoothstep(0.75, 0.98, cos(R.x * 11.0 - R.z * 5.0 - uTime * 0.55) * 0.5 + 0.5);
               float keySpec = pow(max(dot(R, normalize(vec3(0.5, 0.85, 0.45))), 0.0), 22.0);
@@ -2537,7 +2739,7 @@
               vec3 obsidian = vec3(0.025, 0.026, 0.032), mercury = vec3(0.97, 0.96, 0.94);
               vec3 col = mix(obsidian, mercury, s1 * 0.82 + s2 * 0.45 + keySpec * 1.1);
               vec3 coat = mix(uAccent, uAccent2, smoothstep(-1.0, 1.0, R.x + sin(uTime) * 0.4));
-              col += coat * (fres * (0.95 + uPulse * 0.9) + rimSpec * 0.65);
+              col += coat * (fres * (0.98 + uPulse * 0.95) + rimSpec * 0.68);
               col += mercury * pow(fres, 4.0) * 0.9;
               gl_FragColor = vec4(col, 1.0);
             }
@@ -2579,10 +2781,10 @@
         reactorCoreGrp.add(gimbal3);
 
         const shockMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide });
-        const shockRing = new THREE.Mesh(new THREE.RingGeometry(1.8, 1.92, 64), shockMat);
+        const shockRing = new THREE.Mesh(new THREE.RingGeometry(1.8, 1.94, 64), shockMat);
         reactorCoreGrp.add(shockRing);
 
-        const vCount = isMobile ? 90 : 320;
+        const vCount = isMobile ? 95 : 320;
         const vPos = new Float32Array(vCount * 3);
         for (let i = 0; i < vCount; i++) {
           const rad = 2.0 + Math.random() * 2.5, ang = Math.random() * Math.PI * 2;
@@ -2638,16 +2840,17 @@
           });
         });
 
-        /* ---- F. INTERACTIVE POINTER, TOUCH SWIPE & PHONE GYROSCOPE TILT ---- */
+        /* ---- F. INTERACTIVE POINTER, SPRING-INERTIA COIN SPIN & PHONE GYROSCOPE ---- */
         let targetLookX = 0, targetLookY = 0, lookX = 0, lookY = 0;
-        let emblemTouchTiltX = 0, emblemTouchTiltY = 0;
+        let emblemSpinAng = 0, emblemSpinVel = 0;
         let dragMode = null, dragLastX = 0, dragLastY = 0, dragDist = 0;
-        let labSpinVel = 0, labPulse = 0, shockProg = 1.0;
+        let labSpinVel = 0, labPulse = 0, shockProg = 1.0, breakProg = 1.0, brokeEmblem = false;
 
         function triggerShockwave() {
           labPulse = 1.0;
           shockProg = 0.0;
-          tickSound(86, 0.24, 0.14, true);
+          haptic(12);
+          tickSound(84, 0.24, 0.14, true);
         }
 
         canvas.addEventListener('pointerdown', (e) => {
@@ -2672,10 +2875,9 @@
           dragLastX = e.clientX;
           dragLastY = e.clientY;
           if (dragMode === 'lab') {
-            labSpinVel += dx * 0.0095;
+            labSpinVel += dx * 0.01;
           } else if (dragMode === 'emblem') {
-            emblemTouchTiltX = Math.max(-1.2, Math.min(1.2, emblemTouchTiltX + dx * 0.008));
-            emblemTouchTiltY = Math.max(-0.8, Math.min(0.8, emblemTouchTiltY - dy * 0.006));
+            emblemSpinVel += dx * 0.013;
           }
         });
         window.addEventListener('pointerup', () => { dragMode = null; });
@@ -2688,10 +2890,10 @@
           }, { passive: true });
         }
 
-        let targetMorph = 0, targetWire = 0.06, labSpin = 0.55;
+        let targetMorph = 0, targetWire = 0.06, targetWireScale = 1.0, labSpin = 0.55;
         labCtrl = {
           setMode(m) {
-            targetMorph = m.morph; targetWire = m.wire; labSpin = m.spin;
+            targetMorph = m.morph; targetWire = m.wire; targetWireScale = m.wireScale || 1.0; labSpin = m.spin;
             triggerShockwave();
             coreUniforms.uAccent.value.set(m.accent);
             coreUniforms.uAccent2.value.set(m.accent2 || m.accent);
@@ -2699,6 +2901,7 @@
             labRing3Mat.color.set(m.accent2 || m.accent);
             wireMat.color.set(m.accent2 || '#ffffff');
             shockMat.color.set(m.accent2 || '#ffffff');
+            if (m.neb && activeStationIdx === 7) targetNebColor.set(m.neb);
           }
         };
 
@@ -2744,8 +2947,8 @@
           camera.updateProjectionMatrix();
         });
 
-        /* ---- G. REAL-TIME 60FPS CHOREOGRAPHED FLIGHT LOOP ---- */
-        let currentPos = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0;
+        /* ---- G. REAL-TIME 60FPS LIVING UNIVERSE FLIGHT LOOP ---- */
+        let currentPos = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
         const clock = new THREE.Clock();
 
         function animate() {
@@ -2754,6 +2957,29 @@
 
           const dt = Math.min(0.05, clock.getDelta() || 0.016);
           const t = clock.getElapsedTime();
+
+          // Autonomous Director's Auto-Pilot Cruise!
+          if (autoPilotOn) {
+            const ms = maxScroll();
+            const fracNow = window.scrollY / ms;
+            // Slower loving cruise near stations, brisk exhilarating glide between them
+            const segPhase = (fracNow * N_SEG) % 1;
+            const nearStation = Math.abs(segPhase - 0.5) > 0.34;
+            const speed = nearStation ? 0.0135 : 0.034;
+            const nextY = window.scrollY + speed * ms * dt;
+            if (nextY >= ms - 2) {
+              window.scrollTo(0, ms);
+              setAutoPilot(false);
+            } else {
+              window.scrollTo(0, nextY);
+            }
+            // During Station 07 Lab, auto-cycle reactor modes!
+            if (activeStationIdx === 7) {
+              autoPhaseTimer += dt;
+              if (autoPhaseTimer > 1.8 && labModeKey === 'cinema') selectLabMode('systems');
+              else if (autoPhaseTimer > 3.6 && labModeKey === 'systems') selectLabMode('hybrid');
+            }
+          }
 
           const rawFrac = Math.max(0, Math.min(1, window.scrollY / maxScroll()));
           const targetPos = cinemaDwellStation(rawFrac * N_SEG);
@@ -2766,13 +2992,26 @@
           const speedNorm = Math.min(1.0, Math.abs(zVel) / 56.0);
           warpEnergy += (speedNorm - warpEnergy) * Math.min(1, dt * 7.5);
 
-          bgColor.lerp(targetFogColor, Math.min(1, dt * 3.2));
+          // Morph living volumetric world atmosphere + weather particles!
+          bgColor.lerp(targetFogColor, Math.min(1, dt * 3.0));
           scene.fog.color.copy(bgColor);
+          nebUniforms.uColor.value.lerp(targetNebColor, Math.min(1, dt * 2.4));
+          nebUniforms.uTime.value = t;
+          nebUniforms.uWarp.value = warpEnergy;
+          nebUniforms.uLook.value.set(lookX, lookY);
 
-          emblemTouchTiltX *= Math.pow(0.18, dt);
-          emblemTouchTiltY *= Math.pow(0.18, dt);
-          lookX += (targetLookX + emblemTouchTiltX - lookX) * Math.min(1, dt * 5.5);
-          lookY += (targetLookY + emblemTouchTiltY - lookY) * Math.min(1, dt * 5.5);
+          ptColorCur.lerp(targetPtColor, Math.min(1, dt * 2.8));
+          gateAccentMat.color.lerp(targetPtColor, Math.min(1, dt * 2.4));
+          curWeather += (targetWeatherMode - curWeather) * Math.min(1, dt * 3.5);
+          pMat.uniforms.uWeather.value = Math.round(curWeather);
+
+          // Spring-damped zero-gravity titanium coin spin on emblem!
+          emblemSpinAng += emblemSpinVel * dt * 2.6;
+          emblemSpinVel *= Math.pow(0.14, dt);
+          if (!dragMode) emblemSpinAng *= Math.pow(0.16, dt);
+
+          lookX += (targetLookX - lookX) * Math.min(1, dt * 5.2);
+          lookY += (targetLookY - lookY) * Math.min(1, dt * 5.2);
 
           /* ---- CHOREOGRAPHY 1: OPENING GLIDE-ALONG THE 3D CHROME EMBLEM ---- */
           const p01 = Math.max(0, Math.min(1, currentPos));
@@ -2780,13 +3019,29 @@
           const emblemTurn = smoothstep(0.03, 0.46, p01);
           const emblemShift = smoothstep(0.04, 0.62, p01);
 
+          // Breakthrough optical shockwave when skimming past the emblem rim into World 01!
+          if (p01 > 0.36 && !brokeEmblem) {
+            brokeEmblem = true;
+            breakProg = 0.0;
+            tickSound(74, 0.32, 0.15, true);
+          } else if (p01 < 0.14) {
+            brokeEmblem = false;
+          }
+          if (breakProg < 1.0) {
+            breakProg = Math.min(1.0, breakProg + dt * 1.5);
+            breakRing.scale.setScalar(1.0 + breakProg * 3.2);
+            breakRingMat.opacity = (1.0 - breakProg) * 0.68;
+          } else {
+            breakRingMat.opacity = 0;
+          }
+
           emblemGroup.position.x = -(isMobile ? 1.25 : 2.15) * emblemShift;
           emblemGroup.position.y = emblemBaseY + Math.sin(t * 0.9) * 0.07 + glideBell * (isMobile ? 0.12 : 0.06);
-          emblemGroup.rotation.y = -(isMobile ? 0.52 : 0.58) * emblemTurn + lookX * 0.22;
+          emblemGroup.rotation.y = -(isMobile ? 0.52 : 0.58) * emblemTurn + lookX * 0.22 + emblemSpinAng;
           emblemGroup.rotation.x = 0.07 * glideBell - lookY * 0.14;
 
           emblemFaceUniforms.uTime.value = t;
-          emblemFaceUniforms.uLook.value.set(lookX, lookY);
+          emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
           emblemFaceUniforms.uGlide.value = glideBell;
           chromeRimUniforms.uTime.value = t;
           chromeRimUniforms.uGlide.value = glideBell;
@@ -2795,11 +3050,13 @@
 
           const ringExp = 1.0 + emblemShift * 0.58;
           emRing1.scale.setScalar(ringExp);
-          emRing2.scale.setScalar(ringExp);
-          emRing1.rotation.z = t * 0.24 + emblemShift * 1.1;
-          emRing2.rotation.z = -t * 0.31 - emblemShift * 1.25;
+          emRing2Grp.scale.setScalar(ringExp);
+          emRing1.rotation.z = t * 0.28 + emblemShift * 1.1;
+          emRing2Grp.rotation.z = -t * 0.36 - emblemShift * 1.25;
+          orb1.lookAt(camera.position);
+          orb2.lookAt(camera.position);
 
-          /* ---- CHOREOGRAPHY 2: BANKING S-CURVE CAMERA FLIGHT (ZERO GIMBAL FLIP) ---- */
+          /* ---- CHOREOGRAPHY 2: BANKING S-CURVE CAMERA FLIGHT ---- */
           const afterEmblem = smoothstep(0.62, 1.02, currentPos);
           const slalomX = Math.sin(currentPos * Math.PI * 0.85) * (isMobile ? 0.22 : 1.05) * afterEmblem;
           const slalomY = Math.cos(currentPos * Math.PI * 0.6) * (isMobile ? 0.12 : 0.24) * afterEmblem;
@@ -2821,15 +3078,25 @@
             camera.fov = dynFov;
             camera.updateProjectionMatrix();
           }
-          if (hudFov) hudFov.textContent = `FOV ${Math.round(dynFov)}°`;
+          if (hudMach) hudMach.textContent = `MACH ${(warpEnergy * 2.8).toFixed(1)}`;
           if (progressFill) progressFill.style.transform = `scaleX(${rawFrac.toFixed(4)})`;
 
-          // Anamorphic Optical Warp Flare + Live Web Audio Whoosh!
-          const flareOp = Math.min(0.82, Math.max(0, (warpEnergy - 0.14) * 1.15));
+          // Dilating Optical ARRI Aperture Gates!
+          for (let i = 0; i < apertureGates.length; i++) {
+            const g = apertureGates[i];
+            const dz = currentZ - g.z;
+            g.m1.rotation.z += dt * 0.09 * g.dir * (1 + warpEnergy * 2.5);
+            g.m2.rotation.z -= dt * 0.13 * g.dir * (1 + warpEnergy * 2.5);
+            const dilate = dz > -4 && dz < 14 ? 1.0 + smoothstep(14, 1, dz) * 0.28 : 1.0;
+            g.group.scale.setScalar(dilate);
+          }
+
+          // Anamorphic Optical Warp Flare + Velocity Whoosh Audio!
+          const flareOp = Math.min(0.84, Math.max(0, (warpEnergy - 0.14) * 1.18));
           if (warpFlare) {
             warpFlare.style.opacity = flareOp.toFixed(3);
             if (flareOp > 0.01) {
-              warpFlare.style.transform = `scaleX(${(0.75 + warpEnergy * 0.55).toFixed(3)}) scaleY(${(0.7 + warpEnergy * 0.7).toFixed(3)})`;
+              warpFlare.style.transform = `scaleX(${(0.75 + warpEnergy * 0.58).toFixed(3)}) scaleY(${(0.7 + warpEnergy * 0.72).toFixed(3)})`;
             }
           }
           updateWarpWhoosh(warpEnergy, glideBell * (p01 > 0.04 ? 1 : 0));
@@ -2880,14 +3147,17 @@
             fs.uniforms.uWarp.value = warpEnergy;
             fs.uniforms.uHover.value = fs.hoverVal;
             fs.uniforms.uTime.value = t;
+            fs.uniforms.uLook.value.set(lookX, lookY);
             fs.borderMat.opacity = 0.2 + (near ? 0.34 : 0) + fs.hoverVal * 0.45;
-            fs.bracketMat.opacity = near ? 0.62 : 0.16;
+            fs.bracketMat.opacity = near ? (0.58 + fs.hoverVal * 0.4) : 0.16;
+            // Autofocus bracket lock expansion on hover!
+            fs.brackets.scale.setScalar(1.0 + fs.hoverVal * 0.045);
 
             const approach = smoothstep(32, 11.5, dz);
             const passBy = smoothstep(4.5, -5.0, dz);
             const sideDir = (i % 2 === 0 ? -1 : 1);
-            fs.group.rotation.y = fs.baseRotY + (1 - approach) * sideDir * 0.24 + (isHov ? -fs.baseRotY * 0.55 : 0);
-            fs.group.rotation.x = (1 - approach) * 0.08;
+            fs.group.rotation.y = fs.baseRotY + (1 - approach) * sideDir * 0.24 + (isHov ? -fs.baseRotY * 0.55 + lookX * 0.08 : 0);
+            fs.group.rotation.x = (1 - approach) * 0.08 - (isHov ? lookY * 0.05 : 0);
             fs.group.position.x = fs.baseX + passBy * sideDir * (isMobile ? 0.55 : 1.25);
             fs.group.position.y = fs.baseY + Math.sin(t * 0.95 + i * 1.4) * 0.06 - (1 - approach) * 0.45;
             fs.group.scale.setScalar(0.92 + approach * 0.08);
@@ -2917,12 +3187,14 @@
             }
           }
 
-          // Update 3D Gyroscopic Mercury Reactor (Station 07)
+          // Update Transforming 3D Gyroscopic Mercury Reactor (Station 07)
           coreUniforms.uTime.value = t;
           coreUniforms.uMorph.value += (targetMorph - coreUniforms.uMorph.value) * Math.min(1, dt * 4.5);
           labPulse = Math.max(0, labPulse - dt * 1.8);
           coreUniforms.uPulse.value = labPulse;
           wireMat.opacity += (targetWire - wireMat.opacity) * Math.min(1, dt * 4.5);
+          const curWS = wireCage.scale.x + (targetWireScale - wireCage.scale.x) * Math.min(1, dt * 4.2);
+          wireCage.scale.setScalar(curWS);
 
           if (shockProg < 1.0) {
             shockProg = Math.min(1.0, shockProg + dt * 1.65);
@@ -2987,7 +3259,7 @@
 
       if (typeof THREE !== 'undefined') init3DUniverse();
 
-      /* ==================== 10. BILINGUAL DIRECT BRIEF LAUNCHER ==================== */
+      /* ==================== 11. BILINGUAL DIRECT BRIEF LAUNCHER ==================== */
       const briefForm = document.getElementById('briefForm');
       const briefScope = document.getElementById('briefScope');
       const briefName = document.getElementById('briefName');
