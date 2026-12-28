@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>CHUPRIKOV OS — Studio Command Center</title>
+  <title>CHUPRIKOV OS — Studio Deal Deck & Command</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #040407;
-      --bg-elev: #0b0c11;
-      --card: rgba(255, 255, 255, 0.036);
-      --card-hi: rgba(255, 255, 255, 0.068);
-      --line: rgba(255, 255, 255, 0.09);
-      --line-hi: rgba(255, 255, 255, 0.18);
-      --ink: #f3f1ec;
-      --muted: rgba(243, 241, 236, 0.56);
-      --chrome: #d8d3c8;
-      --gold: #d9a760;
-      --red: #e04638;
-      --green: #3cd07d;
-      --blue: #5aa8ff;
+      --bg: #030306;
+      --bg-2: #0a0b10;
+      --glass: rgba(16, 18, 26, 0.72);
+      --card: rgba(255, 255, 255, 0.042);
+      --card-hi: rgba(255, 255, 255, 0.075);
+      --line: rgba(255, 255, 255, 0.095);
+      --line-hi: rgba(255, 255, 255, 0.20);
+      --ink: #f5f2eb;
+      --muted: rgba(245, 242, 235, 0.56);
+      --chrome: #dcd6ca;
+      --gold: #e0ae65;
+      --amber: #f29d4b;
+      --red: #ec4d40;
+      --green: #38d984;
+      --blue: #5eaaff;
+      --f-disp: 'Syne', 'Manrope', sans-serif;
       --f-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --f-mono: 'IBM Plex Mono', monospace;
       --safe-top: env(safe-area-inset-top, 0px);
@@ -37,222 +40,323 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* Anamorphic cinema ambient glow + ultra-fine 35mm grain */
     body::before {
       content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(620px 360px at 88% -8%, rgba(217, 167, 96, 0.11), transparent 65%),
-        radial-gradient(480px 340px at 8% 12%, rgba(90, 168, 255, 0.07), transparent 68%);
-      z-index: 0;
+        radial-gradient(540px 360px at 92% -6%, rgba(224, 174, 101, 0.14), transparent 64%),
+        radial-gradient(460px 380px at 6% 18%, rgba(94, 170, 255, 0.09), transparent 66%),
+        radial-gradient(520px 320px at 50% 102%, rgba(56, 217, 132, 0.06), transparent 62%);
+    }
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Lock overlay for non-owner public web access */
+    /* Owner Lock Overlay */
     .lock-screen {
       position: fixed; inset: 0; z-index: 999;
-      background: rgba(4, 4, 7, 0.96); backdrop-filter: blur(22px);
+      background: rgba(3, 3, 6, 0.96); backdrop-filter: blur(26px);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       padding: 28px; text-align: center;
     }
     .lock-screen.is-open { display: flex; }
     .lock-box {
-      width: 100%; max-width: 340px; padding: 24px; border-radius: 18px;
-      background: var(--bg-elev); border: 1px solid var(--line-hi);
+      width: 100%; max-width: 336px; padding: 26px 22px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(22,24,33,0.95), rgba(10,11,16,0.98));
+      border: 1px solid var(--line-hi); box-shadow: 0 24px 70px rgba(0,0,0,0.65);
     }
-    .lock-kicker { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
-    .lock-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .lock-sub { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+    .lock-kicker { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+    .lock-title { font-family: var(--f-disp); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .lock-sub { font-size: 12.5px; color: var(--muted); line-height: 1.48; margin-bottom: 18px; }
     .lock-input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
+      width: 100%; padding: 13px 14px; border-radius: 14px;
       background: rgba(255,255,255,0.05); border: 1px solid var(--line-hi);
-      color: var(--ink); font-family: var(--f-mono); font-size: 15px; text-align: center;
-      letter-spacing: 0.2em; margin-bottom: 12px; outline: none;
+      color: var(--ink); font-family: var(--f-mono); font-size: 17px; text-align: center;
+      letter-spacing: 0.28em; margin-bottom: 12px; outline: none;
     }
 
-    /* Top Header */
-    .app-shell { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding-bottom: calc(92px + var(--safe-bot)); }
+    /* Main Shell */
+    .shell { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; padding-bottom: calc(96px + var(--safe-bot)); }
+
+    /* Cinema Top Bar */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
-      background: rgba(4, 4, 7, 0.84); backdrop-filter: blur(18px);
+      padding: calc(10px + var(--safe-top)) 16px 10px 16px;
+      background: rgba(3, 3, 6, 0.78); backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--green);
-      box-shadow: 0 0 12px var(--green); flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .live-ring {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 14px var(--green); flex-shrink: 0; position: relative;
     }
-    .brand-dot.offline { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
-    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
-    .brand-sub { font-family: var(--f-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
-    .top-pill {
-      font-family: var(--f-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
-      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-hi);
-      background: rgba(255,255,255,0.04); color: var(--chrome); cursor: pointer;
+    .live-ring.warn { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .brand-title { font-family: var(--f-disp); font-weight: 800; font-size: 15px; letter-spacing: 0.04em; line-height: 1.05; }
+    .brand-sub { font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+    .top-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .goal-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--f-mono); font-size: 10.5px; font-weight: 600;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(56, 217, 132, 0.10); border: 1px solid rgba(56, 217, 132, 0.35); color: var(--green);
     }
-    .top-pill.live { border-color: rgba(60,208,125,0.45); color: var(--green); background: rgba(60,208,125,0.08); }
-
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      padding: 12px 16px 6px 16px;
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-hi);
+      background: rgba(255,255,255,0.04); color: var(--chrome); font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .kpi {
-      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 11px;
-    }
-    .kpi-label { font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-    .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-val.gold { color: var(--gold); }
-    .kpi-val.green { color: var(--green); }
-    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .icon-btn:active { transform: scale(0.92); }
 
     /* Views */
-    .view { display: none; padding: 10px 16px 20px 16px; }
+    .view { display: none; padding: 10px 14px 18px 14px; }
     .view.is-active { display: block; }
-    .sec-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin: 8px 0 10px 0;
-    }
-    .sec-title { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--chrome); }
-    .sec-meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); }
 
     /* Filter Chips */
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; scrollbar-width: none; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px 0; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      flex: 0 0 auto; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--line); color: var(--muted); cursor: pointer;
+      flex: 0 0 auto; font-family: var(--f-sans); font-size: 11.5px; font-weight: 700;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: all 0.18s ease;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--line); color: var(--muted);
     }
-    .chip.is-on { background: var(--ink); color: #050507; border-color: var(--ink); }
+    .chip.is-on {
+      background: var(--ink); color: #050508; border-color: var(--ink);
+      box-shadow: 0 6px 20px rgba(245, 242, 235, 0.18);
+    }
 
-    /* Cards */
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 14px; margin-bottom: 10px;
+    /* ==================== CINEMATIC SWIPE TINDER DECK ==================== */
+    .deck-stage {
+      position: relative; width: 100%; min-height: 468px; margin-bottom: 12px;
+      perspective: 1200px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .badge {
+    .swipe-card {
+      position: absolute; inset: 0;
+      border-radius: 24px;
+      background: linear-gradient(168deg, rgba(24, 27, 38, 0.94) 0%, rgba(10, 11, 16, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.12);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      will-change: transform, opacity;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, border-color 0.2s ease;
+      user-select: none; touch-action: pan-y; overflow: hidden;
+    }
+    .swipe-card.is-dragging { transition: none !important; cursor: grabbing; }
+    .swipe-card[data-depth="0"] { z-index: 10; transform: translate3d(0,0,0) scale(1); }
+    .swipe-card[data-depth="1"] { z-index: 6; transform: translate3d(0, 11px, 0) scale(0.955); opacity: 0.72; pointer-events: none; }
+    .swipe-card[data-depth="2"] { z-index: 3; transform: translate3d(0, 22px, 0) scale(0.91); opacity: 0.40; pointer-events: none; }
+
+    /* Cinema ambient header stripe inside card */
+    .card-glow {
+      position: absolute; top: -40px; right: -40px; width: 190px; height: 150px; pointer-events: none;
+      border-radius: 50%; filter: blur(42px); opacity: 0.24;
+    }
+    .card-glow.venue { background: var(--amber); }
+    .card-glow.us { background: var(--blue); }
+    .card-glow.ru { background: var(--gold); }
+
+    /* Swipe Stamps (SEND / SKIP) */
+    .stamp {
+      position: absolute; top: 22px; z-index: 25; pointer-events: none;
+      font-family: var(--f-disp); font-weight: 800; font-size: 16px; letter-spacing: 0.1em;
+      padding: 7px 14px; border-radius: 12px; border: 2.5px solid; opacity: 0;
+      text-transform: uppercase; backdrop-filter: blur(8px);
+    }
+    .stamp.send { left: 18px; color: var(--green); border-color: var(--green); background: rgba(56,217,132,0.16); transform: rotate(-10deg); }
+    .stamp.skip { right: 18px; color: var(--red); border-color: var(--red); background: rgba(236,77,64,0.16); transform: rotate(10deg); }
+
+    .sc-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .pill {
       display: inline-flex; align-items: center; gap: 5px; font-family: var(--f-mono);
-      font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--chrome);
+      font-size: 9.8px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--chrome);
+      background: rgba(255,255,255,0.04);
     }
-    .badge.us { border-color: rgba(90,168,255,0.45); color: var(--blue); background: rgba(90,168,255,0.1); }
-    .badge.ru { border-color: rgba(217,167,96,0.45); color: var(--gold); background: rgba(217,167,96,0.1); }
-    .badge.ok { border-color: rgba(60,208,125,0.45); color: var(--green); background: rgba(60,208,125,0.1); }
-    .badge.next { border-color: rgba(224,70,56,0.55); color: #ff796c; background: rgba(224,70,56,0.12); }
+    .pill.venue { border-color: rgba(242,157,75,0.45); color: #ffc080; background: rgba(242,157,75,0.12); }
+    .pill.us { border-color: rgba(94,170,255,0.45); color: #99cbff; background: rgba(94,170,255,0.12); }
+    .pill.ru { border-color: rgba(224,174,101,0.45); color: var(--gold); background: rgba(224,174,101,0.12); }
+    .pill.smtp { border-color: rgba(56,217,132,0.5); color: var(--green); background: rgba(56,217,132,0.12); }
+    .pill.red { border-color: rgba(236,77,64,0.55); color: #ff8a80; background: rgba(236,77,64,0.14); }
 
-    .card-title { font-size: 15px; font-weight: 700; line-height: 1.32; letter-spacing: -0.01em; margin-bottom: 6px; }
-    .card-desc { font-size: 12.5px; line-height: 1.48; color: var(--muted); margin-bottom: 10px; }
-    .card-meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--muted); }
-
-    /* Telegram Post Bubble Preview */
-    .tg-bubble {
-      background: #141922; border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px; overflow: hidden; margin: 8px 0 10px 0;
+    .sc-title { position: relative; z-index: 2; font-family: var(--f-sans); font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .sc-subrow { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 9px; }
+    .sc-link {
+      font-family: var(--f-mono); font-size: 10.5px; color: var(--gold); text-decoration: none;
+      border-bottom: 1px dashed rgba(224,174,101,0.45); padding-bottom: 1px;
     }
-    .tg-media-bar {
-      background: #0d1118; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,0.06); font-family: var(--f-mono); font-size: 10.5px; color: var(--gold);
+    .sc-email { font-family: var(--f-mono); font-size: 10.5px; color: var(--green); background: rgba(56,217,132,0.09); padding: 2px 7px; border-radius: 6px; }
+    .sc-brief { position: relative; z-index: 2; font-size: 12.2px; line-height: 1.44; color: var(--muted); margin-bottom: 10px; }
+
+    .pitch-wrap {
+      position: relative; z-index: 2; flex: 1; min-height: 155px; max-height: 210px;
+      background: rgba(3, 4, 8, 0.65); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px; padding: 10px 11px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .pitch-subj {
+      font-family: var(--f-mono); font-size: 10px; color: var(--gold); padding-bottom: 6px; margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pitch-body {
+      font-family: var(--f-mono); font-size: 10.8px; line-height: 1.48; color: #e4ded3;
+      white-space: pre-wrap; overflow-y: auto; flex: 1;
+    }
+    .pitch-edit {
+      width: 100%; flex: 1; background: transparent; border: none; color: #fff;
+      font-family: var(--f-mono); font-size: 11px; line-height: 1.46; resize: none; outline: none;
+    }
+
+    .sc-foot {
+      position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+      padding-top: 9px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.07);
+      font-family: var(--f-mono); font-size: 9.8px; color: var(--muted);
+    }
+
+    /* Tactile Circular Swipe Controls */
+    .deck-controls {
+      display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 14px 0;
+    }
+    .ctrl-circle {
+      border-radius: 50%; border: 1px solid var(--line-hi); background: rgba(255,255,255,0.045);
+      color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.2s ease; backdrop-filter: blur(12px);
+    }
+    .ctrl-circle:active { transform: scale(0.9); }
+    .ctrl-sm { width: 42px; height: 42px; font-size: 15px; color: var(--chrome); }
+    .ctrl-lg { width: 58px; height: 58px; font-size: 22px; }
+    .ctrl-skip { border-color: rgba(236,77,64,0.45); color: #ff7c70; background: rgba(236,77,64,0.09); }
+    .ctrl-send {
+      width: 66px; height: 66px; font-size: 24px;
+      background: linear-gradient(135deg, #f5f2eb 0%, #c8f7dc 100%); color: #050807;
+      border-color: rgba(255,255,255,0.8); box-shadow: 0 12px 32px rgba(56,217,132,0.28);
+    }
+
+    /* Autopilot Strip */
+    .auto-strip {
+      background: linear-gradient(135deg, rgba(224,174,101,0.10), rgba(56,217,132,0.06));
+      border: 1px solid rgba(224,174,101,0.28); border-radius: 18px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .auto-t { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; }
+    .auto-s { font-family: var(--f-mono); font-size: 10px; color: var(--muted); }
+
+    /* Generic Glass Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 14px; margin-bottom: 10px; backdrop-filter: blur(10px);
+    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 10px 0; }
+    .sec-title { font-family: var(--f-sans); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--chrome); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sec-meta { font-family: var(--f-mono); font-size: 10px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* Visual Cinema Post Card */
+    .post-poster {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden;
+      background: #0c0e14; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 10px;
+    }
+    .post-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .post-poster::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 40%, rgba(0,0,0,0.72) 100%);
+    }
+    .poster-tag {
+      position: absolute; top: 9px; left: 9px; right: 9px; z-index: 2; font-family: var(--f-mono); font-size: 9.5px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px; background: rgba(4,4,8,0.75); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18); color: #fff; width: fit-content; max-width: calc(100% - 18px);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .poster-res {
+      position: absolute; bottom: 8px; right: 9px; z-index: 2; font-family: var(--f-mono); font-size: 9.5px; color: var(--gold);
     }
     .tg-text {
-      padding: 12px; font-size: 13px; line-height: 1.5; color: #e8edf5; white-space: pre-wrap;
+      background: #111621; border: 1px solid rgba(255,255,255,0.07); border-radius: 13px;
+      padding: 11px 12px; font-size: 12.6px; line-height: 1.5; color: #e8edf5; white-space: pre-wrap; margin-bottom: 9px;
     }
     .tg-text b { font-weight: 700; color: #fff; }
-    .tg-text code {
-      font-family: var(--f-mono); font-size: 11.5px; background: rgba(90,168,255,0.14);
-      color: #8cc4ff; padding: 1px 5px; border-radius: 4px;
-    }
-    .tg-files { padding: 0 12px 10px 12px; display: flex; flex-direction: column; gap: 5px; }
-    .tg-file {
-      font-family: var(--f-mono); font-size: 10.5px; color: var(--chrome);
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 8px; padding: 6px 9px;
-    }
-    .tg-inline-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0 12px 12px 12px; }
-    .tg-ibtn {
-      text-align: center; font-size: 11.5px; font-weight: 600; color: #d8e7ff;
-      background: rgba(90,168,255,0.14); border-radius: 8px; padding: 7px 6px;
-    }
+    .tg-text code { font-family: var(--f-mono); font-size: 11px; background: rgba(94,170,255,0.15); color: #90c8ff; padding: 1px 5px; border-radius: 4px; }
 
-    /* Pitch Box */
-    .pitch-box {
-      background: rgba(0,0,0,0.42); border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px; font-family: var(--f-mono); font-size: 11px; line-height: 1.48;
-      color: #dfd9ce; white-space: pre-wrap; margin-bottom: 10px; max-height: 150px; overflow-y: auto;
-    }
-
-    /* Buttons */
+    /* Buttons & Inputs */
     .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
     .btn {
-      flex: 1 1 auto; min-height: 38px; padding: 8px 12px; border-radius: 11px;
-      font-family: var(--f-sans); font-size: 12.5px; font-weight: 700;
-      border: 1px solid var(--line-hi); background: rgba(255,255,255,0.05); color: var(--ink);
+      flex: 1 1 auto; min-height: 39px; padding: 8px 12px; border-radius: 12px;
+      font-family: var(--f-sans); font-size: 12px; font-weight: 700;
+      border: 1px solid var(--line-hi); background: rgba(255,255,255,0.055); color: var(--ink);
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       cursor: pointer; text-decoration: none;
     }
-    .btn.primary { background: var(--ink); color: #050507; border-color: var(--ink); }
-    .btn.gold { background: rgba(217,167,96,0.16); color: var(--gold); border-color: rgba(217,167,96,0.45); }
-    .btn.green { background: rgba(60,208,125,0.14); color: var(--green); border-color: rgba(60,208,125,0.4); }
-    .btn.danger { background: rgba(224,70,56,0.14); color: #ff8175; border-color: rgba(224,70,56,0.4); }
+    .btn.primary { background: var(--ink); color: #050508; border-color: var(--ink); }
+    .btn.green { background: rgba(56,217,132,0.15); color: var(--green); border-color: rgba(56,217,132,0.45); }
+    .btn.gold { background: rgba(224,174,101,0.14); color: var(--gold); border-color: rgba(224,174,101,0.42); }
     .btn:active { transform: scale(0.97); }
-
-    /* Editor textarea */
-    .edit-area {
-      width: 100%; min-height: 170px; background: rgba(0,0,0,0.55); border: 1px solid var(--line-hi);
-      border-radius: 12px; padding: 11px; color: var(--ink); font-family: var(--f-sans);
-      font-size: 13px; line-height: 1.48; margin: 8px 0 10px 0; resize: vertical;
-    }
-
-    /* Progress bar */
-    .prog-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin: 8px 0 6px 0; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0%; transition: width 0.35s ease; }
-
-    /* Ecosystem links */
-    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .eco-tile {
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 82px;
-      padding: 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
-      text-decoration: none; color: var(--ink);
-    }
-    .eco-tile .et-k { font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-    .eco-tile .et-v { font-size: 14px; font-weight: 700; margin: 4px 0 2px 0; }
-    .eco-tile .et-s { font-size: 11px; color: var(--green); }
-    .eco-tile .et-s.warn { color: var(--gold); }
-
-    /* Input fields */
-    .inp {
-      width: 100%; padding: 11px 12px; border-radius: 11px; background: rgba(0,0,0,0.45);
-      border: 1px solid var(--line-hi); color: var(--ink); font-family: var(--f-mono); font-size: 12px;
+    .inp, .area {
+      width: 100%; padding: 11px 12px; border-radius: 12px; background: rgba(0,0,0,0.48);
+      border: 1px solid var(--line-hi); color: var(--ink); font-family: var(--f-mono); font-size: 11.5px;
       margin-bottom: 9px; outline: none;
     }
+    .area { min-height: 115px; font-family: var(--f-sans); font-size: 12.5px; line-height: 1.45; resize: vertical; }
 
-    /* Bottom Nav Dock */
-    .dock {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      padding: 8px 12px calc(10px + var(--safe-bot)) 12px;
-      background: rgba(6, 7, 10, 0.90); backdrop-filter: blur(22px);
-      border-top: 1px solid var(--line);
+    /* Toggle Switch */
+    .switch {
+      position: relative; width: 46px; height: 26px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); border: 1px solid var(--line-hi); cursor: pointer; flex-shrink: 0;
+      transition: background 0.2s ease;
     }
-    .dock-in {
-      max-width: 620px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    .switch::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+      background: #fff; transition: transform 0.22s cubic-bezier(0.22,1,0.36,1);
+    }
+    .switch.is-on { background: var(--green); border-color: var(--green); }
+    .switch.is-on::after { transform: translateX(20px); background: #04120a; }
+
+    /* Ecosystem Grid */
+    .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .eco-tile {
+      padding: 11px 12px; border-radius: 15px; background: var(--card); border: 1px solid var(--line);
+      text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 3px;
+    }
+    .eco-k { font-family: var(--f-mono); font-size: 9.2px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .eco-v { font-size: 13.5px; font-weight: 800; }
+    .eco-s { font-size: 10.8px; color: var(--green); }
+    .eco-s.warn { color: var(--gold); }
+
+    /* Floating Glass Island Dock */
+    .dock-wrap {
+      position: fixed; left: 12px; right: 12px; bottom: calc(10px + var(--safe-bot)); z-index: 40;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .dock {
+      pointer-events: auto; width: 100%; max-width: 440px;
+      padding: 6px; border-radius: 26px;
+      background: rgba(12, 14, 21, 0.84); backdrop-filter: blur(26px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.1);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
     .dock-btn {
-      background: transparent; border: none; color: var(--muted); padding: 7px 4px; border-radius: 12px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
-      font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
+      position: relative; background: transparent; border: none; color: var(--muted);
+      padding: 8px 4px; border-radius: 20px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-family: var(--f-mono); font-size: 9.2px; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: all 0.2s ease;
     }
-    .dock-btn span.ic { font-size: 16px; line-height: 1; }
-    .dock-btn.is-active { background: rgba(255,255,255,0.08); color: var(--ink); font-weight: 600; }
+    .dock-btn .ic { font-size: 16px; line-height: 1.05; }
+    .dock-btn.is-active { background: rgba(255,255,255,0.11); color: var(--ink); font-weight: 600; }
+    .dock-badge {
+      position: absolute; top: 4px; right: 18px; min-width: 15px; height: 15px; padding: 0 4px;
+      border-radius: 999px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+    }
+    .dock-badge.is-show { display: flex; }
 
     /* Toast */
     .toast {
-      position: fixed; left: 50%; bottom: calc(84px + var(--safe-bot)); transform: translateX(-50%) translateY(16px);
-      background: #f3f1ec; color: #050507; padding: 9px 15px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none;
-      transition: all 0.22s ease; z-index: 120; white-space: nowrap;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      position: fixed; left: 50%; top: calc(64px + var(--safe-top)); transform: translateX(-50%) translateY(-14px);
+      background: var(--ink); color: #050508; padding: 9px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; opacity: 0; pointer-events: none; z-index: 120;
+      transition: all 0.22s ease; white-space: nowrap; box-shadow: 0 14px 36px rgba(0,0,0,0.55);
     }
     .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -261,133 +365,112 @@
   <!-- Private Owner Access Lock -->
   <div class="lock-screen" id="lockScreen">
     <div class="lock-box">
-      <div class="lock-kicker">CHUPRIKOV OS · PRIVATE</div>
-      <div class="lock-title">Личный пульт студии</div>
-      <div class="lock-sub">Внутри Telegram открывается автоматически для @LiLMonako. В браузере введи PIN-код доступа.</div>
+      <div class="lock-kicker">CHUPRIKOV OS · V2 PRIVATE</div>
+      <div class="lock-title">STUDIO DEAL DECK</div>
+      <div class="lock-sub">Внутри Telegram открывается автоматически для @LiLMonako. В браузере введи PIN-код.</div>
       <input type="password" inputmode="numeric" maxlength="6" class="lock-input" id="pinInput" placeholder="••••" />
       <button class="btn primary" style="width:100%" id="pinUnlockBtn">Войти в CHUPRIKOV OS</button>
     </div>
   </div>
 
-  <div class="app-shell">
+  <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-dot offline" id="syncDot"></span>
-        <div>
+        <span class="live-ring warn" id="syncDot"></span>
+        <div style="min-width:0;">
           <div class="brand-title">CHUPRIKOV OS</div>
-          <div class="brand-sub" id="syncLabel">STUDIO COMMAND · LOCAL</div>
+          <div class="brand-sub" id="syncLabel">SWIPE DECK · ПОДКЛЮЧИ ОБЛАКО</div>
         </div>
       </div>
-      <button class="top-pill" id="syncNowBtn">⟳ Синхр.</button>
+      <div class="top-right">
+        <span class="goal-pill" id="goalPill">🚀 0 / 10</span>
+        <button class="icon-btn" id="syncNowBtn" title="Синхронизировать">⟳</button>
+      </div>
     </header>
 
-    <section class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-label">Посты ТГ</div>
-        <div class="kpi-val" id="kpiPosts">3 / 7</div>
-        <div class="kpi-sub">12:02 МСК авто</div>
+    <!-- ==================== TAB 1: TINDER SWIPE DEAL DECK ==================== -->
+    <main class="view is-active" id="view-swipe">
+      <div class="chips" id="laneChips">
+        <button class="chip is-on" data-lane="all">🔥 Всё</button>
+        <button class="chip" data-lane="VENUE">☕ Заведения (Мир)</button>
+        <button class="chip" data-lane="US">🇺🇸 US Вакансии</button>
+        <button class="chip" data-lane="RU">🇷🇺 RU TG</button>
+        <button class="chip" data-lane="sent">✉️ Отправлено</button>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">US + RU Лиды</div>
-        <div class="kpi-val gold" id="kpiLeads">0</div>
-        <div class="kpi-sub" id="kpiUsSub">жмём на USD</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Отклики сегодня</div>
-        <div class="kpi-val green" id="kpiGoal">0 / 10</div>
-        <div class="kpi-sub">план US-воронки</div>
-      </div>
-    </section>
 
-    <!-- TAB 1: POSTS STUDIO & TELEGRAM PREVIEW -->
-    <main class="view is-active" id="view-posts">
+      <div id="deckContainer">
+        <div class="deck-stage" id="deckStage"></div>
+
+        <div class="deck-controls" id="deckControls">
+          <button class="ctrl-circle ctrl-sm" id="btnUndo" title="Вернуть">↩</button>
+          <button class="ctrl-circle ctrl-lg ctrl-skip" id="btnSkip" title="Пропустить">✕</button>
+          <button class="ctrl-circle ctrl-sm" id="btnEditPitch" title="Править питч">✏️</button>
+          <button class="ctrl-circle ctrl-send" id="btnSend" title="Отправить">🚀</button>
+          <button class="ctrl-circle ctrl-sm" id="btnCopyCard" title="Скопировать питч">📋</button>
+        </div>
+      </div>
+
+      <div id="sentLogView" style="display:none;"></div>
+
+      <div class="auto-strip">
+        <div>
+          <div class="auto-t" id="autoTitle">🤖 Автопилот: выключен</div>
+          <div class="auto-s" id="autoSub">Раз в день 11:00 МСК · зарубежные кафе/отели → Gmail SMTP</div>
+        </div>
+        <button class="btn gold" style="flex:0 0 auto; padding:7px 11px; min-height:34px; font-size:11px;" id="btnQuickBatch">⚡ Пачка 6 писем</button>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: CLIENT EMAIL REPLIES INBOX ==================== -->
+    <main class="view" id="view-replies">
       <div class="sec-head">
-        <span class="sec-title">Контент-план @chuprikov_universe</span>
-        <button class="top-pill" id="triggerPostBtn">▶ Выпустить след.</button>
+        <span class="sec-title">Входящие ответы клиентов</span>
+        <span class="sec-meta">lilmonakorr@gmail.com</span>
+      </div>
+      <div id="repliesList"></div>
+    </main>
+
+    <!-- ==================== TAB 3: VISUAL POST STUDIO ==================== -->
+    <main class="view" id="view-posts">
+      <div class="sec-head">
+        <span class="sec-title">Посты · 12:02 МСК</span>
+        <button class="btn gold" style="flex:0 0 auto; min-height:32px; padding:5px 11px; font-size:11px;" id="triggerPostBtn">▶ Выпустить след.</button>
       </div>
       <div id="postsList"></div>
     </main>
 
-    <!-- TAB 2: US + RU LEADS & OUTREACH CRM -->
-    <main class="view" id="view-leads">
-      <div class="sec-head">
-        <span class="sec-title">Лента заказов (US / RU)</span>
-        <button class="top-pill" id="triggerHunterBtn">⚡ Парсить сейчас</button>
-      </div>
-      <div class="card" style="padding:11px 13px; margin-bottom:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
-          <span>Дневной план US-откликов</span>
-          <span style="font-family:var(--f-mono);color:var(--green);" id="goalText">0 / 10</span>
-        </div>
-        <div class="prog-track"><div class="prog-fill" id="goalBar"></div></div>
-        <div class="card-meta">Жми «Откликнуться» → питч копируется сам и открывается DM / почта / форма.</div>
-      </div>
-      <div class="chips" id="leadFilters">
-        <button class="chip is-on" data-f="all">Все</button>
-        <button class="chip" data-f="US">🇺🇸 США / USD</button>
-        <button class="chip" data-f="RU">🇷🇺 РФ</button>
-        <button class="chip" data-f="new">Новые</button>
-        <button class="chip" data-f="applied">✓ Откликнулся</button>
-      </div>
-      <div id="leadsList"></div>
-    </main>
-
-    <!-- TAB 3: UNIFIED STUDIO BASE & PLATFORMS -->
-    <main class="view" id="view-base">
-      <div class="sec-head">
-        <span class="sec-title">Единая база студии</span>
-        <span class="sec-meta">US + RU Витрины</span>
-      </div>
-      <div class="eco-grid">
-        <a class="eco-tile" href="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/" target="_blank">
-          <span class="et-k">Флагман · US</span><span class="et-v">3D-сайт (EN)</span><span class="et-s">● V10.4 Live</span>
-        </a>
-        <a class="eco-tile" href="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/?lang=ru" target="_blank">
-          <span class="et-k">Флагман · RU</span><span class="et-v">3D-сайт (RU)</span><span class="et-s">● V10.4 Live</span>
-        </a>
-        <a class="eco-tile" href="https://contra.com/chuprikov" target="_blank">
-          <span class="et-k">US Биржа · $0 fee</span><span class="et-v">Contra</span><span class="et-s">● 3 услуги + кейсы</span>
-        </a>
-        <a class="eco-tile" href="https://ytjobs.co/talent/profile/696009" target="_blank">
-          <span class="et-k">US YouTube</span><span class="et-v">YTJobs</span><span class="et-s warn">◐ Залить 3 YouTube</span>
-        </a>
-        <a class="eco-tile" href="https://x.com/DaniilChuprikov" target="_blank">
-          <span class="et-k">US Соцсеть</span><span class="et-v">X (Twitter)</span><span class="et-s warn">◐ Шапка + шоурил</span>
-        </a>
-        <a class="eco-tile" href="https://t.me/chuprikov_universe" target="_blank">
-          <span class="et-k">Топ-1 трафик</span><span class="et-v">@chuprikov_universe</span><span class="et-s">● Автопост 12:02</span>
-        </a>
-      </div>
-
-      <div class="sec-head"><span class="sec-title">US-биржи для авто-откликов (аккаунты)</span></div>
-      <div class="card">
-        <div class="card-desc" style="margin-bottom:8px;">Платформы, откуда парсер уже тянет USD-заказы. Где есть зелёный статус — можно откликаться сразу:</div>
-        <div id="platformsList"></div>
-      </div>
-
-      <div class="sec-head"><span class="sec-title">Быстрые заготовки (1 тап — скопировать)</span></div>
-      <div class="card">
-        <div class="btn-row" style="margin-bottom:8px;">
-          <button class="btn" data-copy="bio_en">📋 EN Bio (X / Contra)</button>
-          <button class="btn" data-copy="rates_us">📋 USD Прайс-лист</button>
-        </div>
-        <div class="btn-row">
-          <button class="btn" data-copy="pitch_us">📋 Универс. EN Питч</button>
-          <button class="btn" data-copy="pay_us">📋 Оплата USD / USDC</button>
-        </div>
-      </div>
-    </main>
-
-    <!-- TAB 4: CLOUD AUTOMATION & GITHUB SYNC -->
+    <!-- ==================== TAB 4: CONTROL & 1-MIN GMAIL SETUP ==================== -->
     <main class="view" id="view-ctrl">
       <div class="sec-head">
-        <span class="sec-title">Живая связь с облаком (GitHub)</span>
-        <span class="sec-meta">$0 / мес · 24/7</span>
+        <span class="sec-title">Настройка реальной отправки ($0/мес)</span>
+        <span class="sec-meta">GMAIL SMTP + IMAP</span>
       </div>
+
       <div class="card">
-        <div class="card-title">Подключить приватный репо автоматизации</div>
-        <div class="card-desc">
-          Токен хранится <b>только на твоём iPhone</b> (в коде сайта его нет). После подключения мини-апка вживую читает свежие US/RU лиды, редактирует посты и запускает ботов в 1 тап.
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;">Шаг 1 · Gmail App Password (1 минута)</strong>
+          <span class="pill smtp">$0 / мес</span>
+        </div>
+        <div class="sc-brief" style="margin-bottom:10px;">
+          Чтобы свайп вправо <b>реально отправлял письма</b> с <code>lilmonakorr@gmail.com</code> (без спама, обычным живым текстом), а ответы клиентов падали сюда:<br/>
+          1. Открой Google App Passwords → создай пароль с именем <b>ChuprikovOS</b> (даст 16 букв).<br/>
+          2. Открой GitHub Secrets → добавь 2 секрета:<br/>
+          <code>STUDIO_IMAP_USER</code> = <code>lilmonakorr@gmail.com</code><br/>
+          <code>STUDIO_IMAP_PASS</code> = твои 16 букв без пробелов.
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="https://myaccount.google.com/apppasswords" target="_blank">🔑 1. Создать пароль Gmail</a>
+          <a class="btn gold" href="https://github.com/lilmonakorr-creator/chuprikov-universe-autopost/settings/secrets/actions" target="_blank">⚙️ 2. GitHub Secrets</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:14px;">Шаг 2 · Связь телефона с облаком</strong>
+          <span class="pill" id="cloudPill">НЕ ПОДКЛЮЧЁН</span>
+        </div>
+        <div class="sc-brief" style="margin-bottom:9px;">
+          Токен хранится <b>только в памяти твоего iPhone</b>. Даёт живую свайп-отправку писем, автопилот, ответы клиентам и правку постов.
         </div>
         <input type="password" class="inp" id="ghTokenInp" placeholder="github_pat_... (Contents + Actions: Read/Write)" />
         <div class="btn-row">
@@ -396,30 +479,59 @@
         </div>
       </div>
 
-      <div class="sec-head"><span class="sec-title">Облачные воркеры (GitHub Actions)</span></div>
-      <div id="workflowsList">
-        <div class="card"><div class="card-desc" style="margin:0;">Подключи токен выше, чтобы видеть живые статусы всех воркеров и запускать их в 1 тап.</div></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">Ежедневный автопилот (11:00 МСК)</div>
+            <div class="sec-meta" style="margin-top:2px;">Сам шлёт до 6 писем/день зарубежным кафе/отелям и US-лидам</div>
+          </div>
+          <div class="switch" id="autopilotToggle"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn gold" id="wfScoutVenues">🌍 Напарсить новые кафе/отели</button>
+          <button class="btn" id="wfRunHunter">⚡ Парсер US/RU</button>
+        </div>
       </div>
 
-      <div class="sec-head"><span class="sec-title">Секреты (Gmail-мост и X API)</span></div>
+      <div class="sec-head"><span class="sec-title">Витрины студии и 1-тап копирование</span></div>
+      <div class="eco-grid">
+        <a class="eco-tile" href="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/" target="_blank">
+          <span class="eco-k">Флагман · US</span><span class="eco-v">3D-сайт (EN)</span><span class="eco-s">● V10.4 Live</span>
+        </a>
+        <a class="eco-tile" href="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/?lang=ru" target="_blank">
+          <span class="eco-k">Флагман · RU</span><span class="eco-v">3D-сайт (RU)</span><span class="eco-s">● V10.4 Live</span>
+        </a>
+        <a class="eco-tile" href="https://contra.com/chuprikov" target="_blank">
+          <span class="eco-k">US Биржа · $0 fee</span><span class="eco-v">Contra</span><span class="eco-s">● Профиль готов</span>
+        </a>
+        <a class="eco-tile" href="https://ytjobs.co/talent/profile/696009" target="_blank">
+          <span class="eco-k">US YouTube</span><span class="eco-v">YTJobs</span><span class="eco-s warn">◐ 3 YouTube видео</span>
+        </a>
+      </div>
       <div class="card">
-        <div class="card-desc">Чтобы письма US-клиентов с <b>lilmonakorr@gmail.com</b> сами падали в бота с готовым EN-ответом, добавь Gmail App Password в GitHub Secrets:</div>
-        <a class="btn gold" style="width:100%" href="https://github.com/lilmonakorr-creator/chuprikov-universe-autopost/settings/secrets/actions" target="_blank">🔑 Открыть GitHub Secrets</a>
+        <div class="btn-row" style="margin-bottom:7px;">
+          <button class="btn" data-copy="bio_en">📋 EN Bio</button>
+          <button class="btn" data-copy="rates_us">📋 USD Прайс</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-copy="pitch_us">📋 Универс. EN Питч</button>
+          <button class="btn" data-copy="pay_us">📋 Оплата USD/USDC</button>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- Native iOS Glass Dock -->
-  <nav class="dock">
-    <div class="dock-in">
-      <button class="dock-btn is-active" data-tab="posts"><span class="ic">🎬</span><span>Посты</span></button>
-      <button class="dock-btn" data-tab="leads"><span class="ic">🔥</span><span>Лиды</span></button>
-      <button class="dock-btn" data-tab="base"><span class="ic">⚡</span><span>База</span></button>
+  <!-- Floating Frosted Glass Island Dock -->
+  <div class="dock-wrap">
+    <nav class="dock">
+      <button class="dock-btn is-active" data-tab="swipe"><span class="ic">🔥</span><span>Свайп</span></button>
+      <button class="dock-btn" data-tab="replies"><span class="ic">💬</span><span>Ответы</span><span class="dock-badge" id="repliesBadge">0</span></button>
+      <button class="dock-btn" data-tab="posts"><span class="ic">🎬</span><span>Посты</span></button>
       <button class="dock-btn" data-tab="ctrl"><span class="ic">⚙️</span><span>Пульт</span></button>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
-  <div class="toast" id="toast">Скопировано</div>
+  <div class="toast" id="toast">Готово</div>
 
   <script>
   (() => {
@@ -427,14 +539,13 @@
     const FALLBACK_PIN = '2026';
     const GH_REPO = 'lilmonakorr-creator/chuprikov-universe-autopost';
 
-    // Native Telegram Mini App initialization + real iPhone 16 Taptic Engine!
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       try {
         tg.ready();
         tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor('#040407');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#040407');
+        if (tg.setHeaderColor) tg.setHeaderColor('#030306');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#030306');
       } catch {}
     }
 
@@ -444,6 +555,7 @@
         if (hf) {
           if (type === 'select') hf.selectionChanged();
           else if (type === 'success') hf.notificationOccurred('success');
+          else if (type === 'error') hf.notificationOccurred('error');
           else hf.impactOccurred(type);
           return;
         }
@@ -452,7 +564,7 @@
           window.TelegramWebviewProxy.postEvent('web_app_trigger_haptic_feedback', JSON.stringify(p));
           return;
         }
-        if (navigator.vibrate) navigator.vibrate(type === 'heavy' ? [22, 18, 16] : 14);
+        if (navigator.vibrate) navigator.vibrate(type === 'heavy' ? [20, 14, 16] : 12);
       } catch {}
     }
 
@@ -462,85 +574,83 @@
       toastEl.textContent = msg;
       toastEl.classList.add('is-show');
       clearTimeout(toastTm);
-      toastTm = setTimeout(() => toastEl.classList.remove('is-show'), 2100);
+      toastTm = setTimeout(() => toastEl.classList.remove('is-show'), 2300);
     }
 
-    async function copyText(str, msg = 'Скопировано в буфер') {
-      try {
-        await navigator.clipboard.writeText(str);
-      } catch {
+    async function copyText(str, msg = 'Скопировано') {
+      try { await navigator.clipboard.writeText(str); } catch {
         const ta = document.createElement('textarea');
         ta.value = str; document.body.appendChild(ta); ta.select();
         document.execCommand('copy'); document.body.removeChild(ta);
       }
-      taptic('success');
-      toast(msg);
+      taptic('success'); toast(msg);
     }
 
-    // Safe localStorage wrapper
     const store = {
       get(k, d = null) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
     };
 
-    // Owner Guard: inside TG auto-unlock for Daniil (385651465); outside TG require PIN once
+    // Owner Guard
     const lockScreen = document.getElementById('lockScreen');
     const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
     const isOwnerTg = tgUser && Number(tgUser.id) === OWNER_TG_ID;
-    const isUnlocked = isOwnerTg || store.get('ch_os_unlocked', false);
-    if (!isUnlocked) lockScreen.classList.add('is-open');
+    if (!(isOwnerTg || store.get('ch_os_unlocked', false))) lockScreen.classList.add('is-open');
 
     document.getElementById('pinUnlockBtn').addEventListener('click', () => {
-      const val = document.getElementById('pinInput').value.trim();
-      if (val === FALLBACK_PIN) {
+      if (document.getElementById('pinInput').value.trim() === FALLBACK_PIN) {
         store.set('ch_os_unlocked', true);
         lockScreen.classList.remove('is-open');
-        taptic('success');
-        toast('Доступ открыт');
-      } else {
-        taptic('heavy');
-        toast('Неверный PIN');
-      }
+        taptic('success'); toast('Добро пожаловать в CHUPRIKOV OS');
+      } else { taptic('error'); toast('Неверный PIN'); }
     });
 
-    // Offline baseline snapshots (instantly visible before GitHub token is pasted)
+    // Snapshots injected from real live data (replaced cleanly on GitHub cloud sync!)
     const DEFAULT_POSTS = [{"day": 1, "slug": "post01_anti_slop_35mm", "title": "Анти-слоп, оптика и 3 готовых 35mm-шаблона", "media_path": "videos/post01_anti_slop_reel.mp4", "width": 1080, "height": 1350, "media_caption_html": "<code>AI-КИНО · 35MM ОПТИКА<\/code>\n<b>Почему слова 8K и photorealistic делают кожу восковой, и что реально переключает нейросеть в кино.<\/b>", "attachments": [], "buttons": [[{"text": "🎬 Смотреть AI-клипы"}, {"text": "📩 Заказать продакшн"}]]}, {"day": 2, "slug": "post02_empty_35mm_plates", "title": "Метод пустых 35mm-пластин (26 сцен без поломок)", "media_path": "videos/post02_empty_plates_morph.mp4", "width": 1280, "height": 960, "media_caption_html": "<code>ПРОДАКШН · ZERO-PEOPLE EMPTY PLATES<\/code>\n<b>26 сцен в одном клипе без уехавших окон и сломанного света. Разбор метода пустых 35mm-пластин + 5 моих локаций в ZIP.<\/b>", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_Empty_Plates_Playbook.pdf"}, {"path": "pdfs/CHUPRIKOV_5_FREE_35MM_PLATES_PACK.zip"}], "buttons": [[{"text": "🎥 Кино и режиссура"}, {"text": "📩 Обсудить проект"}]]}, {"day": 3, "slug": "post03_face_and_tattoo_lock", "title": "Трюк замазанного лица и перенос реальных тату 1:1", "media_path": "videos/post03_face_tattoo_lock_reel.mp4", "width": 1080, "height": 1080, "media_caption_html": "<b>Почему на общих планах плывёт лицо — и зачем мы замазываем его на референсе<\/b>\n\nДаже с тремя чёткими портретами сверху видеомодель часто ломает челюсть и разрез глаз. Причина в нижней фотке одежды: там остаётся второе мелкое лицо, и модель усредняет оба.\n\nЧто фиксирует сходство с первого дубля:\n• Лицо на фото одежды замазываем овалом в цвет кожи (верхние 3 портрета держат 100% мимики);\n• Фон листа держим серым <code>#7F7972<\/code>: белый <code>#FFFFFF<\/code> даёт светлую кайму по волосам в ночи;\n• В сольных кадрах убираем карточки других героев, иначе плывут брови и линия роста волос;\n• Тату кладём отдельным листом <code>@Image2<\/code> и пишем в промпт: <code>tattoos strictly on LEFT arm from @Image2; right arm 100% bare clean skin<\/code>.\n\nНиже готовый серый шаблон <code>1200×1312<\/code> под свои фото и 4-стр. PDF с 2K-примерами.", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_Face_Tattoo_Lock_Bible.pdf"}, {"path": "pdfs/CHUPRIKOV_Character_Card_Template_1200x1312_7F7972.png"}], "buttons": [[{"text": "📸 AI-Фотосессии"}, {"text": "📩 Заказать клип"}]]}, {"day": 4, "slug": "post04_hollywood_lighting_pdf", "title": "Визуальный атлас света и оптики (живые 35mm-тесты)", "media_path": "videos/post04_hollywood_lighting_reel.mp4", "width": 1280, "height": 720, "media_caption_html": "<b>Собрал визуальный атлас киношного света и оптики: 6 схем света + 4 объектива на живых 35mm-кадрах<\/b>\n\nВ большинстве гайдов просто кидают список терминов — и гадай, что реально поменяет кадр. Я отснял 6 рабочих схем света на живых видео-тестах в Google Flow и кадрах из наших проектов: от <code>far-side 5600K + negative fill 8:1<\/code> и <code>skirted top-light 2800K<\/code> до конфликта <code>2100K/6500K<\/code> под <code>45° shutter<\/code> в ливне.\n\nПод каждым кадром в PDF лежит ровно один короткий ключ на 6–10 слов — можно сразу вставлять в любой свой проект (рекламу, клип, портрет) без чужих простыней-шаблонов.\n\nНиже 4-страничный визуальный атлас в PDF и 3 готовых <code>.cube<\/code> LUT под CapCut и DaVinci.", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_Hollywood_AI_Cinema_Guide.pdf"}, {"path": "pdfs/CHUPRIKOV_CINEMA_LUT_PACK_3x.zip"}], "buttons": [[{"text": "🎥 Кино-проекты"}, {"text": "📩 Сотрудничество"}]]}, {"day": 5, "slug": "post05_free_local_2k_upscale", "title": "Бесплатный нейро-2K/4K за $0 + ZIP с шейдерами", "media_path": "videos/post05_720p_vs_2k_slider.mp4", "width": 1280, "height": 960, "media_caption_html": "<b>Почему Reels и Telegram превращают AI-видео в серое мыло — и как локально вытягивать 2K за $0<\/b>\n\nЗнакомая история: рендеришь чистый кадр, заливаешь с телефона, а в ленте вылезают ступеньки в дыму и тусклые тени. Соцсети пережимают файл в кашу, если на экспорте нет <code>deband<\/code>, профиля <code>bt709<\/code> и битрейта около <code>14 Mbps<\/code>.\n\nВместо Topaz за $299 я гоняю ролики через <code>FFmpeg + Vulkan + ArtCNN_C4F32<\/code> на своей видеокарте: сначала убираются 8-битные полосы, потом нейро-шейдер дотягивает ресницы и кожу без воска, в конце кладётся тонкое зерно <code>35mm<\/code> (76с клип в 2K собирается ~7 мин).\n\nВнутри PDF положил реальный 300% кроп <code>720p vs 2K<\/code> по лицу, а в ZIP — 6 батников под перетаскивание мышкой.", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_Free_Local_2K_4K_Upscale_Guide.pdf"}, {"path": "pdfs/CHUPRIKOV_FREE_4K_STUDIO_KIT.zip"}], "buttons": [[{"text": "📢 AI-Реклама"}, {"text": "📩 Обсудить проект"}]]}, {"day": 6, "slug": "post06_4_surgical_fixes", "title": "Хирургия кадра: 4 факапа за 18с + склейка 0.000с", "media_path": "videos/post06_4_surgical_fixes_split.mp4", "width": 1080, "height": 1080, "media_caption_html": "<b>4 реальных факапа в AI-кино и как мы починили их патчами по 4 секунды (БЫЛО → СТАЛО)<\/b>\n\nКогда в длинном ролике (клип 76с или «Битва» 1:40) сыпется один кадр, перегенерить акт целиком — слить 75% бюджета и сломать соседние удачные сцены. На видео выше четыре живых брака, которые ушли с первого дубля короткими патчами:\n\n1. Модель натянула кожаную куртку и берцы в постель → явный сброс одежды вернул майку и босые ноги.\n2. Из-за слова <code>neck<\/code> капсулы вклеились в воротник → задали роботу рост <code>2.3m<\/code> и порты в затылке.\n3. Porsche вышел с пустым тёмным салоном → разбили 4с на два бита: <code>1.8с<\/code> через лобовое на лица + выезд.\n4. Стык <code>acrossfade<\/code> украл <code>0.40с<\/code> липсинка → перешли на резку по кадру <code>1/24с<\/code> + <code>15ms<\/code> микрофейд.\n\nВнутри PDF честные пары БЫЛО/СТАЛО с каждого дубля, в ZIP — батники склейки <code>0.000с<\/code>.", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_DARK_ROSE_V3_Director_Case_Study.pdf"}, {"path": "pdfs/CHUPRIKOV_ZERO_DRIFT_FFMPEG_TOOLKIT.zip"}], "buttons": [[{"text": "🎬 Клипы и сниппеты"}, {"text": "📩 Заказать ролик"}]]}, {"day": 7, "slug": "post07_one_man_ai_studio", "title": "1 человек = студия из 15: реальный стек 2026", "media_path": "videos/post07_one_man_studio_reel.mp4", "width": 1280, "height": 720, "media_caption_html": "<b>Как в одиночку собрать 1:40 IMAX-шоу («Битва»), 35mm-короткометражку и 3D-сериал, не слив бюджет на рандом<\/b>\n\nОколо 70% денег в AI-видео улетают в трубу на перегенерациях вслепую. За последние проекты (100-секундная «Битва», The Last Take, Pengu, Dark Rose) я оставил ровно три опоры до старта видео:\n\n• <code>3×3 сториборд (1920×1080)<\/code>: все 9 планов и костюмы утверждаются одной картинкой до траты кредитов;\n• <code>Blender Clay + Depth<\/code>: 6 честных ракурсов комнаты за 10с, когда текст ломает перспективу;\n• <code>10-шаговый аудит<\/code> на выходе: 0 чёрных кадров, резка <code>1/24с<\/code>, <code>-15 LUFS<\/code> и профиль <code>bt709<\/code>.\n\nВнутри PDF развороты «пустой плейт → 4K финал» и карта 6 инструментов, в ZIP — скрипт Blender и пустая сетка <code>3×3<\/code>.", "attachments": [{"path": "pdfs/CHUPRIKOV_UNIVERSE_AI_Studio_Stack_2026.pdf"}, {"path": "pdfs/CHUPRIKOV_BLENDER_TO_AI_STARTER.zip"}], "buttons": [[{"text": "🌐 3D-сайт студии (4K)"}, {"text": "📩 Обсудить проект"}], [{"text": "🎬 Клипы"}, {"text": "✨ Анимация"}, {"text": "🎥 Кино"}]]}];
-    const DEFAULT_PUBLISHED = { published: { post01_anti_slop_35mm: {day:1}, post02_empty_35mm_plates: {day:2}, post03_face_and_tattoo_lock: {day:3} } };
-    const DEFAULT_LEADS = [{"id": "jobicy:172129", "market": "US", "category": "AI Video / Motion / Editing", "source": "Jobicy (Design/Video USD)", "title": "Freelance Motion Designer @ HUSH", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Role: Freelance Motion Designer Level: Mid-level Supervisor: Art Director/Design Director Who we are: We are a team of Proactive, Respectful, Communicative, Candid and Curious leaders seeking new team members who share our values. We are world-class experience designers, technologists, strategic thinkers and creators assembled to develop global design projects for adventurous, industry-changing Fortune 500 companies.", "pitch": "Hi — saw your post for Freelance Motion Designer @ HUSH.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://jobicy.com/jobs/172129-freelance-motion-designer", "tg": [], "emails": [], "dt": "2026-12-27T09:32:01+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/digital-nest/jobs/video-editor-freelance", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Video Editor Freelance @ Digital Nest", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Summary: We are seeking a creative and detail-oriented Video Editor Freelance to join our dynamic team in the Textiles/Garments/Accessories industry.", "pitch": "Hi — saw your post for Video Editor Freelance @ Digital Nest.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/digital-nest/jobs/video-editor-freelance?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-26T19:31:17+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/highscale/jobs/video-editor", "market": "US", "category": "AI Commercial / Launch Film", "source": "Himalayas (US/Global)", "title": "Video Editor @ HIGHSCALE", "salary": "USD Remote", "summary": "Нужен рекламный ролик, launch-трейлер или бренд-кампания (чек $2K–$8K+).", "brief": "About High Scale We’re High Scale — a future-focused, data-obsessed agency revolutionizing how brands advertise on TV and social media.", "pitch": "Hi — saw your brief for Video Editor @ HIGHSCALE.\n\nI run Chuprikov Studio — we direct 4K launch films, commercials, and high-retention motion spots using custom 35mm AI cinema + Blender pipelines (5–10 day turnaround).\nStudio reel & recent work: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend the product link and target date — I can pitch a tight visual treatment today. (USD invoice or USDC 50/50.)", "url": "https://himalayas.app/companies/highscale/jobs/video-editor?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-26T19:31:13+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Motion Designer (Cyprus) @ Sunflower Electric Power Corporation", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Description We are looking for talented Motion Designers to create high-quality marketing and performance videos for our projects.", "pitch": "Hi — saw your post for Motion Designer (Cyprus) @ Sunflower Electric Power Corporation.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:34:24+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/streamline-studios/jobs/3d-animator", "market": "US", "category": "AI Animation / 3D / Character IP", "source": "Himalayas (US/Global)", "title": "3D Animator @ Streamline Studios", "salary": "USD Remote", "summary": "Запрос на 3D/AI-анимацию, сериал или ролик с постоянным персонажем.", "brief": "About Us Streamline Media Group is a 25-year creative development studio specializing in full video game development, co-development, publishing, and interactive digital asset production.", "pitch": "Hi — saw your opening for 3D Animator @ Streamline Studios.\n\nI direct 4K animated shorts, character IP series, and Blender-guided AI films with strict frame-to-frame character lock.\nWatch Pengu Ep. 07 & studio reels: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nDrop the script or reference and I'll send a clear delivery schedule and quote.", "url": "https://himalayas.app/companies/streamline-studios/jobs/3d-animator?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:31:53+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/wolf-games/jobs/senior-video-editor-ai-motion-designer", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Senior Video Editor & AI Motion Designer @ Wolf Games", "salary": "$40–$55 USD", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "About the Role We're looking for a senior editor with extensive knowledge of AI video production and motion design to own our video production pipeline, from early creative concepting and storyboarding through editing, motion graphics, sound design, AI-generated sequences, and final delivery.", "pitch": "Hi — saw your post for Senior Video Editor & AI Motion Designer @ Wolf Games.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/wolf-games/jobs/senior-video-editor-ai-motion-designer?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:31:43+00:00", "status": "new"}, {"id": "jobicy:171264", "market": "US", "category": "AI Commercial / Launch Film", "source": "Jobicy (Design/Video USD)", "title": "Creative Director / Associate Creative Director @ Superside", "salary": "USD Remote", "summary": "Нужен рекламный ролик, launch-трейлер или бренд-кампания (чек $2K–$8K+).", "brief": "Superside is seeking visionary Creative Directors/Associate Creative Directors to guide a globally distributed team across branding, ad and social creative, presentations, print, and landing pages. In this high-impact role, you’ll shape the future of AI-enhanced creativity by integrating generative tools into our design workflows, elevating both quality and efficiency. You’ll lead by example as both…", "pitch": "Hi — saw your brief for Creative Director / Associate Creative Director @ Superside.\n\nI run Chuprikov Studio — we direct 4K launch films, commercials, and high-retention motion spots using custom 35mm AI cinema + Blender pipelines (5–10 day turnaround).\nStudio reel & recent work: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend the product link and target date — I can pitch a tight visual treatment today. (USD invoice or USDC 50/50.)", "url": "https://jobicy.com/jobs/171264-creative-director-associate-creative-director-2", "tg": [], "emails": [], "dt": "2026-12-24T19:11:46+00:00", "status": "new"}, {"id": "jobicy:171036", "market": "US", "category": "AI Video / Motion / Editing", "source": "Jobicy (Design/Video USD)", "title": "Visual and Motion Designer @ Consensys", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role. Money is moving onto the internet, and the shift has a name: Open Money. This is money that is open, portable, agentic, and owned by you. MetaMask spent the last ten years building it; with…", "pitch": "Hi — saw your post for Visual and Motion Designer @ Consensys.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://jobicy.com/jobs/171036-visual-and-motion-designer", "tg": [], "emails": [], "dt": "2026-12-24T04:01:04+00:00", "status": "new"}];
+    const DEFAULT_LEADS = [{"id": "venue:97eba47ea0e5", "market": "VENUE", "category": "Boutique Restaurant · Dubai", "source": "Dubai, UAE", "title": "Khaymat Al Bahar (Ресторан / гастробистро · Dubai)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Dubai с прямой почтой mjrestaurants@jumeirah.com. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Boutique Restaurant in Dubai, UAE · https://www.jumeirah.com/en/Hotels-and-Resorts/Destinations/Dubai/Madinat-Jumeirah/Restaurants--Nightlife/Casual-Dining/Khaymat-Al-Bahar/", "subject": "Quick 4K visual idea for Khaymat Al Bahar (Dubai)", "pitch": "Hi Khaymat Al Bahar team,\n\nCame across Khaymat Al Bahar in Dubai — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Khaymat Al Bahar (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.jumeirah.com/en/Hotels-and-Resorts/Destinations/Dubai/Madinat-Jumeirah/Restaurants--Nightlife/Casual-Dining/Khaymat-Al-Bahar/", "tg": [], "emails": ["mjrestaurants@jumeirah.com"], "instagram": "", "city": "Dubai", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:653f5218efcf", "market": "VENUE", "category": "Boutique Hotel · Dubai", "source": "Dubai, UAE", "title": "Armani Hotel (Бутик-отель · Dubai)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Dubai с прямой почтой media@armanihotels.com · IG @armanihoteldxb. Можно предложить 4K Reels / имиджевый ролик.", "brief": "5-Star Ultra-luxury Hotel in Burj Khalifa, Dubai | Armani Hotel Dubai · https://www.armanihotels.com/en/hotels/armani-hotel-dubai", "subject": "4K brand film concept for Armani Hotel", "pitch": "Hi Armani Hotel team,\n\nSaw Armani Hotel in Dubai — strong architectural character. I run Chuprikov Studio: we direct bespoke 4K brand films & campaign visuals for boutique hospitality (5-day turnaround, zero on-site shoot disruption, flat project rate).\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Armani Hotel (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai", "tg": [], "emails": ["media@armanihotels.com"], "instagram": "armanihoteldxb", "city": "Dubai", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:c04a79236c82", "market": "VENUE", "category": "Boutique Restaurant · Dubai", "source": "Dubai, UAE", "title": "Azur (Ресторан / гастробистро · Dubai)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Dubai с прямой почтой dubai@raffles.com. Можно предложить 4K Reels / имиджевый ролик.", "brief": "International Breakfast at Azur | Raffles Dubai | Raffles Hotels & Resorts · https://www.raffles.com/dubai/dining/azur/", "subject": "Quick 4K visual idea for Azur (Dubai)", "pitch": "Hi Azur team,\n\nCame across Azur in Dubai — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Azur (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.raffles.com/dubai/dining/azur/", "tg": [], "emails": ["dubai@raffles.com"], "instagram": "", "city": "Dubai", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:1c99caef70f8", "market": "VENUE", "category": "Boutique Hotel · Dubai", "source": "Dubai, UAE", "title": "Elite Byblos Hotel (Бутик-отель · Dubai)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Dubai с прямой почтой info@elitebybloshotel.com · IG @elitebybloshotel. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Elite Byblos Hotel • 5 Star Hotel in Al Barsha Near Mall · https://elitebybloshotel.com/", "subject": "4K brand film concept for Elite Byblos Hotel", "pitch": "Hi Elite Byblos Hotel team,\n\nSaw Elite Byblos Hotel in Dubai — strong architectural character. I run Chuprikov Studio: we direct bespoke 4K brand films & campaign visuals for boutique hospitality (5-day turnaround, zero on-site shoot disruption, flat project rate).\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Elite Byblos Hotel (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://elitebybloshotel.com/", "tg": [], "emails": ["info@elitebybloshotel.com"], "instagram": "elitebybloshotel", "city": "Dubai", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:208313dc27fc", "market": "VENUE", "category": "Boutique Hotel · Dubai", "source": "Dubai, UAE", "title": "Media One Hotel (Бутик-отель · Dubai)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Dubai с прямой почтой hello@mediaonehotel.com · IG @MediaOneDubai. Можно предложить 4K Reels / имиджевый ролик.", "brief": "4 Star Hotel Dubai | Media One Hotel | Media City · https://www.mediaonehotel.com/", "subject": "4K brand film concept for Media One Hotel", "pitch": "Hi Media One Hotel team,\n\nSaw Media One Hotel in Dubai — strong architectural character. I run Chuprikov Studio: we direct bespoke 4K brand films & campaign visuals for boutique hospitality (5-day turnaround, zero on-site shoot disruption, flat project rate).\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Media One Hotel (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.mediaonehotel.com/", "tg": [], "emails": ["hello@mediaonehotel.com"], "instagram": "MediaOneDubai", "city": "Dubai", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:f39edbcc51fe", "market": "VENUE", "category": "Boutique Restaurant · Los Angeles", "source": "Los Angeles, USA", "title": "Palermo Italian Restaurant (Ресторан / гастробистро · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой fanaraa@sbcglobal.net. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Official Site, Menu and Online Ordering • Palermo Ristorante Italiano Los Angeles · https://palermorestaurant.net/", "subject": "Quick 4K visual idea for Palermo Italian Restaurant (Los Angeles)", "pitch": "Hi Palermo Italian Restaurant team,\n\nCame across Palermo Italian Restaurant in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Palermo Italian Restaurant (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://palermorestaurant.net/", "tg": [], "emails": ["fanaraa@sbcglobal.net"], "instagram": "", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:d64753562da6", "market": "VENUE", "category": "Boutique Restaurant · Los Angeles", "source": "Los Angeles, USA", "title": "Daikokuya Annex (Ресторан / гастробистро · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой onigirisunjapan@gmail.com · IG @bishamongroup. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Restaurant page：Daikokuya-ANNEX | Bishamon Group Restaurants · https://group.bishamon-ten.com/daikokuya/annex/", "subject": "Quick 4K visual idea for Daikokuya Annex (Los Angeles)", "pitch": "Hi Daikokuya Annex team,\n\nCame across Daikokuya Annex in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Daikokuya Annex (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://group.bishamon-ten.com/daikokuya/annex/", "tg": [], "emails": ["onigirisunjapan@gmail.com"], "instagram": "bishamongroup", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:f358f7dc85a0", "market": "VENUE", "category": "Cocktail Bar / Lounge · Los Angeles", "source": "Los Angeles, USA", "title": "The Abbey (Коктейль-бар / лаунж · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой contact@theabbeyweho.com · IG @theabbeyweho. Можно предложить 4K Reels / имиджевый ролик.", "brief": "The Abbey | World Famous Gay Bar & Nightclub in WeHo · https://www.theabbeyweho.com", "subject": "Quick 4K visual idea for The Abbey (Los Angeles)", "pitch": "Hi The Abbey team,\n\nCame across The Abbey in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for The Abbey (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.theabbeyweho.com", "tg": [], "emails": ["contact@theabbeyweho.com"], "instagram": "theabbeyweho", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:3e7c29a8128a", "market": "VENUE", "category": "Boutique Restaurant · Los Angeles", "source": "Los Angeles, USA", "title": "Lucy's Drive In (Ресторан / гастробистро · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой info@lucysdrivein.com · IG @lucysdrivein. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Lucy's Drive In – Burgers & More 24/7 · https://www.lucysdrivein.com/", "subject": "Quick 4K visual idea for Lucy's Drive In (Los Angeles)", "pitch": "Hi Lucy's Drive In team,\n\nCame across Lucy's Drive In in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Lucy's Drive In (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.lucysdrivein.com/", "tg": [], "emails": ["info@lucysdrivein.com"], "instagram": "lucysdrivein", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:4c4ba96ba6b0", "market": "VENUE", "category": "Boutique Restaurant · Los Angeles", "source": "Los Angeles, USA", "title": "Great White (Ресторан / гастробистро · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой info@greatwhite.cafe · IG @greatwhite. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Great White | All-Day Cafe | Los Angeles · https://www.greatwhite.cafe/", "subject": "Quick 4K visual idea for Great White (Los Angeles)", "pitch": "Hi Great White team,\n\nCame across Great White in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Great White (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.greatwhite.cafe/", "tg": [], "emails": ["info@greatwhite.cafe"], "instagram": "greatwhite", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:6d2634e23af1", "market": "VENUE", "category": "Boutique Restaurant · Los Angeles", "source": "Los Angeles, USA", "title": "Sugarfish (Ресторан / гастробистро · Los Angeles)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в Los Angeles с прямой почтой eat@sugarfishsushi.com · IG @sugarfishbynozawa. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Homepage - SUGARFISH · https://sugarfishsushi.com/", "subject": "Quick 4K visual idea for Sugarfish (Los Angeles)", "pitch": "Hi Sugarfish team,\n\nCame across Sugarfish in Los Angeles — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Sugarfish (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://sugarfishsushi.com/", "tg": [], "emails": ["eat@sugarfishsushi.com"], "instagram": "sugarfishbynozawa", "city": "Los Angeles", "dt": "2026-12-28T21:00:34.294668+00:00", "status": "new"}, {"id": "venue:46ac25cd2874", "market": "VENUE", "category": "Boutique Restaurant · London", "source": "London, UK", "title": "No. Fifty Cheyne (Ресторан / гастробистро · London)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в London с прямой почтой events@fiftycheyne.com · IG @50cheyne. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Home - Fifty Cheyne · https://fiftycheyne.com/", "subject": "Quick 4K visual idea for No. Fifty Cheyne (London)", "pitch": "Hi No. Fifty Cheyne team,\n\nCame across No. Fifty Cheyne in London — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for No. Fifty Cheyne (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://fiftycheyne.com/", "tg": [], "emails": ["events@fiftycheyne.com"], "instagram": "50cheyne", "city": "London", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:b3ff77df9c87", "market": "VENUE", "category": "Boutique Restaurant · London", "source": "London, UK", "title": "Bank Restaurant & Bar (Ресторан / гастробистро · London)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в London с прямой почтой westminster.reservations@bankrestaurants.com · IG @clubir_. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Homepage | Individual Restaurants · https://www.individualrestaurants.com/", "subject": "Quick 4K visual idea for Bank Restaurant & Bar (London)", "pitch": "Hi Bank Restaurant & Bar team,\n\nCame across Bank Restaurant & Bar in London — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Bank Restaurant & Bar (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.individualrestaurants.com/", "tg": [], "emails": ["westminster.reservations@bankrestaurants.com"], "instagram": "clubir_", "city": "London", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:15c115e78d94", "market": "VENUE", "category": "Cocktail Bar / Lounge · London", "source": "London, UK", "title": "The Saint (Коктейль-бар / лаунж · London)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в London с прямой почтой thesaint@wearebar.com. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Cocktail Bar / Lounge in London, UK · http://www.jamies.london/bars/the-saint", "subject": "Quick 4K visual idea for The Saint (London)", "pitch": "Hi The Saint team,\n\nCame across The Saint in London — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for The Saint (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "http://www.jamies.london/bars/the-saint", "tg": [], "emails": ["thesaint@wearebar.com"], "instagram": "", "city": "London", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:d6336d6f41e0", "market": "VENUE", "category": "Boutique Hotel · London", "source": "London, UK", "title": "Crestfield Hotel (Бутик-отель · London)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в London с прямой почтой info@crestfieldhotel.com. Можно предложить 4K Reels / имиджевый ролик.", "brief": "The Crestfield Hotel | Kings Cross, London Hotels · https://www.crestfieldhotel.co.uk/", "subject": "4K brand film concept for Crestfield Hotel", "pitch": "Hi Crestfield Hotel team,\n\nSaw Crestfield Hotel in London — strong architectural character. I run Chuprikov Studio: we direct bespoke 4K brand films & campaign visuals for boutique hospitality (5-day turnaround, zero on-site shoot disruption, flat project rate).\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Crestfield Hotel (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.crestfieldhotel.co.uk/", "tg": [], "emails": ["info@crestfieldhotel.com"], "instagram": "", "city": "London", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:aec9adbdb35c", "market": "VENUE", "category": "Boutique Restaurant · New York", "source": "New York, USA", "title": "Tick Tock Diner (Ресторан / гастробистро · New York)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в New York с прямой почтой info@ticktockdinerny.com · IG @ticktockdiner. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Tick Tock Diner NY · https://www.ticktockdinerny.com", "subject": "Quick 4K visual idea for Tick Tock Diner (New York)", "pitch": "Hi Tick Tock Diner team,\n\nCame across Tick Tock Diner in New York — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Tick Tock Diner (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.ticktockdinerny.com", "tg": [], "emails": ["info@ticktockdinerny.com"], "instagram": "ticktockdiner", "city": "New York", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:4116e99acc89", "market": "VENUE", "category": "Boutique Restaurant · New York", "source": "New York, USA", "title": "Little Alley (Ресторан / гастробистро · New York)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в New York с прямой почтой info@littlealley.nyc · IG @littlealleynyc. Можно предложить 4K Reels / имиджевый ролик.", "brief": "Little Alley | NYC Chinese Restaurant · https://www.littlealley.nyc", "subject": "Quick 4K visual idea for Little Alley (New York)", "pitch": "Hi Little Alley team,\n\nCame across Little Alley in New York — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Little Alley (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.littlealley.nyc", "tg": [], "emails": ["info@littlealley.nyc"], "instagram": "littlealleynyc", "city": "New York", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "venue:5c8e6e234ce9", "market": "VENUE", "category": "Boutique Restaurant · New York", "source": "New York, USA", "title": "Bubo (Ресторан / гастробистро · New York)", "salary": "$900 – $2,500 (Direct)", "summary": "Зарубежное заведение в New York с прямой почтой bubonyny@gmail.com · IG @bubo.nyc. Можно предложить 4K Reels / имиджевый ролик.", "brief": "BUBO—Home · https://www.bubonyc.com", "subject": "Quick 4K visual idea for Bubo (New York)", "pitch": "Hi Bubo team,\n\nCame across Bubo in New York — great atmosphere and visual identity. I direct 35mm-style 4K brand films & vertical Reels for hospitality spaces using hybrid 3D + generative cinema — full commercial quality in 5 days without shutting down your room for a film crew.\n\nRecent 4K work & live studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to send over a 15-second tailored visual treatment for Bubo (flat projects start from $900). Worth a quick look?\n\nBest,\nDaniil Chuprikov\nChuprikov Studio", "url": "https://www.bubonyc.com", "tg": [], "emails": ["bubonyny@gmail.com"], "instagram": "bubo.nyc", "city": "New York", "dt": "2026-12-28T20:55:09.202047+00:00", "status": "new"}, {"id": "jobicy:172129", "market": "US", "category": "AI Video / Motion / Editing", "source": "Jobicy (Design/Video USD)", "title": "Freelance Motion Designer @ HUSH", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Role: Freelance Motion Designer Level: Mid-level Supervisor: Art Director/Design Director Who we are: We are a team of Proactive, Respectful, Communicative, Candid and Curious leaders seeking new team members who share our values. We are world-class experience designers, technologists, strategic thinkers and creators assembled to develop global design projects for adventurous, industry-changing Fortune 500 companies.", "pitch": "Hi — saw your post for Freelance Motion Designer @ HUSH.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://jobicy.com/jobs/172129-freelance-motion-designer", "tg": [], "emails": [], "dt": "2026-12-27T09:32:01+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/digital-nest/jobs/video-editor-freelance", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Video Editor Freelance @ Digital Nest", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Summary: We are seeking a creative and detail-oriented Video Editor Freelance to join our dynamic team in the Textiles/Garments/Accessories industry.", "pitch": "Hi — saw your post for Video Editor Freelance @ Digital Nest.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/digital-nest/jobs/video-editor-freelance?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-26T19:31:17+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/highscale/jobs/video-editor", "market": "US", "category": "AI Commercial / Launch Film", "source": "Himalayas (US/Global)", "title": "Video Editor @ HIGHSCALE", "salary": "USD Remote", "summary": "Нужен рекламный ролик, launch-трейлер или бренд-кампания (чек $2K–$8K+).", "brief": "About High Scale We’re High Scale — a future-focused, data-obsessed agency revolutionizing how brands advertise on TV and social media.", "pitch": "Hi — saw your brief for Video Editor @ HIGHSCALE.\n\nI run Chuprikov Studio — we direct 4K launch films, commercials, and high-retention motion spots using custom 35mm AI cinema + Blender pipelines (5–10 day turnaround).\nStudio reel & recent work: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend the product link and target date — I can pitch a tight visual treatment today. (USD invoice or USDC 50/50.)", "url": "https://himalayas.app/companies/highscale/jobs/video-editor?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-26T19:31:13+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Motion Designer (Cyprus) @ Sunflower Electric Power Corporation", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Description We are looking for talented Motion Designers to create high-quality marketing and performance videos for our projects.", "pitch": "Hi — saw your post for Motion Designer (Cyprus) @ Sunflower Electric Power Corporation.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/sunflower-electric-power-corporation/jobs/motion-designer-cyprus?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:34:24+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/streamline-studios/jobs/3d-animator", "market": "US", "category": "AI Animation / 3D / Character IP", "source": "Himalayas (US/Global)", "title": "3D Animator @ Streamline Studios", "salary": "USD Remote", "summary": "Запрос на 3D/AI-анимацию, сериал или ролик с постоянным персонажем.", "brief": "About Us Streamline Media Group is a 25-year creative development studio specializing in full video game development, co-development, publishing, and interactive digital asset production.", "pitch": "Hi — saw your opening for 3D Animator @ Streamline Studios.\n\nI direct 4K animated shorts, character IP series, and Blender-guided AI films with strict frame-to-frame character lock.\nWatch Pengu Ep. 07 & studio reels: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nDrop the script or reference and I'll send a clear delivery schedule and quote.", "url": "https://himalayas.app/companies/streamline-studios/jobs/3d-animator?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:31:53+00:00", "status": "new"}, {"id": "himalayas:https://himalayas.app/companies/wolf-games/jobs/senior-video-editor-ai-motion-designer", "market": "US", "category": "AI Video / Motion / Editing", "source": "Himalayas (US/Global)", "title": "Senior Video Editor & AI Motion Designer @ Wolf Games", "salary": "$40–$55 USD", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "About the Role We're looking for a senior editor with extensive knowledge of AI video production and motion design to own our video production pipeline, from early creative concepting and storyboarding through editing, motion graphics, sound design, AI-generated sequences, and final delivery.", "pitch": "Hi — saw your post for Senior Video Editor & AI Motion Designer @ Wolf Games.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://himalayas.app/companies/wolf-games/jobs/senior-video-editor-ai-motion-designer?utm_source=api", "tg": [], "emails": [], "dt": "2026-12-24T19:31:43+00:00", "status": "new"}, {"id": "jobicy:171264", "market": "US", "category": "AI Commercial / Launch Film", "source": "Jobicy (Design/Video USD)", "title": "Creative Director / Associate Creative Director @ Superside", "salary": "USD Remote", "summary": "Нужен рекламный ролик, launch-трейлер или бренд-кампания (чек $2K–$8K+).", "brief": "Superside is seeking visionary Creative Directors/Associate Creative Directors to guide a globally distributed team across branding, ad and social creative, presentations, print, and landing pages. In this high-impact role, you’ll shape the future of AI-enhanced creativity by integrating generative tools into our design workflows, elevating both quality and efficiency. You’ll lead by example as both…", "pitch": "Hi — saw your brief for Creative Director / Associate Creative Director @ Superside.\n\nI run Chuprikov Studio — we direct 4K launch films, commercials, and high-retention motion spots using custom 35mm AI cinema + Blender pipelines (5–10 day turnaround).\nStudio reel & recent work: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend the product link and target date — I can pitch a tight visual treatment today. (USD invoice or USDC 50/50.)", "url": "https://jobicy.com/jobs/171264-creative-director-associate-creative-director-2", "tg": [], "emails": [], "dt": "2026-12-24T19:11:46+00:00", "status": "new"}, {"id": "jobicy:171036", "market": "US", "category": "AI Video / Motion / Editing", "source": "Jobicy (Design/Video USD)", "title": "Visual and Motion Designer @ Consensys", "salary": "USD Remote", "summary": "Ищут видеорежиссёра, AI-видеокреатора или моушн-монтажёра на удалёнку/проект.", "brief": "Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role. Money is moving onto the internet, and the shift has a name: Open Money. This is money that is open, portable, agentic, and owned by you. MetaMask spent the last ten years building it; with…", "pitch": "Hi — saw your post for Visual and Motion Designer @ Consensys.\n\nI direct and finish 4K AI cinema, commercials, and high-craft motion edits end-to-end (Blender previs, locked faces/assets, broadcast color & sound).\nSelected works & reel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend a quick brief and I'll share relevant cutdowns and turnaround.", "url": "https://jobicy.com/jobs/171036-visual-and-motion-designer", "tg": [], "emails": [], "dt": "2026-12-24T04:01:04+00:00", "status": "new"}];
+    const DEFAULT_PUBLISHED = { post01_anti_slop_35mm: {day:1}, post02_empty_35mm_plates: {day:2}, post03_face_and_tattoo_lock: {day:3} };
 
     const COPY_PACK = {
-      bio_en: "AI Film Director & Creative Technologist. Directing 4K AI cinema, music videos, launch films & interactive WebGL systems. Booking Q1: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/",
-      rates_us: "CHUPRIKOV STUDIO — Flat Project Rates (50/50 USD Invoice or USDC):\n• Commercial / Launch Film 4K: from $1,200 (5–10 days)\n• Music Video / Visualizer 4K: from $900 (5–12 days)\n• Animated Series / IP Short 4K: from $1,500 (7–14 days)\n• Interactive 3D WebGL Site / AI Bot / Mini App: from $700 (3–10 days)\nReel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/",
-      pitch_us: "Hi — saw your brief.\n\nI run Chuprikov Studio: we direct 4K AI commercials, music videos, and interactive creative systems with strict 1:1 visual lock (5–10 day turnaround).\nReel & live 3D showcase: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nSend the brief or reference and I'll reply with a clear treatment and flat quote today.",
-      pay_us: "We work 50% upfront / 50% on final 4K delivery. Available payment rails: Official USD B2B Invoice (Card / Wire via EasyStaff / Solar Staff) or USDC / USDT (SOL / TRC-20 / TON)."
+      bio_en: "AI Film Director & Creative Technologist. Directing 4K AI cinema, hospitality films & launch visuals. Booking Q1: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/",
+      rates_us: "CHUPRIKOV STUDIO — Flat Project Rates (50/50 USD Invoice or USDC):\n• Commercial / Hospitality 4K Film: from $1,200 (5–10 days)\n• Music Video / 4K Brand Reel: from $900 (5–12 days)\n• 3D Animated IP Short 4K: from $1,500 (7–14 days)\n• Interactive 3D Site / Mini App: from $700 (3–10 days)\nReel: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/",
+      pitch_us: "Hi — saw your brand.\n\nI direct 35mm-style 4K commercial reels & launch films (5-day delivery, zero shoot crew needed, flat rate from $900).\nShowcase: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nDirect: lilmonakorr@gmail.com\n\nHappy to send a short tailored treatment today.",
+      pay_us: "50% upfront / 50% on final 4K delivery. Payment rails: Official USD B2B Invoice (Card / Wire via EasyStaff / Solar Staff) or USDC / USDT (SOL / TRC-20 / TON)."
     };
 
-    const US_PLATFORMS = [
-      { name: 'Contra ($0 fee)', status: 'ok', label: 'Профиль + 3 услуги готовы', url: 'https://contra.com/chuprikov' },
-      { name: 'YTJobs (YouTube US)', status: 'ok', label: 'Профиль готов · добавить 3 YouTube видео', url: 'https://ytjobs.co/talent/profile/696009' },
-      { name: 'Himalayas (US Remote)', status: 'todo', label: 'Создать профиль для 1-клик откликов', url: 'https://himalayas.app/signup' },
-      { name: 'WeWorkRemotely', status: 'todo', label: 'Открытая подача + создать профиль', url: 'https://weworkremotely.com/users/sign_up' },
-      { name: 'Wellfound (US Startups)', status: 'todo', label: 'Топ площадка стартапов США ($2K–$10K)', url: 'https://wellfound.com/join' },
-      { name: 'X (Twitter) @DaniilChuprikov', status: 'todo', label: 'Поставить шапку + закрепить 18с шоурил', url: 'https://x.com/DaniilChuprikov' }
-    ];
-
+    const todayKey = 'ch_os_daily_' + new Date().toISOString().slice(0,10);
     let state = {
       token: store.get('ch_os_gh_token', ''),
+      lane: 'all',
       posts: DEFAULT_POSTS,
       postsSha: null,
-      published: DEFAULT_PUBLISHED.published,
+      published: DEFAULT_PUBLISHED,
       leads: DEFAULT_LEADS,
-      leadFilter: 'all',
-      appliedIds: new Set(store.get('ch_os_applied_ids', [])),
-      hiddenIds: new Set(store.get('ch_os_hidden_ids', [])),
-      dailyApplied: store.get('ch_os_daily_' + new Date().toISOString().slice(0,10), 0),
-      editingSlug: null,
-      workflows: []
+      replies: [],
+      outreachCfg: { autopilot_enabled: false, daily_auto_limit: 6 },
+      outreachCfgSha: null,
+      sentMap: store.get('ch_os_sent_map', {}),
+      skippedIds: new Set(store.get('ch_os_skipped_ids', [])),
+      undoStack: [],
+      dailySent: store.get(todayKey, 0),
+      editingCardId: null,
+      editingPostSlug: null
     };
 
     if (state.token) document.getElementById('ghTokenInp').value = state.token;
 
-    // GitHub API Helper (reads/writes private chuprikov-universe-autopost directly from phone)
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function safeTgHtml(raw) { return esc(raw || '').replace(/&lt;(\/?)(b|i|code)&gt;/g, '<$1$2>'); }
+
+    function decodeB64Utf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ''));
+      return new TextDecoder('utf-8').decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+    }
+    function encodeB64Utf8(str) {
+      let bin = '';
+      new TextEncoder().encode(str).forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
     async function ghFetch(path, opts = {}) {
       if (!state.token) throw new Error('NO_TOKEN');
       const r = await fetch(`https://api.github.com/repos/${GH_REPO}${path}`, {
@@ -556,159 +666,414 @@
       return r.status === 204 ? null : r.json();
     }
 
-    function decodeB64Utf8(b64) {
-      const bin = atob(b64.replace(/\n/g, ''));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return new TextDecoder('utf-8').decode(bytes);
-    }
-    function encodeB64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      bytes.forEach(b => { bin += String.fromCharCode(b); });
-      return btoa(bin);
-    }
-
     async function syncFromCloud(quiet = false) {
       const dot = document.getElementById('syncDot');
       const lbl = document.getElementById('syncLabel');
+      const cp = document.getElementById('cloudPill');
       if (!state.token) {
-        dot.classList.add('offline');
-        lbl.textContent = 'DEMO PREVIEW · ПОДКЛЮЧИ ТОКЕН В «ПУЛЬТ»';
+        dot.classList.add('warn');
+        lbl.textContent = 'SWIPE DECK · ПОДКЛЮЧИ ОБЛАКО В «ПУЛЬТ»';
+        cp.textContent = 'НЕ ПОДКЛЮЧЁН';
+        cp.className = 'pill';
         renderAll();
         return;
       }
       lbl.textContent = 'СИНХРОНИЗАЦИЯ...';
       try {
-        const [qRes, pRes, fRes, rRes] = await Promise.allSettled([
+        const [qR, pR, fR, iR, cR, sR] = await Promise.allSettled([
           ghFetch('/contents/queue_7days.json'),
           ghFetch('/contents/published_state.json'),
           ghFetch('/contents/leads_feed.json'),
-          ghFetch('/actions/runs?per_page=8')
+          ghFetch('/contents/inbox_replies.json'),
+          ghFetch('/contents/outreach_config.json'),
+          ghFetch('/contents/outreach_sent.json')
         ]);
-        if (qRes.status === 'fulfilled' && qRes.value?.content) {
-          state.posts = JSON.parse(decodeB64Utf8(qRes.value.content));
-          state.postsSha = qRes.value.sha;
+        if (qR.status === 'fulfilled' && qR.value?.content) {
+          state.posts = JSON.parse(decodeB64Utf8(qR.value.content));
+          state.postsSha = qR.value.sha;
         }
-        if (pRes.status === 'fulfilled' && pRes.value?.content) {
-          state.published = (JSON.parse(decodeB64Utf8(pRes.value.content))).published || {};
+        if (pR.status === 'fulfilled' && pR.value?.content) {
+          state.published = (JSON.parse(decodeB64Utf8(pR.value.content))).published || {};
         }
-        if (fRes.status === 'fulfilled' && fRes.value?.content) {
-          const parsed = JSON.parse(decodeB64Utf8(fRes.value.content));
-          if (Array.isArray(parsed) && parsed.length) state.leads = parsed;
+        if (fR.status === 'fulfilled' && fR.value?.content) {
+          const arr = JSON.parse(decodeB64Utf8(fR.value.content));
+          if (Array.isArray(arr) && arr.length) state.leads = arr;
         }
-        if (rRes.status === 'fulfilled' && rRes.value?.workflow_runs) {
-          state.workflows = rRes.value.workflow_runs;
+        if (iR.status === 'fulfilled' && iR.value?.content) {
+          const arr = JSON.parse(decodeB64Utf8(iR.value.content));
+          if (Array.isArray(arr)) state.replies = arr;
         }
-        dot.classList.remove('offline');
+        if (cR.status === 'fulfilled' && cR.value?.content) {
+          state.outreachCfg = JSON.parse(decodeB64Utf8(cR.value.content));
+          state.outreachCfgSha = cR.value.sha;
+        }
+        if (sR.status === 'fulfilled' && sR.value?.content) {
+          const srvSent = JSON.parse(decodeB64Utf8(sR.value.content));
+          Object.entries(srvSent || {}).forEach(([em, meta]) => {
+            if (meta && meta.lead_id) state.sentMap[meta.lead_id] = { email: em, at: meta.sent_at, subject: meta.subject };
+          });
+          store.set('ch_os_sent_map', state.sentMap);
+        }
+        dot.classList.remove('warn');
         lbl.textContent = 'LIVE CLOUD · ' + new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        cp.textContent = '● ПОДКЛЮЧЁН';
+        cp.className = 'pill smtp';
         if (!quiet) { taptic('success'); toast('Облако синхронизировано'); }
       } catch (e) {
-        dot.classList.add('offline');
+        dot.classList.add('warn');
         lbl.textContent = 'ОШИБКА ТОКЕНА (' + e.message + ')';
-        if (!quiet) toast('Проверь GitHub токен в «Пульт»');
+        cp.textContent = 'ОШИБКА';
+        cp.className = 'pill red';
+        if (!quiet) toast('Проверь токен в «Пульт»');
       }
       renderAll();
     }
 
-    async function savePostEditToCloud(slug, newHtml) {
-      const p = state.posts.find(x => x.slug === slug);
-      if (!p) return;
-      p.media_caption_html = newHtml;
-      state.editingSlug = null;
-      if (!state.token || !state.postsSha) {
-        toast('Сохранено локально (подключи токен для облака)');
-        renderPosts();
-        return;
-      }
-      try {
-        const res = await ghFetch('/contents/queue_7days.json', {
-          method: 'PUT',
-          body: JSON.stringify({
-            message: `chore(os): edit ${slug} from CHUPRIKOV OS Mini App`,
-            content: encodeB64Utf8(JSON.stringify(state.posts, null, 2)),
-            sha: state.postsSha
-          })
-        });
-        state.postsSha = res.content.sha;
-        taptic('success');
-        toast('Пост обновлён прямо в облаке!');
-      } catch (e) {
-        toast('Ошибка сохранения: ' + e.message);
-      }
-      renderPosts();
+    async function dispatchWorkflow(wfFile, inputs = {}) {
+      if (!state.token) return false;
+      await ghFetch(`/actions/workflows/${wfFile}/dispatches`, {
+        method: 'POST',
+        body: JSON.stringify({ ref: 'main', inputs })
+      });
+      return true;
     }
 
-    async function triggerWorkflow(file, inputs = {}) {
-      if (!state.token) {
-        taptic('heavy');
-        toast('Сначала подключи GitHub токен в «Пульт»');
-        switchTab('ctrl');
+    function getDeckCards() {
+      return state.leads.filter(l => {
+        const isSent = l.status === 'sent' || Boolean(state.sentMap[l.id]);
+        if (state.lane === 'sent') return isSent;
+        if (isSent || state.skippedIds.has(l.id)) return false;
+        if (state.lane === 'all') return true;
+        return l.market === state.lane;
+      });
+    }
+
+    function updateCounters() {
+      document.getElementById('goalPill').textContent = `🚀 ${state.dailySent} / 10`;
+      const unread = state.replies.filter(r => !r.replied).length;
+      const badge = document.getElementById('repliesBadge');
+      badge.textContent = unread;
+      badge.classList.toggle('is-show', unread > 0);
+
+      // Update lane counts
+      const active = state.leads.filter(l => l.status !== 'sent' && !state.sentMap[l.id] && !state.skippedIds.has(l.id));
+      const sentCnt = state.leads.filter(l => l.status === 'sent' || Boolean(state.sentMap[l.id])).length;
+      const counts = {
+        all: active.length,
+        VENUE: active.filter(x => x.market === 'VENUE').length,
+        US: active.filter(x => x.market === 'US').length,
+        RU: active.filter(x => x.market === 'RU').length,
+        sent: sentCnt
+      };
+      const labels = { all: '🔥 Всё', VENUE: '☕ Заведения', US: '🇺🇸 US', RU: '🇷🇺 RU', sent: '✉️ Отправлено' };
+      document.querySelectorAll('#laneChips .chip').forEach(c => {
+        const k = c.dataset.lane;
+        c.textContent = `${labels[k]} (${counts[k] || 0})`;
+      });
+
+      // Autopilot visuals
+      const isOn = Boolean(state.outreachCfg && state.outreachCfg.autopilot_enabled);
+      const lim = (state.outreachCfg && state.outreachCfg.daily_auto_limit) || 6;
+      document.getElementById('autopilotToggle').classList.toggle('is-on', isOn);
+      document.getElementById('autoTitle').textContent = isOn ? `🤖 Автопилот: ВКЛ (до ${lim}/день)` : '🤖 Автопилот: ручной свайп';
+    }
+
+    async function handleSendCard(lead) {
+      if (!lead) return;
+      // Read edited text if currently editing
+      const edEl = document.getElementById('cardPitchEdit');
+      if (edEl && state.editingCardId === lead.id) {
+        lead.pitch = edEl.value;
+      }
+      state.editingCardId = null;
+
+      const hasEmail = lead.emails && lead.emails.length > 0;
+      const hasTg = lead.tg && lead.tg.length > 0;
+      const subj = lead.subject || `4K visual idea — ${(lead.title || 'Chuprikov Studio').slice(0, 52)}`;
+      const body = lead.pitch || '';
+
+      state.sentMap[lead.id] = { email: hasEmail ? lead.emails[0] : (hasTg ? '@' + lead.tg[0] : 'portal'), at: new Date().toISOString(), subject: subj, title: lead.title };
+      store.set('ch_os_sent_map', state.sentMap);
+      state.dailySent += 1;
+      store.set(todayKey, state.dailySent);
+      taptic('success');
+
+      if (hasTg) {
+        const url = `https://t.me/${lead.tg[0]}?text=${encodeURIComponent(body)}`;
+        copyText(body, `💬 Открываю DM @${lead.tg[0]}`);
+        window.open(url, '_blank');
+      } else if (hasEmail) {
+        if (state.token) {
+          toast(`🚀 Отправляю с Gmail → ${lead.emails[0]}...`);
+          try {
+            await dispatchWorkflow('send_outreach.yml', {
+              mode: 'single',
+              to: lead.emails[0],
+              subject: subj,
+              body: body,
+              lead_id: lead.id
+            });
+            toast(`✅ Письмо улетело на ${lead.emails[0]}!`);
+          } catch (e) {
+            toast(`⚠️ Облако: ${e.message} — открываю почту`);
+            window.open(`mailto:${lead.emails[0]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank');
+          }
+        } else {
+          copyText(body, `✉️ Почта готова (подключи Пульт для 1-свайп SMTP!)`);
+          window.open(`mailto:${lead.emails[0]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank');
+        }
+      } else {
+        copyText(body, '📋 Питч скопирован — открываю вакансию');
+        if (lead.url) window.open(lead.url, '_blank');
+      }
+      renderDeck();
+    }
+
+    function handleSkipCard(lead) {
+      if (!lead) return;
+      state.editingCardId = null;
+      state.skippedIds.add(lead.id);
+      state.undoStack.push(lead.id);
+      store.set('ch_os_skipped_ids', [...state.skippedIds]);
+      taptic('light');
+      renderDeck();
+    }
+
+    function flyAndResolve(dir) {
+      const topCard = document.querySelector('.swipe-card[data-depth="0"]');
+      const cards = getDeckCards();
+      const lead = cards[0];
+      if (!lead) return;
+      if (!topCard) { dir === 'right' ? handleSendCard(lead) : handleSkipCard(lead); return; }
+      topCard.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+      topCard.style.transform = `translate3d(${dir === 'right' ? 480 : -480}px, 24px, 0) rotate(${dir === 'right' ? 20 : -20}deg)`;
+      topCard.style.opacity = '0';
+      setTimeout(() => { dir === 'right' ? handleSendCard(lead) : handleSkipCard(lead); }, 220);
+    }
+
+    function attachSwipePhysics(cardEl, lead) {
+      let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false, lockedScroll = false, hapticHit = false;
+      const sendStamp = cardEl.querySelector('.stamp.send');
+      const skipStamp = cardEl.querySelector('.stamp.skip');
+
+      cardEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('textarea, a, button, .pitch-body')) return;
+        sx = e.clientX; sy = e.clientY; dx = 0; dy = 0; dragging = true; lockedScroll = false; hapticHit = false;
+        cardEl.classList.add('is-dragging');
+        cardEl.setPointerCapture(e.pointerId);
+      });
+
+      cardEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - sx; dy = e.clientY - sy;
+        if (!lockedScroll && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) {
+          dragging = false; cardEl.classList.remove('is-dragging'); return;
+        }
+        lockedScroll = true;
+        const rot = dx * 0.042;
+        cardEl.style.transform = `translate3d(${dx}px, ${dy * 0.25}px, 0) rotate(${rot}deg)`;
+        const ratio = Math.min(1, Math.abs(dx) / 96);
+        if (dx > 18) {
+          sendStamp.style.opacity = ratio; skipStamp.style.opacity = 0;
+          cardEl.style.borderColor = `rgba(56, 217, 132, ${0.2 + ratio * 0.65})`;
+        } else if (dx < -18) {
+          skipStamp.style.opacity = ratio; sendStamp.style.opacity = 0;
+          cardEl.style.borderColor = `rgba(236, 77, 64, ${0.2 + ratio * 0.65})`;
+        } else {
+          sendStamp.style.opacity = 0; skipStamp.style.opacity = 0;
+          cardEl.style.borderColor = 'rgba(255,255,255,0.14)';
+        }
+        if (Math.abs(dx) >= 92 && !hapticHit) { hapticHit = true; taptic('medium'); }
+        if (Math.abs(dx) < 82) hapticHit = false;
+      });
+
+      const finish = () => {
+        if (!dragging) return;
+        dragging = false;
+        cardEl.classList.remove('is-dragging');
+        if (dx >= 95) { flyAndResolve('right'); }
+        else if (dx <= -95) { flyAndResolve('left'); }
+        else {
+          cardEl.style.transform = '';
+          cardEl.style.borderColor = '';
+          sendStamp.style.opacity = 0; skipStamp.style.opacity = 0;
+        }
+      };
+      cardEl.addEventListener('pointerup', finish);
+      cardEl.addEventListener('pointercancel', finish);
+    }
+
+    function renderDeck() {
+      updateCounters();
+      const stage = document.getElementById('deckStage');
+      const deckWrap = document.getElementById('deckContainer');
+      const sentWrap = document.getElementById('sentLogView');
+      const cards = getDeckCards();
+
+      if (state.lane === 'sent') {
+        deckWrap.style.display = 'none';
+        sentWrap.style.display = 'block';
+        if (!cards.length) {
+          sentWrap.innerHTML = `<div class="card"><div class="sc-brief" style="margin:0;">Пока отправленных писем нет. Свайпни карточку вправо — и она появится здесь со статусом доставки.</div></div>`;
+          return;
+        }
+        sentWrap.innerHTML = cards.map(l => {
+          const meta = state.sentMap[l.id] || {};
+          const dt = (l.sent_at || meta.at || '').slice(0, 16).replace('T', ' ');
+          const target = (l.emails && l.emails[0]) || (l.tg && '@' + l.tg[0]) || l.source;
+          return `
+            <div class="card">
+              <div class="sc-top" style="margin-bottom:6px;">
+                <span class="pill smtp">✓ ОТПРАВЛЕНО</span>
+                <span class="sec-meta">${esc(dt)}</span>
+              </div>
+              <div style="font-size:14.5px;font-weight:800;margin-bottom:4px;">${esc(l.title)}</div>
+              <div class="sc-email" style="display:inline-block;margin-bottom:6px;">${esc(target)}</div>
+              <div class="sc-brief" style="margin:0;">${esc(l.subject || l.summary || '')}</div>
+            </div>
+          `;
+        }).join('');
         return;
       }
-      try {
-        await ghFetch(`/actions/workflows/${file}/dispatches`, {
-          method: 'POST',
-          body: JSON.stringify({ ref: 'main', inputs })
-        });
-        taptic('success');
-        toast(`Запущено в облаке: ${file}`);
-        setTimeout(() => syncFromCloud(true), 4000);
-      } catch (e) {
-        taptic('heavy');
-        toast('Ошибка запуска: ' + e.message);
+
+      deckWrap.style.display = 'block';
+      sentWrap.style.display = 'none';
+
+      if (!cards.length) {
+        stage.innerHTML = `
+          <div class="card" style="min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;">
+            <div style="font-size:38px;margin-bottom:10px;">🎬</div>
+            <div style="font-family:var(--f-disp);font-size:18px;font-weight:800;margin-bottom:8px;">КОЛОДА РАЗОБРАНА</div>
+            <div class="sc-brief" style="max-width:270px;margin-bottom:16px;">Все лиды в этой категории обработаны. Запусти сканер зарубежных кафе/отелей или переключи фильтр сверху.</div>
+            <button class="btn primary" id="emptyScoutBtn" style="flex:0 0 auto;padding:10px 18px;">🌍 Найти ещё заведения (Мир)</button>
+          </div>
+        `;
+        return;
+      }
+
+      const stack = cards.slice(0, 3);
+      stage.innerHTML = '';
+      // Render back-to-front so top card (depth 0) is cleanly on top
+      for (let i = stack.length - 1; i >= 0; i--) {
+        const l = stack[i];
+        const isEditing = i === 0 && state.editingCardId === l.id;
+        const mCls = l.market === 'VENUE' ? 'venue' : (l.market === 'RU' ? 'ru' : 'us');
+        const mLbl = l.market === 'VENUE' ? `☕ ${l.city || l.source}` : (l.market === 'RU' ? `🇷🇺 ${l.source}` : `🇺🇸 ${l.source}`);
+        const hasEmail = l.emails && l.emails.length > 0;
+        const hasTg = l.tg && l.tg.length > 0;
+        const chBadge = hasEmail
+          ? `<span class="pill smtp">✉️ АВТО-SMTP</span>`
+          : (hasTg ? `<span class="pill us">💬 TG DM</span>` : `<span class="pill">🌐 ПОРТАЛ</span>`);
+        const subj = l.subject || `4K visual idea — ${(l.title || '').slice(0, 48)}`;
+
+        const el = document.createElement('article');
+        el.className = 'swipe-card';
+        el.dataset.depth = String(i);
+        el.innerHTML = `
+          <div class="card-glow ${mCls}"></div>
+          <div class="stamp send">🚀 ОТПРАВИТЬ</div>
+          <div class="stamp skip">✕ МИМО</div>
+          <div>
+            <div class="sc-top">
+              <span class="pill ${mCls}">${esc(mLbl)}</span>
+              ${chBadge}
+            </div>
+            <h2 class="sc-title">${esc(l.title)}</h2>
+            <div class="sc-subrow">
+              ${hasEmail ? `<span class="sc-email">${esc(l.emails[0])}</span>` : ''}
+              ${hasTg ? `<span class="sc-email">@${esc(l.tg[0])}</span>` : ''}
+              ${l.url ? `<a class="sc-link" href="${esc(l.url)}" target="_blank">сайт ↗</a>` : ''}
+              ${l.instagram ? `<a class="sc-link" href="https://instagram.com/${esc(l.instagram)}" target="_blank">@${esc(l.instagram)}</a>` : ''}
+            </div>
+            <div class="sc-brief">${esc(l.summary || l.brief || '')}</div>
+          </div>
+          <div class="pitch-wrap">
+            <div class="pitch-subj">Тема: ${esc(subj)}</div>
+            ${isEditing
+              ? `<textarea class="pitch-edit" id="cardPitchEdit">${esc(l.pitch || '')}</textarea>`
+              : `<div class="pitch-body">${esc(l.pitch || '')}</div>`
+            }
+          </div>
+          <div class="sc-foot">
+            <span style="white-space:nowrap;">${esc(l.salary || '$900 – $2,500')}</span>
+            <span style="white-space:nowrap;">← мимо · ${i === 0 ? '1/' + cards.length : ''} · слать →</span>
+          </div>
+        `;
+        if (i === 0) attachSwipePhysics(el, l);
+        stage.appendChild(el);
       }
     }
 
-    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-
-    function renderSafeTgHtml(raw) {
-      // Allow only b, code, i, blockquote tags cleanly
-      let safe = esc(raw || '');
-      safe = safe.replace(/&lt;(\/?)(b|i|code)&gt;/g, '<$1$2>');
-      return safe;
+    function renderReplies() {
+      const box = document.getElementById('repliesList');
+      if (!state.replies.length) {
+        box.innerHTML = `
+          <div class="card">
+            <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Ожидаем первые ответы от зарубежных клиентов</div>
+            <div class="sc-brief" style="margin-bottom:12px;">
+              Как только добавишь <b>Gmail App Password</b> в «Пульт» (1 минута) и свайпнешь первые 6–10 заведений/вакансий, каждый ответ на <code>lilmonakorr@gmail.com</code> автоматически прилетит сюда и в бота с кнопкой ответа прямо из телефона.
+            </div>
+            <button class="btn gold" style="width:100%" data-tab="ctrl">🔑 Подключить Gmail за 1 минуту →</button>
+          </div>
+        `;
+        return;
+      }
+      box.innerHTML = state.replies.map((r, idx) => `
+        <article class="card">
+          <div class="sc-top" style="margin-bottom:6px;">
+            <span class="pill ${r.replied ? 'smtp' : 'red'}">${r.replied ? '✓ ОТВЕЧЕНО' : '● НОВЫЙ ОТВЕТ'}</span>
+            <span class="sec-meta">${esc((r.received_at || '').slice(0, 16).replace('T',' '))}</span>
+          </div>
+          <div style="font-size:14.5px;font-weight:800;margin-bottom:3px;">${esc(r.subject || '(Без темы)')}</div>
+          <div class="sc-email" style="display:inline-block;margin-bottom:8px;">${esc(r.from_raw || r.from_email)}</div>
+          <div class="tg-text" style="font-size:12px;">${esc(r.body || '')}</div>
+          <div class="chips" style="padding-bottom:6px;">
+            <button class="chip" data-rpreset="${idx}:price">💰 Дать прайс</button>
+            <button class="chip" data-rpreset="${idx}:reel">🎬 Шоурил</button>
+            <button class="chip" data-rpreset="${idx}:call">📅 Созвон</button>
+          </div>
+          <textarea class="area" id="rep-${idx}">${esc(r.draft_reply || '')}</textarea>
+          <button class="btn primary" style="width:100%" data-send-reply="${idx}">📨 Отправить ответ с lilmonakorr@gmail.com</button>
+        </article>
+      `).join('');
     }
 
     function renderPosts() {
       const box = document.getElementById('postsList');
-      const pubCount = Object.keys(state.published || {}).length;
-      document.getElementById('kpiPosts').textContent = `${pubCount} / ${state.posts.length}`;
-
-      let foundNext = false;
       const ordered = [...state.posts].sort((a, b) => Number(Boolean(state.published?.[a.slug])) - Number(Boolean(state.published?.[b.slug])) || a.day - b.day);
+      let nextTagged = false;
       box.innerHTML = ordered.map(p => {
         const isPub = Boolean(state.published && state.published[p.slug]);
-        let badge = '<span class="badge">⏳ В очереди</span>';
-        if (isPub) badge = '<span class="badge ok">✓ Опубликован</span>';
-        else if (!foundNext) { foundNext = true; badge = '<span class="badge next">● Завтра 12:02 МСК</span>'; }
+        let badge = '<span class="pill">⏳ В очереди</span>';
+        if (isPub) badge = '<span class="pill smtp">✓ Вышел</span>';
+        else if (!nextTagged) { nextTagged = true; badge = '<span class="pill red">● Завтра 12:02 МСК</span>'; }
 
-        const isEditing = state.editingSlug === p.slug;
-        const filesHtml = (p.attachments || []).map(a => `<div class="tg-file">📎 ${esc((a.path || '').split('/').pop())}</div>`).join('');
-        const btnsHtml = (p.buttons || []).flat().slice(0, 4).map(b => `<div class="tg-ibtn">${esc(b.text)}</div>`).join('');
+        const thumb = `thumbs/day0${p.day}.webp`;
+        const isEd = state.editingPostSlug === p.slug;
+        const files = (p.attachments || []).map(a => `<span class="pill" style="font-size:9px;">📎 ${esc((a.path || '').split('/').pop())}</span>`).join('');
 
         return `
           <article class="card">
-            <div class="card-top">
-              <div>
-                <div class="card-meta" style="margin-bottom:4px;">ДЕНЬ 0${p.day} · ${esc(p.slug)}</div>
-                <div class="card-title">${esc(p.title)}</div>
-              </div>
+            <div class="sc-top" style="margin-bottom:8px;">
+              <span class="sec-meta">ДЕНЬ 0${p.day} · ${(p.media_path || '').split('/').pop()}</span>
               ${badge}
             </div>
-            ${isEditing ? `
-              <textarea class="edit-area" id="ed-${esc(p.slug)}">${esc(p.media_caption_html || '')}</textarea>
+            <div class="post-poster">
+              <img src="${thumb}" alt="Day ${p.day}" loading="lazy" />
+              <span class="poster-tag">ДЕНЬ 0${p.day} · ${esc(p.title)}</span>
+              <span class="poster-res">${p.width || 1280}×${p.height || 720}</span>
+            </div>
+            ${isEd ? `
+              <textarea class="area" id="ped-${esc(p.slug)}">${esc(p.media_caption_html || '')}</textarea>
               <div class="btn-row">
                 <button class="btn primary" data-save-post="${esc(p.slug)}">💾 Сохранить в облако</button>
-                <button class="btn" data-cancel-edit="1">Отмена</button>
+                <button class="btn" data-cancel-post="1">Отмена</button>
               </div>
             ` : `
-              <div class="tg-bubble">
-                <div class="tg-media-bar"><span>▶ ${esc((p.media_path || 'video').split('/').pop())}</span><span>${p.width || 1280}×${p.height || 720}</span></div>
-                <div class="tg-text">${renderSafeTgHtml(p.media_caption_html)}</div>
-                ${filesHtml ? `<div class="tg-files">${filesHtml}</div>` : ''}
-                ${btnsHtml ? `<div class="tg-inline-btns">${btnsHtml}</div>` : ''}
-              </div>
+              <div class="tg-text">${safeTgHtml(p.media_caption_html)}</div>
+              ${files ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;">${files}</div>` : ''}
               <div class="btn-row">
-                <button class="btn" data-edit-post="${esc(p.slug)}">✏️ Редактировать текст</button>
+                <button class="btn" data-edit-post="${esc(p.slug)}">✏️ Править текст</button>
                 <button class="btn gold" data-copy-post="${esc(p.slug)}">📋 Копировать</button>
               </div>
             `}
@@ -717,111 +1082,44 @@
       }).join('');
     }
 
-    function renderLeads() {
-      const visible = state.leads.filter(l => !state.hiddenIds.has(l.id));
-      const usCount = visible.filter(l => l.market === 'US').length;
-      document.getElementById('kpiLeads').textContent = visible.length;
-      document.getElementById('kpiUsSub').textContent = `🇺🇸 ${usCount} US · 🇷🇺 ${visible.length - usCount} RU`;
+    async function savePostCloud(slug, newHtml) {
+      const p = state.posts.find(x => x.slug === slug);
+      if (!p) return;
+      p.media_caption_html = newHtml;
+      state.editingPostSlug = null;
+      if (!state.token || !state.postsSha) { toast('Сохранено локально (подключи токен)'); renderPosts(); return; }
+      try {
+        const res = await ghFetch('/contents/queue_7days.json', {
+          method: 'PUT',
+          body: JSON.stringify({ message: `chore(os): edit ${slug}`, content: encodeB64Utf8(JSON.stringify(state.posts, null, 2)), sha: state.postsSha })
+        });
+        state.postsSha = res.content.sha;
+        taptic('success'); toast('Пост обновлён в облаке!');
+      } catch (e) { toast('Ошибка: ' + e.message); }
+      renderPosts();
+    }
 
-      const goal = state.dailyApplied;
-      document.getElementById('kpiGoal').textContent = `${goal} / 10`;
-      document.getElementById('goalText').textContent = `${goal} / 10`;
-      document.getElementById('goalBar').style.width = `${Math.min(100, goal * 10)}%`;
-
-      const f = state.leadFilter;
-      const filtered = visible.filter(l => {
-        const applied = state.appliedIds.has(l.id);
-        if (f === 'US') return l.market === 'US';
-        if (f === 'RU') return l.market === 'RU';
-        if (f === 'new') return !applied;
-        if (f === 'applied') return applied;
-        return true;
-      });
-
-      const list = document.getElementById('leadsList');
-      if (!filtered.length) {
-        list.innerHTML = `<div class="card"><div class="card-desc" style="margin:0;">В этом фильтре пусто. Нажми «⚡ Парсить сейчас» или переключи вкладку фильтра.</div></div>`;
+    async function toggleAutopilotCloud() {
+      state.outreachCfg.autopilot_enabled = !state.outreachCfg.autopilot_enabled;
+      updateCounters();
+      taptic('medium');
+      if (!state.token || !state.outreachCfgSha) {
+        toast('Подключи GitHub токен в «Пульт» для сохранения');
         return;
       }
-
-      list.innerHTML = filtered.map(l => {
-        const isApplied = state.appliedIds.has(l.id);
-        const mBadge = l.market === 'US' ? '<span class="badge us">🇺🇸 US / USD</span>' : '<span class="badge ru">🇷🇺 RU</span>';
-        const sBadge = isApplied ? '<span class="badge ok">✓ Откликнулся</span>' : (l.salary ? `<span class="badge">${esc(l.salary)}</span>` : '');
-        let actionHref = l.url || '#';
-        let actionLabel = '🌐 Открыть и откликнуться';
-        if (l.tg && l.tg.length) {
-          actionHref = `https://t.me/${l.tg[0]}?text=${encodeURIComponent(l.pitch || '')}`;
-          actionLabel = `📩 DM @${l.tg[0]}`;
-        } else if (l.emails && l.emails.length) {
-          actionHref = `mailto:${l.emails[0]}?subject=${encodeURIComponent('4K AI Production — ' + (l.title || '').slice(0,50))}&body=${encodeURIComponent(l.pitch || '')}`;
-          actionLabel = `✉️ Написать ${l.emails[0]}`;
-        }
-
-        return `
-          <article class="card">
-            <div class="card-top">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">${mBadge}${sBadge}</div>
-              <span class="card-meta">${esc(l.source)}</span>
-            </div>
-            <div class="card-title">${esc(l.title)}</div>
-            <div class="card-desc">${esc(l.summary || '')} — ${esc((l.brief || '').slice(0, 170))}</div>
-            <div class="pitch-box">${esc(l.pitch || '')}</div>
-            <div class="btn-row">
-              <a class="btn primary" href="${esc(actionHref)}" target="_blank" data-apply-open="${esc(l.id)}">${esc(actionLabel)}</a>
-              <button class="btn" data-copy-lead="${esc(l.id)}">📋 Питч</button>
-              <button class="btn ${isApplied ? 'green' : ''}" data-mark-applied="${esc(l.id)}">${isApplied ? '✓' : 'Отметь ✓'}</button>
-              <button class="btn danger" style="flex:0 0 40px;" data-hide-lead="${esc(l.id)}">✕</button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderBase() {
-      document.getElementById('platformsList').innerHTML = US_PLATFORMS.map(p => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:10px;">
-          <div>
-            <div style="font-size:13px;font-weight:700;">${esc(p.name)}</div>
-            <div style="font-size:11px;color:${p.status==='ok'?'var(--green)':'var(--gold)'};">${p.status==='ok'?'●':'◐'} ${esc(p.label)}</div>
-          </div>
-          <a class="top-pill" href="${esc(p.url)}" target="_blank" style="text-decoration:none;">Открыть →</a>
-        </div>
-      `).join('');
-    }
-
-    function renderWorkflows() {
-      const box = document.getElementById('workflowsList');
-      if (!state.token) return;
-      const runRows = (state.workflows || []).slice(0, 6).map(r => {
-        const ok = r.conclusion === 'success';
-        const dt = r.created_at ? new Date(r.created_at).toLocaleString('ru-RU', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
-        return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px;">
-            <div>
-              <div style="font-size:12.5px;font-weight:700;">${esc(r.name)}</div>
-              <div class="card-meta">${dt}</div>
-            </div>
-            <span class="badge ${ok ? 'ok' : 'next'}">${esc(r.conclusion || r.status)}</span>
-          </div>
-        `;
-      }).join('');
-      box.innerHTML = `
-        <div class="card">
-          <div class="btn-row" style="margin-bottom:10px;">
-            <button class="btn gold" id="wfRunHunter">⚡ Запустить парсер</button>
-            <button class="btn" id="wfRunPost">📢 Опубликовать пост</button>
-          </div>
-          ${runRows || '<div class="card-meta">Запусков пока нет</div>'}
-        </div>
-      `;
-    }
-
-    function renderAll() {
-      renderPosts();
-      renderLeads();
-      renderBase();
-      renderWorkflows();
+      try {
+        const res = await ghFetch('/contents/outreach_config.json', {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: `chore(os): toggle autopilot=${state.outreachCfg.autopilot_enabled}`,
+            content: encodeB64Utf8(JSON.stringify(state.outreachCfg, null, 2)),
+            sha: state.outreachCfgSha
+          })
+        });
+        state.outreachCfgSha = res.content.sha;
+        taptic('success');
+        toast(state.outreachCfg.autopilot_enabled ? 'Автопилот 11:00 МСК включён!' : 'Автопилот выключен (ручной свайп)');
+      } catch (e) { toast('Ошибка сохранения: ' + e.message); }
     }
 
     function switchTab(tab) {
@@ -835,117 +1133,146 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Event Delegation
-    document.addEventListener('click', (e) => {
-      const tabBtn = e.target.closest('[data-tab]');
-      if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+    function renderAll() {
+      renderDeck();
+      renderReplies();
+      renderPosts();
+    }
 
-      const fBtn = e.target.closest('#leadFilters [data-f]');
-      if (fBtn) {
+    // Global Delegation
+    document.addEventListener('click', async (e) => {
+      const tb = e.target.closest('[data-tab]');
+      if (tb) { switchTab(tb.dataset.tab); return; }
+
+      const lc = e.target.closest('#laneChips [data-lane]');
+      if (lc) {
         taptic('select');
-        state.leadFilter = fBtn.dataset.f;
-        document.querySelectorAll('#leadFilters .chip').forEach(c => c.classList.toggle('is-on', c === fBtn));
-        renderLeads();
+        state.lane = lc.dataset.lane;
+        state.editingCardId = null;
+        document.querySelectorAll('#laneChips .chip').forEach(c => c.classList.toggle('is-on', c === lc));
+        renderDeck();
         return;
       }
 
-      const editBtn = e.target.closest('[data-edit-post]');
-      if (editBtn) { taptic('light'); state.editingSlug = editBtn.dataset.editPost; renderPosts(); return; }
-
-      if (e.target.closest('[data-cancel-edit]')) { taptic('light'); state.editingSlug = null; renderPosts(); return; }
-
-      const savePostBtn = e.target.closest('[data-save-post]');
-      if (savePostBtn) {
-        const slug = savePostBtn.dataset.savePost;
-        const val = document.getElementById('ed-' + slug).value;
-        savePostEditToCloud(slug, val);
+      if (e.target.closest('#btnSkip')) { flyAndResolve('left'); return; }
+      if (e.target.closest('#btnSend')) { flyAndResolve('right'); return; }
+      if (e.target.closest('#btnUndo')) {
+        const last = state.undoStack.pop();
+        if (last) {
+          state.skippedIds.delete(last);
+          store.set('ch_os_skipped_ids', [...state.skippedIds]);
+          taptic('light'); toast('Карточка возвращена'); renderDeck();
+        } else { toast('Нечего возвращать'); }
+        return;
+      }
+      if (e.target.closest('#btnEditPitch')) {
+        const top = getDeckCards()[0];
+        if (!top) return;
+        state.editingCardId = state.editingCardId === top.id ? null : top.id;
+        taptic('light'); renderDeck();
+        return;
+      }
+      if (e.target.closest('#btnCopyCard')) {
+        const top = getDeckCards()[0];
+        if (top) copyText(top.pitch || '', 'Питч скопирован');
         return;
       }
 
-      const copyPostBtn = e.target.closest('[data-copy-post]');
-      if (copyPostBtn) {
-        const p = state.posts.find(x => x.slug === copyPostBtn.dataset.copyPost);
+      if (e.target.closest('#btnQuickBatch')) {
+        if (!state.token) { toast('Подключи токен в «Пульт» (1 минута)'); switchTab('ctrl'); return; }
+        try {
+          await dispatchWorkflow('send_outreach.yml', { mode: 'batch', batch_count: '6' });
+          taptic('success'); toast('🚀 Пачка до 6 писем запущена в облаке!');
+        } catch (err) { toast('Ошибка: ' + err.message); }
+        return;
+      }
+
+      if (e.target.closest('#wfScoutVenues') || e.target.closest('#emptyScoutBtn')) {
+        if (!state.token) { toast('Подключи токен в «Пульт»'); switchTab('ctrl'); return; }
+        try {
+          await dispatchWorkflow('outreach_daily.yml', { cities: '3', run_autopilot: 'false' });
+          taptic('success'); toast('🌍 Сканер кафе/отелей запущен (1 мин)');
+        } catch (err) { toast('Ошибка: ' + err.message); }
+        return;
+      }
+
+      if (e.target.closest('#wfRunHunter')) {
+        if (!state.token) { toast('Подключи токен в «Пульт»'); return; }
+        try {
+          await dispatchWorkflow('lead_hunter.yml', { mode: 'live' });
+          taptic('success'); toast('⚡ Парсер US/RU запущен');
+        } catch (err) { toast('Ошибка: ' + err.message); }
+        return;
+      }
+
+      if (e.target.closest('#autopilotToggle')) { toggleAutopilotCloud(); return; }
+
+      const rpre = e.target.closest('[data-rpreset]');
+      if (rpre) {
+        const [idx, kind] = rpre.dataset.rpreset.split(':');
+        const ta = document.getElementById('rep-' + idx);
+        if (ta) {
+          if (kind === 'price') ta.value = "Hi — flat project pricing starts from $900 for a 30–60s 4K brand reel (5–7 day turnaround) and from $1,200 for full commercial films.\n\nShowcase: https://lilmonakorr-creator.github.io/chuprikov-universe-studio/\nSend your reference or target launch date and I'll lock an exact flat quote today.";
+          if (kind === 'reel') ta.value = "Hi — here is our latest 4K showcase & interactive studio reel:\nhttps://lilmonakorr-creator.github.io/chuprikov-universe-studio/\n\nHappy to put together a quick 15-second tailored visual concept for your brand this week.";
+          if (kind === 'call') ta.value = "Hi — happy to jump on a quick 10-min intro call or keep it fast async via email. Drop two time slots (EST/GMT/GST) that work for you and I'll send a calendar invite.";
+          taptic('select'); toast('Шаблон вставлен');
+        }
+        return;
+      }
+
+      const srep = e.target.closest('[data-send-reply]');
+      if (srep) {
+        const idx = Number(srep.dataset.sendReply);
+        const r = state.replies[idx];
+        const body = document.getElementById('rep-' + idx)?.value.trim();
+        if (!r || !body) return;
+        const subj = r.subject?.toLowerCase().startsWith('re:') ? r.subject : ('Re: ' + (r.subject || 'Chuprikov Studio'));
+        if (state.token && r.from_email) {
+          try {
+            await dispatchWorkflow('send_outreach.yml', {
+              mode: 'single', to: r.from_email, subject: subj, body, reply_to_mid: r.message_id || ''
+            });
+            r.replied = true; renderReplies(); updateCounters();
+            taptic('success'); toast('💬 Ответ отправлен с lilmonakorr@gmail.com!');
+          } catch (err) { toast('Ошибка: ' + err.message); }
+        } else if (r.from_email) {
+          window.open(`mailto:${r.from_email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`, '_blank');
+        }
+        return;
+      }
+
+      const ep = e.target.closest('[data-edit-post]');
+      if (ep) { state.editingPostSlug = ep.dataset.editPost; taptic('light'); renderPosts(); return; }
+      if (e.target.closest('[data-cancel-post]')) { state.editingPostSlug = null; renderPosts(); return; }
+      const sp = e.target.closest('[data-save-post]');
+      if (sp) { savePostCloud(sp.dataset.savePost, document.getElementById('ped-' + sp.dataset.savePost).value); return; }
+      const cp = e.target.closest('[data-copy-post]');
+      if (cp) {
+        const p = state.posts.find(x => x.slug === cp.dataset.copyPost);
         if (p) copyText((p.media_caption_html || '').replace(/<[^>]+>/g, ''), 'Текст поста скопирован');
         return;
       }
 
-      const copyLeadBtn = e.target.closest('[data-copy-lead]');
-      if (copyLeadBtn) {
-        const l = state.leads.find(x => x.id === copyLeadBtn.dataset.copyLead);
-        if (l) copyText(l.pitch || '', 'Питч скопирован — вставляй!');
-        return;
-      }
-
-      const openLeadBtn = e.target.closest('[data-apply-open]');
-      if (openLeadBtn) {
-        const l = state.leads.find(x => x.id === openLeadBtn.dataset.applyOpen);
-        if (l) copyText(l.pitch || '', 'Питч скопирован! Открываю площадку...');
-        return;
-      }
-
-      const markBtn = e.target.closest('[data-mark-applied]');
-      if (markBtn) {
-        const id = markBtn.dataset.markApplied;
-        if (!state.appliedIds.has(id)) {
-          state.appliedIds.add(id);
-          state.dailyApplied += 1;
-          store.set('ch_os_daily_' + new Date().toISOString().slice(0,10), state.dailyApplied);
-          taptic('success');
-          toast(`Отклик засчитан (${state.dailyApplied}/10)`);
-        } else {
-          state.appliedIds.delete(id);
-          taptic('light');
-        }
-        store.set('ch_os_applied_ids', [...state.appliedIds]);
-        renderLeads();
-        return;
-      }
-
-      const hideBtn = e.target.closest('[data-hide-lead]');
-      if (hideBtn) {
-        state.hiddenIds.add(hideBtn.dataset.hideLead);
-        store.set('ch_os_hidden_ids', [...state.hiddenIds]);
-        taptic('light');
-        renderLeads();
-        return;
-      }
-
-      const copyPackBtn = e.target.closest('[data-copy]');
-      if (copyPackBtn) {
-        const key = copyPackBtn.dataset.copy;
-        if (COPY_PACK[key]) copyText(COPY_PACK[key], 'Заготовка скопирована');
-        return;
-      }
-
-      if (e.target.closest('#wfRunHunter') || e.target.closest('#triggerHunterBtn')) {
-        triggerWorkflow('lead_hunter.yml', { mode: 'live' });
-        return;
-      }
-      if (e.target.closest('#wfRunPost') || e.target.closest('#triggerPostBtn')) {
-        const doRun = () => triggerWorkflow('daily_post.yml');
+      if (e.target.closest('#triggerPostBtn')) {
+        const btn = e.target.closest('button');
+        const go = async () => {
+          if (!state.token) { toast('Подключи токен в «Пульт»'); switchTab('ctrl'); return; }
+          try { await dispatchWorkflow('daily_post.yml'); taptic('success'); toast('📢 Пост запущен в @chuprikov_universe!'); }
+          catch (err) { toast('Ошибка: ' + err.message); }
+        };
         if (tg && typeof tg.showConfirm === 'function') {
-          tg.showConfirm('Опубликовать следующий пост из очереди в @chuprikov_universe прямо сейчас?', (ok) => { if (ok) doRun(); });
+          tg.showConfirm('Опубликовать следующий пост в @chuprikov_universe прямо сейчас?', ok => { if (ok) go(); });
+        } else if (btn.dataset.armed === '1') {
+          btn.dataset.armed = '0'; btn.textContent = '▶ Выпустить след.'; go();
         } else {
-          const btn = e.target.closest('button');
-          if (btn && btn.dataset.armed === '1') {
-            btn.dataset.armed = '0';
-            btn.textContent = btn.id === 'triggerPostBtn' ? '▶ Выпустить след.' : '📢 Опубликовать пост';
-            doRun();
-          } else if (btn) {
-            btn.dataset.armed = '1';
-            btn.textContent = '⚠️ Точно выпустить? Жми ещё раз';
-            taptic('medium');
-            toast('Нажми ещё раз для подтверждения');
-            setTimeout(() => {
-              if (btn.dataset.armed === '1') {
-                btn.dataset.armed = '0';
-                btn.textContent = btn.id === 'triggerPostBtn' ? '▶ Выпустить след.' : '📢 Опубликовать пост';
-              }
-            }, 4500);
-          }
+          btn.dataset.armed = '1'; btn.textContent = '⚠️ Точно выпустить?'; taptic('medium');
+          setTimeout(() => { if (btn.dataset.armed === '1') { btn.dataset.armed = '0'; btn.textContent = '▶ Выпустить след.'; } }, 4500);
         }
         return;
       }
+
+      const cpy = e.target.closest('[data-copy]');
+      if (cpy && COPY_PACK[cpy.dataset.copy]) { copyText(COPY_PACK[cpy.dataset.copy], 'Скопировано в буфер'); return; }
     });
 
     document.getElementById('syncNowBtn').addEventListener('click', () => { taptic('light'); syncFromCloud(false); });
@@ -955,6 +1282,8 @@
       syncFromCloud(false);
     });
 
+    // Deep-link hash support (#replies from bot alert button!)
+    if (location.hash === '#replies') switchTab('replies');
     renderAll();
     if (state.token) syncFromCloud(true);
   })();
