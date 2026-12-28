@@ -1079,6 +1079,56 @@
       justify-content: space-between;
       align-items: center;
     }
+    .idx-vault-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .idx-vault-head {
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .idx-vault-card {
+      display: grid;
+      grid-template-columns: 156px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px 10px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #07070a;
+      transition: border-color 0.25s ease;
+    }
+    .idx-vault-card:hover { border-color: rgba(255, 255, 255, 0.55); }
+    .idx-vault-thumb { width: 156px; aspect-ratio: 16 / 10; overflow: hidden; background: #020203; position: relative; }
+    .idx-vault-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .idx-vault-sub { font-size: 12px; color: var(--ink-muted); margin-top: 4px; line-height: 1.4; }
+    @media (max-width: 720px) {
+      .idx-vault-card { grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 10px; }
+      .idx-vault-thumb { width: 96px; }
+      .idx-vault-card .idx-play { grid-column: 1 / -1; }
+    }
+    .theater-tracks { display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .theater-tracks.is-show { display: inline-flex; }
+    .theater-track-btn {
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 5, 8, 0.82);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(243, 240, 234, 0.72);
+      transition: all 0.2s ease;
+    }
+    .theater-track-btn.is-on { background: #f3f0ea; color: #020203; border-color: #f3f0ea; font-weight: 600; }
+    @media (max-width: 720px) {
+      .theater-top { flex-wrap: wrap; gap: 6px; padding-bottom: 8px; }
+      .theater-top-right { width: 100%; justify-content: space-between; align-items: center; gap: 6px; }
+      .theater-tracks { gap: 5px; }
+      .theater-track-btn { padding: 6px 8px; font-size: 8.5px; }
+      .theater-close { padding: 6px 9px; font-size: 8.5px; }
+    }
     .idx-foot-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* ======================== BORDERLESS 100VW CINEMA THEATER ======================== */
@@ -1704,6 +1754,7 @@
       <button type="button" class="idx-close" id="idxClose" data-cursor="link">Close [ESC]</button>
     </div>
     <div class="idx-grid" id="idxGrid"></div>
+    <div id="idxVault"></div>
     <div class="idx-footer">
       <div class="idx-foot-btns">
         <button type="button" class="warp-btn" id="idxPlayReel">▶ Watch 00:18 Showreel</button>
@@ -1727,7 +1778,7 @@
     <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="auto" data-src="media/loop_01_dune.mp4?v=102" src="media/loop_01_dune.mp4?v=102"></video>
     <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_02_last_take.mp4?v=102"></video>
     <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4?v=102"></video>
-    <video id="v-last-dinner" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_last_dinner.mp4?v=102"></video>
+    <video id="v-underground" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_underground.mp4?v=104"></video>
     <video id="v-pengu" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4?v=102"></video>
     <video id="v-rage" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_06_rage.mp4?v=102"></video>
   </div>
@@ -1737,6 +1788,7 @@
     <div class="theater-top">
       <span class="theater-kicker" id="theaterKicker">SCREENING · 4K MASTER</span>
       <div class="theater-top-right">
+        <div class="theater-tracks" id="theaterTracks"></div>
         <button type="button" class="theater-cc-btn" id="theaterCcBtn" data-cursor="link" aria-pressed="false">CC EN</button>
         <button type="button" class="theater-close" id="theaterClose" data-cursor="link">Close [ESC]</button>
       </div>
@@ -1922,17 +1974,17 @@
       /* ==================== 1. BILINGUAL EN / RU DICTIONARY & LIVING WORLD CATALOG ==================== */
       const I18N = {
         en: {
-          navIndex: 'Index (06)', navLab: 'Lab', navContact: 'Contact', topReel: '▶ Reel',
+          navIndex: 'Works (07)', navLab: 'Lab', navContact: 'Contact', topReel: '▶ Reel',
           autoOff: 'Auto-Fly', autoOn: 'Flying…', mobAutoOff: '◎ TOUR', mobAutoOn: '■ STOP',
           portalAutoOff: '◎ Auto-Tour', portalAutoOn: '■ Stop Tour',
           edgeDown: '↓ Bottom', edgeUp: '↑ Top',
-          mobIndexBtn: 'ALL 06 ▾',
-          idxHeading: 'All 06 Cinema Worlds', idxPlayReel: '▶ Watch 00:18 Showreel',
+          mobIndexBtn: 'ALL 07 ▾',
+          idxHeading: '06 Cinema Worlds + Vault', idxVaultTitle: 'Archive Vault · Additional Cut', idxPlayReel: '▶ Watch 00:18 Showreel',
           idxGoLab: '07 · Lab & Rates', idxGoContact: '08 · Brief',
           idxPlayCard: '▶ Watch 4K', idxWarpCard: '3D Fly ↗',
           sfxOff: 'SFX', sfxOn: 'SFX ON',
-          wp: ['00 Emblem', '01 Dune', '02 Last Take', '03 Dark Rose', '04 Last Dinner', '05 Pengu', '06 RAGE', '07 Lab', '08 Contact'],
-          hudLabels: ['EMBLEM', 'DUNE ARENA', 'LAST TAKE', 'DARK ROSE', 'LAST DINNER', 'PENGU HOGWARTS', 'RAGE', 'CHROME LAB', 'CONTACT'],
+          wp: ['00 Emblem', '01 Dune', '02 Last Take', '03 Dark Rose', '04 Underground', '05 Pengu', '06 RAGE', '07 Lab', '08 Contact'],
+          hudLabels: ['EMBLEM', 'DUNE ARENA', 'LAST TAKE', 'DARK ROSE', 'UNDERGROUND · 16MM', 'PENGU HOGWARTS', 'RAGE', 'CHROME LAB', 'CONTACT'],
           portalKicker: 'AI Cinema & Creative Systems · 4K Studio',
           portalH1: 'Enter the <em>Universe.</em>',
           portalCta: 'Fly Through 6 Worlds ↓',
@@ -2005,17 +2057,17 @@
           briefPrefix: 'Hi Daniil — reaching out via Chuprikov Universe.'
         },
         ru: {
-          navIndex: 'Все (06)', navLab: 'Лаб', navContact: 'Контакты', topReel: '▶ Шоурил',
+          navIndex: 'Работы (07)', navLab: 'Лаб', navContact: 'Контакты', topReel: '▶ Шоурил',
           autoOff: 'Авто-полёт', autoOn: 'Летим…', mobAutoOff: '◎ ПОЛЁТ', mobAutoOn: '■ СТОП',
           portalAutoOff: '◎ Авто-полёт', portalAutoOn: '■ Стоп',
           edgeDown: '↓ В самый низ', edgeUp: '↑ Наверх',
-          mobIndexBtn: 'ВСЕ 06 ▾',
-          idxHeading: 'Все 06 миров студии', idxPlayReel: '▶ Смотреть шоурил 00:18',
+          mobIndexBtn: 'ВСЕ 07 ▾',
+          idxHeading: '06 миров + Архив', idxVaultTitle: 'Архив студии · Вне пролёта', idxPlayReel: '▶ Смотреть шоурил 00:18',
           idxGoLab: '07 · Лаб и цены', idxGoContact: '08 · Заказ',
           idxPlayCard: '▶ Смотреть 4K', idxWarpCard: 'В 3D ↗',
           sfxOff: 'ЗВУК', sfxOn: 'ЗВУК ВКЛ',
-          wp: ['00 Эмблема', '01 Битва', '02 Last Take', '03 Dark Rose', '04 Last Dinner', '05 Pengu', '06 RAGE', '07 Лаб', '08 Контакты'],
-          hudLabels: ['ЭМБЛЕМА', 'БИТВА · DUNE', 'LAST TAKE', 'DARK ROSE', 'LAST DINNER', 'PENGU ХОГВАРТС', 'RAGE', 'ХРОМ-ЛАБ', 'КОНТАКТЫ'],
+          wp: ['00 Эмблема', '01 Битва', '02 Last Take', '03 Dark Rose', '04 Андеграунд', '05 Pengu', '06 RAGE', '07 Лаб', '08 Контакты'],
+          hudLabels: ['ЭМБЛЕМА', 'БИТВА · DUNE', 'LAST TAKE', 'DARK ROSE', 'АНДЕГРАУНД · 16MM', 'PENGU ХОГВАРТС', 'RAGE', 'ХРОМ-ЛАБ', 'КОНТАКТЫ'],
           portalKicker: 'AI-Кино и Креативный Софт · 4K Продакшн',
           portalH1: 'Войти во <em>Вселенную.</em>',
           portalCta: 'Пролететь 6 миров ↓',
@@ -2094,7 +2146,7 @@
           id: 'reel',
           en: { title: 'CHUPRIKOV — 2026 Showreel', kicker: 'DIRECTOR REEL · 16:9 · STEREO SCORE', sub: 'All 6 worlds cut to stereo score · 00:18' },
           ru: { title: 'CHUPRIKOV — Шоурил 2026', kicker: 'РЕЖИССЁРСКИЙ ШОУРИЛ · 16:9 · СТЕРЕО', sub: 'Все 6 проектов в одной 18-секундной нарезке' },
-          video: 'media/hero_reel_sound.mp4',
+          video: 'media/hero_reel_sound.mp4?v=104',
           poster: 'media/hero_poster.webp'
         },
         {
@@ -2136,15 +2188,32 @@
           poster: 'media/poster_03_dark_rose.webp?v=102'
         },
         {
-          id: 'last-dinner',
-          vidDom: 'v-last-dinner',
+          id: 'underground',
+          vidDom: 'v-underground',
           z: -102, xDesk: 1.45, yDesk: 0.15, rotY: -0.16, w: 3.35, h: 5.75,
-          color: '#e63b20',
-          en: { num: '04 / 06 · 9:16 · 5 DAYS', title: 'Last Dinner', kicker: '04 · ARTIST VISUAL · 9:16 · 4K', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
-          ru: { num: '04 / 06 · 9:16 · 5 ДНЕЙ', title: 'Last Dinner', kicker: '04 · ВИЗУАЛ АРТИСТА · 9:16 · 4K', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' },
-          video: 'media/work_04_last_dinner.mp4?v=102',
-          loop: 'media/loop_04_last_dinner.mp4?v=102',
-          poster: 'media/poster_04_last_dinner.webp?v=102'
+          color: '#46d98a',
+          en: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Underground — 2 Cuts', kicker: '04 · RAW 16MM & 35MM · 9:16 · 2 FULL SNIPPETS', sub: 'VX1000 8mm fisheye, pitbulls, 80° top-down boxing & 90s CRT bunker · full live lip-sync' },
+          ru: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Андеграунд — 2 сниппета', kicker: '04 · СЫРОЙ 16MM / 35MM · 9:16 · 2 ПОЛНЫХ РОЛИКА', sub: 'Фишай 8мм, питбули, бокс сверху 80° и ЭЛТ-бункер 90-х · живой липсинк в 1 прогон' },
+          video: 'media/work_04_underground_01.mp4?v=104',
+          loop: 'media/loop_04_underground.mp4?v=104',
+          poster: 'media/poster_04_underground.webp?v=104',
+          thumbPos: '50% 24%',
+          tracks: [
+            {
+              labelEn: '01 · Ghetto Garden (28s)',
+              labelRu: '01 · Свежий труп (28с)',
+              video: 'media/work_04_underground_01.mp4?v=104',
+              subEn: 'Super 16mm + VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124',
+              subRu: 'Super 16mm + VX1000 фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124'
+            },
+            {
+              labelEn: '02 · Drill 35mm (27s)',
+              labelRu: '02 · Drill 35mm (27с)',
+              video: 'media/work_04_underground_02.mp4?v=104',
+              subEn: '35mm gritty noir · 3AM laundromat cash, 80° top-down boxing smash & 12-CRT CCTV bunker',
+              subRu: '35mm плёнка · прачечная 3:00 AM с купюрами, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ'
+            }
+          ]
         },
         {
           id: 'pengu',
@@ -2171,13 +2240,26 @@
       ];
 
       const WORLD_FILMS = FILMS.slice(1);
+      const ARCHIVE_FILMS = [
+        {
+          id: 'last-dinner',
+          archiveOnly: true,
+          w: 3.35, h: 5.75,
+          color: '#e63b20',
+          en: { num: 'ARCHIVE · 9:16 · 4K', title: 'Last Dinner', kicker: 'ARCHIVE VAULT · ARTIST VISUAL · 9:16 · 4K', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
+          ru: { num: 'АРХИВ · 9:16 · 4K', title: 'Last Dinner', kicker: 'АРХИВ СТУДИИ · ВИЗУАЛ АРТИСТА · 9:16 · 4K', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' },
+          video: 'media/work_04_last_dinner.mp4?v=102',
+          poster: 'media/poster_04_last_dinner.webp?v=102'
+        }
+      ];
+      const THEATER_FILMS = [...FILMS, ...ARCHIVE_FILMS];
       // weather: 0=stardust, 1=desert gold embers, 2=neon rain, 3=rising fire embers, 4=arctic snow, 5=welding sparks
       const STATIONS = [
         { idx: 0, camZ: 14.0,   type: 'portal',  fog: '#020203', neb: '#2b241c', pt: '#f4efe6', weather: 0, rgb: '245, 224, 190' },
         { idx: 1, camZ: -13.2,  type: 'film', filmIdx: 0, fog: '#0f0803', neb: '#7d4414', pt: '#ffbc6b', weather: 1, rgb: '229, 136, 52' },
         { idx: 2, camZ: -39.2,  type: 'film', filmIdx: 1, fog: '#0d0904', neb: '#6c4b22', pt: '#f2c883', weather: 1, rgb: '212, 161, 94' },
         { idx: 3, camZ: -64.6,  type: 'film', filmIdx: 2, fog: '#030d0d', neb: '#105452', pt: '#64ece2', weather: 2, rgb: '42, 166, 160' },
-        { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#110403', neb: '#7a1c0d', pt: '#ff6438', weather: 3, rgb: '230, 59, 32' },
+        { idx: 4, camZ: -90.6,  type: 'film', filmIdx: 3, fog: '#040e07', neb: '#15502d', pt: '#7bffb8', weather: 2, rgb: '70, 217, 138' },
         { idx: 5, camZ: -116.6, type: 'film', filmIdx: 4, fog: '#030816', neb: '#153a7a', pt: '#b8dcff', weather: 4, rgb: '57, 132, 255' },
         { idx: 6, camZ: -142.6, type: 'film', filmIdx: 5, fog: '#040717', neb: '#1c3e88', pt: '#78b8ff', weather: 5, rgb: '87, 148, 255' },
         { idx: 7, camZ: -172.0, type: 'lab',     fog: '#03060d', neb: '#10355c', pt: '#9ce6ff', weather: 0, rgb: '92, 198, 255' },
@@ -2666,7 +2748,7 @@
           return `
             <div class="idx-card">
               <div class="idx-thumb">
-                <img src="${f.poster}" alt="${loc.title}" loading="lazy" />
+                <img src="${f.poster}" alt="${loc.title}" loading="lazy"${f.thumbPos ? ` style="object-position:${f.thumbPos};"` : ''} />
                 <span class="idx-badge">0${i + 1} · ${f.w > f.h ? '16:9' : '9:16'}</span>
               </div>
               <div class="idx-body">
@@ -2679,7 +2761,31 @@
             </div>
           `;
         }).join('');
-        idxGrid.querySelectorAll('[data-idx-play]').forEach((b) => {
+        const idxVault = document.getElementById('idxVault');
+        if (idxVault) {
+          idxVault.innerHTML = ARCHIVE_FILMS.length ? `
+            <div class="idx-vault-wrap">
+              <div class="idx-vault-head">${t.idxVaultTitle}</div>
+              ${ARCHIVE_FILMS.map((af) => {
+                const loc = af[lang];
+                return `
+                  <div class="idx-vault-card">
+                    <div class="idx-vault-thumb">
+                      <img src="${af.poster}" alt="${loc.title}" loading="lazy" />
+                      <span class="idx-badge">${loc.num.split(' · ')[0]} · 9:16</span>
+                    </div>
+                    <div>
+                      <div class="idx-title">${loc.title}</div>
+                      <div class="idx-vault-sub">${loc.sub}</div>
+                    </div>
+                    <button type="button" class="idx-play" style="flex:0 0 auto;padding:9px 14px;" data-idx-play="${af.id}">${t.idxPlayCard}</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '';
+        }
+        indexDrawer.querySelectorAll('[data-idx-play]').forEach((b) => {
           b.addEventListener('click', () => { closeIndexDrawer(); openTheaterById(b.dataset.idxPlay); });
         });
         idxGrid.querySelectorAll('[data-idx-warp]').forEach((b) => {
@@ -2888,7 +2994,7 @@
 
       function updateTheaterSub() {
         if (!theaterSub) return;
-        const f = FILMS[theaterIdx];
+        const f = THEATER_FILMS[theaterIdx];
         if (!theaterSubsOn || !f || !f.subsEn) {
           theaterSub.classList.remove('is-visible');
           theaterSub.textContent = '';
@@ -2919,9 +3025,47 @@
         updateTheaterSub();
       }
 
+      const theaterTracks = document.getElementById('theaterTracks');
+      let theaterTrackIdx = 0;
+
+      function selectTheaterTrack(f, tIdx) {
+        if (!f || !f.tracks || !f.tracks[tIdx]) return;
+        theaterTrackIdx = tIdx;
+        const tr = f.tracks[tIdx];
+        theaterDesc.textContent = lang === 'ru' ? tr.subRu : tr.subEn;
+        theaterVideo.src = tr.video;
+        theaterVideo.currentTime = 0;
+        theaterVideo.play().catch(() => {});
+        if (theaterTracks) {
+          theaterTracks.querySelectorAll('.theater-track-btn').forEach((btn, i) => {
+            btn.classList.toggle('is-on', i === tIdx);
+          });
+        }
+      }
+
+      function renderTheaterTracks(f) {
+        if (!theaterTracks) return;
+        if (!f || !f.tracks || !f.tracks.length) {
+          theaterTracks.classList.remove('is-show');
+          theaterTracks.innerHTML = '';
+          return;
+        }
+        theaterTracks.innerHTML = f.tracks.map((tr, i) =>
+          `<button type="button" class="theater-track-btn ${i === theaterTrackIdx ? 'is-on' : ''}" data-tidx="${i}">${lang === 'ru' ? tr.labelRu : tr.labelEn}</button>`
+        ).join('');
+        theaterTracks.classList.add('is-show');
+        theaterTracks.querySelectorAll('.theater-track-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            haptic('tick', true);
+            tickSound(760, 0.035, 0.04);
+            selectTheaterTrack(f, Number(btn.dataset.tidx));
+          });
+        });
+      }
+
       if (theaterCcBtn) {
         theaterCcBtn.addEventListener('click', () => {
-          const f = FILMS[theaterIdx];
+          const f = THEATER_FILMS[theaterIdx];
           if (!f || !f.subsEn) return;
           haptic('tick', true);
           theaterSubsOn = !theaterSubsOn;
@@ -2930,23 +3074,25 @@
         });
       }
 
-      function openTheaterById(id) {
+      function openTheaterById(id, trackIdx = 0) {
         if (autoPilotOn) setAutoPilot(false);
         haptic('confirm', true);
-        const idx = FILMS.findIndex((f) => f.id === id);
+        const idx = THEATER_FILMS.findIndex((f) => f.id === id);
         theaterIdx = idx >= 0 ? idx : 0;
-        const f = FILMS[theaterIdx];
+        const f = THEATER_FILMS[theaterIdx];
         const loc = f[lang];
+        theaterTrackIdx = f.tracks ? Math.min(trackIdx, f.tracks.length - 1) : 0;
         theaterSubsOn = Boolean(lang === 'en' && f.subsEn);
         setAudioDuck(true);
         document.querySelectorAll('video[id^="v-"]').forEach((v) => { v.muted = true; v.volume = 0; });
         tickSound(640, 0.05, 0.05);
         theaterKicker.textContent = loc.kicker;
         theaterTitle.textContent = loc.title;
-        theaterDesc.textContent = loc.sub;
+        theaterDesc.textContent = f.tracks ? (lang === 'ru' ? f.tracks[theaterTrackIdx].subRu : f.tracks[theaterTrackIdx].subEn) : loc.sub;
         syncTheaterCcUI(f);
+        renderTheaterTracks(f);
         theaterVideo.poster = f.poster;
-        theaterVideo.src = f.video;
+        theaterVideo.src = f.tracks ? f.tracks[theaterTrackIdx].video : f.video;
         theaterVideo.currentTime = 0;
         theater.classList.add('is-open');
         document.body.classList.add('modal-open');
@@ -2967,8 +3113,8 @@
 
       document.getElementById('topReelBtn').addEventListener('click', () => openTheaterById('reel'));
       document.getElementById('theaterClose').addEventListener('click', closeTheater);
-      document.getElementById('theaterPrev').addEventListener('click', () => openTheaterById(FILMS[(theaterIdx - 1 + FILMS.length) % FILMS.length].id));
-      document.getElementById('theaterNext').addEventListener('click', () => openTheaterById(FILMS[(theaterIdx + 1) % FILMS.length].id));
+      document.getElementById('theaterPrev').addEventListener('click', () => openTheaterById(THEATER_FILMS[(theaterIdx - 1 + THEATER_FILMS.length) % THEATER_FILMS.length].id));
+      document.getElementById('theaterNext').addEventListener('click', () => openTheaterById(THEATER_FILMS[(theaterIdx + 1) % THEATER_FILMS.length].id));
       document.getElementById('theaterBook').addEventListener('click', () => { closeTheater(); warpToStation(8); });
       theater.addEventListener('click', (e) => { if (e.target === theater) closeTheater(); });
 
@@ -4029,13 +4175,13 @@
           ? [
               { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.68, h: 0.94 },
               { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 0.90, h: 1.50 },
-              { vidId: null, poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 0.90, h: 1.50 }
+              { vidId: null, poster: 'media/poster_04_underground.webp?v=104', filmId: 'underground', w: 0.90, h: 1.50 }
             ]
           : [
               { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.52, h: 1.42 },
               { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.52, h: 1.42 },
               { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.36, h: 2.28 },
-              { vidId: 'v-last-dinner', poster: 'media/poster_04_last_dinner.webp', filmId: 'last-dinner', w: 1.36, h: 2.28 }
+              { vidId: 'v-underground', poster: 'media/poster_04_underground.webp?v=104', filmId: 'underground', w: 1.36, h: 2.28 }
             ];
         const orbitRx = isMobile ? 3.25 : 6.45;
         const orbitRz = isMobile ? 1.35 : 2.35;
