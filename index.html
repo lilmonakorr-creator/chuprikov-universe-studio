@@ -1453,6 +1453,7 @@
       .preloader { display: none !important; }
     }
   </style>
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
 </head>
 <body>
   <span class="font-preload" aria-hidden="true">ВОЙТИ ВСЕЛЕННУЮ КИНОШНЫЙ ПРОДАКШН БИТВА АРЕНЕ ЗАПУСТИТЬ</span>
@@ -1796,9 +1797,19 @@
       let camRecoil = 0;
 
       // Triple-Engine Real-Phone Haptic Controller:
-      // 1) Telegram Mobile WebView -> native Telegram.WebApp.HapticFeedback
+      // 1) Telegram Mini App (iOS & Android) -> native Telegram.WebApp.HapticFeedback + direct TelegramWebviewProxy
       // 2) Android Chrome / Firefox / Samsung -> crisp navigator.vibrate patterns
-      // 3) iPhone iOS 17.4–18+ Safari & WKWebView -> proven dynamic <label style="display:none"><input type="checkbox" switch></label> Taptic Engine
+      // 3) iOS 17.4–18.3 Safari fallback -> <input type="checkbox" switch> (note: iOS 26.5+ Safari blocks programmatic switch haptics; native Telegram Mini App bypasses Safari completely)
+      try {
+        const initTgApp = () => {
+          const wa = window.Telegram && window.Telegram.WebApp;
+          if (wa && wa.initData) {
+            try { wa.ready(); wa.expand(); if (wa.setHeaderColor) wa.setHeaderColor('#020205'); } catch {}
+          }
+        };
+        initTgApp();
+        window.addEventListener('load', initTgApp, { once: true });
+      } catch {}
       function fireIosSwitch(doublePulse = false) {
         try {
           const triggerOne = () => {
@@ -1818,6 +1829,27 @@
           try { if (iosHapticLbl) iosHapticLbl.click(); } catch {}
         }
       }
+      function fireTelegramNativeHaptic(kind) {
+        try {
+          const wa = window.Telegram && window.Telegram.WebApp;
+          const tgHf = wa && wa.HapticFeedback;
+          if (tgHf && (wa.initData || (wa.platform && wa.platform !== 'unknown'))) {
+            if (kind === 'thud') tgHf.impactOccurred('heavy');
+            else if (kind === 'confirm') tgHf.impactOccurred('medium');
+            else if (kind === 'spin') tgHf.selectionChanged();
+            else tgHf.impactOccurred('light');
+            return true;
+          }
+          if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+            const payload = kind === 'spin'
+              ? { type: 'selection_change' }
+              : { type: 'impact', impact_style: kind === 'thud' ? 'heavy' : (kind === 'confirm' ? 'medium' : 'light') };
+            window.TelegramWebviewProxy.postEvent('web_app_trigger_haptic_feedback', JSON.stringify(payload));
+            return true;
+          }
+        } catch {}
+        return false;
+      }
       function haptic(kind = 'tick', fromGesture = false) {
         const now = performance.now();
         const minGap = kind === 'spin' ? 48 : 24;
@@ -1825,14 +1857,7 @@
         lastHapticTs = now;
         if (kind === 'thud') camRecoil = Math.min(1.0, camRecoil + 0.85);
         try {
-          const tgHf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
-          if (tgHf) {
-            if (kind === 'thud') tgHf.impactOccurred('heavy');
-            else if (kind === 'confirm') tgHf.impactOccurred('medium');
-            else if (kind === 'spin') tgHf.selectionChanged();
-            else tgHf.impactOccurred('light');
-            return;
-          }
+          if (fireTelegramNativeHaptic(kind)) return;
           if (typeof navigator.vibrate === 'function') {
             if (kind === 'thud') navigator.vibrate([26, 26, 18]);
             else if (kind === 'confirm') navigator.vibrate([18, 22, 20]);
