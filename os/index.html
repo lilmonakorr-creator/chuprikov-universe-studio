@@ -442,24 +442,22 @@
     <!-- ==================== TAB 4: CONTROL & 1-MIN GMAIL SETUP ==================== -->
     <main class="view" id="view-ctrl">
       <div class="sec-head">
-        <span class="sec-title">Настройка реальной отправки ($0/мес)</span>
-        <span class="sec-meta">GMAIL SMTP + IMAP</span>
+        <span class="sec-title">Почта без 2FA ($0/мес)</span>
+        <span class="sec-meta">APPS SCRIPT</span>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:14px;">Шаг 1 · Gmail App Password (1 минута)</strong>
+          <strong style="font-size:14px;">Шаг 1 · Google Apps Script (без 2FA!)</strong>
           <span class="pill smtp">$0 / мес</span>
         </div>
         <div class="sc-brief" style="margin-bottom:10px;">
-          Чтобы свайп вправо <b>реально отправлял письма</b> с <code>lilmonakorr@gmail.com</code> (без спама, обычным живым текстом), а ответы клиентов падали сюда:<br/>
-          1. Открой Google App Passwords → создай пароль с именем <b>ChuprikovOS</b> (даст 16 букв).<br/>
-          2. Открой GitHub Secrets → добавь 2 секрета:<br/>
-          <code>STUDIO_IMAP_USER</code> = <code>lilmonakorr@gmail.com</code><br/>
-          <code>STUDIO_IMAP_PASS</code> = твои 16 букв без пробелов.
+          Официальный мост прямо внутри твоего <code>lilmonakorr@gmail.com</code> (не нужны 2FA и «Пароли приложений»):<br/>
+          1. Открой <b>script.google.com</b> → «Новый проект» → вставь код моста → «Развернуть» → Веб-приложение (доступ: Все).<br/>
+          2. Скопируй URL + <code>?key=...</code> и добавь 1 секрет <code>GMAIL_BRIDGE_URL</code> в GitHub Secrets.
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="https://myaccount.google.com/apppasswords" target="_blank">🔑 1. Создать пароль Gmail</a>
+          <a class="btn primary" href="https://script.google.com/home/start" target="_blank">⚡ 1. Открыть Apps Script</a>
           <a class="btn gold" href="https://github.com/lilmonakorr-creator/chuprikov-universe-autopost/settings/secrets/actions" target="_blank">⚙️ 2. GitHub Secrets</a>
         </div>
       </div>
@@ -1230,7 +1228,7 @@
         if (state.token && r.from_email) {
           try {
             await dispatchWorkflow('send_outreach.yml', {
-              mode: 'single', to: r.from_email, subject: subj, body, reply_to_mid: r.message_id || ''
+              mode: 'single', to: r.from_email, subject: subj, body, reply_to_mid: r.thread_id || r.message_id || ''
             });
             r.replied = true; renderReplies(); updateCounters();
             taptic('success'); toast('💬 Ответ отправлен с lilmonakorr@gmail.com!');
