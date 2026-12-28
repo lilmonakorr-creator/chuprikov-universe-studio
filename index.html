@@ -743,10 +743,11 @@
     .lab-rate-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .lab-rate-row span { color: rgba(243, 240, 234, 0.88); }
     .lab-rate-row strong {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: 21px;
+      font-family: var(--f-display);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: 0.02em;
       color: #ffffff;
       white-space: nowrap;
       flex-shrink: 0;
@@ -806,13 +807,13 @@
       color: transparent;
     }
     .contact-h2 em {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-weight: 500;
-      text-transform: none;
-      font-size: 0.95em;
-      -webkit-text-fill-color: #f8f5ef;
-      padding-left: 0.08em;
+      font-family: var(--f-display);
+      font-style: normal;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 1em;
+      -webkit-text-fill-color: #ffffff;
+      padding-left: 0.06em;
     }
 
     .contact-grid {
@@ -893,12 +894,13 @@
     }
     .est-quote-bar.is-pop { border-color: var(--est-accent, #ffbe66); }
     .est-quote-price {
-      font-family: var(--f-serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(21px, 2vw, 27px);
+      font-family: var(--f-display);
+      font-style: normal;
+      font-weight: 700;
+      font-size: clamp(24px, 2.3vw, 31px);
+      letter-spacing: 0.02em;
       color: #ffffff;
-      line-height: 1.05;
+      line-height: 1.0;
     }
     .est-quote-days {
       font-family: var(--f-mono);
@@ -1383,7 +1385,7 @@
       .lab-desc { font-size: 12.5px; line-height: 1.4; }
       .lab-rates { width: 100%; min-width: 0; padding: 10px 13px; gap: 6px; }
       .lab-rate-row { font-size: 12px; padding-bottom: 6px; gap: 10px; }
-      .lab-rate-row strong { font-size: 17px; }
+      .lab-rate-row strong { font-size: 20px; }
       .lab-action-row { grid-template-columns: 1fr 1fr; gap: 6px; }
       .lab-ba-btn { padding: 11px 8px; font-size: 9px; letter-spacing: 0.08em; text-align: center; }
       .lab-book-btn { padding: 11px 10px; font-size: 12px; }
@@ -1425,7 +1427,7 @@
       .est-pills-3, .est-pills-2 { gap: 5px; }
       .est-pill { padding: 6px 4px; font-size: 8.5px; }
       .est-quote-bar { padding: 8px 10px; }
-      .est-quote-price { font-size: 19px; }
+      .est-quote-price { font-size: 23px; }
       .est-quote-days { font-size: 8.5px; }
       .brief-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .brief-field label { font-size: 8.5px; }
@@ -1454,10 +1456,8 @@
 </head>
 <body>
   <span class="font-preload" aria-hidden="true">ВОЙТИ ВСЕЛЕННУЮ КИНОШНЫЙ ПРОДАКШН БИТВА АРЕНЕ ЗАПУСТИТЬ</span>
-  <!-- In-Viewport iOS 17.4–18+ Safari/WebView Taptic Engine Switch (must stay inside viewport without pointer-events:none!) -->
-  <label id="iosHapticLbl" for="iosHaptic" aria-hidden="true" style="position:fixed;right:2px;bottom:2px;width:2px;height:2px;opacity:0.001;clip-path:inset(50%);overflow:hidden;z-index:-1;">
-    <input type="checkbox" id="iosHaptic" switch tabindex="-1" />
-  </label>
+  <!-- Proven iOS 17.4–18+ Safari / WebView Taptic Engine Switch (official ios-haptics pattern) -->
+  <label id="iosHapticLbl" for="iosHaptic" style="display:none;"><input type="checkbox" id="iosHaptic" switch /></label>
   <div class="viewport-vignette" aria-hidden="true"></div>
   <div class="warp-flare" id="warpFlare" aria-hidden="true"></div>
   <div class="cine-bar cine-bar-top" aria-hidden="true"></div>
@@ -1723,12 +1723,12 @@
 
   <!-- Hidden Preloaded Video Elements (World 01 pre-warmed for instant frame-0 ignition!) -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
-    <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_01_dune.mp4" src="media/loop_01_dune.mp4"></video>
-    <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_02_last_take.mp4"></video>
-    <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4"></video>
-    <video id="v-last-dinner" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_last_dinner.mp4"></video>
-    <video id="v-pengu" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4"></video>
-    <video id="v-rage" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_06_rage.mp4"></video>
+    <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="auto" data-src="media/loop_01_dune.mp4?v=102" src="media/loop_01_dune.mp4?v=102"></video>
+    <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_02_last_take.mp4?v=102"></video>
+    <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4?v=102"></video>
+    <video id="v-last-dinner" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_last_dinner.mp4?v=102"></video>
+    <video id="v-pengu" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4?v=102"></video>
+    <video id="v-rage" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_06_rage.mp4?v=102"></video>
   </div>
 
   <!-- Borderless 100vw Cinema Screening Theater -->
@@ -1795,35 +1795,104 @@
       let lastHapticTs = 0;
       let camRecoil = 0;
 
-      // Dual-Engine Tactile Haptic System (Android Vibration + iOS 17.4–18+ Native Taptic Engine + Optical Recoil)
-      function fireIosSwitch() {
-        if (!iosHapticLbl) return;
-        try { iosHapticLbl.click(); } catch {}
+      // Triple-Engine Real-Phone Haptic Controller:
+      // 1) Telegram Mobile WebView -> native Telegram.WebApp.HapticFeedback
+      // 2) Android Chrome / Firefox / Samsung -> crisp navigator.vibrate patterns
+      // 3) iPhone iOS 17.4–18+ Safari & WKWebView -> proven dynamic <label style="display:none"><input type="checkbox" switch></label> Taptic Engine
+      function fireIosSwitch(doublePulse = false) {
+        try {
+          const triggerOne = () => {
+            const lbl = document.createElement('label');
+            lbl.style.display = 'none';
+            const inp = document.createElement('input');
+            inp.type = 'checkbox';
+            inp.setAttribute('switch', '');
+            lbl.appendChild(inp);
+            document.head.appendChild(lbl);
+            lbl.click();
+            document.head.removeChild(lbl);
+          };
+          triggerOne();
+          if (doublePulse) setTimeout(triggerOne, 58);
+        } catch {
+          try { if (iosHapticLbl) iosHapticLbl.click(); } catch {}
+        }
       }
       function haptic(kind = 'tick', fromGesture = false) {
         const now = performance.now();
-        const minGap = kind === 'spin' ? 54 : 26;
+        const minGap = kind === 'spin' ? 48 : 24;
         if (now - lastHapticTs < minGap) return;
         lastHapticTs = now;
         if (kind === 'thud') camRecoil = Math.min(1.0, camRecoil + 0.85);
         try {
+          const tgHf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+          if (tgHf) {
+            if (kind === 'thud') tgHf.impactOccurred('heavy');
+            else if (kind === 'confirm') tgHf.impactOccurred('medium');
+            else if (kind === 'spin') tgHf.selectionChanged();
+            else tgHf.impactOccurred('light');
+            return;
+          }
           if (typeof navigator.vibrate === 'function') {
-            if (kind === 'thud') navigator.vibrate([24, 24, 16]);
-            else if (kind === 'confirm') navigator.vibrate([16, 20, 18]);
-            else if (kind === 'spin') navigator.vibrate(10);
-            else navigator.vibrate(typeof kind === 'number' ? kind : 16);
-          } else if (isIOSLike && fromGesture) {
-            fireIosSwitch();
+            if (kind === 'thud') navigator.vibrate([26, 26, 18]);
+            else if (kind === 'confirm') navigator.vibrate([18, 22, 20]);
+            else if (kind === 'spin') navigator.vibrate(12);
+            else navigator.vibrate(typeof kind === 'number' ? kind : 18);
+          } else if (fromGesture) {
+            fireIosSwitch(kind === 'thud' || kind === 'confirm');
           }
         } catch {}
       }
-      // Guarantee real synchronous Taptic / vibration pulse on every interactive touch across iOS & Android
+      // Guarantee real synchronous Taptic / vibration pulse on EVERY tap, touch, scroll detent, emblem spin & card pass!
       document.addEventListener('click', (ev) => {
-        if (ev.target && ev.target.id === 'iosHaptic') return;
-        if (ev.target && ev.target.closest && ev.target.closest('button, a, [role="button"]')) {
-          haptic('tick', true);
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, [role="button"], input, .est-pill, .lab-mode-btn, .lab-rate-row')) {
+          haptic('confirm', true);
         }
       }, true);
+      let touchScrollY0 = 0, touchScrollAcc = 0, lastTouchStationHalf = -1, touchStartX = 0, touchSwipeAcc = 0;
+      window.addEventListener('touchstart', (ev) => {
+        if (!ev.touches || !ev.touches.length) return;
+        touchScrollY0 = window.scrollY;
+        touchScrollAcc = 0;
+        touchStartX = ev.touches[0].clientX;
+        touchSwipeAcc = 0;
+        const tEl = ev.target;
+        if (tEl && tEl.closest && tEl.closest('button, a, input, .est-pill, .lab-mode-btn, .lab-rate-row, #universeCanvas')) {
+          haptic('tick', true);
+        }
+      }, { passive: true, capture: true });
+      window.addEventListener('touchmove', (ev) => {
+        if (!ev.touches || !ev.touches.length) return;
+        const curY = window.scrollY;
+        const dY = Math.abs(curY - touchScrollY0);
+        touchScrollY0 = curY;
+        touchScrollAcc += dY;
+        const ms = Math.max(1, (document.getElementById('flightRunway')?.offsetHeight || 9000) - window.innerHeight);
+        const posNow = (curY / ms) * 8;
+        const halfBucket = Math.floor(posNow * 2 + 0.25);
+        if (halfBucket !== lastTouchStationHalf && dY > 1) {
+          lastTouchStationHalf = halfBucket;
+          // Magnetic tactile detent as each card approaches and locks into center!
+          haptic(halfBucket % 2 === 0 ? 'thud' : 'tick', true);
+          touchScrollAcc = 0;
+        } else if (touchScrollAcc >= 90) {
+          touchScrollAcc = 0;
+          haptic('spin', true);
+        }
+        const cx = ev.touches[0].clientX;
+        touchSwipeAcc += Math.abs(cx - touchStartX);
+        touchStartX = cx;
+        if (touchSwipeAcc >= 24 && dY < 6) {
+          touchSwipeAcc = 0;
+          haptic('spin', true);
+        }
+      }, { passive: true, capture: true });
+      window.addEventListener('touchend', (ev) => {
+        const tEl = ev.target;
+        if (tEl && tEl.closest && tEl.closest('button, a, .est-pill, .lab-mode-btn, .lab-rate-row')) {
+          haptic('tick', true);
+        }
+      }, { passive: true, capture: true });
 
       /* ==================== 1. BILINGUAL EN / RU DICTIONARY & LIVING WORLD CATALOG ==================== */
       const I18N = {
@@ -2010,9 +2079,9 @@
           color: '#e58834',
           en: { num: '01 / 06 · 16:9 · 4K', title: 'Dune Arena — Ep. 02', kicker: '01 · NARRATIVE SPEC · 16:9 · 4K', sub: 'Titan Shiva lightning storm, golden vortex portal & Colosseum duel' },
           ru: { num: '01 / 06 · 16:9 · 4K', title: 'Битва на Арене — Эп. 02', kicker: '01 · КИНО-СПЕК · 16:9 · 4K', sub: 'Титан Шива в молниях, портал чёрной дыры и битва в Колизее' },
-          video: 'media/work_01_dune.mp4',
-          loop: 'media/loop_01_dune.mp4',
-          poster: 'media/poster_01_dune.webp'
+          video: 'media/work_01_dune.mp4?v=102',
+          loop: 'media/loop_01_dune.mp4?v=102',
+          poster: 'media/poster_01_dune.webp?v=102'
         },
         {
           id: 'last-take',
@@ -2021,9 +2090,9 @@
           color: '#d4a15e',
           en: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · TARANTINO 35MM · 16:9 · 36S SHORT', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
           ru: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · НЕОНУАР 35MM · 16:9 · 36 СЕК', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв Черепашек и Агент Смит' },
-          video: 'media/work_02_last_take.mp4',
-          loop: 'media/loop_02_last_take.mp4',
-          poster: 'media/poster_02_last_take.webp'
+          video: 'media/work_02_last_take.mp4?v=102',
+          loop: 'media/loop_02_last_take.mp4?v=102',
+          poster: 'media/poster_02_last_take.webp?v=102'
         },
         {
           id: 'dark-rose',
@@ -2032,14 +2101,14 @@
           color: '#2aa6a0',
           en: { num: '03 / 06 · 9:16 · 26 SCENES', title: 'Dark Rose', kicker: '03 · MUSIC VIDEO · 9:16 · ORIG AUDIO · EN SUBS', sub: 'Rooftop plunge, tuxedo cyborg shootout & Porsche chase' },
           ru: { num: '03 / 06 · 9:16 · 26 СЦЕН', title: 'Dark Rose', kicker: '03 · КЛИП · 9:16 · ОРИГИНАЛ', sub: 'Прыжок с крыши, киборг в искрах и погоня на Porsche 911' },
-          video: 'media/work_03_dark_rose.mp4',
-          loop: 'media/loop_03_dark_rose.mp4',
+          video: 'media/work_03_dark_rose.mp4?v=102',
+          loop: 'media/loop_03_dark_rose.mp4?v=102',
           subsEn: [
             [1.0, 3.0, 'Would you die for me?'],
             [3.05, 4.15, 'Yes.'],
             [4.2, 6.7, 'Would you live for me?']
           ],
-          poster: 'media/poster_03_dark_rose.webp'
+          poster: 'media/poster_03_dark_rose.webp?v=102'
         },
         {
           id: 'last-dinner',
@@ -2048,9 +2117,9 @@
           color: '#e63b20',
           en: { num: '04 / 06 · 9:16 · 5 DAYS', title: 'Last Dinner', kicker: '04 · ARTIST VISUAL · 9:16 · 4K', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
           ru: { num: '04 / 06 · 9:16 · 5 ДНЕЙ', title: 'Last Dinner', kicker: '04 · ВИЗУАЛ АРТИСТА · 9:16 · 4K', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' },
-          video: 'media/work_04_last_dinner.mp4',
-          loop: 'media/loop_04_last_dinner.mp4',
-          poster: 'media/poster_04_last_dinner.webp'
+          video: 'media/work_04_last_dinner.mp4?v=102',
+          loop: 'media/loop_04_last_dinner.mp4?v=102',
+          poster: 'media/poster_04_last_dinner.webp?v=102'
         },
         {
           id: 'pengu',
@@ -2059,9 +2128,9 @@
           color: '#3984ff',
           en: { num: '05 / 06 · 9:16 · 3D IP', title: 'Pengu — Hogwarts', kicker: '05 · PIXAR-GRADE 3D IP · 9:16 · 2 SHORTS', sub: 'Sorting Hat meltdown, Platform 9¾ wall crash & locked character IP' },
           ru: { num: '05 / 06 · 9:16 · 3D IP', title: 'Pengu — Хогвартс', kicker: '05 · 3D-АНИМАЦИЯ IP · 9:16 · 2 РОЛИКА', sub: 'Распределяющая шляпа, краш на Платформе 9¾ и 1:1 фиксация героя' },
-          video: 'media/work_05_pengu.mp4',
-          loop: 'media/loop_05_pengu.mp4',
-          poster: 'media/poster_05_pengu.webp'
+          video: 'media/work_05_pengu.mp4?v=102',
+          loop: 'media/loop_05_pengu.mp4?v=102',
+          poster: 'media/poster_05_pengu.webp?v=102'
         },
         {
           id: 'rage',
@@ -2070,9 +2139,9 @@
           color: '#5794ff',
           en: { num: '06 / 06 · 9:16 · COMMERCIAL', title: 'RAGE', kicker: '06 · BRAND COMMERCIAL · 9:16 · 4K', sub: 'Macro stop-motion welding arc sparks & tactile foley' },
           ru: { num: '06 / 06 · 9:16 · РЕКЛАМА', title: 'RAGE', kicker: '06 · РЕКЛАМА БРЕНДА · 9:16 · 4K', sub: 'Макро stop-motion сварка, живые искры и саунд-дизайн' },
-          video: 'media/work_06_rage_lego.mp4',
-          loop: 'media/loop_06_rage.mp4',
-          poster: 'media/poster_06_rage_lego.webp'
+          video: 'media/work_06_rage_lego.mp4?v=102',
+          loop: 'media/loop_06_rage.mp4?v=102',
+          poster: 'media/poster_06_rage_lego.webp?v=102'
         }
       ];
 
@@ -2963,9 +3032,9 @@
       document.getElementById('filmHudNext').addEventListener('click', () => warpToStation(Math.min(N_SEG, activeStationIdx + 1)));
 
       const LAB_PARAMS = {
-        cinema:  { morph: 0.78, wire: 0.62, wireScale: 1.24, accent: '#3da2ff', accent2: '#9ce6ff', spin: 0.92, neb: '#10355c' },
-        systems: { morph: 1.00, wire: 0.80, wireScale: 1.32, accent: '#00e5ff', accent2: '#d4fbff', spin: 1.38, neb: '#082c42' },
-        hybrid:  { morph: 0.92, wire: 0.66, wireScale: 1.27, accent: '#ff6a2b', accent2: '#5cc8ff', spin: 1.55, neb: '#321834' }
+        cinema:  { morph: 0.78, wire: 0.50, wireScale: 1.22, accent: '#3da2ff', accent2: '#9ce6ff', spin: 0.85, neb: '#10355c' },
+        systems: { morph: 1.00, wire: 0.66, wireScale: 1.30, accent: '#00e5ff', accent2: '#d4fbff', spin: 1.25, neb: '#082c42' },
+        hybrid:  { morph: 0.92, wire: 0.54, wireScale: 1.25, accent: '#ff6a2b', accent2: '#5cc8ff', spin: 1.40, neb: '#321834' }
       };
       const EST_BH_PRESETS = {
         film:   LAB_PARAMS.cinema,
@@ -3739,7 +3808,7 @@
 
         // 2) Octane-Grade Iridescent Liquid-Chrome Torus-Knot Core
         const coreUniforms = {
-          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 }, uOverdrive: { value: 0 },
+          uTime: { value: 0 }, uMorph: { value: 0.78 }, uPulse: { value: 0 }, uOverdrive: { value: 0 }, uFade: { value: 1 },
           uAccent: { value: accentCur },
           uAccent2: { value: accent2Cur }
         };
@@ -3762,7 +3831,7 @@
             }
           `,
           fragmentShader: `
-            uniform float uTime, uPulse, uOverdrive;
+            uniform float uTime, uPulse, uOverdrive, uFade;
             uniform vec3 uAccent, uAccent2;
             varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vLocalPos;
             vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
@@ -3792,9 +3861,10 @@
               float vein = pow(smoothstep(0.82, 0.99, sin(vLocalPos.x * 3.8 + vLocalPos.y * 2.9 - uTime * (2.2 + uOverdrive * 2.6)) * 0.5 + 0.5), 3.0);
               col += uAccent2 * vein * (0.38 + uPulse * 1.2 + uOverdrive * 0.95);
 
-              // Razor platinum Fresnel specular highlight
+              // Razor platinum Fresnel specular highlight + smooth Contact-backdrop dimming
               col += platinum * pow(fres, 4.2) * 0.95;
-              gl_FragColor = vec4(aces(col * 1.08), 1.0);
+              vec3 finalC = mix(vec3(0.008, 0.009, 0.014), aces(col * 1.08), clamp(uFade, 0.0, 1.0));
+              gl_FragColor = vec4(finalC, 1.0);
             }
           `
         });
@@ -4352,7 +4422,17 @@
           for (let i = 0; i < filmScreens.length; i++) {
             const fs = filmScreens[i];
             const dz = currentZ - fs.film.z;
-            const near = isMobile ? (i === closestScreenIdx && dz > -5 && dz < 22) : (dz > -8 && dz < 28);
+            // Pre-warm next & previous card buffers early (dz < 56) so video starts playing INSTANTLY on approach!
+            const prewarm = dz > -12 && dz < 56;
+            const near = dz > -7 && dz < 36;
+            if (prewarm && fs.vidEl) {
+              const wantedSrc = fs.film.loop || fs.film.video;
+              if (fs.vidEl.getAttribute('src') !== wantedSrc) {
+                fs.vidEl.preload = 'auto';
+                fs.vidEl.setAttribute('src', wantedSrc);
+                fs.vidEl.load();
+              }
+            }
             const isHov = hoveredFilmScreen === fs;
             fs.hoverVal += ((isHov ? 1 : 0) - fs.hoverVal) * Math.min(1, dt * 8.0);
 
@@ -4414,8 +4494,8 @@
                 fs.vidEl.volume = 0;
               }
             }
-            // Upload VideoTexture to GPU ONLY when decoded video frame is actually painted (zero black flash!)
-            if (fs.videoActive && fs.videoTex && fs.vidEl && fs.vidEl.readyState >= 3 && fs.vidEl.currentTime > 0.04) {
+            // Upload VideoTexture to GPU as soon as frame 1 is decoded (instant live playback on approach!)
+            if (fs.videoActive && fs.videoTex && fs.vidEl && fs.vidEl.readyState >= 2 && fs.vidEl.currentTime > 0.01) {
               if (fs.uniforms.uTex.value !== fs.videoTex) {
                 fs.uniforms.uTex.value = fs.videoTex;
                 fs.videoTex.needsUpdate = true;
@@ -4470,14 +4550,16 @@
           if (labGroup.visible) {
             const contactBlend = smoothstep(7.05, 7.95, currentPos);
             const shardExit = smoothstep(7.04, 7.48, currentPos);
-            const rFade = labAppear * (1.0 - contactBlend * (isMobile ? 0.30 : 0.14));
+            // Calm, refined architectural shadow-monolith behind Station 08 Contacts (never steals attention from text/form!)
+            const rFade = labAppear * (1.0 - contactBlend * (isMobile ? 0.78 : 0.66));
+            const coreFade = labAppear * (1.0 - contactBlend * (isMobile ? 0.76 : 0.62));
 
-            // Keep Reactor anchored cleanly in front of camera as we transition from Station 07 (-172) to Station 08 (-196)!
-            const targetLabZ = currentPos <= 7.0 ? -181.5 : (currentZ - (9.5 + contactBlend * (isMobile ? 1.45 : 1.65)));
-            labGroup.position.x = (isMobile ? 0.45 : 3.95) * contactBlend;
-            labGroup.position.y = baseLabY + contactBlend * (isMobile ? 0.45 : -0.15);
+            // Keep Reactor anchored cleanly in background as we transition from Station 07 (-172) to Station 08 (-196)!
+            const targetLabZ = currentPos <= 7.0 ? -181.5 : (currentZ - (9.5 + contactBlend * (isMobile ? 3.2 : 4.2)));
+            labGroup.position.x = (isMobile ? 0.85 : 4.85) * contactBlend;
+            labGroup.position.y = baseLabY + contactBlend * (isMobile ? 0.65 : -0.10);
             labGroup.position.z = targetLabZ;
-            reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 + contactBlend * (isMobile ? 0.05 : 0.18)));
+            reactorCoreGrp.scale.setScalar(baseReactorScale * (1.0 - contactBlend * (isMobile ? 0.10 : 0.02)));
 
             accentCur.lerp(accentTarget, cAlpha3);
             accent2Cur.lerp(accent2Target, cAlpha3);
@@ -4491,6 +4573,7 @@
             coreUniforms.uMorph.value = damp(coreUniforms.uMorph.value, targetMorph, 3.8, dt);
             coreUniforms.uPulse.value = labPulse;
             coreUniforms.uOverdrive.value = labOverdrive;
+            coreUniforms.uFade.value = coreFade;
 
             wireUniforms.uTime.value = t;
             wireUniforms.uPulse.value = labPulse;
@@ -4518,7 +4601,8 @@
 
             labSpinVel *= Math.pow(0.08, dt);
             labTiltVelX *= Math.pow(0.10, dt);
-            const odSpin = 1.0 + labOverdrive * 2.1;
+            const calmFactor = 1.0 - contactBlend * 0.65;
+            const odSpin = (1.0 + labOverdrive * 2.1) * calmFactor;
             chromeCore.rotation.y += dt * labSpin * odSpin + labSpinVel * dt * 2.2;
             chromeCore.rotation.x += dt * (0.24 * odSpin) + labTiltVelX * dt * 1.1;
             wireCage.rotation.y = chromeCore.rotation.y;
