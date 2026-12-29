@@ -501,14 +501,14 @@
           </div>
           <div class="mode-tile" id="tileAuto">
             <div class="mode-k">Режим 02</div>
-            <div class="mode-v">Автопилот 11:00</div>
-            <div class="mode-s">Бот сам шлёт до 6 писем в день и дёргает тебя только на ответы.</div>
+            <div class="mode-v">Автопилот · каждый час</div>
+            <div class="mode-s">Сам шлёт до 8 писем/ч (10–19 МСК, ~80/день) и дёргает тебя только на ответы.</div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 10px 0;border-top:1px solid var(--line);">
           <div style="min-width:0;flex:1;">
-            <div style="font-size:13px;font-weight:700;">Автопилот каждый день (11:00 МСК)</div>
-            <div style="font-family:var(--f-mono);font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35;">До 6 зарубежных заведений со скором ≥ 50</div>
+            <div style="font-size:13px;font-weight:700;">Почасовой автопилот (10:00–19:00 МСК)</div>
+            <div style="font-family:var(--f-mono);font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35;">8 лучших писем/час (оффер от $500) · стоп при квоте ≤ 15</div>
           </div>
           <div class="switch" id="autopilotToggle"></div>
         </div>
@@ -520,7 +520,7 @@
           <div class="switch" id="followupToggle"></div>
         </div>
         <div class="btn-row" style="margin-bottom:7px;">
-          <button class="btn primary" id="btnSendBatch6">Отправить 6 лучших</button>
+          <button class="btn primary" id="btnSendBatch6">Отправить 8 лучших</button>
           <button class="btn ok" id="btnRunFollowup">Дожим 72ч сейчас</button>
         </div>
         <div class="btn-row" style="margin-bottom:7px;">
@@ -724,8 +724,8 @@
 
     const COPY_PACK = {
       bio_en: `AI Film Director & Creative Technologist. Directing cinema-grade 4K hospitality films, launch visuals & WebGL systems. Reel: ${SITE_EN}`,
-      rates_us: `CHUPRIKOV STUDIO — Flat Project Rates (50/50 USD Invoice or USDC):\n• 4K Brand Reel / Hospitality 15–45s: from $900 (5 days)\n• 4K Commercial / Campaign Film: from $1,200 (5–10 days)\n• 3D Animated IP Short 4K: from $1,500 (7–14 days)\n• Interactive 3D WebGL Site / Mini App: from $700\nShowcase: ${SITE_EN}`,
-      pitch_us: `Hi team —\n\nWe direct cinema-grade 4K launch reels & hospitality films delivered in 5 days — zero camera crew shutting down your space.\n\nLive 4K interactive showcase:\n${SITE_EN}\n\nFlat production starts at $900. Want me to send a quick 3-frame visual concept?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`,
+      rates_us: `CHUPRIKOV STUDIO — Flat Project Rates (50/50 USD Invoice or USDC):\n• Pilot 4K Brand Reel 15s: from $500 (4 days)\n• 4K Commercial / 3-Reel Launch Pack: from $1,250 (7 days)\n• 3D Animated IP Short 4K: from $1,500 (7–14 days)\n• Interactive 3D WebGL Site / Mini App: from $700\nShowcase: ${SITE_EN}`,
+      pitch_us: `Hi team —\n\nWe direct scroll-stopping 15-sec 4K brand reels & launch visuals delivered in 4 days — zero camera crew shutting down your space.\n\nLive 4K interactive showcase:\n${SITE_EN}\n\nPilot 4K reel starts at $500 flat. Want me to send a quick 3-frame visual concept — no charge?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`,
       pay_us: `50% upfront / 50% on final 4K delivery. Payment rails: Official USD B2B Invoice (Card / Wire via EasyStaff / Solar Staff) or USDC / USDT (SOL / TRC-20 / TON).`
     };
 
@@ -758,7 +758,7 @@
         url: 'https://www.oldtbilisigarden.com/',
         audit: 'NO IG на сайте · личный Gmail владельца (СНГ в США)',
         concept: '12с атмосферный гастро-ролик: пар над горячими хинкали, slow-motion саперави в тонком бокале, тёплый вечерний дворик Манхэттена при свечах.',
-        budget: '$900 – $1,800'
+        budget: '$500 – $1,800'
       }
     ];
 
@@ -780,7 +780,7 @@
       pilotEngine: store.get('ch_os_pilot_engine', 'flow_free'),
       onlyTopScore: false,
       runs: [],
-      outreachCfg: { autopilot_enabled: false, followup_enabled: true, daily_auto_limit: 6 },
+      outreachCfg: { autopilot_enabled: true, followup_enabled: true, hourly_auto_limit: 8, daily_auto_limit: 80 },
       outreachCfgSha: null,
       sentMap: store.get('ch_os_sent_map', {}),
       sniperIds: new Set(store.get('ch_os_sniper_ids', [])),
@@ -840,19 +840,19 @@
       const city = lead.city || 'your city';
       if (tone === 'concept') {
         return {
-          subject: `15-sec cinema reel idea for ${name}`,
-          body: `Hi ${name} team —\n\nQuick idea for ${name} in ${city}: a cinema-grade 15-second 4K vertical film (macro pour, warm candlelight, evening vibe) delivered in 5 days — zero camera crew shutting down your space.\n\nLive 4K interactive showcase:\n${SITE_EN}\n\nFlat production starts at $900. Want me to send a quick 3-frame visual concept for ${name}?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`
+          subject: `Bold 15-sec 4K reel idea for ${name}`,
+          body: `Hi ${name} team —\n\nQuick idea for ${name} in ${city}: a bold, scroll-stopping 15-sec 4K vertical film built for Instagram Reels & ads, delivered in 4 days — zero camera crew shutting down your space.\n\nLive 4K interactive showcase:\n${SITE_EN}\n\nPilot 4K reel starts at $500 flat. Want me to send a complimentary 3-frame visual concept tailored to ${name}?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`
         };
       }
       if (tone === 'prestige') {
         return {
-          subject: `4K editorial campaign film for ${name}`,
-          body: `Hi ${name} team —\n\nWe direct editorial 4K brand films & social visuals for luxury hospitality and lifestyle spaces in ${city} — architectural lighting, custom sound design, 5–7 day turnaround, zero on-site shoot disruption.\n\nSelected 4K work & 3D reel:\n${SITE_EN}\n\nProjects start at $1,200 flat. Happy to put together a tailored 3-shot treatment for ${name} this week — interested?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`
+          subject: `4K editorial launch film for ${name}`,
+          body: `Hi ${name} team —\n\nWe direct editorial 4K brand films & surreal social visuals for standout independent brands in ${city} — luxury lighting, custom sound design, 4–6 day turnaround, zero on-site shoot disruption.\n\nSelected 4K work & 3D reel:\n${SITE_EN}\n\nPilot projects start at $500 flat (full 3-reel launch packs from $1,250). Happy to send a free 3-shot visual treatment for ${name} this week — worth a look?\n\n— Daniil Chuprikov\nDirector · Chuprikov Studio`
         };
       }
       return {
         subject: `${name} × 4K visual reel`,
-        body: `Hi ${name} —\n\nCan build a cinema-grade 4K vertical film for ${name} in 5 days without a single camera on-site ($900 flat).\n\nLook at the visual bar here (opens in 2 sec):\n${SITE_EN}\n\nWant a free 3-frame concept for ${name}?\n\n— Daniil Chuprikov`
+        body: `Hi ${name} —\n\nCan direct a scroll-stopping 15-sec 4K vertical film for ${name} in 4 days without a single camera on-site ($500 flat pilot).\n\nLook at the visual bar here (opens in 2 sec):\n${SITE_EN}\n\nWant a free 3-frame visual idea for ${name}?\n\n— Daniil Chuprikov`
       };
     }
 
@@ -911,7 +911,7 @@
     }
 
     function getDeckCards() {
-      return state.leads.filter(l => {
+      const list = state.leads.filter(l => {
         const isSent = l.status === 'sent' || Boolean(state.sentMap[l.id]);
         if (state.lane === 'sent') return isSent;
         if (state.lane === 'sniper') return state.sniperIds.has(l.id);
@@ -920,6 +920,10 @@
         if (state.lane === 'VENUE' && state.onlyTopScore && (l.score || 0) < 80) return false;
         return true;
       });
+      if (state.lane === 'VENUE' && state.onlyTopScore) {
+        return [...list].sort((a, b) => (b.score || 0) - (a.score || 0));
+      }
+      return list;
     }
 
     function updateChrome() {
@@ -966,6 +970,7 @@
         RU: active.filter(x => x.market === 'RU').length,
         DIASPORA: active.filter(x => x.market === 'DIASPORA').length,
         VENUE: active.filter(x => x.market === 'VENUE').length,
+        TOP80: active.filter(x => x.market === 'VENUE' && (x.score || 0) >= 80).length,
         US: active.filter(x => x.market === 'US').length,
         sniper: activeJobs + CURATED_SNIPERS.length + extraSnipers,
         sent: sentCnt
@@ -992,7 +997,7 @@
           chipsEl.innerHTML = `
             <button class="seg ${state.lane === 'DIASPORA' ? 'is-on' : ''}" data-lane="DIASPORA">Наши за рубежом (${counts.DIASPORA})</button>
             <button class="seg ${state.lane === 'VENUE' && !state.onlyTopScore ? 'is-on' : ''}" data-lane="VENUE">Мир · 46 гор. (${counts.VENUE})</button>
-            <button class="seg ${state.lane === 'VENUE' && state.onlyTopScore ? 'is-on' : ''}" id="topScoreToggle">ТОП 80+</button>
+            <button class="seg ${state.lane === 'VENUE' && state.onlyTopScore ? 'is-on' : ''}" id="topScoreToggle">ТОП 80+ (${counts.TOP80})</button>
             <button class="seg ${state.lane === 'sent' ? 'is-on' : ''}" data-lane="sent">Отправлено (${counts.sent})</button>
           `;
         } else {
@@ -1422,7 +1427,7 @@
           <div class="sc-target" style="margin-bottom:9px;">${esc(r.from_raw || r.from_email)}</div>
           <div class="tg-bubble" style="font-size:12.2px;">${esc(r.body || '')}</div>
           <div class="tone-bar" style="margin-bottom:8px;">
-            <button class="tone-btn" data-rpreset="${idx}:price">Прайс от $900</button>
+            <button class="tone-btn" data-rpreset="${idx}:price">Прайс от $500</button>
             <button class="tone-btn" data-rpreset="${idx}:reel">3D-шоурил</button>
             <button class="tone-btn" data-rpreset="${idx}:call">Созвон 10 мин</button>
           </div>
@@ -1554,7 +1559,7 @@
         });
         state.outreachCfgSha = res.content.sha;
         taptic('success');
-        toast(state.outreachCfg.autopilot_enabled ? 'Автопилот 11:00 МСК включён' : 'Переключено на ручной свайп');
+        toast(state.outreachCfg.autopilot_enabled ? 'Почасовой автопилот (10–19 МСК) включён' : 'Переключено на ручной свайп');
       } catch (e) { toast('Ошибка: ' + e.message); }
     }
 
@@ -1832,7 +1837,7 @@
       }
       if (e.target.closest('#btnSendBatch6')) {
         if (!state.token) { toast('Подключи токен в Пульте'); return; }
-        try { await dispatchWorkflow('send_outreach.yml', { mode: 'batch', batch_count: '6' }); taptic('success'); toast('Отправляю 6 лучших писем...'); }
+        try { await dispatchWorkflow('send_outreach.yml', { mode: 'batch', batch_count: '8' }); taptic('success'); toast('Отправляю 8 лучших писем...'); }
         catch (err) { toast('Ошибка: ' + err.message); }
         return;
       }
@@ -1889,7 +1894,7 @@
         const [idx, kind] = rpre.dataset.rpreset.split(':');
         const ta = document.getElementById('rep-' + idx);
         if (ta) {
-          if (kind === 'price') ta.value = `Hi —\n\nFlat production starts at $900 for a 15–45s 4K brand reel (5 days) and $1,200 for a full campaign film.\n\nLive 4K showcase:\n${SITE_EN}\n\nSend a quick note on your target timeline and I'll lock an exact flat quote today.\n\n— Daniil Chuprikov`;
+          if (kind === 'price') ta.value = `Hi —\n\nPilot 15-sec 4K brand reel starts at $500 flat (delivered in 4 days), and a 3-reel launch pack is $1,250.\n\nLive 4K showcase:\n${SITE_EN}\n\nSend a quick note on your target timeline and I'll lock an exact quote today.\n\n— Daniil Chuprikov`;
           if (kind === 'reel') ta.value = `Hi —\n\nHere is our interactive 4K studio showcase (loads in 2 sec):\n${SITE_EN}\n\nHappy to draft a 3-frame visual concept tailored to your brand this week — want me to send it over?\n\n— Daniil Chuprikov`;
           if (kind === 'call') ta.value = `Hi —\n\nHappy to jump on a quick 10-min intro call or keep it fast over email. Drop two time slots (EST / GMT / GST) and I'll send an invite.\n\n— Daniil Chuprikov`;
           taptic('select'); toast('Шаблон вставлен');
