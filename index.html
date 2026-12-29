@@ -1224,6 +1224,236 @@
       text-transform: uppercase;
     }
 
+    /* ======================== CURATED SHOWREEL SCREENING ROOM (08 INDIVIDUAL FILMS) ======================== */
+    .showreel-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 8200;
+      background: rgba(2, 2, 3, 0.97);
+      backdrop-filter: blur(24px);
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: calc(14px + env(safe-area-inset-top, 0px)) var(--pad-x) calc(16px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.34s var(--ease), visibility 0.34s ease;
+    }
+    .showreel-modal.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .sr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .sr-brand-kicker {
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .sr-heading {
+      margin: 2px 0 0;
+      font-family: var(--f-display);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+    }
+    .sr-top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .sr-pill {
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 5, 8, 0.85);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(243, 240, 234, 0.74);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .sr-pill.is-on { background: #f3f0ea; color: #020203; border-color: #f3f0ea; font-weight: 600; }
+    .sr-pill:hover { border-color: #ffffff; color: #ffffff; }
+    .sr-pill.is-on:hover { color: #020203; }
+
+    .sr-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(340px, 0.85fr);
+      gap: 22px;
+    }
+    .sr-stage-col { display: flex; flex-direction: column; min-height: 0; gap: 12px; }
+    .sr-video-wrap {
+      flex: 1;
+      min-height: 0;
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .sr-video-wrap video { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #000; }
+    .sr-now-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 2px;
+    }
+    .sr-now-meta { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 3px; }
+    .sr-now-title { margin: 0; font-family: var(--f-display); font-size: clamp(24px, 2.7vw, 34px); font-weight: 800; text-transform: uppercase; line-height: 0.96; }
+    .sr-now-desc { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+    .sr-now-nav { display: flex; align-items: center; gap: 10px; flex-shrink: 0; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; }
+    .sr-now-nav button { padding: 8px 12px; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .sr-now-nav button:hover { background: #f3f0ea; color: #020203; border-color: #f3f0ea; }
+
+    .sr-rail-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-left: 1px solid var(--line);
+      padding-left: 20px;
+    }
+    .sr-rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .sr-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-right: 4px;
+    }
+    .sr-item {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #07070b;
+      text-align: left;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s var(--ease);
+    }
+    .sr-item:hover { border-color: rgba(255, 255, 255, 0.5); background: rgba(243, 240, 234, 0.04); }
+    .sr-item.is-active { border-color: #f3f0ea; background: rgba(243, 240, 234, 0.09); }
+    .sr-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #020203;
+    }
+    .sr-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s var(--ease); }
+    .sr-item:hover .sr-thumb img { transform: scale(1.05); }
+    .sr-num {
+      position: absolute;
+      top: 5px; left: 5px;
+      padding: 2px 5px;
+      background: rgba(2, 2, 3, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--f-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+    }
+    .sr-dur {
+      position: absolute;
+      bottom: 5px; right: 5px;
+      padding: 2px 5px;
+      background: rgba(2, 2, 3, 0.84);
+      font-family: var(--f-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      color: rgba(243, 240, 234, 0.9);
+    }
+    .sr-item-kicker {
+      font-family: var(--f-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sr-playing-tag { color: #f3f0ea; font-weight: 600; }
+    .sr-item-title {
+      font-family: var(--f-display);
+      font-size: 21px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+    }
+    .sr-item-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 960px) {
+      .showreel-modal {
+        display: block;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-top: 0;
+      }
+      .sr-top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #020203;
+        margin: 0 calc(var(--pad-x) * -1) 12px;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) var(--pad-x) 10px;
+      }
+      .sr-heading { font-size: 21px; white-space: nowrap; }
+      .sr-brand-kicker { font-size: 8.5px; }
+      .sr-top-actions .sr-pill-auto, .sr-top-actions #srBookBtn { display: none; }
+      .sr-top-actions .theater-close { padding: 7px 10px; font-size: 9px; }
+      .sr-body { display: flex; flex-direction: column; gap: 16px; }
+      .sr-video-wrap { height: min(44dvh, 360px); flex: none; }
+      .sr-now-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .sr-now-nav { justify-content: space-between; }
+      .sr-rail-col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+      .sr-list {
+        overflow: visible;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding-right: 0;
+        padding-bottom: 28px;
+      }
+      .sr-item { display: flex; flex-direction: column; align-items: stretch; gap: 7px; padding: 7px; }
+      .sr-item-title { font-size: 17px; }
+      .sr-item-sub { display: none; }
+    }
+
     /* ======================== 35MM PLATE -> 4K INTERACTIVE BEFORE/AFTER MODAL ======================== */
     .ba-modal {
       position: fixed;
@@ -1757,7 +1987,7 @@
     <div id="idxVault"></div>
     <div class="idx-footer">
       <div class="idx-foot-btns">
-        <button type="button" class="warp-btn" id="idxPlayReel">▶ Watch 00:18 Showreel</button>
+        <button type="button" class="warp-btn" id="idxPlayReel">▶ Showreel · 08 Full Films</button>
         <button type="button" class="btn-step" id="idxOpenBa">◧ 35mm Before / After</button>
         <button type="button" class="btn-step" id="idxGoLab">07 · Lab &amp; Rates</button>
         <button type="button" class="btn-step" id="idxGoContact">08 · Brief</button>
@@ -1808,6 +2038,46 @@
         <button type="button" id="theaterNext" data-cursor="link">Next →</button>
         <button type="button" id="theaterBook" data-cursor="link">Commission ↗</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Curated Showreel Screening Room (All 8 Full Individual Films!) -->
+  <div class="showreel-modal" id="showreelModal" role="dialog" aria-modal="true" aria-label="Showreel Screening Room">
+    <div class="sr-top">
+      <div>
+        <div class="sr-brand-kicker" id="srBrandKicker">CHUPRIKOV SHOWREEL · 08 FULL FILMS</div>
+        <h2 class="sr-heading" id="srHeading">Director’s Screening Room</h2>
+      </div>
+      <div class="sr-top-actions">
+        <button type="button" class="sr-pill sr-pill-auto is-on" id="srAutoBtn" data-cursor="link">Auto-Next: ON</button>
+        <button type="button" class="sr-pill" id="srBookBtn" data-cursor="link">Commission ↗</button>
+        <button type="button" class="theater-close" id="srCloseBtn" data-cursor="link">Close [ESC]</button>
+      </div>
+    </div>
+    <div class="sr-body">
+      <div class="sr-stage-col">
+        <div class="sr-video-wrap">
+          <video id="srVideo" controls playsinline webkit-playsinline></video>
+        </div>
+        <div class="sr-now-bar">
+          <div style="min-width:0;">
+            <div class="sr-now-meta" id="srNowMeta">01 / 08 · 16:9 · 01:40</div>
+            <h3 class="sr-now-title" id="srNowTitle">Dune Arena — Ep. 02</h3>
+            <p class="sr-now-desc" id="srNowDesc"></p>
+          </div>
+          <div class="sr-now-nav">
+            <button type="button" id="srPrevBtn" data-cursor="link">← Prev</button>
+            <button type="button" id="srNextBtn" data-cursor="link">Next →</button>
+          </div>
+        </div>
+      </div>
+      <aside class="sr-rail-col">
+        <div class="sr-rail-head">
+          <span id="srRailTitle">08 Individual Films</span>
+          <span id="srRailHint">Tap to play</span>
+        </div>
+        <div class="sr-list" id="srList"></div>
+      </aside>
     </div>
   </div>
 
@@ -1979,7 +2249,10 @@
           portalAutoOff: '◎ Auto-Tour', portalAutoOn: '■ Stop Tour',
           edgeDown: '↓ Bottom', edgeUp: '↑ Top',
           mobIndexBtn: 'ALL 07 ▾',
-          idxHeading: '06 Cinema Worlds + Vault', idxVaultTitle: 'Archive Vault · Additional Cut', idxPlayReel: '▶ Watch 00:18 Showreel',
+          idxHeading: '06 Cinema Worlds + Vault', idxVaultTitle: 'Archive Vault · Additional Cut', idxPlayReel: '▶ Showreel · 08 Full Films',
+          srKicker: 'CHUPRIKOV SHOWREEL · 08 FULL FILMS', srHeading: 'Director’s Screening Room',
+          srRailTitle: 'All 08 Full Films', srRailHint: 'Select any film',
+          srAutoOn: 'Auto-Next: ON', srAutoOff: 'Auto-Next: OFF', srPlaying: '● PLAYING',
           idxGoLab: '07 · Lab & Rates', idxGoContact: '08 · Brief',
           idxPlayCard: '▶ Watch 4K', idxWarpCard: '3D Fly ↗',
           sfxOff: 'SFX', sfxOn: 'SFX ON',
@@ -2062,7 +2335,10 @@
           portalAutoOff: '◎ Авто-полёт', portalAutoOn: '■ Стоп',
           edgeDown: '↓ В самый низ', edgeUp: '↑ Наверх',
           mobIndexBtn: 'ВСЕ 07 ▾',
-          idxHeading: '06 миров + Архив', idxVaultTitle: 'Архив студии · Вне пролёта', idxPlayReel: '▶ Смотреть шоурил 00:18',
+          idxHeading: '06 миров + Архив', idxVaultTitle: 'Архив студии · Вне пролёта', idxPlayReel: '▶ Шоурил · 08 фильмов',
+          srKicker: 'CHUPRIKOV SHOWREEL · 08 ПОЛНЫХ ФИЛЬМОВ', srHeading: 'Кинозал · Все работы',
+          srRailTitle: '08 отдельных фильмов', srRailHint: 'Нажми на любой',
+          srAutoOn: 'Автопереход: ВКЛ', srAutoOff: 'Автопереход: ВЫКЛ', srPlaying: '● ИГРАЕТ',
           idxGoLab: '07 · Лаб и цены', idxGoContact: '08 · Заказ',
           idxPlayCard: '▶ Смотреть 4K', idxWarpCard: 'В 3D ↗',
           sfxOff: 'ЗВУК', sfxOn: 'ЗВУК ВКЛ',
@@ -2203,6 +2479,7 @@
               labelEn: '01 · Ghetto Garden (28s)',
               labelRu: '01 · Свежий труп (28с)',
               video: 'media/work_04_underground_01.mp4?v=104',
+              poster: 'media/poster_04_underground.webp?v=104',
               subEn: 'Super 16mm + VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124',
               subRu: 'Super 16mm + VX1000 фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124'
             },
@@ -2210,6 +2487,7 @@
               labelEn: '02 · Drill 35mm (27s)',
               labelRu: '02 · Drill 35mm (27с)',
               video: 'media/work_04_underground_02.mp4?v=104',
+              poster: 'media/poster_04_drill.webp?v=105',
               subEn: '35mm gritty noir · 3AM laundromat cash, 80° top-down boxing smash & 12-CRT CCTV bunker',
               subRu: '35mm плёнка · прачечная 3:00 AM с купюрами, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ'
             }
@@ -2252,7 +2530,57 @@
           poster: 'media/poster_04_last_dinner.webp?v=102'
         }
       ];
-      const THEATER_FILMS = [...FILMS, ...ARCHIVE_FILMS];
+      const THEATER_FILMS = [...WORLD_FILMS, ...ARCHIVE_FILMS];
+      const SHOWREEL_ITEMS = [
+        {
+          id: 'dune', aspect: '16:9', dur: '01:40',
+          video: 'media/work_01_dune.mp4?v=102', poster: 'media/poster_01_dune.webp?v=102', thumbPos: '50% 42%',
+          en: { tag: 'IMAX SCI-FI', title: 'Dune Arena — Ep. 02', sub: 'Titan Shiva lightning storm, golden vortex portal & Colosseum duel' },
+          ru: { tag: 'КИНО-СПЕК', title: 'Битва на Арене — Эп. 02', sub: 'Титан Шива в молниях, портал чёрной дыры и битва в Колизее' }
+        },
+        {
+          id: 'last-take', aspect: '16:9', dur: '00:34',
+          video: 'media/work_02_last_take.mp4?v=103', poster: 'media/poster_02_last_take.webp?v=102', thumbPos: '50% 45%',
+          en: { tag: '35MM NOIR', title: 'The Last Take', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
+          ru: { tag: 'НЕОНУАР 35MM', title: 'The Last Take', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв и Агент Смит' }
+        },
+        {
+          id: 'dark-rose', aspect: '9:16', dur: '01:13',
+          video: 'media/work_03_dark_rose.mp4?v=102', poster: 'media/poster_03_dark_rose.webp?v=102', thumbPos: '50% 35%',
+          en: { tag: 'MUSIC VIDEO', title: 'Dark Rose', sub: '26 locked scenes · rooftop plunge, tuxedo cyborg & Porsche 911 chase' },
+          ru: { tag: 'КЛИП · 26 СЦЕН', title: 'Dark Rose', sub: 'Прыжок с крыши, киборг в искрах и погоня на Porsche 911' }
+        },
+        {
+          id: 'underground-1', aspect: '9:16', dur: '00:28',
+          video: 'media/work_04_underground_01.mp4?v=104', poster: 'media/poster_04_underground.webp?v=104', thumbPos: '50% 24%',
+          en: { tag: 'RAW 16MM', title: 'Ghetto Garden', sub: 'VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124' },
+          ru: { tag: 'СЫРОЙ 16MM', title: 'Свежий труп', sub: 'Фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124' }
+        },
+        {
+          id: 'underground-2', aspect: '9:16', dur: '00:27',
+          video: 'media/work_04_underground_02.mp4?v=104', poster: 'media/poster_04_drill.webp?v=105', thumbPos: '50% 18%',
+          en: { tag: '35MM DRILL', title: 'Drill 35mm', sub: '3AM laundromat cash, 80° top-down boxing smash & 12-CRT CCTV bunker' },
+          ru: { tag: '35MM DRILL', title: 'Drill 35mm', sub: 'Прачечная 3:00 AM с купюрами, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ' }
+        },
+        {
+          id: 'pengu', aspect: '9:16', dur: '00:30',
+          video: 'media/work_05_pengu.mp4?v=102', poster: 'media/poster_05_pengu.webp?v=102', thumbPos: '50% 42%',
+          en: { tag: '3D IP ANIMATION', title: 'Pengu — Hogwarts', sub: 'Sorting Hat meltdown, Platform 9¾ wall crash & locked character IP' },
+          ru: { tag: '3D-АНИМАЦИЯ IP', title: 'Pengu — Хогвартс', sub: 'Распределяющая шляпа, краш на Платформе 9¾ и 1:1 фиксация героя' }
+        },
+        {
+          id: 'rage', aspect: '9:16', dur: '00:11',
+          video: 'media/work_06_rage_lego.mp4?v=102', poster: 'media/poster_06_rage_lego.webp?v=102', thumbPos: '50% 50%',
+          en: { tag: 'BRAND COMMERCIAL', title: 'RAGE', sub: 'Macro stop-motion welding arc sparks & tactile foley' },
+          ru: { tag: 'РЕКЛАМА БРЕНДА', title: 'RAGE', sub: 'Макро stop-motion сварка, живые искры и саунд-дизайн' }
+        },
+        {
+          id: 'last-dinner', aspect: '9:16', dur: '00:28',
+          video: 'media/work_04_last_dinner.mp4?v=102', poster: 'media/poster_04_last_dinner.webp?v=102', thumbPos: '50% 55%',
+          en: { tag: 'ARTIST VISUAL', title: 'Last Dinner', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
+          ru: { tag: 'ВИЗУАЛ АРТИСТА', title: 'Last Dinner', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' }
+        }
+      ];
       // weather: 0=stardust, 1=desert gold embers, 2=neon rain, 3=rising fire embers, 4=arctic snow, 5=welding sparks
       const STATIONS = [
         { idx: 0, camZ: 14.0,   type: 'portal',  fog: '#020203', neb: '#2b241c', pt: '#f4efe6', weather: 0, rgb: '245, 224, 190' },
@@ -2810,7 +3138,7 @@
       document.getElementById('navIndex').addEventListener('click', openIndexDrawer);
       document.getElementById('mobIndexBtn').addEventListener('click', openIndexDrawer);
       document.getElementById('idxClose').addEventListener('click', closeIndexDrawer);
-      document.getElementById('idxPlayReel').addEventListener('click', () => { closeIndexDrawer(); openTheaterById('reel'); });
+      document.getElementById('idxPlayReel').addEventListener('click', () => { closeIndexDrawer(); openShowreel(0); });
       document.getElementById('idxGoLab').addEventListener('click', () => { closeIndexDrawer(); warpToStation(7); });
       document.getElementById('idxGoContact').addEventListener('click', () => { closeIndexDrawer(); warpToStation(8); });
 
@@ -2970,6 +3298,7 @@
         document.getElementById('theaterPrev').textContent = t.thPrev;
         document.getElementById('theaterNext').textContent = t.thNext;
         document.getElementById('theaterBook').textContent = t.thBook;
+        syncShowreelLangUI();
       }
 
       document.querySelectorAll('[data-set-lang]').forEach((btn) => {
@@ -3033,6 +3362,7 @@
         theaterTrackIdx = tIdx;
         const tr = f.tracks[tIdx];
         theaterDesc.textContent = lang === 'ru' ? tr.subRu : tr.subEn;
+        if (tr.poster) theaterVideo.poster = tr.poster;
         theaterVideo.src = tr.video;
         theaterVideo.currentTime = 0;
         theaterVideo.play().catch(() => {});
@@ -3111,7 +3441,120 @@
         setAudioDuck(false);
       }
 
-      document.getElementById('topReelBtn').addEventListener('click', () => openTheaterById('reel'));
+      /* ==================== 8B. CURATED SHOWREEL SCREENING ROOM (08 INDIVIDUAL FILMS) ==================== */
+      const showreelModal = document.getElementById('showreelModal');
+      const srVideo = document.getElementById('srVideo');
+      const srList = document.getElementById('srList');
+      let srIdx = 0;
+      let srAutoNext = true;
+
+      function syncShowreelLangUI() {
+        const t = I18N[lang];
+        const bk = document.getElementById('srBrandKicker'); if (bk) bk.textContent = t.srKicker;
+        const hd = document.getElementById('srHeading'); if (hd) hd.textContent = t.srHeading;
+        const rt = document.getElementById('srRailTitle'); if (rt) rt.textContent = t.srRailTitle;
+        const rh = document.getElementById('srRailHint'); if (rh) rh.textContent = t.srRailHint;
+        const ab = document.getElementById('srAutoBtn'); if (ab) { ab.textContent = srAutoNext ? t.srAutoOn : t.srAutoOff; ab.classList.toggle('is-on', srAutoNext); }
+        const bb = document.getElementById('srBookBtn'); if (bb) bb.textContent = t.thBook;
+        const cb = document.getElementById('srCloseBtn'); if (cb) cb.textContent = t.thClose;
+        const pb = document.getElementById('srPrevBtn'); if (pb) pb.textContent = t.thPrev;
+        const nb = document.getElementById('srNextBtn'); if (nb) nb.textContent = t.thNext;
+        if (showreelModal && showreelModal.classList.contains('is-open')) {
+          renderShowreelList();
+          const cur = SHOWREEL_ITEMS[srIdx];
+          if (cur) {
+            const loc = cur[lang];
+            document.getElementById('srNowMeta').textContent = `${String(srIdx + 1).padStart(2, '0')} / 0${SHOWREEL_ITEMS.length} · ${cur.aspect} · ${cur.dur} · ${loc.tag}`;
+            document.getElementById('srNowTitle').textContent = loc.title;
+            document.getElementById('srNowDesc').textContent = loc.sub;
+          }
+        }
+      }
+
+      function renderShowreelList() {
+        const t = I18N[lang];
+        srList.innerHTML = SHOWREEL_ITEMS.map((item, i) => {
+          const loc = item[lang];
+          const isAct = i === srIdx;
+          return `
+            <button type="button" class="sr-item ${isAct ? 'is-active' : ''}" data-sr-idx="${i}">
+              <div class="sr-thumb">
+                <img src="${item.poster}" alt="${loc.title}" style="object-position:${item.thumbPos || '50% 50%'};" />
+                <span class="sr-num">0${i + 1}</span>
+                <span class="sr-dur">${item.dur}</span>
+              </div>
+              <div style="min-width:0;">
+                <div class="sr-item-kicker">
+                  <span>${loc.tag}</span>
+                  ${isAct ? `<span class="sr-playing-tag">${t.srPlaying}</span>` : `<span>${item.aspect}</span>`}
+                </div>
+                <div class="sr-item-title">${loc.title}</div>
+                <div class="sr-item-sub">${loc.sub}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        srList.querySelectorAll('[data-sr-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            haptic('tick', true);
+            tickSound(740, 0.04, 0.045);
+            selectShowreelItem(Number(btn.dataset.srIdx), true);
+            if (window.innerWidth <= 960) showreelModal.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+      }
+
+      function selectShowreelItem(idx, autoPlay = true) {
+        srIdx = (idx + SHOWREEL_ITEMS.length) % SHOWREEL_ITEMS.length;
+        const item = SHOWREEL_ITEMS[srIdx];
+        const loc = item[lang];
+        document.getElementById('srNowMeta').textContent = `${String(srIdx + 1).padStart(2, '0')} / 0${SHOWREEL_ITEMS.length} · ${item.aspect} · ${item.dur} · ${loc.tag}`;
+        document.getElementById('srNowTitle').textContent = loc.title;
+        document.getElementById('srNowDesc').textContent = loc.sub;
+        srVideo.poster = item.poster;
+        srVideo.src = item.video;
+        srVideo.currentTime = 0;
+        renderShowreelList();
+        if (autoPlay) srVideo.play().catch(() => {});
+      }
+
+      function openShowreel(startIdx = 0) {
+        if (autoPilotOn) setAutoPilot(false);
+        haptic('confirm', true);
+        setAudioDuck(true);
+        document.querySelectorAll('video[id^="v-"]').forEach((v) => { v.muted = true; v.volume = 0; });
+        tickSound(640, 0.05, 0.05);
+        showreelModal.classList.add('is-open');
+        document.body.classList.add('modal-open');
+        syncShowreelLangUI();
+        selectShowreelItem(startIdx, true);
+      }
+      window.__openShowreel = openShowreel;
+
+      function closeShowreel() {
+        tickSound(520, 0.04, 0.04);
+        showreelModal.classList.remove('is-open');
+        if (!indexDrawer.classList.contains('is-open') && !theater.classList.contains('is-open')) document.body.classList.remove('modal-open');
+        srVideo.pause();
+        srVideo.removeAttribute('src');
+        srVideo.load();
+        setAudioDuck(false);
+      }
+
+      srVideo.addEventListener('ended', () => {
+        if (srAutoNext && showreelModal.classList.contains('is-open')) selectShowreelItem(srIdx + 1, true);
+      });
+      document.getElementById('srAutoBtn').addEventListener('click', () => {
+        haptic('tick', true);
+        srAutoNext = !srAutoNext;
+        syncShowreelLangUI();
+      });
+      document.getElementById('srCloseBtn').addEventListener('click', closeShowreel);
+      document.getElementById('srPrevBtn').addEventListener('click', () => { haptic('tick', true); selectShowreelItem(srIdx - 1, true); });
+      document.getElementById('srNextBtn').addEventListener('click', () => { haptic('tick', true); selectShowreelItem(srIdx + 1, true); });
+      document.getElementById('srBookBtn').addEventListener('click', () => { closeShowreel(); warpToStation(8); });
+
+      document.getElementById('topReelBtn').addEventListener('click', () => openShowreel(0));
       document.getElementById('theaterClose').addEventListener('click', closeTheater);
       document.getElementById('theaterPrev').addEventListener('click', () => openTheaterById(THEATER_FILMS[(theaterIdx - 1 + THEATER_FILMS.length) % THEATER_FILMS.length].id));
       document.getElementById('theaterNext').addEventListener('click', () => openTheaterById(THEATER_FILMS[(theaterIdx + 1) % THEATER_FILMS.length].id));
@@ -3164,6 +3607,12 @@
       });
 
       window.addEventListener('keydown', (e) => {
+        if (showreelModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeShowreel();
+          if (e.key === 'ArrowRight') selectShowreelItem(srIdx + 1, true);
+          if (e.key === 'ArrowLeft') selectShowreelItem(srIdx - 1, true);
+          return;
+        }
         if (baModal.classList.contains('is-open')) {
           if (e.key === 'Escape') closeBaModal();
           return;
@@ -4350,7 +4799,7 @@
         }
 
         canvas.addEventListener('click', (e) => {
-          if (dragDist > 12 || theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open') || activeStationIdx === 8) return;
+          if (dragDist > 12 || theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open') || activeStationIdx === 8) return;
           const nx = (e.clientX / window.innerWidth) * 2 - 1;
           const ny = -(e.clientY / window.innerHeight) * 2 + 1;
           raycaster.setFromCamera(new THREE.Vector2(nx, ny), camera);
@@ -4381,7 +4830,7 @@
           requestAnimationFrame(animate);
           const dt = Math.min(0.033, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
           lastFrameTs = nowTs;
-          if (theater.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
+          if (theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
 
           const t = nowTs * 0.001;
 
