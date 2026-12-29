@@ -1937,8 +1937,7 @@
           <button type="button" class="lab-rate-row" data-rate-idx="2" data-cursor="link"><span id="rateL3">Animated Series / IP</span><strong id="rateP3">From $1,500</strong></button>
         </div>
         <div class="lab-action-row">
-          <button type="button" class="lab-ba-btn" id="labBaBtn" data-cursor="link">◧ 35mm Before / After</button>
-          <button type="button" class="lab-book-btn" id="labBookBtn" data-warp-idx="8" data-cursor="link">Initiate a Project ↓</button>
+          <button type="button" class="lab-book-btn" id="labBookBtn" data-warp-idx="8" data-cursor="link" style="flex:1 1 100%;">Initiate a Project ↓</button>
         </div>
       </div>
     </div>
@@ -2036,7 +2035,6 @@
     <div class="idx-footer">
       <div class="idx-foot-btns">
         <button type="button" class="warp-btn" id="idxPlayReel">▶ Showreel · 08 Full Films</button>
-        <button type="button" class="btn-step" id="idxOpenBa">◧ 35mm Before / After</button>
         <button type="button" class="btn-step" id="idxGoLab">07 · Lab &amp; Rates</button>
         <button type="button" class="btn-step" id="idxGoContact">08 · Brief</button>
       </div>
@@ -2081,7 +2079,6 @@
         <p class="theater-desc" id="theaterDesc">Stereo master</p>
       </div>
       <div class="theater-nav">
-        <button type="button" id="theaterBaBtn" data-cursor="link">◧ 35mm Breakdown</button>
         <button type="button" id="theaterPrev" data-cursor="link">← Prev</button>
         <button type="button" id="theaterNext" data-cursor="link">Next →</button>
         <button type="button" id="theaterBook" data-cursor="link">Commission ↗</button>
@@ -2127,32 +2124,6 @@
         <div class="sr-filters" id="srFilters" role="tablist" aria-label="Showreel categories"></div>
         <div class="sr-list" id="srList"></div>
       </aside>
-    </div>
-  </div>
-
-  <!-- Interactive 35mm Empty Plate -> Final 4K Before/After Breakdown Modal -->
-  <div class="ba-modal" id="baModal" role="dialog" aria-modal="true" aria-label="35mm Plate to 4K Breakdown">
-    <div class="ba-top">
-      <span class="theater-kicker" id="baKicker">PIPELINE BREAKDOWN · 35MM EMPTY PLATE → 4K MASTER</span>
-      <button type="button" class="theater-close" id="baClose" data-cursor="link">Close [ESC]</button>
-    </div>
-    <div class="ba-tabs" id="baTabs">
-      <button type="button" class="ba-tab is-active" data-ba-shot="0" data-cursor="link">01 · Council Room (10 Cast)</button>
-      <button type="button" class="ba-tab" data-ba-shot="1" data-cursor="link">02 · Sunset Gas Blast</button>
-      <button type="button" class="ba-tab" data-ba-shot="2" data-cursor="link">03 · Director's Desk</button>
-    </div>
-    <div class="ba-stage-wrap">
-      <div class="ba-stage" id="baStage">
-        <img class="ba-img ba-img-after" id="baImgAfter" alt="Final 4K locked frame" />
-        <img class="ba-img ba-img-before" id="baImgBefore" alt="Empty 35mm lighting plate" />
-        <span class="ba-tag ba-tag-l" id="baTagBefore">BEFORE · EMPTY 35MM PLATE</span>
-        <span class="ba-tag ba-tag-r" id="baTagAfter">AFTER · 4K LOCKED MASTER</span>
-        <div class="ba-divider" id="baDivider"><span class="ba-knob">⇄</span></div>
-      </div>
-    </div>
-    <div class="ba-foot">
-      <p class="ba-cap" id="baCap">Architecture, lens &amp; candle bounce are locked on an empty 35mm plate before casting 10 actors into the identical light.</p>
-      <button type="button" class="warp-btn" id="baBookBtn" data-cursor="link">Book This Pipeline ↗</button>
     </div>
   </div>
 
@@ -2692,115 +2663,6 @@
       let autoPilotOn = false;
       let autoPhaseTimer = 0;
 
-      /* ==================== 1C. 35MM PLATE -> 4K INTERACTIVE BEFORE/AFTER BREAKDOWN ==================== */
-      const BA_MEDIA = [
-        { before: 'media/ba_01_before.webp', after: 'media/ba_01_after.webp' },
-        { before: 'media/ba_02_before.webp', after: 'media/ba_02_after.webp' },
-        { before: 'media/ba_03_before.webp', after: 'media/ba_03_after.webp' }
-      ];
-      const baModal = document.getElementById('baModal');
-      const baStage = document.getElementById('baStage');
-      const baImgBefore = document.getElementById('baImgBefore');
-      const baImgAfter = document.getElementById('baImgAfter');
-      const baDivider = document.getElementById('baDivider');
-      let baShotIdx = 0;
-      let baPct = 50;
-      let baDragging = false;
-      let baLastTickBucket = 5;
-
-      function setBaPosition(pct, withHaptic = false) {
-        baPct = Math.max(2, Math.min(98, pct));
-        if (baImgBefore) baImgBefore.style.clipPath = `inset(0 ${(100 - baPct).toFixed(2)}% 0 0)`;
-        if (baDivider) baDivider.style.left = `${baPct.toFixed(2)}%`;
-        if (withHaptic) {
-          const b = Math.floor(baPct / 10);
-          if (b !== baLastTickBucket) { baLastTickBucket = b; haptic('spin', true); }
-        }
-      }
-
-      function selectBaShot(idx) {
-        baShotIdx = Math.max(0, Math.min(BA_MEDIA.length - 1, idx));
-        const m = BA_MEDIA[baShotIdx];
-        const t = I18N[lang];
-        if (baImgBefore) baImgBefore.src = m.before;
-        if (baImgAfter) baImgAfter.src = m.after;
-        document.querySelectorAll('[data-ba-shot]').forEach((b, i) => {
-          b.classList.toggle('is-active', i === baShotIdx);
-          if (t.baShots[i]) b.textContent = t.baShots[i].tab;
-        });
-        const capEl = document.getElementById('baCap');
-        if (capEl && t.baShots[baShotIdx]) capEl.textContent = t.baShots[baShotIdx].cap;
-      }
-
-      function openBaModal(shotIdx = 0) {
-        if (autoPilotOn) setAutoPilot(false);
-        haptic('confirm', true);
-        tickSound(720, 0.05, 0.05);
-        selectBaShot(shotIdx);
-        baModal.classList.add('is-open');
-        document.body.classList.add('modal-open');
-        // Signature director demo wipe sweep (20% -> 56%) so cast materializes smoothly on open!
-        setBaPosition(20, false);
-        if (!reducedMotion) {
-          const start = performance.now();
-          const dur = 760;
-          const sweep = (now) => {
-            if (baDragging || !baModal.classList.contains('is-open')) return;
-            const p = Math.min(1, (now - start) / dur);
-            const ease = 1 - Math.pow(1 - p, 3);
-            setBaPosition(20 + 36 * ease, false);
-            if (p < 1) requestAnimationFrame(sweep);
-          };
-          requestAnimationFrame(sweep);
-        } else {
-          setBaPosition(50, false);
-        }
-      }
-      function closeBaModal() {
-        baModal.classList.remove('is-open');
-        if (!theater.classList.contains('is-open') && !indexDrawer.classList.contains('is-open')) {
-          document.body.classList.remove('modal-open');
-        }
-      }
-      window.__openBaModal = openBaModal;
-
-      if (baStage) {
-        const updateFromClientX = (cx, withHaptic) => {
-          const rect = baStage.getBoundingClientRect();
-          if (rect.width <= 0) return;
-          setBaPosition(((cx - rect.left) / rect.width) * 100, withHaptic);
-        };
-        baStage.addEventListener('pointerdown', (e) => {
-          baDragging = true;
-          baStage.setPointerCapture?.(e.pointerId);
-          updateFromClientX(e.clientX, true);
-        });
-        baStage.addEventListener('pointermove', (e) => {
-          if (!baDragging) return;
-          updateFromClientX(e.clientX, true);
-        });
-        const stopBaDrag = () => { baDragging = false; };
-        baStage.addEventListener('pointerup', stopBaDrag);
-        baStage.addEventListener('pointercancel', stopBaDrag);
-      }
-      document.querySelectorAll('[data-ba-shot]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          haptic('tick', true);
-          tickSound(800, 0.035, 0.04);
-          selectBaShot(Number(btn.dataset.baShot));
-        });
-      });
-      document.getElementById('baClose')?.addEventListener('click', closeBaModal);
-      document.getElementById('baBookBtn')?.addEventListener('click', () => {
-        haptic('confirm', true);
-        closeBaModal();
-        warpToStation(8);
-      });
-      baModal?.addEventListener('click', (e) => { if (e.target === baModal) closeBaModal(); });
-      document.getElementById('labBaBtn')?.addEventListener('click', () => openBaModal(0));
-      document.getElementById('idxOpenBa')?.addEventListener('click', () => { closeIndexDrawer(); openBaModal(0); });
-      document.getElementById('theaterBaBtn')?.addEventListener('click', () => { closeTheater(); openBaModal(0); });
-
       /* ==================== 1D. SMART 3-TAP BUDGET & TIMELINE ESTIMATOR (STATION 08) ==================== */
       const EST_RATES = {
         film:   { usd: [[1200, 1600], [1800, 2600], [2500, 4200]], rub: [[75000, 105000], [115000, 165000], [160000, 260000]] },
@@ -3225,24 +3087,10 @@
         document.getElementById('labBtnCinema').textContent = lBtns[0];
         document.getElementById('labBtnSystems').textContent = lBtns[1];
         document.getElementById('labBtnHybrid').textContent = lBtns[2];
-        const labBaBtn = document.getElementById('labBaBtn');
-        if (labBaBtn) labBaBtn.textContent = t.labBa;
-        const idxOpenBa = document.getElementById('idxOpenBa');
-        if (idxOpenBa) idxOpenBa.textContent = t.labBa;
-        const thBaBtn = document.getElementById('theaterBaBtn');
-        if (thBaBtn) thBaBtn.textContent = t.baBtnTheater;
         document.getElementById('labBookBtn').textContent = t.labBook;
         document.getElementById('labTitle').textContent = t.labModes[labModeKey].title;
         document.getElementById('labDesc').textContent = t.labModes[labModeKey].desc;
         renderLabRates(false);
-
-        const setBaEl = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-        setBaEl('baKicker', t.baKicker);
-        setBaEl('baClose', t.thClose);
-        setBaEl('baTagBefore', t.baTagBefore);
-        setBaEl('baTagAfter', t.baTagAfter);
-        setBaEl('baBookBtn', t.baBook);
-        selectBaShot(baShotIdx);
 
         document.getElementById('contactKicker').textContent = t.contactKicker;
         document.getElementById('contactH2').innerHTML = t.contactH2;
@@ -3631,10 +3479,6 @@
           if (e.key === 'ArrowLeft') stepShowreel(-1);
           return;
         }
-        if (baModal.classList.contains('is-open')) {
-          if (e.key === 'Escape') closeBaModal();
-          return;
-        }
         if (indexDrawer.classList.contains('is-open')) {
           if (e.key === 'Escape') closeIndexDrawer();
           return;
@@ -3818,12 +3662,13 @@
         if (typeof THREE === 'undefined' || !canvas) return;
         const isMobile = isMobileBoot;
         const rawDPR = window.devicePixelRatio || 1;
-        const cappedPR = Math.min(rawDPR, 2.0);
+        const cappedPR = Math.min(rawDPR, isMobile ? 2.25 : 2.0);
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(cappedPR);
         renderer.setSize(window.innerWidth, window.innerHeight, false);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
+        renderer.toneMappingExposure = 1.14;
+        const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
 
         const scene = new THREE.Scene();
         const bgColor = new THREE.Color('#020203');
@@ -3839,7 +3684,9 @@
         const loadTex = (url) => {
           const t = loader.load(url);
           t.colorSpace = THREE.SRGBColorSpace;
-          t.minFilter = THREE.LinearFilter;
+          t.minFilter = THREE.LinearMipmapLinearFilter;
+          t.magFilter = THREE.LinearFilter;
+          t.anisotropy = maxAniso;
           return t;
         };
 
@@ -4328,12 +4175,18 @@
         const filmScreens = [];
 
         function makeCornerBrackets(w, h) {
-          const hw = w * 0.5 + 0.18, hh = h * 0.5 + 0.18, s = Math.min(w, h) * 0.12;
+          const hw = w * 0.5 + 0.18, hh = h * 0.5 + 0.18, s = Math.min(w, h) * 0.13;
+          const midT = 0.09;
           const pts = [
             -hw, hh - s, 0, -hw, hh, 0,   -hw, hh, 0, -hw + s, hh, 0,
              hw - s, hh, 0,  hw, hh, 0,    hw, hh, 0,  hw, hh - s, 0,
             -hw, -hh + s, 0, -hw, -hh, 0, -hw, -hh, 0, -hw + s, -hh, 0,
-             hw - s, -hh, 0,  hw, -hh, 0,  hw, -hh, 0,  hw, -hh + s, 0
+             hw - s, -hh, 0,  hw, -hh, 0,  hw, -hh, 0,  hw, -hh + s, 0,
+            // Precision cinema optical gate center crosshairs on sides & top/bottom
+            -hw - 0.07, 0, 0, -hw + 0.02, 0, 0,
+             hw - 0.02, 0, 0,  hw + 0.07, 0, 0,
+             0, hh - 0.02, 0,  0, hh + midT, 0,
+             0, -hh - midT, 0, 0, -hh + 0.02, 0
           ];
           const g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
@@ -4353,10 +4206,69 @@
           grp.rotation.y = baseRotY;
           scene.add(grp);
 
+          // Sculpted Machined-Titanium 3D Monolith Chassis (real physical thickness & brushed specular bevel rim!)
+          const chassisUniforms = {
+            uCol: { value: new THREE.Color(f.color) },
+            uTime: { value: 0 },
+            uHover: { value: 0 },
+            uLook: { value: new THREE.Vector2(0, 0) }
+          };
+          const chassisMat = new THREE.ShaderMaterial({
+            uniforms: chassisUniforms,
+            vertexShader: `
+              varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vLocal;
+              void main() {
+                vLocal = position;
+                vec4 mv = modelViewMatrix * vec4(position, 1.0);
+                vViewPos = -mv.xyz; vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * mv;
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 uCol; uniform float uTime; uniform float uHover; uniform vec2 uLook;
+              varying vec3 vNormal; varying vec3 vViewPos; varying vec3 vLocal;
+              void main() {
+                vec3 N = normalize(vNormal), V = normalize(vViewPos), R = reflect(-V, N);
+                float ndv = max(dot(N, V), 0.0);
+                float fres = pow(1.0 - ndv, 2.2);
+                float brush = sin(vLocal.y * 95.0 + vLocal.x * 12.0) * 0.028;
+                vec3 L1 = normalize(vec3(0.55 + uLook.x * 0.5, 0.78 - uLook.y * 0.4, 0.65));
+                vec3 L2 = normalize(vec3(-0.7, -0.35, 0.55));
+                float spec1 = pow(max(dot(R, L1), 0.0), 28.0) * 0.92;
+                float spec2 = pow(max(dot(R, L2), 0.0), 14.0) * 0.36;
+                float sweep = smoothstep(0.68, 0.99, sin(R.y * 7.5 + R.x * 4.0 + uTime * 0.75) * 0.5 + 0.5);
+                vec3 base = vec3(0.032, 0.034, 0.044) + brush;
+                vec3 col = base + vec3(0.84, 0.88, 0.95) * (sweep * 0.24 + spec1)
+                         + mix(vec3(0.82, 0.88, 0.96), uCol, 0.68) * (fres * (0.68 + uHover * 0.55) + spec2 * 0.85);
+                gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+              }
+            `
+          });
+          const chassisDepth = 0.20;
+          const chassis = new THREE.Mesh(new THREE.BoxGeometry(sw + 0.22, sh + 0.22, chassisDepth), chassisMat);
+          chassis.position.z = -chassisDepth * 0.5 - 0.018;
+          grp.add(chassis);
+
+          // 4 Sculpted 3D Bevelled Titanium Corner Clamps locking the cinema glass onto the chassis
+          const clampDepth = 0.07;
+          const clampLen = Math.min(sw, sh) * 0.095;
+          const clampThk = 0.048;
+          const cx = sw * 0.5 + 0.085, cy = sh * 0.5 + 0.085;
+          const clampHGeo = new THREE.BoxGeometry(clampLen, clampThk, clampDepth);
+          const clampVGeo = new THREE.BoxGeometry(clampThk, clampLen, clampDepth);
+          [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
+            const mh = new THREE.Mesh(clampHGeo, chassisMat);
+            mh.position.set(sx * (cx - clampLen * 0.5 + clampThk * 0.5), sy * cy, 0.02);
+            const mv = new THREE.Mesh(clampVGeo, chassisMat);
+            mv.position.set(sx * cx, sy * (cy - clampLen * 0.5 + clampThk * 0.5), 0.02);
+            grp.add(mh, mv);
+          });
+
           const posterTex = loadTex(f.poster);
           const screenUniforms = {
             uTex: { value: posterTex }, uWarp: { value: 0 }, uHover: { value: 0 },
-            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) }
+            uTime: { value: 0 }, uLook: { value: new THREE.Vector2(0, 0) },
+            uCol: { value: new THREE.Color(f.color) }
           };
           const screenMat = new THREE.ShaderMaterial({
             uniforms: screenUniforms,
@@ -4364,43 +4276,57 @@
               uniform float uWarp; varying vec2 vUv;
               void main() {
                 vUv = uv; vec3 p = position;
-                p.z += sin(uv.x * 3.14159) * uWarp * 0.36;
+                p.z += sin(uv.x * 3.14159) * uWarp * 0.34;
                 gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
               }
             `,
             fragmentShader: `
-              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook;
+              uniform sampler2D uTex; uniform float uWarp; uniform float uHover; uniform float uTime; uniform vec2 uLook; uniform vec3 uCol;
               varying vec2 vUv;
               void main() {
-                float ca = 0.0005 + uWarp * 0.0085 + uHover * 0.003;
+                float ca = 0.00045 + uWarp * 0.008 + uHover * 0.0024;
+                vec2 px = vec2(0.0014, 0.0014);
                 float r = texture2D(uTex, clamp(vUv + vec2(ca, 0.0), 0.001, 0.999)).r;
                 float g = texture2D(uTex, vUv).g;
                 float b = texture2D(uTex, clamp(vUv - vec2(ca, 0.0), 0.001, 0.999)).b;
-                // True 1:1 cinema exposure preserving deep blacks + rich candle shadow detail
-                vec3 col = (vec3(r, g, b) - 0.5) * 1.03 + 0.515;
+                vec3 c0 = vec3(r, g, b);
+                // Crisp optical micro-unsharp contrast so 3D video textures stay razor-sharp on Retina & 4K!
+                vec3 blur = (
+                  texture2D(uTex, clamp(vUv + vec2(px.x, 0.0), 0.001, 0.999)).rgb +
+                  texture2D(uTex, clamp(vUv - vec2(px.x, 0.0), 0.001, 0.999)).rgb +
+                  texture2D(uTex, clamp(vUv + vec2(0.0, px.y), 0.001, 0.999)).rgb +
+                  texture2D(uTex, clamp(vUv - vec2(0.0, px.y), 0.001, 0.999)).rgb
+                ) * 0.25;
+                vec3 sharp = c0 + (c0 - blur) * 0.24;
+                // True 1:1 cinema exposure preserving deep blacks + micro edge rim reflection
+                vec3 col = (sharp - 0.5) * 1.045 + 0.512;
                 float diag = (vUv.x - 0.5) * 0.9 + (vUv.y - 0.5) * 0.4;
-                float sheen = exp(-pow((diag - uLook.x * 0.45 - sin(uTime * 0.45) * 0.25) * 9.0, 2.0));
-                col += vec3(0.96, 0.98, 1.0) * sheen * (0.038 + uHover * 0.065);
-                col *= (1.0 + uHover * 0.07);
+                float sheen = exp(-pow((diag - uLook.x * 0.48 - sin(uTime * 0.42) * 0.22) * 9.5, 2.0));
+                col += vec3(0.97, 0.99, 1.0) * sheen * (0.04 + uHover * 0.072);
+                // Subtle anti-reflective sapphire bevel glow right along the physical glass edge
+                vec2 edgeD = min(vUv, 1.0 - vUv);
+                float edgeRim = 1.0 - smoothstep(0.0, 0.022, min(edgeD.x, edgeD.y));
+                col += mix(vec3(0.85, 0.92, 1.0), uCol, 0.55) * edgeRim * (0.14 + uHover * 0.22);
+                col *= (1.0 + uHover * 0.075);
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
               }
             `
           });
 
-          const screenGeo = new THREE.PlaneGeometry(sw, sh, isMobile ? 8 : 14, isMobile ? 4 : 8);
+          const screenGeo = new THREE.PlaneGeometry(sw, sh, isMobile ? 10 : 18, isMobile ? 6 : 10);
           const mesh = new THREE.Mesh(screenGeo, screenMat);
           mesh.userData = { filmId: f.id, filmIdx: i };
           grp.add(mesh);
           filmMeshes.push(mesh);
 
-          const borderMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.28 });
-          const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sw + 0.12, sh + 0.12)), borderMat);
-          border.position.z = 0.14;
+          const borderMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 });
+          const border = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(sw + 0.14, sh + 0.14)), borderMat);
+          border.position.z = 0.12;
           grp.add(border);
 
-          const bracketMat = new THREE.LineBasicMaterial({ color: 0xf4f1eb, transparent: true, opacity: 0.55 });
+          const bracketMat = new THREE.LineBasicMaterial({ color: 0xf4f1eb, transparent: true, opacity: 0.58 });
           const brackets = new THREE.LineSegments(makeCornerBrackets(sw, sh), bracketMat);
-          brackets.position.z = 0.34;
+          brackets.position.z = 0.32;
           grp.add(brackets);
 
           const glowMat = new THREE.ShaderMaterial({
@@ -4440,7 +4366,7 @@
           }
 
           filmScreens.push({
-            film: f, group: grp, mesh, brackets, uniforms: screenUniforms, borderMat, bracketMat,
+            film: f, group: grp, mesh, brackets, uniforms: screenUniforms, chassisUniforms, borderMat, bracketMat,
             posterTex, videoTex: null, vidEl: document.getElementById(f.vidDom),
             videoActive: false, lastVidTime: -1, curVol: 0, hoverVal: 0, baseX: xPos, baseY: yPos, baseRotY
           });
@@ -4504,7 +4430,7 @@
           uAccent: { value: accentCur },
           uAccent2: { value: accent2Cur }
         };
-        const knotGeo = new THREE.TorusKnotGeometry(1.52, 0.38, isMobile ? 84 : 156, isMobile ? 20 : 32, 2, 3);
+        const knotGeo = new THREE.TorusKnotGeometry(1.52, 0.38, isMobile ? 108 : 192, isMobile ? 24 : 36, 2, 3);
         const coreMat = new THREE.ShaderMaterial({
           uniforms: coreUniforms,
           vertexShader: `
@@ -4871,7 +4797,7 @@
         }
 
         canvas.addEventListener('click', (e) => {
-          if (dragDist > 12 || theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open') || activeStationIdx === 8) return;
+          if (dragDist > 12 || theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || activeStationIdx === 8) return;
           const nx = (e.clientX / window.innerWidth) * 2 - 1;
           const ny = -(e.clientY / window.innerHeight) * 2 + 1;
           raycaster.setFromCamera(new THREE.Vector2(nx, ny), camera);
@@ -4892,6 +4818,7 @@
         const baseLabY = isMobile ? 2.02 : 0.72;
         const baseReactorScale = isMobile ? 0.72 : 1.14;
         let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
+        let filteredRawFrac = 0, smoothZVel = 0;
         let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
 
         function damp(cur, tgt, rate, dt) {
@@ -4900,9 +4827,9 @@
 
         function animate(nowTs) {
           requestAnimationFrame(animate);
-          const dt = Math.min(0.026, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
+          const dt = Math.min(0.024, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
           lastFrameTs = nowTs;
-          if (theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
+          if (theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open')) return;
 
           const t = nowTs * 0.001;
 
@@ -4935,10 +4862,11 @@
             rawFrac = Math.max(0, Math.min(1, window.scrollY / maxScroll()));
           }
 
-          // Exact Analytical Critically Damped Hydraulic Spring (extra velvet arrival into Contact finale!)
-          const targetPos = cinemaDwellStation(rawFrac * N_SEG);
+          // Dual-Stage Velvet Hydraulic Spring (silks out discrete mouse-wheel notches on Desktop + 120Hz butter on iPhone!)
+          filteredRawFrac = autoPilotOn ? rawFrac : damp(filteredRawFrac, rawFrac, isMobile ? 16.0 : 10.5, dt);
+          const targetPos = cinemaDwellStation(filteredRawFrac * N_SEG);
           const inFinale = currentPos > 6.85 || targetPos > 7.15;
-          const omega = autoPilotOn ? 3.8 : (inFinale ? (isMobile ? 7.8 : 4.8) : (isMobile ? 9.8 : 6.0));
+          const omega = autoPilotOn ? 3.5 : (inFinale ? (isMobile ? 6.8 : 4.5) : (isMobile ? 8.2 : 5.2));
           const x0 = currentPos - targetPos;
           const expD = Math.exp(-omega * dt);
           const c2 = posVel + omega * x0;
@@ -4948,9 +4876,10 @@
           const currentZ = stationPosToZ(currentPos);
           const zVel = (currentZ - prevZ) / Math.max(dt, 0.001);
           prevZ = currentZ;
+          smoothZVel = damp(smoothZVel, zVel, 8.5, dt);
 
-          const speedNorm = Math.min(1.0, Math.abs(zVel) / 56.0);
-          warpEnergy = damp(warpEnergy, speedNorm, 7.2, dt);
+          const speedNorm = Math.min(1.0, Math.abs(smoothZVel) / 56.0);
+          warpEnergy = damp(warpEnergy, speedNorm, 6.2, dt);
 
           // Morph living volumetric world atmosphere + weather particles (frame-rate independent!)
           const cAlpha3 = 1 - Math.exp(-3.0 * dt);
@@ -5045,11 +4974,12 @@
           const lookTargetY = (slalomY * 0.4 + lookY * 0.2) * (1 - glanceWeight) + emblemGroup.position.y * 0.5 * glanceWeight;
           const lookTargetZ = (currentZ - 16.0) * (1 - glanceWeight) + safeEmblemLookZ * glanceWeight;
           camera.lookAt(lookTargetX, lookTargetY, lookTargetZ);
-          camera.rotation.z = -lookX * 0.028 - (isMobile ? 0.032 : 0.048) * glideBell - (zVel * 0.00055);
+          camera.rotation.z = -lookX * 0.028 - (isMobile ? 0.032 : 0.048) * glideBell - (smoothZVel * 0.00052);
 
-          const dynFov = baseFov + warpEnergy * (isMobile ? 13.5 : 18.0) + glideBell * 3.5;
-          if (Math.abs(camera.fov - dynFov) > 0.05) {
-            camera.fov = dynFov;
+          const dynFov = baseFov + warpEnergy * (isMobile ? 12.5 : 16.5) + glideBell * 3.2;
+          const nextFov = damp(camera.fov, dynFov, 7.2, dt);
+          if (Math.abs(camera.fov - nextFov) > 0.02) {
+            camera.fov = nextFov;
             camera.updateProjectionMatrix();
           }
           if (hudMach) {
@@ -5138,18 +5068,23 @@
             fs.uniforms.uHover.value = fs.hoverVal;
             fs.uniforms.uTime.value = t;
             fs.uniforms.uLook.value.set(lookX, lookY);
-            fs.borderMat.opacity = 0.2 + (near ? 0.34 : 0) + fs.hoverVal * 0.45 + audioPulse;
-            fs.bracketMat.opacity = near ? (0.58 + fs.hoverVal * 0.4 + audioPulse) : 0.16;
-            fs.brackets.scale.setScalar(1.0 + fs.hoverVal * 0.045 + audioPulse * 0.08);
+            if (fs.chassisUniforms) {
+              fs.chassisUniforms.uTime.value = t;
+              fs.chassisUniforms.uHover.value = fs.hoverVal;
+              fs.chassisUniforms.uLook.value.set(lookX, lookY);
+            }
+            fs.borderMat.opacity = 0.24 + (near ? 0.36 : 0) + fs.hoverVal * 0.44 + audioPulse;
+            fs.bracketMat.opacity = near ? (0.62 + fs.hoverVal * 0.36 + audioPulse) : 0.16;
+            fs.brackets.scale.setScalar(1.0 + fs.hoverVal * 0.042 + audioPulse * 0.08);
 
             const approach = smoothstep(32, 11.5, dz);
             const passBy = smoothstep(4.5, -5.0, dz);
             const sideDir = (i % 2 === 0 ? -1 : 1);
-            fs.group.rotation.y = fs.baseRotY + (1 - approach) * sideDir * 0.24 + (isHov ? -fs.baseRotY * 0.55 + lookX * 0.08 : 0);
-            fs.group.rotation.x = (1 - approach) * 0.08 - (isHov ? lookY * 0.05 : 0);
+            fs.group.rotation.y = fs.baseRotY + (1 - approach) * sideDir * 0.24 + fs.hoverVal * (-fs.baseRotY * 0.55 + lookX * 0.09);
+            fs.group.rotation.x = (1 - approach) * 0.08 - fs.hoverVal * (lookY * 0.055);
             fs.group.position.x = fs.baseX + passBy * sideDir * (isMobile ? 0.55 : 1.25);
             fs.group.position.y = fs.baseY + Math.sin(t * 0.95 + i * 1.4) * 0.06 - (1 - approach) * 0.45;
-            fs.group.scale.setScalar(0.92 + approach * 0.08);
+            fs.group.scale.setScalar(0.92 + approach * 0.08 + fs.hoverVal * 0.018);
 
             if (near && fs.vidEl && !fs.videoActive) {
               fs.videoActive = true;
@@ -5163,6 +5098,7 @@
                 const vt = new THREE.VideoTexture(fs.vidEl);
                 vt.minFilter = THREE.LinearFilter;
                 vt.magFilter = THREE.LinearFilter;
+                vt.anisotropy = maxAniso;
                 vt.colorSpace = THREE.SRGBColorSpace;
                 fs.videoTex = vt;
               }
@@ -5353,6 +5289,7 @@
                     const vt = new THREE.VideoTexture(sh.vid);
                     vt.minFilter = THREE.LinearFilter;
                     vt.magFilter = THREE.LinearFilter;
+                    vt.anisotropy = maxAniso;
                     vt.colorSpace = THREE.SRGBColorSpace;
                     sh.vTex = vt;
                   }
