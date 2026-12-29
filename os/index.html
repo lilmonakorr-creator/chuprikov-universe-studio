@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <title>CHUPRIKOV OS V7 — Studio Deal Deck</title>
+  <title>CHUPRIKOV OS V8 — Studio Deal Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -381,7 +381,7 @@
       <div class="brand">
         <span class="status-dot local" id="syncDot"></span>
         <div style="min-width:0;">
-          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V7</span></div>
+          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V8</span></div>
           <div class="brand-sub" id="syncLabel">LOCAL · ПОДКЛЮЧИ ТОКЕН</div>
         </div>
       </div>
@@ -411,7 +411,7 @@
         <button class="seg" data-lane="DIASPORA">Наши</button>
         <button class="seg" data-lane="VENUE">Мир</button>
         <button class="seg" data-lane="US">США</button>
-        <button class="seg" data-lane="sniper">Снайпер</button>
+        <button class="seg" data-lane="sniper">Пилот 4K</button>
         <button class="seg" data-lane="sent">Отправлено</button>
       </div>
       <div id="topFilterBar" style="display:none;align-items:center;justify-content:space-between;margin:-2px 0 8px 0;">
@@ -615,48 +615,46 @@
       } catch {}
     }
 
-    function taptic(type = 'rigid') {
+    function taptic(type = 'medium') {
+      const safeImpact = (type === 'select' || type === 'rigid' || type === 'light') ? 'medium' : type;
       try {
         const hf = tg && tg.HapticFeedback;
         if (hf) {
-          if (type === 'select') hf.impactOccurred('rigid');
-          else if (type === 'success') hf.notificationOccurred('success');
+          if (type === 'success') hf.notificationOccurred('success');
           else if (type === 'error') hf.notificationOccurred('error');
           else if (type === 'warning') hf.notificationOccurred('warning');
-          else hf.impactOccurred(type);
+          else hf.impactOccurred(safeImpact === 'heavy' ? 'heavy' : 'medium');
           return true;
         }
         if (window.TelegramWebviewProxy && window.TelegramWebviewProxy.postEvent) {
           const p = (type === 'success' || type === 'error' || type === 'warning')
             ? { type: 'notification', notification_type: type }
-            : { type: 'impact', impact_style: type === 'select' ? 'rigid' : type };
+            : { type: 'impact', impact_style: safeImpact === 'heavy' ? 'heavy' : 'medium' };
           window.TelegramWebviewProxy.postEvent('web_app_trigger_haptic_feedback', JSON.stringify(p));
           return true;
         }
         if (navigator.vibrate) {
-          navigator.vibrate(type === 'heavy' ? 24 : (type === 'success' ? [14, 40, 22] : 10));
+          navigator.vibrate(safeImpact === 'heavy' ? 24 : (type === 'success' ? [14, 40, 22] : 14));
           return true;
         }
       } catch {}
       return false;
     }
 
-    // Global Dual-Stage Leica Shutter Micro-Clicker (press = medium, release = crisp rigid!)
+    // Native iOS touchstart Tactile Clicker (exact same gesture channel as swipe — 100% reliable on iPhone 16!)
     let lastClickerAt = 0;
-    const CLICK_SEL = 'button, .switch, .post-card, .eco-tile, .vip-main, .vip-close';
-    document.addEventListener('pointerdown', (ev) => {
+    const HEAVY_SEL = '.btn, .c-btn, .switch, .dock-btn, .seg';
+    const MED_SEL = '.tone-btn, .icon-btn, .post-card, .eco-tile, .vip-main, .vip-close, .sc-ext, .counter-pill';
+    function fireButtonHaptic(ev) {
       const now = Date.now();
-      if (now - lastClickerAt < 40) return;
-      if (ev.target && ev.target.closest(CLICK_SEL)) {
-        lastClickerAt = now;
-        taptic('medium');
-      }
-    }, { capture: true, passive: true });
-    document.addEventListener('click', (ev) => {
-      if (ev.target && ev.target.closest(CLICK_SEL)) {
-        taptic('rigid');
-      }
-    }, { capture: true, passive: true });
+      if (now - lastClickerAt < 80) return;
+      const t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest(HEAVY_SEL)) { lastClickerAt = now; taptic('heavy'); }
+      else if (t.closest(MED_SEL)) { lastClickerAt = now; taptic('medium'); }
+    }
+    document.addEventListener('touchstart', fireButtonHaptic, { capture: true, passive: true });
+    document.addEventListener('mousedown', (ev) => { if (!('ontouchstart' in window)) fireButtonHaptic(ev); }, { capture: true, passive: true });
 
     const toastEl = document.getElementById('toast');
     let toastTm = null;
@@ -943,7 +941,7 @@
         sniper: activeJobs + CURATED_SNIPERS.length + extraSnipers,
         sent: sentCnt
       };
-      const names = { RU: 'РФ · TG', DIASPORA: 'Наши', VENUE: 'Мир', US: 'США', sniper: 'Снайпер', sent: 'Отправлено' };
+      const names = { RU: 'РФ · TG', DIASPORA: 'Наши', VENUE: 'Мир', US: 'США', sniper: 'Пилот 4K', sent: 'Отправлено' };
       document.querySelectorAll('#laneChips .seg').forEach(b => {
         const k = b.dataset.lane;
         b.textContent = `${names[k]} · ${counts[k] || 0}`;
@@ -1157,7 +1155,7 @@
               </div>
               <div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">${esc(j.title)}</div>
               <div class="sc-target" style="margin-bottom:8px;">${esc(j.email || '')}</div>
-              ${j.screening_url ? `<div class="btn-row"><button class="btn ok" data-open-url="${esc(j.screening_url)}">Открыть 4K-комнату ↗</button></div>` : `<div style="font-size:11.5px;color:var(--muted);">Все согласования и готовый MP4 придут в <b>Chuprikov HQ → 🎯 Снайпер дня</b>.</div>`}
+              ${j.screening_url ? `<div class="btn-row"><button class="btn ok" data-open-url="${esc(j.screening_url)}">Открыть 4K-комнату ↗</button></div>` : `<div style="font-size:11.5px;color:var(--muted);">Все согласования и готовый MP4 придут в <b>Chuprikov HQ → 🎬 Пилот 4K</b>.</div>`}
             </div>
           `;
         }).join('');
@@ -1166,7 +1164,7 @@
         const curatedHtml = CURATED_SNIPERS.map((s, idx) => `
           <div class="card" style="border-color:rgba(212,163,89,0.32);">
             <div class="sc-head" style="margin-bottom:6px;">
-              <span class="tag gold">СНАЙПЕР #0${idx + 1} · 12С РОЛИК</span>
+              <span class="tag gold">ПИЛОТ #0${idx + 1} · 12С 4K</span>
               <span class="sec-meta">${esc(s.budget)}</span>
             </div>
             <div style="font-size:16px;font-weight:800;margin-bottom:4px;">${esc(s.title)}</div>
@@ -1177,7 +1175,7 @@
             <div style="font-family:var(--f-mono);font-size:10px;color:var(--emerald);margin-bottom:6px;">${esc(s.audit)}</div>
             <div style="font-size:12.5px;color:rgba(244,240,232,0.85);line-height:1.48;margin-bottom:11px;">${esc(s.concept)}</div>
             <div class="btn-row">
-              <button class="btn primary" data-launch-curated="${idx}">Запустить ролик (1 тап в HQ)</button>
+              <button class="btn primary" data-launch-curated="${idx}">Запустить Пилот 4K (1 тап)</button>
             </div>
           </div>
         `).join('');
@@ -1186,14 +1184,14 @@
           return `
             <div class="card">
               <div class="sc-head" style="margin-bottom:6px;">
-                <span class="tag gold">МОЙ СНАЙПЕР · 12С РОЛИК</span>
+                <span class="tag gold">МОЙ ПИЛОТ · 12С 4K</span>
                 <span class="sec-meta">${esc(l.city || l.source)}</span>
               </div>
               <div style="font-size:15px;font-weight:800;margin-bottom:4px;">${esc(l.title)}</div>
               <div class="sc-target" style="margin-bottom:6px;">${esc(target)}</div>
               <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${esc(l.subject || l.summary || '')}</div>
               <div class="btn-row">
-                <button class="btn primary" data-launch-lead="${esc(l.id)}">Запустить ролик (1 тап)</button>
+                <button class="btn primary" data-launch-lead="${esc(l.id)}">Запустить Пилот 4K</button>
                 <button class="btn" style="flex:0 0 auto;" data-toggle-sniper="${esc(l.id)}">Убрать</button>
               </div>
             </div>
@@ -1233,15 +1231,18 @@
       sentWrap.style.display = 'none';
 
       if (!cards.length) {
-        const skippedInLane = state.leads.filter(l => l.market === state.lane && l.status !== 'sent' && !state.sentMap[l.id] && state.skippedIds.has(l.id)).length;
-        const scoutLbl = (state.lane === 'RU' || state.lane === 'US') ? 'Обновить каналы РФ / США' : 'Напарсить свежие города';
+        const laneAll = state.leads.filter(l => l.market === state.lane);
+        const skippedInLane = laneAll.filter(l => l.status !== 'sent' && !state.sentMap[l.id] && state.skippedIds.has(l.id)).length;
+        const sentInLane = laneAll.filter(l => l.status === 'sent' || Boolean(state.sentMap[l.id])).length;
+        const scoutLbl = (state.lane === 'RU' || state.lane === 'US') ? 'Обновить каналы РФ / США' : 'Напарсить 46 городов';
         stage.innerHTML = `
           <div class="card" style="height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;">
             <div style="font-family:var(--f-serif);font-style:italic;font-size:32px;color:var(--gold);margin-bottom:8px;">All Clear</div>
+            <div style="font-family:var(--f-mono);font-size:10px;color:var(--muted);margin-bottom:8px;">В БАЗЕ: ${laneAll.length} · ПРОПУЩЕНО: ${skippedInLane} · ОТПРАВЛЕНО: ${sentInLane}</div>
             <div style="font-size:13px;color:var(--muted);max-width:270px;line-height:1.5;margin-bottom:18px;">${
               skippedInLane > 0
-                ? `В этой вкладке ты уже пролистал ${skippedInLane} карточек. Верни их одним тапом или обнови базу.`
-                : 'Новых карточек в этой вкладке сейчас нет. Обнови базу или переключи фильтр сверху.'
+                ? `Ты уже пролистал ${skippedInLane} карточек в этой вкладке. Верни их одним тапом или обнови базу.`
+                : 'Новых необработанных карточек сейчас нет. Нажми кнопку ниже — подтянем свежие.'
             }</div>
             <div class="btn-row" style="width:100%;max-width:270px;">
               ${skippedInLane > 0 ? `<button class="btn primary" id="restoreSkippedBtn" style="width:100%;">Показать пропущенные (${skippedInLane})</button>` : ''}
@@ -1285,7 +1286,7 @@
               ${hasEmail ? `<span class="sc-target">${esc(l.emails[0])}</span>` : ''}
               ${hasTg ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-direct-dm="${esc(l.id)}">@${esc(l.tg[0])} ↗</button>` : ''}
               ${l.url ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-open-url="${esc(l.url)}">сайт ↗</button>` : ''}
-              ${i === 0 && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid var(--emerald);color:var(--emerald);cursor:pointer;" data-launch-lead="${esc(l.id)}">🎯 Запустить ролик</button>` : ''}
+              ${i === 0 && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid var(--emerald);color:var(--emerald);cursor:pointer;" data-launch-lead="${esc(l.id)}">🎬 Пилот 4K</button>` : ''}
             </div>
             ${i === 0 && l.market === 'VENUE' && !isEd ? `
               <div class="tone-bar">
@@ -1525,7 +1526,7 @@
       };
       taptic('heavy');
       setTimeout(() => taptic('success'), 80);
-      toast(`Запускаю Снайпер для ${title.split(' (')[0]}...`);
+      toast(`Запускаю Пилот 4K для ${title.split(' (')[0]}...`);
       try {
         // Fetch fresh SHA of sniper_queue.json so concurrent writes never collide!
         let curQ = [];
@@ -1541,7 +1542,7 @@
         state.sniperQueue = curQ.slice(0, 40);
         state.sniperQueueSha = putRes.content.sha;
         await dispatchWorkflow('sniper_dispatch.yml', { mode: 'sniper', job_id: jobId, title, email, url });
-        toast('Ушло в Chuprikov HQ → 🎯 Снайпер дня!');
+        toast('Ушло в Chuprikov HQ → 🎬 Пилот 4K!');
         renderDeck();
       } catch (err) {
         taptic('error');
@@ -1550,7 +1551,6 @@
     }
 
     function switchTab(tab) {
-      taptic('select');
       document.querySelectorAll('.view').forEach(v => v.classList.remove('is-active'));
       document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('is-active'));
       document.getElementById('view-' + tab)?.classList.add('is-active');
@@ -1591,7 +1591,7 @@
 
       const seg = e.target.closest('#laneChips [data-lane]');
       if (seg) {
-        taptic('select'); state.lane = seg.dataset.lane; state.editingCardId = null;
+        state.lane = seg.dataset.lane; state.editingCardId = null;
         document.querySelectorAll('#laneChips .seg').forEach(b => b.classList.toggle('is-on', b === seg));
         renderDeck(); return;
       }

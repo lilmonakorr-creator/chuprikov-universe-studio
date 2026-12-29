@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>One Life Kitchen &amp; Cafe (Dubai D3) — Private 4K Screening · Chuprikov Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0d0e12;
+      --line: rgba(244, 240, 232, 0.11);
+      --ink: #f4f0e8;
+      --muted: rgba(244, 240, 232, 0.58);
+      --gold: #d4a359;
+      --crimson: #e8272f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(620px 380px at 85% -10%, rgba(232, 39, 47, 0.12), transparent 65%),
+        radial-gradient(560px 360px at 12% 100%, rgba(212, 163, 89, 0.09), transparent 65%);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 56px 20px; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 34px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .badge {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(232, 39, 47, 0.45);
+      background: rgba(232, 39, 47, 0.10); color: #ff6b70; font-weight: 600;
+    }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: center; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; gap: 28px; } }
+    .frame {
+      position: relative; width: 100%; max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16;
+      border-radius: 26px; overflow: hidden; background: #090a0d;
+      border: 1px solid rgba(244, 240, 232, 0.18);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(212, 163, 89, 0.12);
+    }
+    .frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sound-btn {
+      position: absolute; right: 14px; top: 14px; z-index: 4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(244,240,232,0.28);
+      background: rgba(5, 5, 7, 0.72); backdrop-filter: blur(12px); color: var(--ink); cursor: pointer;
+    }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 16px; }
+    h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); font-size: 1.12em; }
+    .lead { font-size: 15px; line-height: 1.65; color: rgba(244,240,232,0.78); margin-bottom: 24px; }
+    .specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px;
+    }
+    .spec {
+      background: rgba(244,240,232,0.035); border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+    }
+    .spec-k { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+    .spec-v { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 20px; border-radius: 12px; font-size: 13px; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid rgba(244,240,232,0.22); color: var(--ink); background: rgba(244,240,232,0.05);
+      transition: transform 0.15s ease;
+    }
+    .btn.primary { background: var(--ink); color: #050507; border-color: var(--ink); }
+    .btn:active { transform: scale(0.97); }
+    .foot {
+      margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <span>CHUPRIKOV STUDIO · PRIVATE SCREENING ROOM</span>
+      <span class="badge">● PREPARED FOR ONE LIFE DUBAI (D3)</span>
+    </header>
+
+    <section class="grid">
+      <div class="frame">
+        <button class="sound-btn" id="sndBtn">Sound: Off · Tap</button>
+        <video id="vid" src="reel.mp4" poster="poster.webp" autoplay loop muted playsinline controls></video>
+      </div>
+
+      <div>
+        <div class="kicker">Bespoke 12-Second Hospitality Concept</div>
+        <h1>Morning Light in <em>Dubai Design District</em></h1>
+        <p class="lead">
+          Directed specifically for <b>One Life Kitchen &amp; Cafe</b> — honoring your signature grey terrazzo tables,
+          sunlit d3 concrete architecture, seared herb steak &amp; specialty flat white, finished with your crimson
+          <b>ONE LIFE · FEED YOUR SOUL</b> identity. Produced end-to-end with zero on-site camera crew shutting down service.
+        </p>
+
+        <div class="specs">
+          <div class="spec"><div class="spec-k">Format</div><div class="spec-v">9:16 Vertical HD</div></div>
+          <div class="spec"><div class="spec-k">Turnaround</div><div class="spec-v">5 Days Flat</div></div>
+          <div class="spec"><div class="spec-k">Production</div><div class="spec-v">From $900</div></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:lilmonakorr@gmail.com?subject=Re:%20One%20Life%20Dubai%20—%204K%20Campaign%20Reel">Let’s Build a Campaign Series</a>
+          <a class="btn" href="https://lilmonakorr-creator.github.io/chuprikov-universe-studio/" target="_blank">Full 3D Studio Showcase ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>DIRECTED BY DANIIL CHUPRIKOV · CHUPRIKOV STUDIO</span>
+      <span>DIRECT: LILMONAKORR@GMAIL.COM · @LILMONAKO</span>
+    </footer>
+  </main>
+
+  <script>
+    const v = document.getElementById('vid');
+    const b = document.getElementById('sndBtn');
+    b.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) v.play().catch(() => {});
+      b.textContent = v.muted ? 'Sound: Off · Tap' : 'Sound: On';
+    });
+  </script>
+</body>
+</html>
