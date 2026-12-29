@@ -1331,9 +1331,45 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       flex-shrink: 0;
     }
+    .sr-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 11px;
+      flex-shrink: 0;
+    }
+    .sr-flt-btn {
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 8, 12, 0.85);
+      color: rgba(243, 240, 234, 0.72);
+      font-family: var(--f-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .sr-flt-btn:hover { border-color: rgba(255, 255, 255, 0.65); color: #ffffff; }
+    .sr-flt-btn.is-active { background: #f3f0ea; color: #020203; border-color: #f3f0ea; font-weight: 600; }
+    .sr-group-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 2px 3px;
+      margin-top: 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--f-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 240, 234, 0.56);
+    }
+    .sr-group-hdr:first-child { padding-top: 0; margin-top: 0; }
     .sr-list {
       flex: 1;
       min-height: 0;
@@ -1441,6 +1477,17 @@
       .sr-now-bar { flex-direction: column; align-items: stretch; gap: 10px; }
       .sr-now-nav { justify-content: space-between; }
       .sr-rail-col { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+      .sr-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        gap: 5px;
+        padding-bottom: 2px;
+        margin-bottom: 10px;
+      }
+      .sr-filters::-webkit-scrollbar { display: none; }
+      .sr-flt-btn { padding: 5px 7px; font-size: 8px; letter-spacing: 0.07em; flex-shrink: 0; }
+      .sr-group-hdr { grid-column: 1 / -1; padding: 8px 0 4px; }
       .sr-list {
         overflow: visible;
         display: grid;
@@ -1675,7 +1722,7 @@
         padding-top: calc(102px + env(safe-area-inset-top, 0px));
         padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
         overflow-y: auto;
-        overscroll-behavior: contain;
+        overscroll-behavior: auto;
         -webkit-overflow-scrolling: touch;
         background: linear-gradient(180deg, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.30)) 0%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.82)) 40%, rgba(2, 2, 4, calc(var(--contact-veil, 0) * 0.92)) 100%);
       }
@@ -1828,7 +1875,7 @@
     <button type="button" class="wp-btn" data-warp-idx="1" data-cursor="link"><span class="wp-label" data-wp-i="1">01 Dune</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="2" data-cursor="link"><span class="wp-label" data-wp-i="2">02 Last Take</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="3" data-cursor="link"><span class="wp-label" data-wp-i="3">03 Dark Rose</span><span class="wp-tick"></span></button>
-    <button type="button" class="wp-btn" data-warp-idx="4" data-cursor="link"><span class="wp-label" data-wp-i="4">04 Last Dinner</span><span class="wp-tick"></span></button>
+    <button type="button" class="wp-btn" data-warp-idx="4" data-cursor="link"><span class="wp-label" data-wp-i="4">04 Underground</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="5" data-cursor="link"><span class="wp-label" data-wp-i="5">05 Pengu</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="6" data-cursor="link"><span class="wp-label" data-wp-i="6">06 RAGE</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="7" data-cursor="link"><span class="wp-label" data-wp-i="7">07 Lab</span><span class="wp-tick"></span></button>
@@ -2008,7 +2055,7 @@
     <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="auto" data-src="media/loop_01_dune.mp4?v=102" src="media/loop_01_dune.mp4?v=102"></video>
     <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_02_last_take.mp4?v=102"></video>
     <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4?v=102"></video>
-    <video id="v-underground" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_underground.mp4?v=104"></video>
+    <video id="v-underground" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_underground.mp4?v=106"></video>
     <video id="v-pengu" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4?v=102"></video>
     <video id="v-rage" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_06_rage.mp4?v=102"></video>
   </div>
@@ -2076,6 +2123,7 @@
           <span id="srRailTitle">08 Individual Films</span>
           <span id="srRailHint">Tap to play</span>
         </div>
+        <div class="sr-filters" id="srFilters" role="tablist" aria-label="Showreel categories"></div>
         <div class="sr-list" id="srList"></div>
       </aside>
     </div>
@@ -2251,8 +2299,19 @@
           mobIndexBtn: 'ALL 07 ▾',
           idxHeading: '06 Cinema Worlds + Vault', idxVaultTitle: 'Archive Vault · Additional Cut', idxPlayReel: '▶ Showreel · 08 Full Films',
           srKicker: 'CHUPRIKOV SHOWREEL · 08 FULL FILMS', srHeading: 'Director’s Screening Room',
-          srRailTitle: 'All 08 Full Films', srRailHint: 'Select any film',
+          srRailTitle: 'Curated by Genre', srRailHint: 'Select any film',
           srAutoOn: 'Auto-Next: ON', srAutoOff: 'Auto-Next: OFF', srPlaying: '● PLAYING',
+          srCats: [
+            { id: 'all', label: 'All' },
+            { id: 'cinema', label: 'Cinema' },
+            { id: 'music', label: 'Music Videos' },
+            { id: 'brand', label: '3D & Brands' }
+          ],
+          srGroupLabels: {
+            cinema: '01 · Cinema & Spec Films',
+            music: '02 · Music Videos & Snippets',
+            brand: '03 · 3D IP & Brand Commercials'
+          },
           idxGoLab: '07 · Lab & Rates', idxGoContact: '08 · Brief',
           idxPlayCard: '▶ Watch 4K', idxWarpCard: '3D Fly ↗',
           sfxOff: 'SFX', sfxOn: 'SFX ON',
@@ -2337,8 +2396,19 @@
           mobIndexBtn: 'ВСЕ 07 ▾',
           idxHeading: '06 миров + Архив', idxVaultTitle: 'Архив студии · Вне пролёта', idxPlayReel: '▶ Шоурил · 08 фильмов',
           srKicker: 'CHUPRIKOV SHOWREEL · 08 ПОЛНЫХ ФИЛЬМОВ', srHeading: 'Кинозал · Все работы',
-          srRailTitle: '08 отдельных фильмов', srRailHint: 'Нажми на любой',
+          srRailTitle: 'Подборка по форматам', srRailHint: 'Нажми на любой',
           srAutoOn: 'Автопереход: ВКЛ', srAutoOff: 'Автопереход: ВЫКЛ', srPlaying: '● ИГРАЕТ',
+          srCats: [
+            { id: 'all', label: 'Все' },
+            { id: 'cinema', label: 'Кино' },
+            { id: 'music', label: 'Клипы' },
+            { id: 'brand', label: '3D / Реклама' }
+          ],
+          srGroupLabels: {
+            cinema: '01 · Кино и спек-фильмы',
+            music: '02 · Клипы и сниппеты',
+            brand: '03 · 3D IP и реклама'
+          },
           idxGoLab: '07 · Лаб и цены', idxGoContact: '08 · Заказ',
           idxPlayCard: '▶ Смотреть 4K', idxWarpCard: 'В 3D ↗',
           sfxOff: 'ЗВУК', sfxOn: 'ЗВУК ВКЛ',
@@ -2441,9 +2511,9 @@
           vidDom: 'v-last-take',
           z: -50, xDesk: 1.6, yDesk: -0.05, rotY: -0.15, w: 7.4, h: 4.16,
           color: '#d4a15e',
-          en: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · TARANTINO 35MM · 16:9 · 34S SHORT', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
-          ru: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · НЕОНУАР 35MM · 16:9 · 34 СЕК', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв Черепашек и Агент Смит' },
-          video: 'media/work_02_last_take.mp4?v=103',
+          en: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · TARANTINO 35MM · 16:9 · 33S SHORT', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
+          ru: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · НЕОНУАР 35MM · 16:9 · 33 СЕК', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв Черепашек и Агент Смит' },
+          video: 'media/work_02_last_take.mp4?v=106',
           loop: 'media/loop_02_last_take.mp4?v=102',
           poster: 'media/poster_02_last_take.webp?v=102'
         },
@@ -2468,28 +2538,28 @@
           vidDom: 'v-underground',
           z: -102, xDesk: 1.45, yDesk: 0.15, rotY: -0.16, w: 3.35, h: 5.75,
           color: '#46d98a',
-          en: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Underground — 2 Cuts', kicker: '04 · RAW 16MM & 35MM · 9:16 · 2 FULL SNIPPETS', sub: 'VX1000 8mm fisheye, pitbulls, 80° top-down boxing & 90s CRT bunker · full live lip-sync' },
-          ru: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Андеграунд — 2 сниппета', kicker: '04 · СЫРОЙ 16MM / 35MM · 9:16 · 2 ПОЛНЫХ РОЛИКА', sub: 'Фишай 8мм, питбули, бокс сверху 80° и ЭЛТ-бункер 90-х · живой липсинк в 1 прогон' },
-          video: 'media/work_04_underground_01.mp4?v=104',
-          loop: 'media/loop_04_underground.mp4?v=104',
-          poster: 'media/poster_04_underground.webp?v=104',
-          thumbPos: '50% 24%',
+          en: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Underground — 2 Cuts', kicker: '04 · RAW 35MM & 16MM · 9:16 · 2 FULL SNIPPETS', sub: 'Scrapyard magnet crane drop, 80° top-down boxing, 12-CRT bunker & VX1000 8mm fisheye' },
+          ru: { num: '04 / 06 · 9:16 · 16MM / 35MM', title: 'Андеграунд — 2 сниппета', kicker: '04 · СЫРОЙ 35MM / 16MM · 9:16 · 2 ПОЛНЫХ РОЛИКА', sub: 'Кран-магнит на свалке, бокс сверху 80°, ЭЛТ-бункер и фишай 8мм · живой липсинк' },
+          video: 'media/work_04_underground_02.mp4?v=104',
+          loop: 'media/loop_04_underground.mp4?v=106',
+          poster: 'media/poster_04_underground.webp?v=106',
+          thumbPos: '50% 42%',
           tracks: [
             {
-              labelEn: '01 · Ghetto Garden (28s)',
-              labelRu: '01 · Свежий труп (28с)',
-              video: 'media/work_04_underground_01.mp4?v=104',
-              poster: 'media/poster_04_underground.webp?v=104',
-              subEn: 'Super 16mm + VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124',
-              subRu: 'Super 16mm + VX1000 фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124'
+              labelEn: '01 · Drill 35mm (27s)',
+              labelRu: '01 · Drill 35mm (27с)',
+              video: 'media/work_04_underground_02.mp4?v=104',
+              poster: 'media/poster_04_underground.webp?v=106',
+              subEn: '35mm gritty noir · scrapyard magnet crane drop, 80° top-down boxing smash & 12-CRT CCTV bunker',
+              subRu: '35mm плёнка · кран-магнит на свалке, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ'
             },
             {
-              labelEn: '02 · Drill 35mm (27s)',
-              labelRu: '02 · Drill 35mm (27с)',
-              video: 'media/work_04_underground_02.mp4?v=104',
-              poster: 'media/poster_04_drill.webp?v=105',
-              subEn: '35mm gritty noir · 3AM laundromat cash, 80° top-down boxing smash & 12-CRT CCTV bunker',
-              subRu: '35mm плёнка · прачечная 3:00 AM с купюрами, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ'
+              labelEn: '02 · Ghetto Garden (28s)',
+              labelRu: '02 · Ghetto Garden (28с)',
+              video: 'media/work_04_underground_01.mp4?v=104',
+              poster: 'media/poster_04_ghetto.webp?v=106',
+              subEn: 'Super 16mm + VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124',
+              subRu: 'Super 16mm + VX1000 фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124'
             }
           ]
         },
@@ -2533,52 +2603,52 @@
       const THEATER_FILMS = [...WORLD_FILMS, ...ARCHIVE_FILMS];
       const SHOWREEL_ITEMS = [
         {
-          id: 'dune', aspect: '16:9', dur: '01:40',
+          id: 'dune', cat: 'cinema', aspect: '16:9', dur: '01:40',
           video: 'media/work_01_dune.mp4?v=102', poster: 'media/poster_01_dune.webp?v=102', thumbPos: '50% 42%',
           en: { tag: 'IMAX SCI-FI', title: 'Dune Arena — Ep. 02', sub: 'Titan Shiva lightning storm, golden vortex portal & Colosseum duel' },
           ru: { tag: 'КИНО-СПЕК', title: 'Битва на Арене — Эп. 02', sub: 'Титан Шива в молниях, портал чёрной дыры и битва в Колизее' }
         },
         {
-          id: 'last-take', aspect: '16:9', dur: '00:34',
-          video: 'media/work_02_last_take.mp4?v=103', poster: 'media/poster_02_last_take.webp?v=102', thumbPos: '50% 45%',
+          id: 'last-take', cat: 'cinema', aspect: '16:9', dur: '00:33',
+          video: 'media/work_02_last_take.mp4?v=106', poster: 'media/poster_02_last_take.webp?v=102', thumbPos: '50% 45%',
           en: { tag: '35MM NOIR', title: 'The Last Take', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
           ru: { tag: 'НЕОНУАР 35MM', title: 'The Last Take', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв и Агент Смит' }
         },
         {
-          id: 'dark-rose', aspect: '9:16', dur: '01:13',
+          id: 'dark-rose', cat: 'music', aspect: '9:16', dur: '01:13',
           video: 'media/work_03_dark_rose.mp4?v=102', poster: 'media/poster_03_dark_rose.webp?v=102', thumbPos: '50% 35%',
           en: { tag: 'MUSIC VIDEO', title: 'Dark Rose', sub: '26 locked scenes · rooftop plunge, tuxedo cyborg & Porsche 911 chase' },
           ru: { tag: 'КЛИП · 26 СЦЕН', title: 'Dark Rose', sub: 'Прыжок с крыши, киборг в искрах и погоня на Porsche 911' }
         },
         {
-          id: 'underground-1', aspect: '9:16', dur: '00:28',
-          video: 'media/work_04_underground_01.mp4?v=104', poster: 'media/poster_04_underground.webp?v=104', thumbPos: '50% 24%',
+          id: 'underground-2', cat: 'music', aspect: '9:16', dur: '00:27',
+          video: 'media/work_04_underground_02.mp4?v=104', poster: 'media/poster_04_underground.webp?v=106', thumbPos: '50% 42%',
+          en: { tag: '35MM DRILL', title: 'Drill 35mm', sub: 'Scrapyard magnet crane drop, 80° top-down boxing smash & 12-CRT bunker' },
+          ru: { tag: '35MM DRILL', title: 'Drill 35mm', sub: 'Кран-магнит на свалке, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ' }
+        },
+        {
+          id: 'underground-1', cat: 'music', aspect: '9:16', dur: '00:28',
+          video: 'media/work_04_underground_01.mp4?v=104', poster: 'media/poster_04_ghetto.webp?v=106', thumbPos: '50% 24%',
           en: { tag: 'RAW 16MM', title: 'Ghetto Garden', sub: 'VX1000 8mm fisheye · elevator crew, pitbulls, dirtbike sparks & submerged W124' },
-          ru: { tag: 'СЫРОЙ 16MM', title: 'Свежий труп', sub: 'Фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124' }
+          ru: { tag: 'СЫРОЙ 16MM', title: 'Ghetto Garden', sub: 'Фишай 8мм · лифт с дымом, питбули, кроссачи с искрами и утопленный W124' }
         },
         {
-          id: 'underground-2', aspect: '9:16', dur: '00:27',
-          video: 'media/work_04_underground_02.mp4?v=104', poster: 'media/poster_04_drill.webp?v=105', thumbPos: '50% 18%',
-          en: { tag: '35MM DRILL', title: 'Drill 35mm', sub: '3AM laundromat cash, 80° top-down boxing smash & 12-CRT CCTV bunker' },
-          ru: { tag: '35MM DRILL', title: 'Drill 35mm', sub: 'Прачечная 3:00 AM с купюрами, бокс сверху 80° и CCTV-бункер на 12 ЭЛТ' }
+          id: 'last-dinner', cat: 'music', aspect: '9:16', dur: '00:28',
+          video: 'media/work_04_last_dinner.mp4?v=102', poster: 'media/poster_04_last_dinner.webp?v=102', thumbPos: '50% 55%',
+          en: { tag: 'ARTIST VISUAL', title: 'Last Dinner', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
+          ru: { tag: 'ВИЗУАЛ АРТИСТА', title: 'Last Dinner', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' }
         },
         {
-          id: 'pengu', aspect: '9:16', dur: '00:30',
+          id: 'pengu', cat: 'brand', aspect: '9:16', dur: '00:30',
           video: 'media/work_05_pengu.mp4?v=102', poster: 'media/poster_05_pengu.webp?v=102', thumbPos: '50% 42%',
           en: { tag: '3D IP ANIMATION', title: 'Pengu — Hogwarts', sub: 'Sorting Hat meltdown, Platform 9¾ wall crash & locked character IP' },
           ru: { tag: '3D-АНИМАЦИЯ IP', title: 'Pengu — Хогвартс', sub: 'Распределяющая шляпа, краш на Платформе 9¾ и 1:1 фиксация героя' }
         },
         {
-          id: 'rage', aspect: '9:16', dur: '00:11',
+          id: 'rage', cat: 'brand', aspect: '9:16', dur: '00:11',
           video: 'media/work_06_rage_lego.mp4?v=102', poster: 'media/poster_06_rage_lego.webp?v=102', thumbPos: '50% 50%',
           en: { tag: 'BRAND COMMERCIAL', title: 'RAGE', sub: 'Macro stop-motion welding arc sparks & tactile foley' },
           ru: { tag: 'РЕКЛАМА БРЕНДА', title: 'RAGE', sub: 'Макро stop-motion сварка, живые искры и саунд-дизайн' }
-        },
-        {
-          id: 'last-dinner', aspect: '9:16', dur: '00:28',
-          video: 'media/work_04_last_dinner.mp4?v=102', poster: 'media/poster_04_last_dinner.webp?v=102', thumbPos: '50% 55%',
-          en: { tag: 'ARTIST VISUAL', title: 'Last Dinner', sub: 'Candlelit desert table flanked by two burning cars at dusk' },
-          ru: { tag: 'ВИЗУАЛ АРТИСТА', title: 'Last Dinner', sub: 'Ужин при свечах в пустыне между двумя горящими машинами' }
         }
       ];
       // weather: 0=stardust, 1=desert gold embers, 2=neon rain, 3=rising fire embers, 4=arctic snow, 5=welding sparks
@@ -2843,108 +2913,15 @@
         setTimeout(closePreloader, 700);
       }
 
-      /* ==================== 3. GENERATIVE CINEMA WEB AUDIO ENGINE (0KB!) ==================== */
-      let audioCtx = null, masterGain = null, droneGainNode = null, whooshGain = null, whooshFilter = null;
+      /* ==================== 3. SILENT-BY-DEFAULT 3D VIDEO AUDIO CONTROLLER (ZERO SYNTH DRONE!) ==================== */
       const sfxBtn = document.getElementById('sfxBtn');
       const sfxTxt = document.getElementById('sfxTxt');
 
-      function initCinemaAudio() {
-        if (audioCtx) return;
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 0.0;
-        masterGain.connect(audioCtx.destination);
-
-        const droneFilter = audioCtx.createBiquadFilter();
-        droneFilter.type = 'lowpass';
-        droneFilter.frequency.value = 115;
-        droneGainNode = audioCtx.createGain();
-        droneGainNode.gain.value = 0.14;
-        droneFilter.connect(droneGainNode);
-        droneGainNode.connect(masterGain);
-
-        [44, 65.8].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = idx === 0 ? 'sine' : 'triangle';
-          osc.frequency.value = freq;
-          osc.connect(droneFilter);
-          osc.start();
-        });
-
-        const bufLen = audioCtx.sampleRate * 2;
-        const nBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
-        const data = nBuf.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < bufLen; i++) {
-          const white = Math.random() * 2 - 1;
-          data[i] = (lastOut + 0.04 * white) / 1.04;
-          lastOut = data[i];
-          data[i] *= 2.8;
-        }
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = nBuf;
-        noise.loop = true;
-        whooshFilter = audioCtx.createBiquadFilter();
-        whooshFilter.type = 'bandpass';
-        whooshFilter.frequency.value = 180;
-        whooshFilter.Q.value = 1.6;
-        whooshGain = audioCtx.createGain();
-        whooshGain.gain.value = 0.0;
-        noise.connect(whooshFilter);
-        whooshFilter.connect(whooshGain);
-        whooshGain.connect(masterGain);
-        noise.start();
-      }
-
-      function setAudioDuck(ducked) {
-        if (!audioCtx || !masterGain) return;
-        const target = (sfxOn && !ducked) ? 0.85 : 0.0;
-        masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.14);
-      }
-
-      function enableAudio() {
-        if (sfxOn) return;
-        sfxOn = true;
-        if (sfxBtn) { sfxBtn.classList.add('is-on'); sfxBtn.setAttribute('aria-pressed', 'true'); }
-        if (sfxTxt) sfxTxt.textContent = I18N[lang].sfxOn;
-        try {
-          initCinemaAudio();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          setAudioDuck(false);
-        } catch {}
-      }
-
-      function updateWarpWhoosh(warpVal, glideVal, filmAudioFocus = 0) {
-        if (!sfxOn || !audioCtx || !whooshGain || !whooshFilter) return;
-        const now = audioCtx.currentTime;
-        const energy = Math.min(1, warpVal * 1.15 + glideVal * 0.45);
-        whooshFilter.frequency.setTargetAtTime(160 + energy * 880, now, 0.06);
-        whooshGain.gain.setTargetAtTime(energy * 0.13, now, 0.06);
-        // Smoothly duck cosmic sub-drone while real 3D cinema film audio is playing!
-        if (droneGainNode) {
-          droneGainNode.gain.setTargetAtTime(0.14 * (1 - filmAudioFocus * 0.78), now, 0.12);
-        }
-      }
-
-      function tickSound(freq = 700, dur = 0.04, vol = 0.045, bass = false) {
-        if (!sfxOn) return;
-        try {
-          initCinemaAudio();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = bass ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(bass ? 32 : 90, now + dur);
-          g.gain.setValueAtTime(vol, now);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-          osc.connect(g); g.connect(audioCtx.destination);
-          osc.start(now); osc.stop(now + dur + 0.02);
-        } catch {}
-      }
+      function initCinemaAudio() {}
+      function setAudioDuck() {}
+      function enableAudio() {}
+      function updateWarpWhoosh() {}
+      function tickSound() {}
 
       if (sfxBtn) {
         sfxBtn.addEventListener('click', () => {
@@ -2954,15 +2931,7 @@
           sfxBtn.classList.toggle('is-on', sfxOn);
           sfxBtn.setAttribute('aria-pressed', String(sfxOn));
           if (sfxTxt) sfxTxt.textContent = sfxOn ? I18N[lang].sfxOn : I18N[lang].sfxOff;
-          if (sfxOn) {
-            try {
-              initCinemaAudio();
-              if (audioCtx.state === 'suspended') audioCtx.resume();
-              setAudioDuck(false);
-              tickSound(120, 0.22, 0.14, true);
-            } catch {}
-          } else {
-            setAudioDuck(true);
+          if (!sfxOn) {
             document.querySelectorAll('video[id^="v-"]').forEach((v) => { v.muted = true; v.volume = 0; });
           }
         });
@@ -3007,8 +2976,6 @@
         document.body.classList.toggle('is-autopilot', autoPilotOn);
         syncAutoPilotUI();
         if (autoPilotOn) {
-          enableAudio();
-          tickSound(105, 0.28, 0.14, true);
           haptic('confirm', true);
         }
       }
@@ -3195,12 +3162,10 @@
 
       document.getElementById('mobEdgeJump')?.addEventListener('click', () => {
         haptic('tick', true);
-        if (!userMutedExplicitly && !sfxOn) enableAudio();
         warpToStation(activeStationIdx >= 7 ? 0 : 8);
       });
       document.getElementById('deskEdgeJump')?.addEventListener('click', () => {
         haptic('tick', true);
-        if (!userMutedExplicitly && !sfxOn) enableAudio();
         warpToStation(activeStationIdx >= 7 ? 0 : 8);
       });
 
@@ -3441,12 +3406,44 @@
         setAudioDuck(false);
       }
 
-      /* ==================== 8B. CURATED SHOWREEL SCREENING ROOM (08 INDIVIDUAL FILMS) ==================== */
+      /* ==================== 8B. CURATED SHOWREEL SCREENING ROOM (08 INDIVIDUAL FILMS + GENRE CURATION) ==================== */
       const showreelModal = document.getElementById('showreelModal');
       const srVideo = document.getElementById('srVideo');
       const srList = document.getElementById('srList');
+      const srFilters = document.getElementById('srFilters');
       let srIdx = 0;
+      let srCat = 'all';
       let srAutoNext = true;
+
+      function getFilteredShowreelIndices() {
+        const out = [];
+        for (let i = 0; i < SHOWREEL_ITEMS.length; i++) {
+          if (srCat === 'all' || SHOWREEL_ITEMS[i].cat === srCat) out.push(i);
+        }
+        return out.length ? out : SHOWREEL_ITEMS.map((_, i) => i);
+      }
+
+      function renderShowreelFilters() {
+        if (!srFilters) return;
+        const t = I18N[lang];
+        srFilters.innerHTML = t.srCats.map((c) => {
+          const cnt = c.id === 'all' ? SHOWREEL_ITEMS.length : SHOWREEL_ITEMS.filter((it) => it.cat === c.id).length;
+          return `<button type="button" class="sr-flt-btn ${c.id === srCat ? 'is-active' : ''}" data-sr-cat="${c.id}" role="tab" aria-selected="${c.id === srCat}">${c.label} · 0${cnt}</button>`;
+        }).join('');
+        srFilters.querySelectorAll('[data-sr-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            haptic('tick', true);
+            srCat = btn.dataset.srCat;
+            renderShowreelFilters();
+            const indices = getFilteredShowreelIndices();
+            if (!indices.includes(srIdx)) {
+              selectShowreelItem(indices[0], true);
+            } else {
+              renderShowreelList();
+            }
+          });
+        });
+      }
 
       function syncShowreelLangUI() {
         const t = I18N[lang];
@@ -3460,6 +3457,7 @@
         const pb = document.getElementById('srPrevBtn'); if (pb) pb.textContent = t.thPrev;
         const nb = document.getElementById('srNextBtn'); if (nb) nb.textContent = t.thNext;
         if (showreelModal && showreelModal.classList.contains('is-open')) {
+          renderShowreelFilters();
           renderShowreelList();
           const cur = SHOWREEL_ITEMS[srIdx];
           if (cur) {
@@ -3473,10 +3471,19 @@
 
       function renderShowreelList() {
         const t = I18N[lang];
-        srList.innerHTML = SHOWREEL_ITEMS.map((item, i) => {
+        const indices = getFilteredShowreelIndices();
+        let lastCat = null;
+        let html = '';
+        indices.forEach((i) => {
+          const item = SHOWREEL_ITEMS[i];
+          if (srCat === 'all' && item.cat !== lastCat) {
+            lastCat = item.cat;
+            const gCnt = SHOWREEL_ITEMS.filter((x) => x.cat === item.cat).length;
+            html += `<div class="sr-group-hdr"><span>${t.srGroupLabels[item.cat] || item.cat}</span><span>0${gCnt}</span></div>`;
+          }
           const loc = item[lang];
           const isAct = i === srIdx;
-          return `
+          html += `
             <button type="button" class="sr-item ${isAct ? 'is-active' : ''}" data-sr-idx="${i}">
               <div class="sr-thumb">
                 <img src="${item.poster}" alt="${loc.title}" style="object-position:${item.thumbPos || '50% 50%'};" />
@@ -3493,15 +3500,22 @@
               </div>
             </button>
           `;
-        }).join('');
+        });
+        srList.innerHTML = html;
         srList.querySelectorAll('[data-sr-idx]').forEach((btn) => {
           btn.addEventListener('click', () => {
             haptic('tick', true);
-            tickSound(740, 0.04, 0.045);
             selectShowreelItem(Number(btn.dataset.srIdx), true);
             if (window.innerWidth <= 960) showreelModal.scrollTo({ top: 0, behavior: 'smooth' });
           });
         });
+      }
+
+      function stepShowreel(delta) {
+        const indices = getFilteredShowreelIndices();
+        const pos = indices.indexOf(srIdx);
+        const nextPos = pos >= 0 ? (pos + delta + indices.length) % indices.length : 0;
+        selectShowreelItem(indices[nextPos], true);
       }
 
       function selectShowreelItem(idx, autoPlay = true) {
@@ -3521,9 +3535,8 @@
       function openShowreel(startIdx = 0) {
         if (autoPilotOn) setAutoPilot(false);
         haptic('confirm', true);
-        setAudioDuck(true);
+        srCat = 'all';
         document.querySelectorAll('video[id^="v-"]').forEach((v) => { v.muted = true; v.volume = 0; });
-        tickSound(640, 0.05, 0.05);
         showreelModal.classList.add('is-open');
         document.body.classList.add('modal-open');
         syncShowreelLangUI();
@@ -3532,17 +3545,15 @@
       window.__openShowreel = openShowreel;
 
       function closeShowreel() {
-        tickSound(520, 0.04, 0.04);
         showreelModal.classList.remove('is-open');
         if (!indexDrawer.classList.contains('is-open') && !theater.classList.contains('is-open')) document.body.classList.remove('modal-open');
         srVideo.pause();
         srVideo.removeAttribute('src');
         srVideo.load();
-        setAudioDuck(false);
       }
 
       srVideo.addEventListener('ended', () => {
-        if (srAutoNext && showreelModal.classList.contains('is-open')) selectShowreelItem(srIdx + 1, true);
+        if (srAutoNext && showreelModal.classList.contains('is-open')) stepShowreel(1);
       });
       document.getElementById('srAutoBtn').addEventListener('click', () => {
         haptic('tick', true);
@@ -3550,8 +3561,8 @@
         syncShowreelLangUI();
       });
       document.getElementById('srCloseBtn').addEventListener('click', closeShowreel);
-      document.getElementById('srPrevBtn').addEventListener('click', () => { haptic('tick', true); selectShowreelItem(srIdx - 1, true); });
-      document.getElementById('srNextBtn').addEventListener('click', () => { haptic('tick', true); selectShowreelItem(srIdx + 1, true); });
+      document.getElementById('srPrevBtn').addEventListener('click', () => { haptic('tick', true); stepShowreel(-1); });
+      document.getElementById('srNextBtn').addEventListener('click', () => { haptic('tick', true); stepShowreel(1); });
       document.getElementById('srBookBtn').addEventListener('click', () => { closeShowreel(); warpToStation(8); });
 
       document.getElementById('topReelBtn').addEventListener('click', () => openShowreel(0));
@@ -3573,7 +3584,8 @@
         if (clamped >= N_SEG) return N_SEG;
         const k = Math.floor(clamped);
         const t = clamped - k;
-        return k + (t - 0.055 * Math.sin(t * Math.PI * 2));
+        const amp = isMobileBoot ? 0.022 : 0.048;
+        return k + (t - amp * Math.sin(t * Math.PI * 2));
       }
 
       function stationPosToZ(pos) {
@@ -3600,8 +3612,6 @@
       document.querySelectorAll('[data-warp-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
           haptic('tick', true);
-          // Gently unlock live spatial 3D sound when entering the worlds via primary CTA!
-          if (btn.id === 'portalCtaBtn' && !userMutedExplicitly && !sfxOn) enableAudio();
           warpToStation(Number(btn.dataset.warpIdx));
         });
       });
@@ -3609,8 +3619,8 @@
       window.addEventListener('keydown', (e) => {
         if (showreelModal.classList.contains('is-open')) {
           if (e.key === 'Escape') closeShowreel();
-          if (e.key === 'ArrowRight') selectShowreelItem(srIdx + 1, true);
-          if (e.key === 'ArrowLeft') selectShowreelItem(srIdx - 1, true);
+          if (e.key === 'ArrowRight') stepShowreel(1);
+          if (e.key === 'ArrowLeft') stepShowreel(-1);
           return;
         }
         if (baModal.classList.contains('is-open')) {
@@ -3646,6 +3656,60 @@
       const overlayFilm = document.getElementById('overlay-film');
       const overlayLab = document.getElementById('overlay-lab');
       const overlayContact = document.getElementById('overlay-contact');
+
+      // Native Touch + Inertia + Wheel Escape Bridge on Station 08 Contact so iPhone/Android/Desktop NEVER trap scroll at bottom!
+      if (overlayContact) {
+        let cTouchY = 0, cEscaping = false, cInInput = false, cEscapeVel = 0, cLastTs = 0, cGlideRaf = 0;
+        const stopContactGlide = () => { if (cGlideRaf) { cancelAnimationFrame(cGlideRaf); cGlideRaf = 0; } };
+        overlayContact.addEventListener('touchstart', (ev) => {
+          stopContactGlide();
+          if (!ev.touches || !ev.touches.length) return;
+          cTouchY = ev.touches[0].clientY;
+          cEscaping = false;
+          cEscapeVel = 0;
+          cLastTs = performance.now();
+          cInInput = !!(ev.target && ev.target.closest && ev.target.closest('input, textarea, select'));
+        }, { passive: true });
+        overlayContact.addEventListener('touchmove', (ev) => {
+          if (cInInput || !ev.touches || !ev.touches.length) return;
+          const now = performance.now();
+          const curY = ev.touches[0].clientY;
+          const dy = curY - cTouchY;
+          const dtMs = Math.max(4, now - cLastTs);
+          cTouchY = curY;
+          cLastTs = now;
+          const atInnerTop = overlayContact.scrollTop <= 1;
+          if (!cEscaping && atInnerTop && dy > 2) {
+            cEscaping = true;
+          }
+          if (cEscaping) {
+            if (ev.cancelable) ev.preventDefault();
+            const stepY = -dy * 1.2;
+            window.scrollBy(0, stepY);
+            cEscapeVel = (stepY / dtMs) * 16.67;
+          }
+        }, { passive: false });
+        overlayContact.addEventListener('touchend', () => {
+          if (!cEscaping) return;
+          cEscaping = false;
+          if (Math.abs(cEscapeVel) > 2.5) {
+            let v = Math.max(-75, Math.min(75, cEscapeVel));
+            const glide = () => {
+              v *= 0.90;
+              if (Math.abs(v) < 0.6 || window.scrollY <= 0) { cGlideRaf = 0; return; }
+              window.scrollBy(0, v);
+              cGlideRaf = requestAnimationFrame(glide);
+            };
+            cGlideRaf = requestAnimationFrame(glide);
+          }
+        }, { passive: true });
+        overlayContact.addEventListener('wheel', (ev) => {
+          if (ev.deltaY < 0 && overlayContact.scrollTop <= 1) {
+            if (ev.cancelable) ev.preventDefault();
+            window.scrollBy(0, ev.deltaY);
+          }
+        }, { passive: false });
+      }
 
       document.getElementById('filmHudPlay').addEventListener('click', () => openTheaterById(activeFilmObj.id));
       document.getElementById('filmHudPrev').addEventListener('click', () => warpToStation(Math.max(0, activeStationIdx - 1)));
@@ -4624,13 +4688,13 @@
           ? [
               { vidId: null, poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 1.68, h: 0.94 },
               { vidId: null, poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 0.90, h: 1.50 },
-              { vidId: null, poster: 'media/poster_04_underground.webp?v=104', filmId: 'underground', w: 0.90, h: 1.50 }
+              { vidId: null, poster: 'media/poster_04_underground.webp?v=106', filmId: 'underground', w: 0.90, h: 1.50 }
             ]
           : [
               { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.52, h: 1.42 },
               { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.52, h: 1.42 },
               { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.36, h: 2.28 },
-              { vidId: 'v-underground', poster: 'media/poster_04_underground.webp?v=104', filmId: 'underground', w: 1.36, h: 2.28 }
+              { vidId: 'v-underground', poster: 'media/poster_04_underground.webp?v=106', filmId: 'underground', w: 1.36, h: 2.28 }
             ];
         const orbitRx = isMobile ? 3.25 : 6.45;
         const orbitRz = isMobile ? 1.35 : 2.35;
@@ -4828,7 +4892,7 @@
 
         function animate(nowTs) {
           requestAnimationFrame(animate);
-          const dt = Math.min(0.033, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
+          const dt = Math.min(0.026, Math.max(0.001, (nowTs - lastFrameTs) * 0.001));
           lastFrameTs = nowTs;
           if (theater.classList.contains('is-open') || showreelModal.classList.contains('is-open') || indexDrawer.classList.contains('is-open') || baModal.classList.contains('is-open')) return;
 
@@ -4866,7 +4930,7 @@
           // Exact Analytical Critically Damped Hydraulic Spring (extra velvet arrival into Contact finale!)
           const targetPos = cinemaDwellStation(rawFrac * N_SEG);
           const inFinale = currentPos > 6.85 || targetPos > 7.15;
-          const omega = autoPilotOn ? 3.8 : (inFinale ? (isMobile ? 5.6 : 4.5) : (isMobile ? 7.2 : 5.6));
+          const omega = autoPilotOn ? 3.8 : (inFinale ? (isMobile ? 7.8 : 4.8) : (isMobile ? 9.8 : 6.0));
           const x0 = currentPos - targetPos;
           const expD = Math.exp(-omega * dt);
           const c2 = posVel + omega * x0;
@@ -5150,6 +5214,7 @@
             overlayContact.style.visibility = contactVeil > 0.01 ? 'visible' : 'hidden';
             overlayContact.style.transform = 'none';
             overlayContact.classList.toggle('is-visible', contactIn > 0.35);
+            if (contactVeil < 0.04 && overlayContact.scrollTop > 0) overlayContact.scrollTop = 0;
           }
           if (contactShellEl) {
             contactShellEl.style.opacity = contactIn.toFixed(3);
