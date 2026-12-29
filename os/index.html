@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <title>CHUPRIKOV OS V9 — Studio Deal Deck</title>
+  <title>CHUPRIKOV OS V10 — Studio Deal Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -402,7 +402,7 @@
       <div class="brand">
         <span class="status-dot local" id="syncDot"></span>
         <div style="min-width:0;">
-          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V9</span></div>
+          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V10</span></div>
           <div class="brand-sub" id="syncLabel">LOCAL · ПОДКЛЮЧИ ТОКЕН</div>
         </div>
       </div>
@@ -768,6 +768,7 @@
       dismissedReplyIds: new Set(store.get('ch_os_dismissed_replies', [])),
       sniperQueue: [],
       sniperQueueSha: null,
+      pilotEngine: store.get('ch_os_pilot_engine', 'flow_free'),
       onlyTopScore: false,
       runs: [],
       outreachCfg: { autopilot_enabled: false, followup_enabled: true, daily_auto_limit: 6 },
@@ -1173,6 +1174,24 @@
       if (state.lane === 'sniper') {
         deckWrap.style.display = 'none';
         sentWrap.style.display = 'block';
+        const isVip = state.pilotEngine === 'vip_gpt_happywan';
+        const engineBannerHtml = `
+          <div class="card" style="padding:12px 13px;border-color:${isVip ? 'rgba(212,163,89,0.52)' : 'rgba(47,209,123,0.34)'};">
+            <div class="sc-head" style="margin-bottom:7px;">
+              <span class="sec-meta" style="color:var(--ink);font-weight:700;">ДВИЖОК ГЕНЕРАЦИИ ПИЛОТА 4K</span>
+              <span class="tag ${isVip ? 'gold' : 'ok'}" style="font-size:8.5px;">${isVip ? '💎 VIP PRO' : '⚡ 0₽ ULTRA'}</span>
+            </div>
+            <div class="mode-switch" style="grid-template-columns:1fr 1fr;margin-bottom:7px;">
+              <button class="mode-pill ${!isVip ? 'is-on' : ''}" data-pilot-engine="flow_free">Flow 0₽ · Nano Banana</button>
+              <button class="mode-pill ${isVip ? 'is-on' : ''}" data-pilot-engine="vip_gpt_happywan">VIP · ChatGPT + HappyWan</button>
+            </div>
+            <div style="font-size:11.2px;color:var(--muted);line-height:1.42;">${
+              isVip
+                ? '<b>Подключён ChatGPT (GPT Image 2.6) + HappyWan API:</b> 1:1 киношное качество для жирных брендов ($2K+). Все правки — просто пиши текстом в <b>🎬 Пилот 4K</b>.'
+                : '<b>Nano Banana внутри Google Flow + Veo 3.1 (0₽):</b> тратит твои 25 000 ULTRA-кредитов, 100% автомат. Для всех остальных проектов по умолчанию остаётся ChatGPT.'
+            }</div>
+          </div>
+        `;
         const statusMap = {
           queued: ['В ОЧЕРЕДИ · ЖДЁТ ПК', 'gold'],
           concepting: ['АНАЛИЗ САЙТА...', 'gold'],
@@ -1189,7 +1208,7 @@
             <div class="card" style="border-color:rgba(47,209,123,0.42);">
               <div class="sc-head" style="margin-bottom:6px;">
                 <span class="tag ${cls}">● ${esc(lbl)}</span>
-                <span class="sec-meta">${esc((j.updated_at || j.created_at || '').slice(5, 16).replace('T',' '))}</span>
+                <span class="tag ${j.engine === 'vip_gpt_happywan' ? 'gold' : ''}" style="font-size:8.5px;">${j.engine === 'vip_gpt_happywan' ? 'CHATGPT+HAPPYWAN' : 'FLOW 0₽'}</span>
               </div>
               <div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">${esc(j.title)}</div>
               <div class="sc-target" style="margin-bottom:8px;">${esc(j.email || '')}</div>
@@ -1235,7 +1254,7 @@
             </div>
           `;
         }).join('');
-        sentWrap.innerHTML = queueHtml + customHtml + curatedHtml;
+        sentWrap.innerHTML = engineBannerHtml + queueHtml + customHtml + curatedHtml;
         return;
       }
 
@@ -1560,6 +1579,7 @@
         email,
         url,
         market: item.market || 'VENUE',
+        engine: state.pilotEngine || 'flow_free',
         status: 'queued',
         created_at: now,
         updated_at: now
@@ -1581,8 +1601,8 @@
         const putRes = await ghFetch('/contents/sniper_queue.json', { method: 'PUT', body: JSON.stringify(putBody) });
         state.sniperQueue = curQ.slice(0, 40);
         state.sniperQueueSha = putRes.content.sha;
-        await dispatchWorkflow('sniper_dispatch.yml', { mode: 'sniper', job_id: jobId, title, email, url });
-        toast('Ушло в Chuprikov HQ → 🎬 Пилот 4K!');
+        await dispatchWorkflow('sniper_dispatch.yml', { mode: 'sniper', job_id: jobId, title, email, url, engine: state.pilotEngine || 'flow_free' });
+        toast(state.pilotEngine === 'vip_gpt_happywan' ? 'VIP Пилот (ChatGPT + HappyWan) ушёл в HQ!' : 'Пилот 4K (Flow 0₽) ушёл в HQ!');
         renderDeck();
       } catch (err) {
         taptic('error');
@@ -1630,6 +1650,14 @@
         state.skippedIds.clear();
         store.set('ch_os_skipped_ids', []);
         taptic('success'); toast('Все скрытые карточки возвращены'); renderDeck(); return;
+      }
+
+      const peng = e.target.closest('[data-pilot-engine]');
+      if (peng) {
+        state.pilotEngine = peng.dataset.pilotEngine;
+        store.set('ch_os_pilot_engine', state.pilotEngine);
+        toast(state.pilotEngine === 'vip_gpt_happywan' ? 'Включён VIP: ChatGPT + HappyWan' : 'Включён Flow 0₽ (Nano Banana + Veo)');
+        renderDeck(); return;
       }
 
       const grp = e.target.closest('#primaryModes [data-group]');
