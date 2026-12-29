@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <title>CHUPRIKOV OS V8 — Studio Deal Deck</title>
+  <title>CHUPRIKOV OS V9 — Studio Deal Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -122,15 +122,36 @@
     .view { display: none; padding: 10px 14px 16px 14px; }
     .view.is-active { display: block; }
 
-    /* Sleek iOS Editorial Segmented Filter */
-    .seg-bar { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px 0; scrollbar-width: none; }
+    /* Primary 3-Mode Editorial Switcher (Заказы | Бизнесы | Пилот 4K) */
+    .mode-switch {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      padding: 4px; border-radius: 14px; background: rgba(244,240,232,0.045);
+      border: 1px solid var(--line); margin-bottom: 9px;
+    }
+    .mode-pill {
+      font-family: var(--f-sans); font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
+      padding: 8px 6px; border-radius: 10px; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; transition: all 0.16s ease;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .mode-pill.is-on {
+      background: var(--ink); color: #050507;
+      box-shadow: 0 4px 14px rgba(244,240,232,0.16);
+    }
+    .mode-pill .mp-cnt {
+      font-family: var(--f-mono); font-size: 9.5px; opacity: 0.72;
+    }
+    .mode-pill.is-on .mp-cnt { color: #050507; opacity: 0.75; }
+
+    /* Sleek iOS Editorial Segmented Sub-Filter */
+    .seg-bar { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 10px 0; scrollbar-width: none; }
     .seg-bar::-webkit-scrollbar { display: none; }
     .seg {
-      flex: 0 0 auto; font-family: var(--f-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.03em;
-      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+      flex: 0 0 auto; font-family: var(--f-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.03em;
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
       color: var(--muted); cursor: pointer; transition: all 0.16s ease;
     }
-    .seg.is-on { background: var(--ink); color: #050507; border-color: var(--ink); font-weight: 600; }
+    .seg.is-on { background: rgba(212,163,89,0.16); color: var(--gold); border-color: rgba(212,163,89,0.55); font-weight: 600; }
 
     /* ==================== 120HZ CINEMA TINDER SWIPE DECK ==================== */
     .deck-stage { position: relative; width: 100%; height: 486px; margin-bottom: 14px; }
@@ -381,7 +402,7 @@
       <div class="brand">
         <span class="status-dot local" id="syncDot"></span>
         <div style="min-width:0;">
-          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V8</span></div>
+          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V9</span></div>
           <div class="brand-sub" id="syncLabel">LOCAL · ПОДКЛЮЧИ ТОКЕН</div>
         </div>
       </div>
@@ -406,18 +427,14 @@
 
     <!-- ==================== TAB 1: 120HZ TINDER SWIPE DECK ==================== -->
     <main class="view is-active" id="view-swipe">
-      <div class="seg-bar" id="laneChips">
-        <button class="seg is-on" data-lane="RU">РФ · TG</button>
-        <button class="seg" data-lane="DIASPORA">Наши</button>
-        <button class="seg" data-lane="VENUE">Мир</button>
-        <button class="seg" data-lane="US">США</button>
-        <button class="seg" data-lane="sniper">Пилот 4K</button>
-        <button class="seg" data-lane="sent">Отправлено</button>
+      <!-- Clean 3-Mode Primary Switcher -->
+      <div class="mode-switch" id="primaryModes">
+        <button class="mode-pill is-on" data-group="jobs">Заказы <span class="mp-cnt" id="cntJobs">0</span></button>
+        <button class="mode-pill" data-group="biz">Бизнесы <span class="mp-cnt" id="cntBiz">0</span></button>
+        <button class="mode-pill" data-group="pilot">Пилот 4K <span class="mp-cnt" id="cntPilot">0</span></button>
       </div>
-      <div id="topFilterBar" style="display:none;align-items:center;justify-content:space-between;margin:-2px 0 8px 0;">
-        <span class="sec-meta">46 ГОРОДОВ · БЕСКОНЕЧНЫЙ ФИЛЬТР КАЧЕСТВА</span>
-        <button class="seg" id="topScoreToggle" style="padding:4px 10px;font-size:9.5px;">ТОП 80+</button>
-      </div>
+      <!-- Contextual Sub-Filters (2-3 clean pills per mode, ZERO clutter!) -->
+      <div class="seg-bar" id="laneChips"></div>
 
       <div id="deckContainer">
         <div class="deck-stage" id="deckStage"></div>
@@ -525,6 +542,7 @@
         </div>
         <div class="btn-row">
           <button class="btn gold" id="btnTestHaptic">Проверить вибро (3 импульса)</button>
+          <button class="btn" id="btnResetSkips">Сбросить скрытые</button>
         </div>
       </div>
 
@@ -643,7 +661,7 @@
 
     // Native iOS touchstart Tactile Clicker (exact same gesture channel as swipe — 100% reliable on iPhone 16!)
     let lastClickerAt = 0;
-    const HEAVY_SEL = '.btn, .c-btn, .switch, .dock-btn, .seg';
+    const HEAVY_SEL = '.mode-pill, .btn, .c-btn, .switch, .dock-btn, .seg';
     const MED_SEL = '.tone-btn, .icon-btn, .post-card, .eco-tile, .vip-main, .vip-close, .sc-ext, .counter-pill';
     function fireButtonHaptic(ev) {
       const now = Date.now();
@@ -739,6 +757,7 @@
     let state = {
       token: store.get('ch_os_gh_token', ''),
       cloudLive: false,
+      group: 'jobs',
       lane: 'RU',
       posts: DEFAULT_POSTS,
       postsSha: null,
@@ -927,7 +946,6 @@
         vip.classList.remove('is-show');
       }
 
-      // Segment counts
       const active = state.leads.filter(l => l.status !== 'sent' && !state.sentMap[l.id] && !state.skippedIds.has(l.id));
       const sentCnt = state.leads.filter(l => l.status === 'sent' || Boolean(state.sentMap[l.id])).length;
       const curatedIds = new Set(CURATED_SNIPERS.map(s => s.id));
@@ -941,15 +959,35 @@
         sniper: activeJobs + CURATED_SNIPERS.length + extraSnipers,
         sent: sentCnt
       };
-      const names = { RU: 'РФ · TG', DIASPORA: 'Наши', VENUE: 'Мир', US: 'США', sniper: 'Пилот 4K', sent: 'Отправлено' };
-      document.querySelectorAll('#laneChips .seg').forEach(b => {
-        const k = b.dataset.lane;
-        b.textContent = `${names[k]} · ${counts[k] || 0}`;
-      });
 
-      const tfb = document.getElementById('topFilterBar');
-      if (tfb) tfb.style.display = state.lane === 'VENUE' ? 'flex' : 'none';
-      document.getElementById('topScoreToggle')?.classList.toggle('is-on', state.onlyTopScore);
+      // Update Primary 3-Mode Switcher
+      const cj = document.getElementById('cntJobs'); if (cj) cj.textContent = counts.RU + counts.US;
+      const cb = document.getElementById('cntBiz'); if (cb) cb.textContent = counts.DIASPORA + counts.VENUE;
+      const cp2 = document.getElementById('cntPilot'); if (cp2) cp2.textContent = counts.sniper;
+      document.querySelectorAll('#primaryModes .mode-pill').forEach(b => b.classList.toggle('is-on', b.dataset.group === state.group));
+
+      // Render crisp contextual sub-chips for active group
+      const chipsEl = document.getElementById('laneChips');
+      if (chipsEl) {
+        if (state.group === 'jobs') {
+          chipsEl.style.display = 'flex';
+          chipsEl.innerHTML = `
+            <button class="seg ${state.lane === 'RU' ? 'is-on' : ''}" data-lane="RU">РФ · TG (${counts.RU})</button>
+            <button class="seg ${state.lane === 'US' ? 'is-on' : ''}" data-lane="US">США · Биржи (${counts.US})</button>
+            <button class="seg ${state.lane === 'sent' ? 'is-on' : ''}" data-lane="sent">Отправлено (${counts.sent})</button>
+          `;
+        } else if (state.group === 'biz') {
+          chipsEl.style.display = 'flex';
+          chipsEl.innerHTML = `
+            <button class="seg ${state.lane === 'DIASPORA' ? 'is-on' : ''}" data-lane="DIASPORA">Наши за рубежом (${counts.DIASPORA})</button>
+            <button class="seg ${state.lane === 'VENUE' && !state.onlyTopScore ? 'is-on' : ''}" data-lane="VENUE">Мир · 46 гор. (${counts.VENUE})</button>
+            <button class="seg ${state.lane === 'VENUE' && state.onlyTopScore ? 'is-on' : ''}" id="topScoreToggle">ТОП 80+</button>
+            <button class="seg ${state.lane === 'sent' ? 'is-on' : ''}" data-lane="sent">Отправлено (${counts.sent})</button>
+          `;
+        } else {
+          chipsEl.style.display = 'none';
+        }
+      }
 
       // Autopilot + 72h Follow-up tiles
       const isAuto = Boolean(state.outreachCfg?.autopilot_enabled);
@@ -1263,9 +1301,11 @@
         const hasTg = l.tg && l.tg.length > 0;
         const wm = (l.city || (l.market === 'RU' ? 'Telegram' : 'Global')).toUpperCase();
         const tagLbl = l.market === 'DIASPORA' ? `НАШИ · ${l.city || l.source}` : (l.market === 'VENUE' ? `${l.city || l.source}` : (l.market === 'RU' ? `РФ · ${l.source}` : `США · ${l.source}`));
+        const rawDt = (l.dt || '').slice(5, 10);
+        const dtNice = rawDt ? rawDt.split('-').reverse().join('.') : '';
         const chTag = hasEmail
-          ? `<span class="tag ok">${l.score ? `SCORE ${l.score}` : 'GMAIL'}</span>`
-          : (hasTg ? `<span class="tag gold">TG DM</span>` : `<span class="tag">PORTAL</span>`);
+          ? `<span class="tag ok">${l.score ? `SCORE ${l.score} · LIVE` : 'GMAIL · LIVE'}</span>`
+          : (hasTg ? `<span class="tag gold">TG DM${dtNice ? ' · ' + dtNice : ''}</span>` : `<span class="tag">PORTAL${dtNice ? ' · ' + dtNice : ''}</span>`);
         const subj = l.subject || (l.market === 'RU' ? `Отклик в Telegram · ${l.category || 'AI-продакшн'}` : `15-sec cinema reel idea — ${(l.title || '').slice(0, 44)}`);
         const inSniper = state.sniperIds.has(l.id);
 
@@ -1586,13 +1626,29 @@
         taptic('success'); toast('Пропущенные карточки возвращены'); renderDeck(); return;
       }
 
+      if (e.target.closest('#btnResetSkips')) {
+        state.skippedIds.clear();
+        store.set('ch_os_skipped_ids', []);
+        taptic('success'); toast('Все скрытые карточки возвращены'); renderDeck(); return;
+      }
+
+      const grp = e.target.closest('#primaryModes [data-group]');
+      if (grp) {
+        state.group = grp.dataset.group;
+        state.editingCardId = null;
+        state.onlyTopScore = false;
+        if (state.group === 'jobs') state.lane = 'RU';
+        else if (state.group === 'biz') state.lane = 'DIASPORA';
+        else state.lane = 'sniper';
+        renderDeck(); return;
+      }
+
       const tb = e.target.closest('[data-tab]');
       if (tb) { switchTab(tb.dataset.tab); return; }
 
       const seg = e.target.closest('#laneChips [data-lane]');
       if (seg) {
-        state.lane = seg.dataset.lane; state.editingCardId = null;
-        document.querySelectorAll('#laneChips .seg').forEach(b => b.classList.toggle('is-on', b === seg));
+        state.lane = seg.dataset.lane; state.onlyTopScore = false; state.editingCardId = null;
         renderDeck(); return;
       }
 
@@ -1645,8 +1701,9 @@
       }
 
       if (e.target.closest('#topScoreToggle')) {
+        state.group = 'biz';
+        state.lane = 'VENUE';
         state.onlyTopScore = !state.onlyTopScore;
-        taptic('medium');
         renderDeck();
         return;
       }
