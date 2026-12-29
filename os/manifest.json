@@ -1,0 +1,15 @@
+{
+  "name": "CHUPRIKOV OS",
+  "short_name": "CHUPRIKOV OS",
+  "start_url": "./?v=11",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

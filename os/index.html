@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
-  <title>CHUPRIKOV OS V10 — Studio Deal Deck</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CHUPRIKOV OS" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <title>CHUPRIKOV OS V11 — Studio Deal Deck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -402,7 +408,7 @@
       <div class="brand">
         <span class="status-dot local" id="syncDot"></span>
         <div style="min-width:0;">
-          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V10</span></div>
+          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V11</span></div>
           <div class="brand-sub" id="syncLabel">LOCAL · ПОДКЛЮЧИ ТОКЕН</div>
         </div>
       </div>
@@ -539,6 +545,9 @@
       <div class="card">
         <div style="font-size:12px;color:var(--muted);line-height:1.48;margin-bottom:9px;">
           На каждой кнопке, вкладке и шаге свайпа включён жёсткий физический кликер (<code>rigid / heavy</code>). Если iPhone молчит — проверь <b>Настройки → Звуки и тактильные сигналы → Системные тактильные сигналы</b>.
+        </div>
+        <div class="btn-row" style="margin-bottom:7px;">
+          <button class="btn primary" id="btnAddHomeScreen">+ Иконка на главный экран iPhone</button>
         </div>
         <div class="btn-row">
           <button class="btn gold" id="btnTestHaptic">Проверить вибро (3 импульса)</button>
@@ -775,7 +784,7 @@
       outreachCfgSha: null,
       sentMap: store.get('ch_os_sent_map', {}),
       sniperIds: new Set(store.get('ch_os_sniper_ids', [])),
-      skippedIds: new Set(store.get('ch_os_skipped_ids', [])),
+      skippedIds: new Set(store.get('ch_os_skipped_v11', [])),
       undoStack: [],
       dailySent: store.get(todayKey, 0),
       editingCardId: null,
@@ -884,10 +893,11 @@
           });
           store.set('ch_os_sent_map', state.sentMap);
         }
+        const nowT = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         state.cloudLive = true;
         dot.classList.remove('local');
-        lbl.textContent = 'LIVE CLOUD · GMAIL ACTIVE';
-        cp.textContent = '● LIVE CLOUD';
+        lbl.textContent = `LIVE · ОБНОВЛЕНО ${nowT}`;
+        cp.textContent = `● LIVE ${nowT}`;
         cp.style.color = 'var(--emerald)';
         if (!quiet) { taptic('success'); toast('Облако и почта синхронизированы'); }
       } catch (e) {
@@ -1044,7 +1054,7 @@
       state.editingCardId = null;
       state.skippedIds.add(lead.id);
       state.undoStack.push(lead.id);
-      store.set('ch_os_skipped_ids', [...state.skippedIds]);
+      store.set('ch_os_skipped_v11', [...state.skippedIds]);
       taptic('medium');
       renderDeck();
     }
@@ -1642,13 +1652,21 @@
 
       if (e.target.closest('#restoreSkippedBtn')) {
         state.leads.forEach(l => { if (l.market === state.lane) state.skippedIds.delete(l.id); });
-        store.set('ch_os_skipped_ids', [...state.skippedIds]);
+        store.set('ch_os_skipped_v11', [...state.skippedIds]);
         taptic('success'); toast('Пропущенные карточки возвращены'); renderDeck(); return;
+      }
+
+      if (e.target.closest('#btnAddHomeScreen')) {
+        if (tg && typeof tg.addToHomeScreen === 'function') {
+          try { tg.addToHomeScreen(); toast('Добавляю иконку CHUPRIKOV OS на экран «Домой»!'); return; } catch {}
+        }
+        toast('В Safari: Поделиться ⬆ → На экран «Домой» (откроется как отдельное приложение!)');
+        return;
       }
 
       if (e.target.closest('#btnResetSkips')) {
         state.skippedIds.clear();
-        store.set('ch_os_skipped_ids', []);
+        store.set('ch_os_skipped_v11', []);
         taptic('success'); toast('Все скрытые карточки возвращены'); renderDeck(); return;
       }
 
@@ -1927,6 +1945,21 @@
     if (location.hash === '#replies') switchTab('replies');
     renderAll();
     if (state.token) syncFromCloud(true);
+
+    // Silent auto-refresh every 60s + instant sync when returning to the app on iPhone!
+    let lastAutoSync = Date.now();
+    setInterval(() => {
+      if (state.token && document.visibilityState === 'visible') {
+        lastAutoSync = Date.now();
+        syncFromCloud(true);
+      }
+    }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (state.token && document.visibilityState === 'visible' && Date.now() - lastAutoSync > 12000) {
+        lastAutoSync = Date.now();
+        syncFromCloud(true);
+      }
+    });
   })();
   </script>
 </body>
