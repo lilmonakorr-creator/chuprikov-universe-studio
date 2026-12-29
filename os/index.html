@@ -408,7 +408,7 @@
       <div class="brand">
         <span class="status-dot local" id="syncDot"></span>
         <div style="min-width:0;">
-          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V15</span></div>
+          <div class="brand-name">CHUPRIKOV<em>OS</em> <span style="font-family:var(--f-mono);font-size:8.5px;color:var(--gold);letter-spacing:0.06em;">V16</span></div>
           <div class="brand-sub" id="syncLabel">LOCAL · ПОДКЛЮЧИ ТОКЕН</div>
         </div>
       </div>
@@ -517,7 +517,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 10px 0;border-top:1px solid var(--line);">
           <div style="min-width:0;flex:1;">
             <div style="font-size:13px;font-weight:700;">Почасовой автопилот (10:00–19:00 МСК)</div>
-            <div style="font-family:var(--f-mono);font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35;">8 лучших писем/час (оффер от $500) · стоп при квоте ≤ 15</div>
+            <div style="font-family:var(--f-mono);font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.35;">8 писем/ч: Мир от $500 + РФ от 39 000 ₽ · стоп при квоте ≤ 15</div>
           </div>
           <div class="switch" id="autopilotToggle"></div>
         </div>
@@ -533,7 +533,7 @@
           <button class="btn ok" id="btnRunFollowup">Дожим 72ч сейчас</button>
         </div>
         <div class="btn-row" style="margin-bottom:7px;">
-          <button class="btn gold" id="wfScoutVenues">Напарсить 46 городов</button>
+          <button class="btn gold" id="wfScoutVenues">Напарсить Мир + РФ</button>
           <button class="btn" id="wfRunHunter">Обновить РФ/США</button>
         </div>
         <div class="btn-row">
@@ -996,6 +996,7 @@
       const activeJobs = state.sniperQueue.filter(j => j.status !== 'archived').length;
       const counts = {
         RU: active.filter(x => x.market === 'RU').length,
+        RU_VENUE: active.filter(x => x.market === 'RU_VENUE').length,
         DIASPORA: active.filter(x => x.market === 'DIASPORA').length,
         VENUE: active.filter(x => x.market === 'VENUE').length,
         TOP80: active.filter(x => x.market === 'VENUE' && (x.score || 0) >= 80).length,
@@ -1006,7 +1007,7 @@
 
       // Update Primary 3-Mode Switcher
       const cj = document.getElementById('cntJobs'); if (cj) cj.textContent = counts.RU + counts.US;
-      const cb = document.getElementById('cntBiz'); if (cb) cb.textContent = counts.DIASPORA + counts.VENUE;
+      const cb = document.getElementById('cntBiz'); if (cb) cb.textContent = counts.RU_VENUE + counts.DIASPORA + counts.VENUE;
       const cp2 = document.getElementById('cntPilot'); if (cp2) cp2.textContent = counts.sniper;
       document.querySelectorAll('#primaryModes .mode-pill').forEach(b => b.classList.toggle('is-on', b.dataset.group === state.group));
 
@@ -1023,7 +1024,8 @@
         } else if (state.group === 'biz') {
           chipsEl.style.display = 'flex';
           chipsEl.innerHTML = `
-            <button class="seg ${state.lane === 'DIASPORA' ? 'is-on' : ''}" data-lane="DIASPORA">Наши за рубежом (${counts.DIASPORA})</button>
+            <button class="seg ${state.lane === 'RU_VENUE' ? 'is-on' : ''}" data-lane="RU_VENUE">🇷🇺 РФ · 14 гор. (${counts.RU_VENUE})</button>
+            <button class="seg ${state.lane === 'DIASPORA' ? 'is-on' : ''}" data-lane="DIASPORA">Наши (${counts.DIASPORA})</button>
             <button class="seg ${state.lane === 'VENUE' && !state.onlyTopScore ? 'is-on' : ''}" data-lane="VENUE">Мир · 46 гор. (${counts.VENUE})</button>
             <button class="seg ${state.lane === 'VENUE' && state.onlyTopScore ? 'is-on' : ''}" id="topScoreToggle">ТОП 80+ (${counts.TOP80})</button>
             <button class="seg ${state.lane === 'sent' ? 'is-on' : ''}" data-lane="sent">Отправлено (${counts.sent})</button>
@@ -1059,10 +1061,8 @@
       store.set(todayKey, state.dailySent);
       taptic('success');
 
-      if (hasTg) {
-        copyText(body, `Открываю чат с @${lead.tg[0]}...`);
-        openExternal(`https://t.me/${lead.tg[0]}?text=${encodeURIComponent(body)}`);
-      } else if (hasEmail) {
+      const isBizEmailFirst = hasEmail && (lead.market === 'RU_VENUE' || lead.market === 'VENUE' || lead.market === 'DIASPORA');
+      if (isBizEmailFirst || (!hasTg && hasEmail)) {
         if (state.token) {
           toast(`Отправляю → ${lead.emails[0]}`);
           try {
@@ -1075,6 +1075,9 @@
           copyText(body, 'Открываю почту (подключи Пульт для 1-свайпа)');
           window.location.href = `mailto:${lead.emails[0]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
         }
+      } else if (hasTg) {
+        copyText(body, `Открываю чат с @${lead.tg[0]}...`);
+        openExternal(`https://t.me/${lead.tg[0]}?text=${encodeURIComponent(body)}`);
       } else {
         copyText(body, 'Питч скопирован — открываю бриф');
         openExternal(lead.url);
@@ -1338,7 +1341,7 @@
           const dt = (l.sent_at || meta.at || '').slice(0, 16).replace('T', ' ');
           const target = (l.emails && l.emails[0]) || (l.tg && '@' + l.tg[0]) || l.source;
           const ig = cleanIg(l.instagram);
-          const igBtn = (ig && (l.market === 'VENUE' || l.market === 'DIASPORA'))
+          const igBtn = (ig && (l.market === 'VENUE' || l.market === 'DIASPORA' || l.market === 'RU_VENUE'))
             ? `<div class="btn-row" style="margin-top:9px;"><button class="btn gold" data-ig-dm="${esc(l.id)}">📸 Добить в IG (@${esc(ig)})</button></div>`
             : '';
           return `
@@ -1364,7 +1367,7 @@
         const laneAll = state.leads.filter(l => l.market === state.lane);
         const skippedInLane = laneAll.filter(l => l.status !== 'sent' && !state.sentMap[l.id] && state.skippedIds.has(l.id)).length;
         const sentInLane = laneAll.filter(l => l.status === 'sent' || Boolean(state.sentMap[l.id])).length;
-        const scoutLbl = (state.lane === 'RU' || state.lane === 'US') ? 'Обновить каналы РФ / США' : 'Напарсить 46 городов';
+        const scoutLbl = (state.lane === 'RU' || state.lane === 'US') ? 'Обновить каналы РФ / США' : 'Напарсить Мир + РФ';
         stage.innerHTML = `
           <div class="card" style="height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;">
             <div style="font-family:var(--f-serif);font-style:italic;font-size:32px;color:var(--gold);margin-bottom:8px;">All Clear</div>
@@ -1391,14 +1394,18 @@
         const isEd = i === 0 && state.editingCardId === l.id;
         const hasEmail = l.emails && l.emails.length > 0;
         const hasTg = l.tg && l.tg.length > 0;
+        const isBiz = l.market === 'VENUE' || l.market === 'DIASPORA' || l.market === 'RU_VENUE';
+        const swipeSendsEmail = hasEmail && isBiz;
         const wm = (l.city || (l.market === 'RU' ? 'Telegram' : 'Global')).toUpperCase();
-        const tagLbl = l.market === 'DIASPORA' ? `НАШИ · ${l.city || l.source}` : (l.market === 'VENUE' ? `${l.city || l.source}` : (l.market === 'RU' ? `РФ · ${l.source}` : `США · ${l.source}`));
+        const tagLbl = l.market === 'RU_VENUE'
+          ? `🇷🇺 РФ · ${l.city || l.source}`
+          : (l.market === 'DIASPORA' ? `НАШИ · ${l.city || l.source}` : (l.market === 'VENUE' ? `${l.city || l.source}` : (l.market === 'RU' ? `РФ · ${l.source}` : `США · ${l.source}`)));
         const rawDt = (l.dt || '').slice(5, 10);
         const dtNice = rawDt ? rawDt.split('-').reverse().join('.') : '';
         const chTag = hasEmail
           ? `<span class="tag ok">${l.score ? `SCORE ${l.score} · LIVE` : 'GMAIL · LIVE'}</span>`
           : (hasTg ? `<span class="tag gold">TG DM${dtNice ? ' · ' + dtNice : ''}</span>` : `<span class="tag">PORTAL${dtNice ? ' · ' + dtNice : ''}</span>`);
-        const subj = l.subject || (l.market === 'RU' ? `Отклик в Telegram · ${l.category || 'AI-продакшн'}` : `15-sec cinema reel idea — ${(l.title || '').slice(0, 44)}`);
+        const subj = l.subject || ((l.market === 'RU' || l.market === 'RU_VENUE') ? `Отклик · ${l.category || 'AI-продакшн'}` : `15-sec cinema reel idea — ${(l.title || '').slice(0, 44)}`);
         const inSniper = state.sniperIds.has(l.id);
 
         const igClean = cleanIg(l.instagram);
@@ -1407,7 +1414,7 @@
         el.dataset.depth = String(i);
         el.innerHTML = `
           <div class="city-wm">${esc(wm)}</div>
-          <div class="stamp send">${hasTg ? 'ОТКРЫТЬ DM' : 'ОТПРАВИТЬ'}</div>
+          <div class="stamp send">${swipeSendsEmail ? 'ОТПРАВИТЬ EMAIL' : (hasTg ? 'ОТКРЫТЬ DM' : 'ОТПРАВИТЬ')}</div>
           <div class="stamp skip">ПРОПУСТИТЬ</div>
           <div>
             <div class="sc-head">
@@ -1419,8 +1426,8 @@
               ${hasEmail ? `<span class="sc-target">${esc(l.emails[0])}</span>` : ''}
               ${hasTg ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-direct-dm="${esc(l.id)}">@${esc(l.tg[0])} ↗</button>` : ''}
               ${l.url ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-open-url="${esc(l.url)}">сайт ↗</button>` : ''}
-              ${i === 0 && igClean && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid #f472b6;color:#f472b6;cursor:pointer;" data-ig-dm="${esc(l.id)}">📸 @${esc(igClean)}</button>` : ''}
-              ${i === 0 && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid var(--emerald);color:var(--emerald);cursor:pointer;" data-launch-lead="${esc(l.id)}">🎬 Пилот 4K</button>` : ''}
+              ${i === 0 && igClean && isBiz ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid #f472b6;color:#f472b6;cursor:pointer;" data-ig-dm="${esc(l.id)}">📸 @${esc(igClean)}</button>` : ''}
+              ${i === 0 && isBiz ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid var(--emerald);color:var(--emerald);cursor:pointer;" data-launch-lead="${esc(l.id)}">🎬 Пилот 4K</button>` : ''}
             </div>
             ${i === 0 && l.market === 'VENUE' && !isEd ? `
               <div class="tone-bar">
@@ -1438,7 +1445,7 @@
             }
           </div>
           <div class="sc-foot">
-            <span>← мимо · ${hasTg ? 'DM' : 'слать'} →</span>
+            <span>← мимо · ${swipeSendsEmail ? 'письмо' : (hasTg ? 'DM' : 'слать')} →</span>
             <span>${i === 0 ? `01 / ${String(cards.length).padStart(2,'0')}` : ''}</span>
           </div>
         `;
@@ -1833,10 +1840,13 @@
           const handle = cleanIg(l.instagram);
           if (!handle) { toast('У этого бренда нет подтверждённого IG'); return; }
           const brand = (l.title || '').split(' (')[0].trim() || 'your brand';
-          const isRu = l.market === 'DIASPORA' || l.market === 'RU';
-          const dmTxt = isRu
-            ? `Привет! Только что закинул вам на почту дерзкую идею 15-сек 4K Reels для ${brand} (делаем за 4 дня от $500, без съёмочной группы). Посмотрите почту или скинуть наш 4K-шоурил прямо сюда?`
-            : `Hey ${brand} team! Just dropped a quick 15-sec 4K cinema reel idea for ${brand} into your inbox (4-day delivery, pilot from $500, zero camera crew). Want me to send our 4K showcase right here in DM?`;
+          const isRuDom = l.market === 'RU_VENUE';
+          const isRu = isRuDom || l.market === 'DIASPORA' || l.market === 'RU';
+          const dmTxt = isRuDom
+            ? `Здравствуйте! Только что закинул вам на почту идею 15-сек 4K Reels для ${brand} (делаем под ключ за 4 дня от 39 000 ₽, без съёмочной группы). Посмотрите почту или скинуть наш 4K-шоурил прямо сюда?`
+            : (isRu
+              ? `Привет! Только что закинул вам на почту дерзкую идею 15-сек 4K Reels для ${brand} (делаем за 4 дня от $500, без съёмочной группы). Посмотрите почту или скинуть наш 4K-шоурил прямо сюда?`
+              : `Hey ${brand} team! Just dropped a quick 15-sec 4K cinema reel idea for ${brand} into your inbox (4-day delivery, pilot from $500, zero camera crew). Want me to send our 4K showcase right here in DM?`);
           copyText(dmTxt, `Текст DM скопирован → открываю @${handle}!`);
           taptic('heavy');
           openExternal(`https://www.instagram.com/${encodeURIComponent(handle)}/`);
@@ -1985,9 +1995,9 @@
             await dispatchWorkflow('lead_hunter.yml', { mode: 'live' });
             taptic('success'); toast('Сканер РФ/США запущен — обновлю колоду сам!');
           } else {
-            if (btn) btn.textContent = 'Парсим 46 городов (~35с)...';
+            if (btn) btn.textContent = 'Парсим Мир + РФ (~35с)...';
             await dispatchWorkflow('outreach_daily.yml', { cities: '3', run_autopilot: 'false' });
-            taptic('success'); toast('Сканер 46 городов + Наши запущен — обновлю колоду сам!');
+            taptic('success'); toast('Сканер Мир (46 гор.) + РФ (14 гор.) запущен — обновлю колоду сам!');
           }
           setTimeout(() => { syncFromCloud(true); }, 22000);
           setTimeout(() => { syncFromCloud(false); if (btn) btn.textContent = origTxt; }, 45000);
