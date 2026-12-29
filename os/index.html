@@ -1284,6 +1284,9 @@
           const meta = state.sentMap[l.id] || {};
           const dt = (l.sent_at || meta.at || '').slice(0, 16).replace('T', ' ');
           const target = (l.emails && l.emails[0]) || (l.tg && '@' + l.tg[0]) || l.source;
+          const igBtn = (l.market === 'VENUE' || l.market === 'DIASPORA')
+            ? `<div class="btn-row" style="margin-top:9px;"><button class="btn gold" data-ig-dm="${esc(l.id)}">${l.instagram ? `📸 Добить в IG (@${esc(l.instagram)})` : '📸 Найти и добить в IG'}</button></div>`
+            : '';
           return `
             <div class="card">
               <div class="sc-head" style="margin-bottom:6px;">
@@ -1293,6 +1296,7 @@
               <div style="font-size:15px;font-weight:800;margin-bottom:4px;">${esc(l.title)}</div>
               <div class="sc-target" style="margin-bottom:6px;">${esc(target)}</div>
               <div style="font-size:12px;color:var(--muted);">${esc(l.subject || l.summary || '')}</div>
+              ${igBtn}
             </div>
           `;
         }).join('');
@@ -1360,6 +1364,7 @@
               ${hasEmail ? `<span class="sc-target">${esc(l.emails[0])}</span>` : ''}
               ${hasTg ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-direct-dm="${esc(l.id)}">@${esc(l.tg[0])} ↗</button>` : ''}
               ${l.url ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid rgba(212,163,89,0.4);cursor:pointer;" data-open-url="${esc(l.url)}">сайт ↗</button>` : ''}
+              ${i === 0 && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid #f472b6;color:#f472b6;cursor:pointer;" data-ig-dm="${esc(l.id)}">${l.instagram ? `📸 @${esc(l.instagram)}` : '📸 IG DM'}</button>` : ''}
               ${i === 0 && (l.market === 'VENUE' || l.market === 'DIASPORA') ? `<button class="sc-ext" style="background:none;border:none;border-bottom:1px solid var(--emerald);color:var(--emerald);cursor:pointer;" data-launch-lead="${esc(l.id)}">🎬 Пилот 4K</button>` : ''}
             </div>
             ${i === 0 && l.market === 'VENUE' && !isEd ? `
@@ -1731,6 +1736,26 @@
 
       const openU = e.target.closest('[data-open-url]');
       if (openU) { openExternal(openU.dataset.openUrl); return; }
+
+      const igDm = e.target.closest('[data-ig-dm]');
+      if (igDm) {
+        const l = state.leads.find(x => x.id === igDm.dataset.igDm);
+        if (l) {
+          const brand = (l.title || '').split(' (')[0].trim() || 'your brand';
+          const isRu = l.market === 'DIASPORA' || l.market === 'RU';
+          const dmTxt = isRu
+            ? `Привет! Только что закинул вам на почту дерзкую идею 15-сек 4K Reels для ${brand} (делаем за 4 дня от $500, без съёмочной группы). Посмотрите почту или скинуть наш 4K-шоурил прямо сюда?`
+            : `Hey ${brand} team! Just dropped a quick 15-sec 4K cinema reel idea for ${brand} into your inbox (4-day delivery, pilot from $500, zero camera crew). Want me to send our 4K showcase right here in DM?`;
+          const handle = (l.instagram || '').replace(/^@/, '').trim();
+          copyText(dmTxt, handle ? `Текст DM скопирован → открываю @${handle}!` : 'Текст DM скопирован → ищу профиль в IG!');
+          taptic('heavy');
+          const igUrl = handle
+            ? `https://www.instagram.com/${encodeURIComponent(handle)}/`
+            : `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(brand + ' ' + (l.city || ''))}`;
+          openExternal(igUrl);
+        }
+        return;
+      }
 
       const directDm = e.target.closest('[data-direct-dm]');
       if (directDm) {
