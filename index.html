@@ -1873,7 +1873,7 @@
   <nav class="waypoint-rail" aria-label="3D Flight Stations">
     <button type="button" class="wp-btn is-active" data-warp-idx="0" data-cursor="link"><span class="wp-label" data-wp-i="0">00 Emblem</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="1" data-cursor="link"><span class="wp-label" data-wp-i="1">01 Dune</span><span class="wp-tick"></span></button>
-    <button type="button" class="wp-btn" data-warp-idx="2" data-cursor="link"><span class="wp-label" data-wp-i="2">02 Last Take</span><span class="wp-tick"></span></button>
+    <button type="button" class="wp-btn" data-warp-idx="2" data-cursor="link"><span class="wp-label" data-wp-i="2">02 Coffee &amp; Silence</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="3" data-cursor="link"><span class="wp-label" data-wp-i="3">03 Dark Rose</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="4" data-cursor="link"><span class="wp-label" data-wp-i="4">04 Underground</span><span class="wp-tick"></span></button>
     <button type="button" class="wp-btn" data-warp-idx="5" data-cursor="link"><span class="wp-label" data-wp-i="5">05 Pengu</span><span class="wp-tick"></span></button>
@@ -2053,7 +2053,7 @@
   <!-- Hidden Preloaded Video Elements (World 01 pre-warmed for instant frame-0 ignition!) -->
   <div style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;" aria-hidden="true">
     <video id="v-dune" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="auto" data-src="media/loop_01_dune.mp4?v=102" src="media/loop_01_dune.mp4?v=102"></video>
-    <video id="v-last-take" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_02_last_take.mp4?v=102"></video>
+    <video id="v-diner" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="metadata" data-src="media/loop_02_diner.mp4?v=107"></video>
     <video id="v-dark-rose" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_03_dark_rose.mp4?v=102"></video>
     <video id="v-underground" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_04_underground.mp4?v=106"></video>
     <video id="v-pengu" muted loop playsinline webkit-playsinline crossorigin="anonymous" preload="none" data-src="media/loop_05_pengu.mp4?v=102"></video>
@@ -2315,8 +2315,8 @@
           idxGoLab: '07 · Lab & Rates', idxGoContact: '08 · Brief',
           idxPlayCard: '▶ Watch 4K', idxWarpCard: '3D Fly ↗',
           sfxOff: 'SFX', sfxOn: 'SFX ON',
-          wp: ['00 Emblem', '01 Dune', '02 Last Take', '03 Dark Rose', '04 Underground', '05 Pengu', '06 RAGE', '07 Lab', '08 Contact'],
-          hudLabels: ['EMBLEM', 'DUNE ARENA', 'LAST TAKE', 'DARK ROSE', 'UNDERGROUND · 16MM', 'PENGU HOGWARTS', 'RAGE', 'CHROME LAB', 'CONTACT'],
+          wp: ['00 Emblem', '01 Dune', '02 Coffee & Silence', '03 Dark Rose', '04 Underground', '05 Pengu', '06 RAGE', '07 Lab', '08 Contact'],
+          hudLabels: ['EMBLEM', 'DUNE ARENA', 'COFFEE & SILENCE', 'DARK ROSE', 'UNDERGROUND · 16MM', 'PENGU HOGWARTS', 'RAGE', 'CHROME LAB', 'CONTACT'],
           portalKicker: 'AI Cinema & Creative Systems · 4K Studio',
           portalH1: 'Enter the <em>Universe.</em>',
           portalCta: 'Fly Through 6 Worlds ↓',
@@ -2412,8 +2412,8 @@
           idxGoLab: '07 · Лаб и цены', idxGoContact: '08 · Заказ',
           idxPlayCard: '▶ Смотреть 4K', idxWarpCard: 'В 3D ↗',
           sfxOff: 'ЗВУК', sfxOn: 'ЗВУК ВКЛ',
-          wp: ['00 Эмблема', '01 Битва', '02 Last Take', '03 Dark Rose', '04 Андеграунд', '05 Pengu', '06 RAGE', '07 Лаб', '08 Контакты'],
-          hudLabels: ['ЭМБЛЕМА', 'БИТВА · DUNE', 'LAST TAKE', 'DARK ROSE', 'АНДЕГРАУНД · 16MM', 'PENGU ХОГВАРТС', 'RAGE', 'ХРОМ-ЛАБ', 'КОНТАКТЫ'],
+          wp: ['00 Эмблема', '01 Битва', '02 Coffee & Silence', '03 Dark Rose', '04 Андеграунд', '05 Pengu', '06 RAGE', '07 Лаб', '08 Контакты'],
+          hudLabels: ['ЭМБЛЕМА', 'БИТВА · DUNE', 'COFFEE & SILENCE', 'DARK ROSE', 'АНДЕГРАУНД · 16MM', 'PENGU ХОГВАРТС', 'RAGE', 'ХРОМ-ЛАБ', 'КОНТАКТЫ'],
           portalKicker: 'AI-Кино и Креативный Софт · 4K Продакшн',
           portalH1: 'Войти во <em>Вселенную.</em>',
           portalCta: 'Пролететь 6 миров ↓',
@@ -2507,15 +2507,22 @@
           poster: 'media/poster_01_dune.webp?v=102'
         },
         {
-          id: 'last-take',
-          vidDom: 'v-last-take',
+          id: 'coffee-silence',
+          vidDom: 'v-diner',
           z: -50, xDesk: 1.6, yDesk: -0.05, rotY: -0.15, w: 7.4, h: 4.16,
           color: '#d4a15e',
-          en: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · TARANTINO 35MM · 16:9 · 33S SHORT', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
-          ru: { num: '02 / 06 · 16:9 · 35MM', title: 'The Last Take', kicker: '02 · НЕОНУАР 35MM · 16:9 · 33 СЕК', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв Черепашек и Агент Смит' },
-          video: 'media/work_02_last_take.mp4?v=106',
-          loop: 'media/loop_02_last_take.mp4?v=102',
-          poster: 'media/poster_02_last_take.webp?v=102'
+          en: { num: '02 / 06 · 16:9 · 4K', title: 'Coffee & Silence', kicker: '02 · TARANTINO 35MM · 16:9 · ORIG AUDIO · EN SUBS', sub: 'Tarantino diner, Nicolas Cage & white tiger, suited monkeys & meteorite blast' },
+          ru: { num: '02 / 06 · 16:9 · 4K', title: 'Coffee & Silence', kicker: '02 · ТАРАНТИНО 35MM · 16:9 · 28 СЕК', sub: 'Тарантино в дайнере, Николас Кейдж с белым тигром, обезьяны-десант и взрыв метеорита' },
+          video: 'media/work_02_diner.mp4?v=107',
+          loop: 'media/loop_02_diner.mp4?v=107',
+          subsEn: [
+            [0.3, 4.7, 'A bad movie starts with an explosion. A good one — with coffee and silence.'],
+            [6.8, 8.6, 'Looks like he got a tiger.'],
+            [8.7, 10.8, 'Yeah. At least he found parking.'],
+            [23.8, 25.8, 'I’m fifteen minutes late.'],
+            [25.9, 28.0, 'No worries. It’s still hot.']
+          ],
+          poster: 'media/poster_02_diner.webp?v=107'
         },
         {
           id: 'dark-rose',
@@ -2609,10 +2616,10 @@
           ru: { tag: 'КИНО-СПЕК', title: 'Битва на Арене — Эп. 02', sub: 'Титан Шива в молниях, портал чёрной дыры и битва в Колизее' }
         },
         {
-          id: 'last-take', cat: 'cinema', aspect: '16:9', dur: '00:33',
-          video: 'media/work_02_last_take.mp4?v=106', poster: 'media/poster_02_last_take.webp?v=102', thumbPos: '50% 45%',
-          en: { tag: '35MM NOIR', title: 'The Last Take', sub: 'Tarantino table, V8 Challenger drift, Ninja Turtles blast & Agent Smith' },
-          ru: { tag: 'НЕОНУАР 35MM', title: 'The Last Take', sub: 'Тарантино за столом, дрифт Challenger V8, взрыв и Агент Смит' }
+          id: 'coffee-silence', cat: 'cinema', aspect: '16:9', dur: '00:28',
+          video: 'media/work_02_diner.mp4?v=107', poster: 'media/poster_02_diner.webp?v=107', thumbPos: '50% 42%',
+          en: { tag: 'TARANTINO 35MM', title: 'Coffee & Silence', sub: 'Tarantino diner, Nicolas Cage & white tiger, suited monkeys & meteorite blast' },
+          ru: { tag: 'ТАРАНТИНО 35MM', title: 'Coffee & Silence', sub: 'Тарантино в дайнере, Николас Кейдж с белым тигром, обезьяны-десант и взрыв' }
         },
         {
           id: 'dark-rose', cat: 'music', aspect: '9:16', dur: '01:13',
@@ -4692,7 +4699,7 @@
             ]
           : [
               { vidId: 'v-dune', poster: 'media/poster_01_dune.webp', filmId: 'dune', w: 2.52, h: 1.42 },
-              { vidId: 'v-last-take', poster: 'media/poster_02_last_take.webp', filmId: 'last-take', w: 2.52, h: 1.42 },
+              { vidId: 'v-diner', poster: 'media/poster_02_diner.webp?v=107', filmId: 'coffee-silence', w: 2.52, h: 1.42 },
               { vidId: 'v-dark-rose', poster: 'media/poster_03_dark_rose.webp', filmId: 'dark-rose', w: 1.36, h: 2.28 },
               { vidId: 'v-underground', poster: 'media/poster_04_underground.webp?v=106', filmId: 'underground', w: 1.36, h: 2.28 }
             ];
