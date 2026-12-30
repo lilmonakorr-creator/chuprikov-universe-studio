@@ -1885,7 +1885,7 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
@@ -1905,25 +1905,28 @@
     .ee-split-half {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(18, 8, 14, 0.08), rgba(2, 2, 5, 0.62));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
-      will-change: transform;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 6, 12, 0.04), rgba(2, 2, 5, 0.48));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      opacity: 0;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+      will-change: transform, opacity;
       pointer-events: none;
     }
     .ee-split-l {
       clip-path: polygon(0 0, 68% 0, 28% 100%, 0 100%);
-      box-shadow: inset -2px 0 30px rgba(255, 42, 60, 0.32);
+      box-shadow: inset -2px 0 34px rgba(255, 42, 60, 0.28);
     }
     .ee-split-r {
       clip-path: polygon(68% 0, 100% 0, 100% 100%, 28% 100%);
-      box-shadow: inset 2px 0 30px rgba(80, 215, 255, 0.28);
+      box-shadow: inset 2px 0 34px rgba(96, 215, 255, 0.24);
     }
     .ee-bh-layer.is-split .ee-split-l {
-      transform: translate3d(-24px, -14px, 0) rotate(-1.35deg) scale(1.01);
+      opacity: 1;
+      transform: translate3d(-20px, -11px, 0) rotate(-1.05deg) scale(1.01);
     }
     .ee-bh-layer.is-split .ee-split-r {
-      transform: translate3d(24px, 14px, 0) rotate(1.35deg) scale(1.01);
+      opacity: 1;
+      transform: translate3d(20px, 11px, 0) rotate(1.05deg) scale(1.01);
     }
     .ee-crack-svg {
       position: absolute;
@@ -1932,26 +1935,26 @@
       height: 100%;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.65s ease;
     }
     .ee-bh-layer.is-split .ee-crack-svg { opacity: 1; }
     .ee-crack-main {
       fill: none;
       stroke: #fff7f8;
-      stroke-width: 2.6;
-      filter: drop-shadow(0 0 8px #ff2a40) drop-shadow(0 0 22px #ff2a40);
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 8px #ff2a40) drop-shadow(0 0 22px rgba(255, 42, 64, 0.85));
       stroke-dasharray: 2200;
       stroke-dashoffset: 2200;
-      transition: stroke-dashoffset 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ee-crack-branch {
       fill: none;
-      stroke: rgba(155, 232, 255, 0.78);
-      stroke-width: 1.25;
-      filter: drop-shadow(0 0 6px rgba(90, 220, 255, 0.85));
+      stroke: rgba(165, 232, 255, 0.72);
+      stroke-width: 1.1;
+      filter: drop-shadow(0 0 6px rgba(90, 220, 255, 0.75));
       stroke-dasharray: 900;
       stroke-dashoffset: 900;
-      transition: stroke-dashoffset 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+      transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
     }
     .ee-bh-layer.is-split .ee-crack-main,
     .ee-bh-layer.is-split .ee-crack-branch {
@@ -1967,6 +1970,10 @@
       padding: 20px;
       perspective: 1200px;
     }
+    @keyframes eeFloatCard {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -7px; }
+    }
     .ee-holo-card {
       position: relative;
       width: min(450px, 88vw);
@@ -1974,29 +1981,32 @@
       border-radius: 16px;
       padding: clamp(18px, 3vw, 28px);
       background:
-        radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.32), transparent 52%),
+        radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.34), transparent 54%),
         repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 3px),
-        linear-gradient(132deg, #c9ced6 0%, #5b616e 26%, #d8dde4 48%, #474d59 72%, #b5bcc7 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
+        linear-gradient(132deg, #cfd4dc 0%, #5b6270 26%, #dde2ea 48%, #474d5a 72%, #bcc3ce 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
       box-shadow:
-        0 34px 90px rgba(0, 0, 0, 0.88),
-        0 0 42px rgba(255, 48, 76, 0.34),
-        0 0 18px rgba(108, 224, 255, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 38px 96px rgba(0, 0, 0, 0.9),
+        0 0 46px rgba(255, 48, 76, 0.34),
+        0 0 22px rgba(108, 224, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
       color: #090a0e;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       opacity: 0;
-      transform: translate3d(0, 42px, -240px) scale(0.76) rotateX(14deg) rotateZ(-5deg);
-      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+      filter: blur(12px);
+      transform: translate3d(0, 56px, -280px) scale(0.72) rotateX(18deg) rotateZ(-6deg);
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.95s ease, filter 0.95s ease;
       transform-style: preserve-3d;
-      will-change: transform;
+      will-change: transform, opacity, filter;
     }
     .ee-bh-layer.is-card .ee-holo-card {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -4deg)) rotateZ(-2.5deg);
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) scale(1) rotateX(var(--rx, 3deg)) rotateY(var(--ry, -3deg)) rotateZ(-2deg);
+      animation: eeFloatCard 5.2s ease-in-out 1.2s infinite;
     }
     .ee-holo-card::before {
       content: '';
@@ -2140,13 +2150,14 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.58s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: clamp(22px, 5vh, 52px);
-      background: radial-gradient(circle at 50% 24%, rgba(16, 16, 22, 0.35), rgba(3, 3, 6, 0.82));
+      padding-top: clamp(26px, 5.5vh, 58px);
+      background: radial-gradient(circle at 50% 24%, rgba(22, 18, 26, 0.34), rgba(3, 3, 6, 0.86));
+      backdrop-filter: blur(6px);
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
@@ -2166,32 +2177,32 @@
     .ee-clapper-wrap {
       position: relative;
       z-index: 5;
-      width: min(390px, 88vw);
-      perspective: 1000px;
-      transform: translateY(-160px) scale(0.92) rotate(-4deg);
+      width: min(392px, 88vw);
+      perspective: 1100px;
+      transform: translateY(-130px) scale(0.9) rotate(-5deg);
       opacity: 0;
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s ease;
     }
     .ee-clap-layer.is-slammed .ee-clapper-wrap {
-      transform: translateY(0) scale(1) rotate(-1.6deg);
+      transform: translateY(0) scale(1) rotate(-1.2deg);
       opacity: 1;
     }
     .ee-clapper-arm {
       height: 36px;
-      border-radius: 5px 5px 2px 2px;
+      border-radius: 6px 6px 2px 2px;
       background: repeating-linear-gradient(
         -58deg,
-        #121318 0px,
-        #121318 22px,
-        #d6dce4 22px,
-        #f2f5f8 34px,
-        #8a929e 42px
+        #111217 0px,
+        #111217 22px,
+        #e2e6ec 22px,
+        #ffffff 34px,
+        #939aa6 42px
       );
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
       transform-origin: left bottom;
-      transform: rotate(-28deg);
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75);
-      transition: transform 0.16s cubic-bezier(0.7, 0, 0.84, 0);
+      transform: rotate(-30deg);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78);
+      transition: transform 0.24s cubic-bezier(0.65, 0, 0.35, 1);
     }
     .ee-clap-layer.is-shut .ee-clapper-arm {
       transform: rotate(0deg);
@@ -2199,15 +2210,15 @@
     .ee-clapper-body {
       margin-top: -1px;
       padding: 13px 18px;
-      background: linear-gradient(180deg, #17181f 0%, #09090d 100%);
+      background: linear-gradient(180deg, #1a1b23 0%, #09090d 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.36);
-      border-radius: 2px 2px 6px 6px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 2px 2px 7px 7px;
+      box-shadow: 0 24px 66px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: var(--f-mono);
-      color: #f3f0ea;
+      color: #f5f2eb;
       letter-spacing: 0.22em;
       font-size: clamp(12px, 2.3vw, 15px);
       font-weight: 600;
@@ -2222,25 +2233,30 @@
     .ee-receipt-slot {
       position: relative;
       z-index: 4;
-      width: min(306px, 78vw);
+      width: min(312px, 80vw);
       margin-top: -4px;
       overflow: hidden;
       max-height: 0;
-      transition: max-height 1.15s steps(20, end);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: max-height 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .ee-clap-layer.is-printed .ee-receipt-slot {
-      max-height: 430px;
+      max-height: 440px;
+      opacity: 1;
+      transform: translateY(0);
     }
     .ee-receipt {
       position: relative;
-      padding: 20px 20px 26px;
+      padding: 22px 22px 28px;
       background:
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px),
-        linear-gradient(180deg, #101116 0%, #191b22 50%, #0e0f13 100%);
-      border-left: 1px solid rgba(255, 255, 255, 0.16);
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 14px 20px -12px rgba(0, 0, 0, 0.9);
-      color: #e8e5de;
+        radial-gradient(circle at 50% 0%, rgba(216, 181, 114, 0.12), transparent 56%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.016) 0px, rgba(255, 255, 255, 0.016) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, #101116 0%, #171920 52%, #0c0d11 100%);
+      border-left: 1px solid rgba(216, 181, 114, 0.28);
+      border-right: 1px solid rgba(216, 181, 114, 0.28);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.9), inset 0 14px 22px -12px rgba(0, 0, 0, 0.95);
+      color: #eeeae1;
       font-family: var(--f-mono);
       text-align: center;
       clip-path: polygon(
@@ -2253,7 +2269,7 @@
       );
     }
     .ee-rc-rule {
-      border-top: 1px dashed rgba(243, 240, 234, 0.34);
+      border-top: 1px dashed rgba(216, 181, 114, 0.36);
       margin: 12px 0;
     }
     .ee-rc-head {
@@ -5296,18 +5312,17 @@
         let spinHapticAcc = 0;
         let secretSpinRad = 0;
         let secretSpinLastTs = 0;
-        let secretTapBurst = 0;
-        let secretTapLastTs = 0;
+        const SECRET_TARGET_RAD = Math.PI * 2 * 10; // Exact 10 true 360-degree visual revolutions!
 
         function addSecretSpin(deltaRad) {
-          if (window.__eeActive) return;
+          if (window.__eeActive || !deltaRad) return;
           const now = performance.now();
-          if (now - secretSpinLastTs > 4200) secretSpinRad = 0;
+          if (now - secretSpinLastTs > 5000) secretSpinRad = 0;
           secretSpinLastTs = now;
           secretSpinRad += Math.abs(deltaRad);
-          const spins = Math.min(10, secretSpinRad / 3.4); // ~10 satisfying energetic turns (or fast swipes!)
+          const spins = Math.min(10, (secretSpinRad / SECRET_TARGET_RAD) * 10);
           if (typeof window.__updateSpinGauge === 'function') window.__updateSpinGauge(spins);
-          if (spins >= 10) {
+          if (secretSpinRad >= SECRET_TARGET_RAD) {
             secretSpinRad = 0;
             if (typeof window.__triggerBlackHole === 'function') window.__triggerBlackHole();
           }
@@ -5330,10 +5345,6 @@
             dragMode = 'lab';
             bhDebugLock = false;
             triggerShockwave(true, 1.0);
-            const tNow = performance.now();
-            secretTapBurst = (tNow - secretTapLastTs < 650) ? secretTapBurst + 1 : 1;
-            secretTapLastTs = tNow;
-            if (secretTapBurst >= 3) addSecretSpin(4.9);
             clearTimeout(labHoldTimer);
             labHoldTimer = setTimeout(() => {
               if (dragMode === 'lab' && dragDist < 16) {
@@ -5345,10 +5356,6 @@
           } else if (activeStationIdx === 0) {
             dragMode = 'emblem';
             haptic('tick', true);
-            const tNow = performance.now();
-            secretTapBurst = (tNow - secretTapLastTs < 650) ? secretTapBurst + 1 : 1;
-            secretTapLastTs = tNow;
-            if (secretTapBurst >= 3) addSecretSpin(4.9);
           } else {
             dragMode = null;
           }
@@ -5371,10 +5378,8 @@
             labSpinVel += dx * 0.011;
             labTiltVelX += dy * 0.008;
             labTiltX = Math.max(-0.85, Math.min(0.85, labTiltX + dy * 0.0045));
-            addSecretSpin(dx * 0.022);
           } else if (dragMode === 'emblem') {
             emblemSpinVel += dx * 0.013;
-            addSecretSpin(dx * 0.024);
           }
         });
         const releasePointer = () => {
@@ -5547,9 +5552,11 @@
           curWeather = damp(curWeather, targetWeatherMode, 3.5, dt);
           pMat.uniforms.uWeather.value = Math.round(curWeather);
 
-          // Spring-damped zero-gravity titanium coin spin on emblem!
-          emblemSpinAng += emblemSpinVel * dt * 2.6;
-          emblemSpinVel *= Math.pow(0.14, dt);
+          // Spring-damped zero-gravity titanium coin spin on emblem! (Count real 360° revolutions toward 10-spin Black Hole!)
+          const emblemDelta = emblemSpinVel * dt * 2.6;
+          emblemSpinAng += emblemDelta;
+          if (Math.abs(emblemSpinVel) > 0.35 && activeStationIdx === 0) addSecretSpin(emblemDelta * 1.15);
+          emblemSpinVel *= Math.pow(0.22, dt);
           if (!dragMode) emblemSpinAng *= Math.pow(0.16, dt);
 
           lookX = damp(lookX, targetLookX, 5.2, dt);
@@ -5887,7 +5894,9 @@
             labTiltVelX *= Math.pow(0.10, dt);
             const calmFactor = 1.0 - contactBlend * 0.65;
             const odSpin = (1.0 + labOverdrive * 2.1) * calmFactor;
-            chromeCore.rotation.y += dt * labSpin * odSpin + labSpinVel * dt * 2.2;
+            const labDelta = labSpinVel * dt * 2.2;
+            chromeCore.rotation.y += dt * labSpin * odSpin + labDelta;
+            if (Math.abs(labSpinVel) > 0.35 && activeStationIdx === 7) addSecretSpin(labDelta * 1.15);
             chromeCore.rotation.x += dt * (0.24 * odSpin) + labTiltVelX * dt * 1.1;
             wireCage.rotation.y = chromeCore.rotation.y;
             wireCage.rotation.x = chromeCore.rotation.x;
@@ -6197,20 +6206,20 @@
 
         window.__updateSpinGauge = (spins) => {
           if (!eeSpinGauge) return;
-          if (spins < 1.6) {
+          if (spins < 1.0) {
             eeSpinGauge.classList.remove('is-on');
             return;
           }
           const n = Math.min(10, Math.floor(spins));
           const pct = Math.min(100, Math.round((spins / 10) * 100));
           eeSpinGauge.classList.add('is-on');
-          if (eeSpinLbl) eeSpinLbl.textContent = (lang === 'ru' ? `РАЗГОН ${n}/10` : `GRAVITY ${n}/10`);
+          if (eeSpinLbl) eeSpinLbl.textContent = (lang === 'ru' ? `ОБОРОТЫ ${n}/10` : `SPIN ${n}/10`);
           if (eeSpinFill) eeSpinFill.style.width = pct + '%';
           clearTimeout(spinHideTimer);
-          spinHideTimer = setTimeout(() => eeSpinGauge.classList.remove('is-on'), 2400);
+          spinHideTimer = setTimeout(() => eeSpinGauge.classList.remove('is-on'), 3200);
         };
 
-        // Living 60fps Obsidian-Crimson Black Hole Vortex + Sucked-In Video Shards Canvas
+        // Cinematic 60-120fps Interstellar Star-Suction Black Hole Vortex + Luminous Spiral Accretion + Crystal Shards
         function startBhVortex() {
           if (!eeBhCanvas) return;
           const ctx = eeBhCanvas.getContext('2d');
@@ -6220,117 +6229,158 @@
             eeBhCanvas.height = Math.floor(window.innerHeight * dpr);
           };
           resize();
-          const streaks = Array.from({ length: 150 }, (_, i) => ({
-            ang: (i / 150) * Math.PI * 2 + Math.random() * 0.4,
-            rad: 0.14 + Math.random() * 0.76,
-            spd: 0.75 + Math.random() * 2.1,
-            w: 1.2 + Math.random() * 2.6,
-            hue: i % 3 === 0 ? 'rgba(255,44,72,' : (i % 3 === 1 ? 'rgba(240,246,255,' : 'rgba(95,218,255,')
+
+          // 220 luminous stars smoothly accelerating along golden-spiral suction paths into the black hole!
+          const stars = Array.from({ length: 220 }, (_, i) => ({
+            ang: Math.random() * Math.PI * 2,
+            rad: 0.16 + Math.pow(Math.random(), 0.72) * 0.88,
+            spd: 0.55 + Math.random() * 1.55,
+            sz: 0.9 + Math.random() * 2.1,
+            tint: i % 5 === 0 ? [255, 110, 128] : (i % 4 === 0 ? [155, 224, 255] : [255, 248, 238])
           }));
-          const glassShards = Array.from({ length: 16 }, (_, i) => ({
-            t: 0.12 + (i / 16) * 0.78,
-            offX: (Math.random() - 0.5) * 90,
-            offY: (Math.random() - 0.5) * 65,
-            sz: 10 + Math.random() * 22,
+
+          // Floating translucent crystal shards drifting in zero-G along the diagonal fracture
+          const glassShards = Array.from({ length: 14 }, (_, i) => ({
+            t: 0.12 + (i / 14) * 0.78,
+            offX: (Math.random() - 0.5) * 85,
+            offY: (Math.random() - 0.5) * 60,
+            sz: 8 + Math.random() * 18,
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.9
+            vrot: (Math.random() - 0.5) * 0.55
           }));
+
           const t0 = performance.now();
           const loop = (now) => {
             const elapsed = (now - t0) * 0.001;
+            // Silky cinematic ramp-in (0 -> 1 over 1.25 seconds!)
+            const easeIn = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 1.25), 3));
             const w = eeBhCanvas.width, h = eeBhCanvas.height;
             const cx = w * 0.5, cy = h * 0.5;
-            const maxR = Math.hypot(w, h) * 0.56;
+            const maxR = Math.hypot(w, h) * 0.58;
             ctx.clearRect(0, 0, w, h);
 
-            // Deep cosmic dim veil
-            const bg = ctx.createRadialGradient(cx, cy, maxR * 0.04, cx, cy, maxR);
-            bg.addColorStop(0, 'rgba(0,0,0,0.98)');
-            bg.addColorStop(0.18, 'rgba(34,5,12,0.93)');
-            bg.addColorStop(0.46, 'rgba(7,6,14,0.82)');
-            bg.addColorStop(1, 'rgba(2,2,5,0.62)');
+            // Velvet deep-space darkening
+            const bg = ctx.createRadialGradient(cx, cy, maxR * 0.03, cx, cy, maxR);
+            bg.addColorStop(0, `rgba(0,0,0,${(0.96 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.22, `rgba(26,5,11,${(0.90 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.54, `rgba(5,5,12,${(0.76 * easeIn).toFixed(2)})`);
+            bg.addColorStop(1, `rgba(2,2,5,${(0.54 * easeIn).toFixed(2)})`);
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, w, h);
 
             ctx.save();
             ctx.translate(cx, cy);
 
-            // Volumetric Swirling Liquid-Chrome & Crimson Plasma Accretion Arms
+            // 1) Soft volumetric nebula accretion swirl (smooth slow rotation)
             ctx.save();
-            ctx.rotate(elapsed * 0.42);
-            for (let arm = 0; arm < 5; arm++) {
+            ctx.rotate(elapsed * 0.32);
+            for (let arm = 0; arm < 4; arm++) {
               ctx.save();
-              ctx.rotate((arm / 5) * Math.PI * 2);
-              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.2, 0, maxR * 0.42);
-              armG.addColorStop(0, arm % 2 === 0 ? 'rgba(255,38,68,0.34)' : 'rgba(215,232,255,0.22)');
-              armG.addColorStop(0.5, arm % 2 === 0 ? 'rgba(180,20,48,0.12)' : 'rgba(78,196,255,0.09)');
+              ctx.rotate((arm / 4) * Math.PI * 2);
+              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.18, 0, maxR * 0.42);
+              armG.addColorStop(0, arm % 2 === 0 ? `rgba(255,44,74,${(0.28 * easeIn).toFixed(2)})` : `rgba(218,236,255,${(0.18 * easeIn).toFixed(2)})`);
+              armG.addColorStop(0.52, arm % 2 === 0 ? `rgba(175,26,54,${(0.10 * easeIn).toFixed(2)})` : `rgba(92,202,255,${(0.08 * easeIn).toFixed(2)})`);
               armG.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.fillStyle = armG;
               ctx.beginPath();
-              ctx.ellipse(maxR * 0.16, 0, maxR * 0.36, maxR * 0.13, 0.35, 0, Math.PI * 2);
+              ctx.ellipse(maxR * 0.15, 0, maxR * 0.38, maxR * 0.13, 0.32, 0, Math.PI * 2);
               ctx.fill();
               ctx.restore();
             }
             ctx.restore();
 
-            // Crimson-silver relativistic accretion spirals
-            for (let i = 0; i < streaks.length; i++) {
-              const s = streaks[i];
-              s.rad -= 0.0052 * s.spd;
-              s.ang += (0.02 + (1 - s.rad) * 0.085) * s.spd;
-              if (s.rad < 0.09) s.rad = 0.78 + Math.random() * 0.14;
-              const r = s.rad * maxR;
-              const a1 = s.ang;
-              const a2 = a1 - 0.30 * (1.2 - s.rad);
-              const al = Math.min(0.92, Math.sin(s.rad * Math.PI) * 0.96);
+            // 2) 220 REAL Stars Physically Spiraling & Stretching Into the Black Hole Event Horizon!
+            const coreR = Math.min(w, h) * (0.04 + 0.115 * easeIn + Math.sin(elapsed * 3.8) * 0.004);
+            for (let i = 0; i < stars.length; i++) {
+              const s = stars[i];
+              // Gravitational acceleration: speeds up dramatically as radius approaches event horizon!
+              const invR = 1.0 / Math.max(0.12, s.rad);
+              const dAng = (0.0065 + invR * 0.0058) * s.spd * (0.4 + 0.6 * easeIn);
+              const dRad = (0.0014 + invR * 0.0011) * s.spd * (0.35 + 0.65 * easeIn);
+              const prevAng = s.ang;
+              const prevRad = s.rad;
+              s.ang += dAng;
+              s.rad -= dRad;
+              if (s.rad < 0.085) {
+                s.rad = 0.88 + Math.random() * 0.16;
+                s.ang = Math.random() * Math.PI * 2;
+                continue;
+              }
+              const r1 = prevRad * maxR;
+              const r2 = s.rad * maxR;
+              const x1 = Math.cos(prevAng) * r1, y1 = Math.sin(prevAng) * r1;
+              // Stretch tail longer near the horizon (relativistic spaghettification!)
+              const tailAng = prevAng - dAng * (4.2 + invR * 2.4);
+              const tailR = (prevRad + dRad * 3.2) * maxR;
+              const x0 = Math.cos(tailAng) * tailR, y0 = Math.sin(tailAng) * tailR;
+              const x2 = Math.cos(s.ang) * r2, y2 = Math.sin(s.ang) * r2;
+
+              // Warm crimson-gold redshift right as stars cross the photon ring!
+              const nearHor = Math.max(0, 1 - (s.rad - 0.085) / 0.24);
+              const rr = Math.round(s.tint[0] + (255 - s.tint[0]) * nearHor);
+              const gg = Math.round(s.tint[1] * (1 - nearHor * 0.55));
+              const bb = Math.round(s.tint[2] * (1 - nearHor * 0.72));
+              const alpha = Math.min(0.95, Math.sin(Math.min(1, s.rad) * Math.PI) * 1.15) * easeIn;
+
+              ctx.strokeStyle = `rgba(${rr},${gg},${bb},${(alpha * 0.72).toFixed(2)})`;
+              ctx.lineWidth = s.sz * dpr;
+              ctx.lineCap = 'round';
               ctx.beginPath();
-              ctx.strokeStyle = s.hue + al.toFixed(2) + ')';
-              ctx.lineWidth = s.w * dpr;
-              ctx.arc(0, 0, r, a2, a1);
+              ctx.moveTo(x0, y0);
+              ctx.quadraticCurveTo(x1, y1, x2, y2);
               ctx.stroke();
+
+              // Crisp bright star head
+              ctx.fillStyle = `rgba(255,252,248,${alpha.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(x2, y2, s.sz * 0.78 * dpr, 0, Math.PI * 2);
+              ctx.fill();
             }
 
-            // Blazing Event Horizon Rim + Tilted Relativistic Halo + Pitch-Black Singularity Core
-            const coreR = Math.min(w, h) * (0.145 + Math.sin(elapsed * 5.2) * 0.006);
-            const rim = ctx.createRadialGradient(0, 0, coreR * 0.82, 0, 0, coreR * 2.55);
+            // 3) Interstellar Photon Ring + Warped Accretion Halo + Pitch-Black Singularity Sphere
+            const rim = ctx.createRadialGradient(0, 0, coreR * 0.86, 0, 0, coreR * 2.65);
             rim.addColorStop(0, 'rgba(0,0,0,1)');
-            rim.addColorStop(0.36, 'rgba(255,34,62,0.95)');
-            rim.addColorStop(0.55, 'rgba(255,155,115,0.48)');
-            rim.addColorStop(0.78, 'rgba(110,210,255,0.16)');
-            rim.addColorStop(1, 'rgba(255,36,64,0)');
+            rim.addColorStop(0.35, `rgba(255,46,72,${(0.92 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.52, `rgba(255,175,118,${(0.44 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.75, `rgba(115,212,255,${(0.14 * easeIn).toFixed(2)})`);
+            rim.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rim;
             ctx.beginPath();
-            ctx.arc(0, 0, coreR * 2.55, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 2.65, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.save();
-            ctx.rotate(-0.38);
-            ctx.strokeStyle = 'rgba(255,215,210,0.42)';
-            ctx.lineWidth = 2.2 * dpr;
+            ctx.rotate(-0.34);
+            ctx.strokeStyle = `rgba(255,226,205,${(0.48 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 2.0 * dpr;
             ctx.beginPath();
-            ctx.ellipse(0, 0, coreR * 1.95, coreR * 0.56, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, coreR * 2.05, coreR * 0.52, 0, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
 
+            // Pure black event horizon core with crisp white-hot inner lensing rim
             ctx.fillStyle = '#000000';
             ctx.beginPath();
             ctx.arc(0, 0, coreR * 0.94, 0, Math.PI * 2);
             ctx.fill();
+            ctx.strokeStyle = `rgba(255,244,236,${(0.62 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 1.4 * dpr;
+            ctx.stroke();
             ctx.restore();
 
-            // Floating Prismatic Glass Shards Drifting Along Diagonal Fracture
+            // 4) Slow zero-G crystal shards along the diagonal glass fracture
             if (eeBhLayer.classList.contains('is-split')) {
               for (let i = 0; i < glassShards.length; i++) {
                 const sh = glassShards[i];
-                const sx = w * (0.68 - sh.t * 0.40) + sh.offX * dpr * Math.sin(elapsed * 0.9 + i);
-                const sy = h * sh.t + sh.offY * dpr * Math.cos(elapsed * 0.8 + i);
+                const sx = w * (0.68 - sh.t * 0.40) + sh.offX * dpr * Math.sin(elapsed * 0.65 + i);
+                const sy = h * sh.t + sh.offY * dpr * Math.cos(elapsed * 0.55 + i);
                 const sz = sh.sz * dpr;
                 ctx.save();
                 ctx.translate(sx, sy);
                 ctx.rotate(sh.rot + elapsed * sh.vrot);
-                ctx.fillStyle = 'rgba(235,244,255,0.14)';
-                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,80,105,0.72)' : 'rgba(130,228,255,0.72)';
-                ctx.lineWidth = 1.2 * dpr;
+                ctx.fillStyle = 'rgba(235,244,255,0.11)';
+                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,95,118,0.62)' : 'rgba(138,228,255,0.62)';
+                ctx.lineWidth = 1.1 * dpr;
                 ctx.beginPath();
                 ctx.moveTo(-sz * 0.6, -sz * 0.35);
                 ctx.lineTo(sz * 0.7, -sz * 0.1);
@@ -6357,11 +6407,12 @@
           haptic('thud', true);
           playBlackHoleSfx();
 
-          // Smoothly pull 3D Emblem & Lab Video Shards into the singularity!
+          // Smooth velvet 1.15s gravitational pull-in of the 3D Emblem & Lab Video Shards!
           const pullStart = performance.now();
           const rampPull = (now) => {
-            const p = Math.min(1, (now - pullStart) / 720);
-            if (typeof window.__setEeBhPull === 'function') window.__setEeBhPull(p * p);
+            const p = Math.min(1, (now - pullStart) / 1150);
+            const ease = p * p * (3 - 2 * p);
+            if (typeof window.__setEeBhPull === 'function') window.__setEeBhPull(ease);
             if (p < 1 && window.__eeActive === 'bh') requestAnimationFrame(rampPull);
           };
           requestAnimationFrame(rampPull);
@@ -6370,18 +6421,20 @@
           eeBhLayer.setAttribute('aria-hidden', 'false');
           startBhVortex();
 
+          // Phase 2: Diagonal Glass Fracture once suction peaks (+1.05s)
           setTimeout(() => {
             if (window.__eeActive !== 'bh') return;
-            camRecoil = 1.0;
+            camRecoil = 0.85;
             haptic('thud', true);
             eeBhLayer.classList.add('is-split');
-          }, 580);
+          }, 1050);
 
+          // Phase 3: Weightless Brushed-Titanium VIP Card Emergence (+1.55s)
           setTimeout(() => {
             if (window.__eeActive !== 'bh') return;
             haptic('confirm', true);
             eeBhLayer.classList.add('is-card');
-          }, 960);
+          }, 1550);
         };
 
         function closeBlackHole() {
@@ -6447,71 +6500,76 @@
           ];
           const seen = new Set();
           const vh = window.innerHeight;
+          let idxN = 0;
           document.querySelectorAll(selectors.join(',')).forEach((el) => {
             if (seen.has(el)) return;
             const rect = el.getBoundingClientRect();
             if (rect.width < 12 || rect.height < 12 || rect.bottom < 0 || rect.top > vh) return;
             seen.add(el);
-            const floorDy = Math.max(0, vh - rect.bottom - (6 + Math.random() * 24));
+            const floorDy = Math.max(0, vh - rect.bottom - (8 + Math.random() * 26));
             el.classList.add('ee-physics-fallen');
             fallenNodes.push({
               el,
               origTransform: el.style.transform || '',
               origTransition: el.style.transition || '',
+              delay: (idxN++) * 0.022,
               x: 0,
               y: 0,
-              vx: (Math.random() - 0.5) * 260,
-              vy: -90 - Math.random() * 190,
+              vx: (Math.random() - 0.5) * 180,
+              vy: -65 - Math.random() * 140,
               rot: 0,
-              vrot: (Math.random() - 0.5) * 320,
+              vrot: (Math.random() - 0.5) * 210,
               floorY: floorDy
             });
             el.style.transition = 'none';
           });
 
-          let lastT = performance.now();
+          const simStart = performance.now();
+          let lastT = simStart;
           const tick = (now) => {
-            const dt = Math.min(0.032, (now - lastT) * 0.001);
+            const dt = Math.min(0.028, (now - lastT) * 0.001);
+            const elapsed = (now - simStart) * 0.001;
             lastT = now;
 
-            // Render impact sparks
+            // Render warm golden drifting sparks
             ctx.clearRect(0, 0, eeSparksCanvas.width, eeSparksCanvas.height);
             let anySpark = false;
             for (let i = 0; i < sparks.length; i++) {
               const p = sparks[i];
               if (p.life <= 0) continue;
               anySpark = true;
-              p.x += p.vx;
-              p.y += p.vy;
-              p.vy += 0.28 * dpr;
-              p.life -= p.decay;
-              ctx.fillStyle = `rgba(255,${Math.floor(170 + p.life * 85)},${Math.floor(90 + p.life * 110)},${Math.max(0, p.life).toFixed(2)})`;
+              p.x += p.vx * 0.85;
+              p.y += p.vy * 0.85;
+              p.vy += 0.19 * dpr;
+              p.life -= p.decay * 0.85;
+              ctx.fillStyle = `rgba(255,${Math.floor(185 + p.life * 70)},${Math.floor(110 + p.life * 115)},${Math.max(0, p.life).toFixed(2)})`;
               ctx.beginPath();
               ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
               ctx.fill();
             }
 
-            // Step real 2D gravity + bounce physics for fallen UI blocks
+            // Smooth staggered Hollywood gravity cascade with cushioned floor settle
             let anyMoving = false;
             for (let i = 0; i < fallenNodes.length; i++) {
               const n = fallenNodes[i];
-              n.vy += 2350 * dt;
+              if (elapsed < n.delay) { anyMoving = true; continue; }
+              n.vy += 1520 * dt;
               n.x += n.vx * dt;
               n.y += n.vy * dt;
               n.rot += n.vrot * dt;
               if (n.y >= n.floorY) {
                 n.y = n.floorY;
-                if (Math.abs(n.vy) > 95) {
-                  n.vy = -n.vy * 0.36;
-                  n.vx *= 0.72;
-                  n.vrot *= 0.64;
+                if (Math.abs(n.vy) > 80) {
+                  n.vy = -n.vy * 0.40;
+                  n.vx *= 0.74;
+                  n.vrot *= 0.66;
                 } else {
                   n.vy = 0;
-                  n.vx *= 0.82;
-                  n.vrot *= 0.75;
+                  n.vx *= 0.84;
+                  n.vrot *= 0.78;
                 }
               }
-              if (Math.abs(n.vy) > 8 || Math.abs(n.vx) > 6 || Math.abs(n.vrot) > 4) anyMoving = true;
+              if (Math.abs(n.vy) > 6 || Math.abs(n.vx) > 5 || Math.abs(n.vrot) > 3) anyMoving = true;
               n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) rotate(${n.rot.toFixed(1)}deg)`;
             }
 
@@ -6541,18 +6599,18 @@
           setTimeout(() => {
             if (window.__eeActive !== 'clap') return;
             eeClapLayer.classList.add('is-slammed');
-          }, 30);
+          }, 40);
           setTimeout(() => {
             if (window.__eeActive !== 'clap') return;
             eeClapLayer.classList.add('is-shut');
-            camRecoil = 1.0;
+            camRecoil = 0.85;
             haptic('thud', true);
             startClapSparksAndPhysics();
-          }, 190);
+          }, 340);
           setTimeout(() => {
             if (window.__eeActive !== 'clap') return;
             eeClapLayer.classList.add('is-printed');
-          }, 520);
+          }, 680);
         };
 
         function closeClapper() {
@@ -6562,14 +6620,14 @@
           if (clapRaf) { cancelAnimationFrame(clapRaf); clapRaf = 0; }
           eeClapLayer.classList.remove('is-printed', 'is-shut', 'is-slammed', 'is-active');
           eeClapLayer.setAttribute('aria-hidden', 'true');
-          // Spring every fallen UI element cleanly back to its original slot!
+          // Velvet spring-reassembly of every fallen UI element back into place!
           fallenNodes.forEach((n) => {
-            n.el.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+            n.el.style.transition = 'transform 0.92s cubic-bezier(0.16, 1, 0.3, 1)';
             n.el.style.transform = n.origTransform;
             setTimeout(() => {
               n.el.style.transition = n.origTransition;
               n.el.classList.remove('ee-physics-fallen');
-            }, 680);
+            }, 960);
           });
           fallenNodes = [];
           haptic('confirm', true);
