@@ -1880,19 +1880,60 @@
     }
     .ee-orbit-track {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.08);
-      stroke-width: 1.4;
-      stroke-dasharray: 4 7;
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 1.2;
+      stroke-dasharray: 2 18.94;
     }
-    .ee-orbit-arc {
+    .ee-orbit-subtrack {
       fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 0.9;
+    }
+    .ee-orbit-seg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 3.4;
+      stroke-linecap: butt;
+      transition: stroke 0.28s ease, stroke-width 0.28s ease, filter 0.28s ease;
+    }
+    .ee-orbit-seg.is-lit {
       stroke: #ff223b;
-      stroke-width: calc(2px + var(--heat) * 2.2px);
-      stroke-linecap: round;
-      stroke-dasharray: 1256;
-      stroke-dashoffset: 1256;
-      filter: drop-shadow(0 0 calc(8px + var(--heat) * 18px) rgba(255, 28, 56, calc(0.5 + var(--heat) * 0.5)));
-      transition: stroke-dashoffset 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      stroke-width: calc(3.6px + var(--heat) * 2.2px);
+      filter: drop-shadow(0 0 calc(6px + var(--heat) * 16px) rgba(255, 28, 56, calc(0.55 + var(--heat) * 0.45)));
+    }
+    .ee-orbit-seg.is-cur {
+      stroke: #fff2f4;
+      stroke-width: calc(4.8px + var(--heat) * 2.6px);
+      filter: drop-shadow(0 0 10px #ff223b) drop-shadow(0 0 calc(20px + var(--heat) * 26px) #ff1434);
+    }
+    @keyframes eePulseOut {
+      0% { transform: scale(0.96); opacity: 0.82; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    .ee-orbit-pulse {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 42, 70, 0.85);
+      box-shadow: 0 0 28px rgba(255, 36, 64, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ee-orbit-pulse.is-fire {
+      animation: eePulseOut 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .ee-orbit-tag {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      transform: translateX(-50%);
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 195, 200, calc(0.55 + var(--heat) * 0.45));
+      text-shadow: 0 0 14px rgba(255, 34, 60, calc(0.35 + var(--heat) * 0.65));
+      white-space: nowrap;
     }
     .ee-orbit-nums {
       position: absolute;
@@ -2714,25 +2755,37 @@
     </div>
   </div>
 
-  <!-- Kinetic Orbital 1..10 Counter Ring Wrapping 3D Emblem / Chrome Core -->
+  <!-- Kinetic Machined Optical 1..10 Bezel Wrapping 3D Emblem / Chrome Core -->
   <div class="ee-orbit-hud" id="eeOrbitHud" aria-live="polite">
     <div class="ee-orbit-ring" id="eeOrbitRing">
+      <div class="ee-orbit-pulse" id="eeOrbitPulse" aria-hidden="true"></div>
       <svg class="ee-orbit-svg" viewBox="0 0 420 420" aria-hidden="true">
         <circle class="ee-orbit-track" cx="210" cy="210" r="200" />
-        <circle class="ee-orbit-arc" id="eeOrbitArc" cx="210" cy="210" r="200" />
+        <circle class="ee-orbit-subtrack" cx="210" cy="210" r="184" />
+        <circle class="ee-orbit-seg" data-seg="1" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="0" />
+        <circle class="ee-orbit-seg" data-seg="2" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-120.6" />
+        <circle class="ee-orbit-seg" data-seg="3" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-241.3" />
+        <circle class="ee-orbit-seg" data-seg="4" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-361.9" />
+        <circle class="ee-orbit-seg" data-seg="5" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-482.5" />
+        <circle class="ee-orbit-seg" data-seg="6" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-603.2" />
+        <circle class="ee-orbit-seg" data-seg="7" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-723.8" />
+        <circle class="ee-orbit-seg" data-seg="8" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-844.5" />
+        <circle class="ee-orbit-seg" data-seg="9" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-965.1" />
+        <circle class="ee-orbit-seg" data-seg="10" cx="210" cy="210" r="192" stroke-dasharray="106 1101" stroke-dashoffset="-1085.7" />
       </svg>
       <div class="ee-orbit-nums" id="eeOrbitNums">
-        <span class="ee-orb-num" data-n="1" style="--ang:0deg">1</span>
-        <span class="ee-orb-num" data-n="2" style="--ang:36deg">2</span>
-        <span class="ee-orb-num" data-n="3" style="--ang:72deg">3</span>
-        <span class="ee-orb-num" data-n="4" style="--ang:108deg">4</span>
-        <span class="ee-orb-num" data-n="5" style="--ang:144deg">5</span>
-        <span class="ee-orb-num" data-n="6" style="--ang:180deg">6</span>
-        <span class="ee-orb-num" data-n="7" style="--ang:216deg">7</span>
-        <span class="ee-orb-num" data-n="8" style="--ang:252deg">8</span>
-        <span class="ee-orb-num" data-n="9" style="--ang:288deg">9</span>
-        <span class="ee-orb-num" data-n="10" style="--ang:324deg">10</span>
+        <span class="ee-orb-num" data-n="1" style="--ang:18deg">01</span>
+        <span class="ee-orb-num" data-n="2" style="--ang:54deg">02</span>
+        <span class="ee-orb-num" data-n="3" style="--ang:90deg">03</span>
+        <span class="ee-orb-num" data-n="4" style="--ang:126deg">04</span>
+        <span class="ee-orb-num" data-n="5" style="--ang:162deg">05</span>
+        <span class="ee-orb-num" data-n="6" style="--ang:198deg">06</span>
+        <span class="ee-orb-num" data-n="7" style="--ang:234deg">07</span>
+        <span class="ee-orb-num" data-n="8" style="--ang:270deg">08</span>
+        <span class="ee-orb-num" data-n="9" style="--ang:306deg">09</span>
+        <span class="ee-orb-num" data-n="10" style="--ang:342deg">10</span>
       </div>
+      <div class="ee-orbit-tag" id="eeOrbitTag">TORQUE · 01 / 10</div>
     </div>
   </div>
 
@@ -4343,12 +4396,12 @@
         if (typeof THREE === 'undefined' || !canvas) return;
         const isMobile = isMobileBoot;
         const rawDPR = window.devicePixelRatio || 1;
-        const cappedPR = Math.min(rawDPR, isMobile ? 2.25 : 2.0);
+        const cappedPR = Math.min(rawDPR, isMobile ? 2.6 : 2.25);
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
         renderer.setPixelRatio(cappedPR);
         renderer.setSize(window.innerWidth, window.innerHeight, false);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.14;
+        renderer.toneMappingExposure = 1.18;
         const maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy());
 
         const scene = new THREE.Scene();
@@ -4407,8 +4460,8 @@
         nebPlane.renderOrder = -100;
         scene.add(nebPlane);
 
-        /* ---- A1. LIVING WORLD-REACTIVE WEATHER PARTICLES (EMBERS / RAIN / SNOW / SPARKS!) ---- */
-        const pCount = isMobile ? 420 : 920;
+        /* ---- A1. LIVING WORLD-REACTIVE WEATHER PARTICLES (FULL-HD DENSE EMBERS / RAIN / SNOW / SPARKS!) ---- */
+        const pCount = isMobile ? 760 : 1450;
         const pPos = new Float32Array(pCount * 3);
         const pSizes = new Float32Array(pCount);
         const pSeeds = new Float32Array(pCount);
@@ -4486,8 +4539,8 @@
         });
         scene.add(new THREE.Points(pGeo, pMat));
 
-        /* ---- A2. 100% GPU HYPERSPACE WARP SPEED-STREAKS (ZERO CPU LOOP / ZERO BUFFER UPLOADS!) ---- */
-        const sCount = isMobile ? 52 : 110;
+        /* ---- A2. 100% GPU HYPERSPACE WARP SPEED-STREAKS (HIGH-DETAIL FULL HD!) ---- */
+        const sCount = isMobile ? 96 : 168;
         const streakPos = new Float32Array(sCount * 6);
         const streakStretch = new Float32Array(sCount * 2);
         for (let i = 0; i < sCount; i++) {
@@ -4526,23 +4579,26 @@
         streakLines.visible = false;
         scene.add(streakLines);
 
-        /* ---- B. DILATING 3D OPTICAL ARRI APERTURE GATES (COUNTER-ROTATE & EXPAND AS YOU FLY THROUGH!) ---- */
+        /* ---- B. DILATING 3D OPTICAL ARRI APERTURE GATES (HIGH-DETAIL COUNTER-ROTATING CORRIDOR!) ---- */
         const apertureGates = [];
-        const gateRingGeo = new THREE.RingGeometry(8.15, 8.21, isMobile ? 48 : 64, 1, 0, Math.PI * 1.45);
-        const gateArcGeo = new THREE.RingGeometry(8.45, 8.50, isMobile ? 32 : 48, 1, Math.PI * 0.2, Math.PI * 0.55);
-        const gateMat = new THREE.MeshBasicMaterial({ color: 0xf4f0e8, transparent: true, opacity: 0.11, side: THREE.DoubleSide });
-        const gateAccentMat = new THREE.MeshBasicMaterial({ color: 0xe58834, transparent: true, opacity: 0.16, side: THREE.DoubleSide });
-        const stepZ = isMobile ? 20 : 14;
+        const gateRingGeo = new THREE.RingGeometry(8.15, 8.21, isMobile ? 72 : 96, 1, 0, Math.PI * 1.45);
+        const gateArcGeo = new THREE.RingGeometry(8.46, 8.52, isMobile ? 48 : 64, 1, Math.PI * 0.2, Math.PI * 0.55);
+        const gateInnerGeo = new THREE.RingGeometry(7.72, 7.75, isMobile ? 56 : 72, 1, Math.PI * 0.75, Math.PI * 0.85);
+        const gateMat = new THREE.MeshBasicMaterial({ color: 0xf4f0e8, transparent: true, opacity: 0.14, side: THREE.DoubleSide });
+        const gateAccentMat = new THREE.MeshBasicMaterial({ color: 0xe58834, transparent: true, opacity: 0.21, side: THREE.DoubleSide });
+        const stepZ = isMobile ? 14 : 11;
         for (let z = -2; z >= -202; z -= stepZ) {
           const gg = new THREE.Group();
           gg.position.set(0, 0, z);
           const m1 = new THREE.Mesh(gateRingGeo, gateMat);
           const m2 = new THREE.Mesh(gateArcGeo, gateAccentMat);
+          const m3 = new THREE.Mesh(gateInnerGeo, gateMat);
           m1.rotation.z = z * 0.12;
           m2.rotation.z = -z * 0.18;
-          gg.add(m1, m2);
+          m3.rotation.z = z * 0.24;
+          gg.add(m1, m2, m3);
           scene.add(gg);
-          apertureGates.push({ group: gg, m1, m2, z, dir: (Math.abs(z) % 28 === 0 ? 1 : -1) });
+          apertureGates.push({ group: gg, m1, m2, z, dir: (Math.abs(z) % 22 === 0 ? 1 : -1) });
         }
 
         /* ---- C. STATION 00 · SCULPTED 3D CHROME EMBLEM + ORBITING STARLIGHT SPARKS + BREAKTHROUGH RING ---- */
@@ -5452,11 +5508,12 @@
           dragLastX = e.clientX;
           dragLastY = e.clientY;
           if (dragMode === 'lab') {
-            labSpinVel += dx * 0.011;
+            labSpinVel += dx * 0.013;
             labTiltVelX += dy * 0.008;
             labTiltX = Math.max(-0.85, Math.min(0.85, labTiltX + dy * 0.0045));
           } else if (dragMode === 'emblem') {
-            emblemSpinVel += dx * 0.013;
+            // Pure horizontal impulse so coin spins straight & true along Y-axis with zero wobble!
+            emblemSpinVel += dx * 0.0165;
           }
         });
         const releasePointer = () => {
@@ -5629,12 +5686,16 @@
           curWeather = damp(curWeather, targetWeatherMode, 3.5, dt);
           pMat.uniforms.uWeather.value = Math.round(curWeather);
 
-          // Velvet hydraulic flywheel spin on 3D Emblem (tracks exact 360° revolutions + live speed for crimson orbital numbers!)
-          const emblemDelta = emblemSpinVel * dt * 2.55;
+          // TRUE Zero-Gravity Titanium Flywheel Physics on 3D Emblem (NEVER reverses mid-spin!)
+          const emblemDelta = emblemSpinVel * dt * 3.1;
           emblemSpinAng += emblemDelta;
-          if (Math.abs(emblemSpinVel) > 0.28 && activeStationIdx === 0) addSecretSpin(emblemDelta * 1.15, Math.abs(emblemSpinVel));
-          emblemSpinVel *= Math.pow(0.28, dt);
-          if (!dragMode) emblemSpinAng *= Math.pow(0.22, dt);
+          if (Math.abs(emblemSpinVel) > 0.22 && activeStationIdx === 0) addSecretSpin(emblemDelta * 1.05, Math.abs(emblemSpinVel));
+          emblemSpinVel *= Math.pow(0.36, dt);
+          // Only gently align to the NEAREST upright 360° face AFTER the coin nearly finishes coasting!
+          if (!dragMode && Math.abs(emblemSpinVel) < 0.24) {
+            const nearestFace = Math.round(emblemSpinAng / (Math.PI * 2)) * Math.PI * 2;
+            emblemSpinAng = damp(emblemSpinAng, nearestFace, 2.6, dt);
+          }
 
           lookX = damp(lookX, targetLookX, 5.2, dt);
           lookY = damp(lookY, targetLookY, 5.2, dt);
@@ -6125,13 +6186,22 @@
       (() => {
         const eeOrbitHud = document.getElementById('eeOrbitHud');
         const eeOrbitRing = document.getElementById('eeOrbitRing');
-        const eeOrbitArc = document.getElementById('eeOrbitArc');
+        const eeOrbitPulse = document.getElementById('eeOrbitPulse');
+        const eeOrbitTag = document.getElementById('eeOrbitTag');
+        const eeOrbitSegs = eeOrbitHud ? Array.from(eeOrbitHud.querySelectorAll('.ee-orbit-seg')) : [];
         const eeOrbNums = eeOrbitHud ? Array.from(eeOrbitHud.querySelectorAll('.ee-orb-num')) : [];
         const eeBhLayer = document.getElementById('eeBhLayer');
         const eeBhCanvas = document.getElementById('eeBhCanvas');
         const eeHoloCard = document.getElementById('eeHoloCard');
         const eeClapLayer = document.getElementById('eeClapLayer');
         const eeSparksCanvas = document.getElementById('eeSparksCanvas');
+        // Preload all 6 real studio film posters so the Black Hole physically sucks ALL 6 VIDEOS IN on ANY station!
+        const eeFilmImgs = WORLD_FILMS.map((f) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = f.poster;
+          return { img: im, title: (f.en && f.en.title) || f.id, ratio: (f.w && f.h) ? (f.w / f.h) : 1.77 };
+        });
         let spinHideTimer = null;
         let lastSpinStep = 0;
         let orbRingDeg = 0;
@@ -6305,66 +6375,89 @@
 
         window.__updateSpinGauge = (spins, speed01 = 0, deltaRad = 0) => {
           if (!eeOrbitHud || !eeOrbitRing) return;
-          if (spins < 0.45) {
+          if (spins < 0.35) {
             eeOrbitHud.classList.remove('is-on');
             lastSpinStep = 0;
             return;
           }
           const n = Math.min(10, Math.max(1, Math.floor(spins)));
           const progress = Math.min(1, spins / 10);
-          // Smooth velocity + progress crimson heat (0..1): faster spin = brighter blazing crimson!
-          const targetHeat = Math.min(1, progress * 0.55 + speed01 * 0.65);
-          orbHeatSmooth += (targetHeat - orbHeatSmooth) * 0.22;
-          orbRingDeg = (orbRingDeg + deltaRad * 6.5) % 360;
+          // Smooth velocity + progress crimson heat (0..1): faster spin = blazing neon crimson optical bezel!
+          const targetHeat = Math.min(1, progress * 0.52 + speed01 * 0.72);
+          orbHeatSmooth += (targetHeat - orbHeatSmooth) * 0.2;
+          orbRingDeg = (orbRingDeg + deltaRad * 5.2) % 360;
 
           eeOrbitHud.classList.add('is-on');
           eeOrbitRing.style.setProperty('--heat', orbHeatSmooth.toFixed(3));
           eeOrbitRing.style.setProperty('--ring-rot', orbRingDeg.toFixed(2) + 'deg');
-          if (eeOrbitArc) eeOrbitArc.style.strokeDashoffset = (1256 * (1 - progress)).toFixed(1);
 
+          for (let i = 0; i < eeOrbitSegs.length; i++) {
+            const num = i + 1;
+            eeOrbitSegs[i].classList.toggle('is-lit', num <= n);
+            eeOrbitSegs[i].classList.toggle('is-cur', num === n);
+          }
           for (let i = 0; i < eeOrbNums.length; i++) {
             const num = i + 1;
             const el = eeOrbNums[i];
             el.classList.toggle('is-lit', num <= n);
             el.classList.toggle('is-cur', num === n);
           }
+          if (eeOrbitTag) {
+            const padN = String(n).padStart(2, '0');
+            eeOrbitTag.textContent = n >= 8
+              ? (lang === 'ru' ? `СИНГУЛЯРНОСТЬ · ${padN} / 10` : `CRITICAL · ${padN} / 10`)
+              : (lang === 'ru' ? `ОБОРОТ · ${padN} / 10` : `TORQUE · ${padN} / 10`);
+          }
 
           if (n > lastSpinStep) {
             lastSpinStep = n;
             haptic(n >= 8 ? 'confirm' : 'tick', true);
             playSpinStepTone(n, orbHeatSmooth);
+            if (eeOrbitPulse) {
+              eeOrbitPulse.classList.remove('is-fire');
+              void eeOrbitPulse.offsetWidth;
+              eeOrbitPulse.classList.add('is-fire');
+            }
           }
 
           clearTimeout(spinHideTimer);
           spinHideTimer = setTimeout(() => {
             eeOrbitHud.classList.remove('is-on');
             lastSpinStep = 0;
-          }, 3400);
+          }, 3600);
         };
 
-        // Cinematic 60-120fps Interstellar Star-Suction Black Hole Vortex + Luminous Spiral Accretion + Crystal Shards
+        // Cinematic Full-HD Interstellar Black Hole Vortex: 260 Spiraling Stars + ALL 6 REAL VIDEOS PHYSICALLY SUCKED IN!
         function startBhVortex() {
           if (!eeBhCanvas) return;
           const ctx = eeBhCanvas.getContext('2d');
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.25);
           const resize = () => {
             eeBhCanvas.width = Math.floor(window.innerWidth * dpr);
             eeBhCanvas.height = Math.floor(window.innerHeight * dpr);
           };
           resize();
 
-          // 220 luminous stars smoothly accelerating along golden-spiral suction paths into the black hole!
-          const stars = Array.from({ length: 220 }, (_, i) => ({
+          // 260 luminous stars smoothly accelerating along golden-spiral suction paths into the black hole!
+          const stars = Array.from({ length: 260 }, (_, i) => ({
             ang: Math.random() * Math.PI * 2,
-            rad: 0.16 + Math.pow(Math.random(), 0.72) * 0.88,
-            spd: 0.55 + Math.random() * 1.55,
-            sz: 0.9 + Math.random() * 2.1,
-            tint: i % 5 === 0 ? [255, 110, 128] : (i % 4 === 0 ? [155, 224, 255] : [255, 248, 238])
+            rad: 0.16 + Math.pow(Math.random(), 0.7) * 0.92,
+            spd: 0.58 + Math.random() * 1.65,
+            sz: 0.95 + Math.random() * 2.2,
+            tint: i % 5 === 0 ? [255, 96, 120] : (i % 4 === 0 ? [150, 224, 255] : [255, 248, 238])
           }));
 
-          // Floating translucent crystal shards drifting in zero-G along the diagonal fracture
-          const glassShards = Array.from({ length: 14 }, (_, i) => ({
-            t: 0.12 + (i / 14) * 0.78,
+          // All 6 Real Studio Video Cards launching inward from viewport perimeter & getting violently spaghettified & swallowed!
+          const suckedCards = eeFilmImgs.map((fi, idx) => ({
+            fi,
+            baseAng: (idx / Math.max(1, eeFilmImgs.length)) * Math.PI * 2 + 0.35,
+            delay: idx * 0.11,
+            dur: 1.55 + (idx % 2) * 0.22,
+            loopCycle: 4.8 + idx * 0.35
+          }));
+
+          const glassShards = Array.from({ length: 16 }, (_, i) => ({
+            t: 0.12 + (i / 16) * 0.78,
             offX: (Math.random() - 0.5) * 85,
             offY: (Math.random() - 0.5) * 60,
             sz: 8 + Math.random() * 18,
@@ -6375,77 +6468,73 @@
           const t0 = performance.now();
           const loop = (now) => {
             const elapsed = (now - t0) * 0.001;
-            // Silky cinematic ramp-in (0 -> 1 over 1.25 seconds!)
-            const easeIn = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 1.25), 3));
+            const easeIn = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 1.15), 3));
             const w = eeBhCanvas.width, h = eeBhCanvas.height;
             const cx = w * 0.5, cy = h * 0.5;
             const maxR = Math.hypot(w, h) * 0.58;
+            const minSide = Math.min(w, h);
             ctx.clearRect(0, 0, w, h);
 
-            // Velvet deep-space darkening
+            // 1) Velvet deep-space gravitational shadow
             const bg = ctx.createRadialGradient(cx, cy, maxR * 0.03, cx, cy, maxR);
-            bg.addColorStop(0, `rgba(0,0,0,${(0.96 * easeIn).toFixed(2)})`);
-            bg.addColorStop(0.22, `rgba(26,5,11,${(0.90 * easeIn).toFixed(2)})`);
-            bg.addColorStop(0.54, `rgba(5,5,12,${(0.76 * easeIn).toFixed(2)})`);
-            bg.addColorStop(1, `rgba(2,2,5,${(0.54 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0, `rgba(0,0,0,${(0.98 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.22, `rgba(28,5,12,${(0.92 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.55, `rgba(5,5,12,${(0.80 * easeIn).toFixed(2)})`);
+            bg.addColorStop(1, `rgba(2,2,5,${(0.62 * easeIn).toFixed(2)})`);
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, w, h);
 
             ctx.save();
             ctx.translate(cx, cy);
 
-            // 1) Soft volumetric nebula accretion swirl (smooth slow rotation)
+            // 2) Volumetric Swirling Crimson-Silver Accretion Arms
             ctx.save();
-            ctx.rotate(elapsed * 0.32);
-            for (let arm = 0; arm < 4; arm++) {
+            ctx.rotate(elapsed * 0.36);
+            for (let arm = 0; arm < 5; arm++) {
               ctx.save();
-              ctx.rotate((arm / 4) * Math.PI * 2);
-              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.18, 0, maxR * 0.42);
-              armG.addColorStop(0, arm % 2 === 0 ? `rgba(255,44,74,${(0.28 * easeIn).toFixed(2)})` : `rgba(218,236,255,${(0.18 * easeIn).toFixed(2)})`);
-              armG.addColorStop(0.52, arm % 2 === 0 ? `rgba(175,26,54,${(0.10 * easeIn).toFixed(2)})` : `rgba(92,202,255,${(0.08 * easeIn).toFixed(2)})`);
+              ctx.rotate((arm / 5) * Math.PI * 2);
+              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.19, 0, maxR * 0.44);
+              armG.addColorStop(0, arm % 2 === 0 ? `rgba(255,40,72,${(0.32 * easeIn).toFixed(2)})` : `rgba(220,238,255,${(0.20 * easeIn).toFixed(2)})`);
+              armG.addColorStop(0.52, arm % 2 === 0 ? `rgba(175,24,52,${(0.12 * easeIn).toFixed(2)})` : `rgba(90,204,255,${(0.09 * easeIn).toFixed(2)})`);
               armG.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.fillStyle = armG;
               ctx.beginPath();
-              ctx.ellipse(maxR * 0.15, 0, maxR * 0.38, maxR * 0.13, 0.32, 0, Math.PI * 2);
+              ctx.ellipse(maxR * 0.16, 0, maxR * 0.40, maxR * 0.14, 0.34, 0, Math.PI * 2);
               ctx.fill();
               ctx.restore();
             }
             ctx.restore();
 
-            // 2) 220 REAL Stars Physically Spiraling & Stretching Into the Black Hole Event Horizon!
-            const coreR = Math.min(w, h) * (0.04 + 0.115 * easeIn + Math.sin(elapsed * 3.8) * 0.004);
+            // 3) 260 Spiraling Stars Accelerating & Stretching Into Event Horizon
+            const coreR = minSide * (0.045 + 0.125 * easeIn + Math.sin(elapsed * 3.8) * 0.004);
             for (let i = 0; i < stars.length; i++) {
               const s = stars[i];
-              // Gravitational acceleration: speeds up dramatically as radius approaches event horizon!
-              const invR = 1.0 / Math.max(0.12, s.rad);
-              const dAng = (0.0065 + invR * 0.0058) * s.spd * (0.4 + 0.6 * easeIn);
-              const dRad = (0.0014 + invR * 0.0011) * s.spd * (0.35 + 0.65 * easeIn);
+              const invR = 1.0 / Math.max(0.11, s.rad);
+              const dAng = (0.0072 + invR * 0.0062) * s.spd * (0.4 + 0.6 * easeIn);
+              const dRad = (0.0016 + invR * 0.0012) * s.spd * (0.35 + 0.65 * easeIn);
               const prevAng = s.ang;
               const prevRad = s.rad;
               s.ang += dAng;
               s.rad -= dRad;
-              if (s.rad < 0.085) {
-                s.rad = 0.88 + Math.random() * 0.16;
+              if (s.rad < 0.08) {
+                s.rad = 0.88 + Math.random() * 0.18;
                 s.ang = Math.random() * Math.PI * 2;
                 continue;
               }
-              const r1 = prevRad * maxR;
-              const r2 = s.rad * maxR;
+              const r1 = prevRad * maxR, r2 = s.rad * maxR;
               const x1 = Math.cos(prevAng) * r1, y1 = Math.sin(prevAng) * r1;
-              // Stretch tail longer near the horizon (relativistic spaghettification!)
-              const tailAng = prevAng - dAng * (4.2 + invR * 2.4);
-              const tailR = (prevRad + dRad * 3.2) * maxR;
+              const tailAng = prevAng - dAng * (4.4 + invR * 2.5);
+              const tailR = (prevRad + dRad * 3.4) * maxR;
               const x0 = Math.cos(tailAng) * tailR, y0 = Math.sin(tailAng) * tailR;
               const x2 = Math.cos(s.ang) * r2, y2 = Math.sin(s.ang) * r2;
 
-              // Warm crimson-gold redshift right as stars cross the photon ring!
-              const nearHor = Math.max(0, 1 - (s.rad - 0.085) / 0.24);
+              const nearHor = Math.max(0, 1 - (s.rad - 0.08) / 0.25);
               const rr = Math.round(s.tint[0] + (255 - s.tint[0]) * nearHor);
-              const gg = Math.round(s.tint[1] * (1 - nearHor * 0.55));
-              const bb = Math.round(s.tint[2] * (1 - nearHor * 0.72));
-              const alpha = Math.min(0.95, Math.sin(Math.min(1, s.rad) * Math.PI) * 1.15) * easeIn;
+              const gg = Math.round(s.tint[1] * (1 - nearHor * 0.58));
+              const bb = Math.round(s.tint[2] * (1 - nearHor * 0.74));
+              const alpha = Math.min(0.96, Math.sin(Math.min(1, s.rad) * Math.PI) * 1.18) * easeIn;
 
-              ctx.strokeStyle = `rgba(${rr},${gg},${bb},${(alpha * 0.72).toFixed(2)})`;
+              ctx.strokeStyle = `rgba(${rr},${gg},${bb},${(alpha * 0.76).toFixed(2)})`;
               ctx.lineWidth = s.sz * dpr;
               ctx.lineCap = 'round';
               ctx.beginPath();
@@ -6453,45 +6542,94 @@
               ctx.quadraticCurveTo(x1, y1, x2, y2);
               ctx.stroke();
 
-              // Crisp bright star head
               ctx.fillStyle = `rgba(255,252,248,${alpha.toFixed(2)})`;
               ctx.beginPath();
               ctx.arc(x2, y2, s.sz * 0.78 * dpr, 0, Math.PI * 2);
               ctx.fill();
             }
 
-            // 3) Interstellar Photon Ring + Warped Accretion Halo + Pitch-Black Singularity Sphere
-            const rim = ctx.createRadialGradient(0, 0, coreR * 0.86, 0, 0, coreR * 2.65);
+            // 4) ALL 6 REAL STUDIO VIDEO CARDS PHYSICALLY SPIRALING, STRETCHING & GETTING SWALLOWED BY THE BLACK HOLE!
+            for (let i = 0; i < suckedCards.length; i++) {
+              const sc = suckedCards[i];
+              const localT = elapsed - sc.delay;
+              if (localT < 0) continue;
+              // Continuous majestic vortex waves (initial rapid dramatic swallow, then slower ambient orbit-suction waves!)
+              const phaseT = localT < sc.dur ? (localT / sc.dur) : (((localT - sc.dur) % sc.loopCycle) / sc.loopCycle);
+              if (localT >= sc.dur && phaseT > 0.62) continue;
+              const u = localT < sc.dur ? phaseT : (phaseT / 0.62);
+              const accel = u * u * u; // Accelerates violently as it nears the event horizon!
+              const rad = maxR * (0.86 * (1 - accel * 0.94));
+              const ang = sc.baseAng + u * u * 3.65;
+              const vx = Math.cos(ang) * rad;
+              const vy = Math.sin(ang) * rad * (h < w ? 0.76 : 0.92);
+
+              const cardW = minSide * (sc.fi.ratio > 1 ? 0.29 : 0.175) * (1 - accel * 0.86);
+              const cardH = cardW / Math.max(0.55, Math.min(1.85, sc.fi.ratio));
+              if (cardW < 8 || cardH < 8) continue;
+
+              // Spaghettification: stretch radially toward center as card crosses photon ring!
+              const stretchX = 1 + accel * 1.45;
+              const squashY = Math.max(0.32, 1 - accel * 0.52);
+              const cardAlpha = Math.min(0.95, u * 4.5) * (1 - smoothstep(0.76, 1.0, u));
+
+              ctx.save();
+              ctx.translate(vx, vy);
+              ctx.rotate(ang + Math.PI * 0.5 + accel * 0.9);
+              ctx.scale(stretchX, squashY);
+              ctx.globalAlpha = cardAlpha;
+
+              // Glowing crimson-ice gravitational shear aura around card
+              ctx.shadowColor = accel > 0.45 ? 'rgba(255,36,68,0.85)' : 'rgba(120,215,255,0.45)';
+              ctx.shadowBlur = (14 + accel * 26) * dpr;
+              ctx.fillStyle = '#07070c';
+              ctx.fillRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH);
+
+              if (sc.fi.img && sc.fi.img.complete && sc.fi.img.naturalWidth > 0) {
+                ctx.drawImage(sc.fi.img, -cardW * 0.5, -cardH * 0.5, cardW, cardH);
+              }
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = accel > 0.4 ? 'rgba(255,95,120,0.85)' : 'rgba(243,240,234,0.65)';
+              ctx.lineWidth = 1.6 * dpr;
+              ctx.strokeRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH);
+              ctx.restore();
+            }
+
+            // 5) Interstellar Gravitational Lensing Photon Ring + Pitch-Black Event Horizon Sphere
+            const rim = ctx.createRadialGradient(0, 0, coreR * 0.84, 0, 0, coreR * 2.75);
             rim.addColorStop(0, 'rgba(0,0,0,1)');
-            rim.addColorStop(0.35, `rgba(255,46,72,${(0.92 * easeIn).toFixed(2)})`);
-            rim.addColorStop(0.52, `rgba(255,175,118,${(0.44 * easeIn).toFixed(2)})`);
-            rim.addColorStop(0.75, `rgba(115,212,255,${(0.14 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.34, `rgba(255,42,70,${(0.95 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.50, `rgba(255,178,120,${(0.50 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.74, `rgba(115,212,255,${(0.18 * easeIn).toFixed(2)})`);
             rim.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rim;
             ctx.beginPath();
-            ctx.arc(0, 0, coreR * 2.65, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 2.75, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.save();
-            ctx.rotate(-0.34);
-            ctx.strokeStyle = `rgba(255,226,205,${(0.48 * easeIn).toFixed(2)})`;
-            ctx.lineWidth = 2.0 * dpr;
+            ctx.rotate(-0.32);
+            ctx.strokeStyle = `rgba(255,228,205,${(0.58 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 2.4 * dpr;
             ctx.beginPath();
-            ctx.ellipse(0, 0, coreR * 2.05, coreR * 0.52, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, coreR * 2.15, coreR * 0.52, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = `rgba(255,70,98,${(0.45 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 1.6 * dpr;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, coreR * 1.48, coreR * 1.38, 0.2, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
 
-            // Pure black event horizon core with crisp white-hot inner lensing rim
             ctx.fillStyle = '#000000';
             ctx.beginPath();
             ctx.arc(0, 0, coreR * 0.94, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = `rgba(255,244,236,${(0.62 * easeIn).toFixed(2)})`;
-            ctx.lineWidth = 1.4 * dpr;
+            ctx.strokeStyle = `rgba(255,244,236,${(0.74 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 1.5 * dpr;
             ctx.stroke();
             ctx.restore();
 
-            // 4) Slow zero-G crystal shards along the diagonal glass fracture
+            // 6) Slow Zero-G Crystal Shards Along Diagonal Glass Fracture
             if (eeBhLayer.classList.contains('is-split')) {
               for (let i = 0; i < glassShards.length; i++) {
                 const sh = glassShards[i];
@@ -6501,9 +6639,9 @@
                 ctx.save();
                 ctx.translate(sx, sy);
                 ctx.rotate(sh.rot + elapsed * sh.vrot);
-                ctx.fillStyle = 'rgba(235,244,255,0.11)';
-                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,95,118,0.62)' : 'rgba(138,228,255,0.62)';
-                ctx.lineWidth = 1.1 * dpr;
+                ctx.fillStyle = 'rgba(235,244,255,0.12)';
+                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,95,118,0.68)' : 'rgba(138,228,255,0.68)';
+                ctx.lineWidth = 1.15 * dpr;
                 ctx.beginPath();
                 ctx.moveTo(-sz * 0.6, -sz * 0.35);
                 ctx.lineTo(sz * 0.7, -sz * 0.1);
@@ -6531,10 +6669,10 @@
           haptic('thud', true);
           playBlackHoleSfx();
 
-          // Smooth velvet 1.15s gravitational pull-in of the 3D Emblem & Lab Video Shards!
+          // Smooth velvet 1.35s gravitational pull-in of the 3D Emblem & Lab Video Shards!
           const pullStart = performance.now();
           const rampPull = (now) => {
-            const p = Math.min(1, (now - pullStart) / 1150);
+            const p = Math.min(1, (now - pullStart) / 1350);
             const ease = p * p * (3 - 2 * p);
             if (typeof window.__setEeBhPull === 'function') window.__setEeBhPull(ease);
             if (p < 1 && window.__eeActive === 'bh') requestAnimationFrame(rampPull);
@@ -6545,20 +6683,20 @@
           eeBhLayer.setAttribute('aria-hidden', 'false');
           startBhVortex();
 
-          // Phase 2: Diagonal Glass Fracture once suction peaks (+1.05s)
+          // Phase 2: Diagonal Glass Fracture right as the 6 video cards are swallowed (+1.35s)
           setTimeout(() => {
             if (window.__eeActive !== 'bh') return;
             camRecoil = 0.85;
             haptic('thud', true);
             eeBhLayer.classList.add('is-split');
-          }, 1050);
+          }, 1350);
 
-          // Phase 3: Weightless Brushed-Titanium VIP Card Emergence (+1.55s)
+          // Phase 3: Weightless Brushed-Titanium VIP Card Emergence (+1.85s)
           setTimeout(() => {
             if (window.__eeActive !== 'bh') return;
             haptic('confirm', true);
             eeBhLayer.classList.add('is-card');
-          }, 1550);
+          }, 1850);
         };
 
         function closeBlackHole() {
