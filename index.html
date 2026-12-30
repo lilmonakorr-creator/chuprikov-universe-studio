@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>try{if('scrollRestoration'in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);}catch(e){}</script>
   <title>CHUPRIKOV UNIVERSE — 3D AI Cinema &amp; Creative Systems</title>
   <meta name="description" content="Fly through CHUPRIKOV UNIVERSE — 4K AI cinema, music videos, animated IP, and interactive AI software engineered under one roof." />
   <meta property="og:title" content="CHUPRIKOV UNIVERSE — AI Cinema & Creative Systems" />
@@ -2013,19 +2014,38 @@
     }
     .ee-split-l {
       clip-path: polygon(0 0, 68% 0, 28% 100%, 0 100%);
-      box-shadow: inset -2px 0 34px rgba(255, 42, 60, 0.28);
+      box-shadow: inset -3px 0 42px rgba(255, 42, 66, 0.36);
     }
     .ee-split-r {
       clip-path: polygon(68% 0, 100% 0, 100% 100%, 28% 100%);
-      box-shadow: inset 2px 0 34px rgba(96, 215, 255, 0.24);
+      box-shadow: inset 3px 0 42px rgba(96, 222, 255, 0.32);
     }
     .ee-bh-layer.is-split .ee-split-l {
       opacity: 1;
-      transform: translate3d(-20px, -11px, 0) rotate(-1.05deg) scale(1.01);
+      transform: translate3d(-26px, -14px, 0) rotate(-1.35deg) scale(1.015);
     }
     .ee-bh-layer.is-split .ee-split-r {
       opacity: 1;
-      transform: translate3d(20px, 11px, 0) rotate(1.05deg) scale(1.01);
+      transform: translate3d(26px, 14px, 0) rotate(1.35deg) scale(1.015);
+    }
+    @keyframes eeCrackFlashAnim {
+      0% { opacity: 0; }
+      14% { opacity: 0.92; }
+      45% { opacity: 0.34; }
+      100% { opacity: 0; }
+    }
+    .ee-crack-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        linear-gradient(122deg, transparent 41%, rgba(255, 46, 76, 0.42) 47.5%, rgba(255, 255, 255, 0.95) 50%, rgba(118, 228, 255, 0.42) 52.5%, transparent 59%),
+        radial-gradient(circle at 50% 50%, rgba(255, 232, 238, 0.45), transparent 52%);
+      mix-blend-mode: screen;
+    }
+    .ee-bh-layer.is-split .ee-crack-flash {
+      animation: eeCrackFlashAnim 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .ee-crack-svg {
       position: absolute;
@@ -2794,12 +2814,15 @@
     <canvas class="ee-bh-canvas" id="eeBhCanvas"></canvas>
     <div class="ee-split-half ee-split-l"></div>
     <div class="ee-split-half ee-split-r"></div>
+    <div class="ee-crack-flash" aria-hidden="true"></div>
     <svg class="ee-crack-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
       <polyline class="ee-crack-main" points="985,0 912,118 938,176 824,335 765,425 690,518 618,640 546,725 415,900" />
       <polyline class="ee-crack-branch" points="912,118 1068,172 1192,155" />
       <polyline class="ee-crack-branch" points="824,335 645,274 522,310" />
+      <polyline class="ee-crack-branch" points="765,425 942,388 1085,432" />
       <polyline class="ee-crack-branch" points="690,518 845,595 965,575" />
       <polyline class="ee-crack-branch" points="618,640 442,676 312,732" />
+      <polyline class="ee-crack-branch" points="546,725 662,796 742,865" />
     </svg>
     <div class="ee-bh-stage">
       <div class="ee-holo-card" id="eeHoloCard">
@@ -4169,6 +4192,40 @@
       function maxScroll() { return cachedMaxScroll; }
       window.addEventListener('resize', refreshMaxScroll, { passive: true });
 
+      // Bulletproof Start-at-Top Guard: prevents Desktop Chrome/Yandex/Edge scroll restoration from rocketing straight to Station 08 on open/reload!
+      let bootScrollLocked = !window.location.hash;
+      let bootLockUntil = performance.now() + 950;
+      let resetCameraBoot = null;
+      function unlockBootScroll() { bootScrollLocked = false; }
+      function enforceTopAtBoot() {
+        if (!bootScrollLocked) return;
+        refreshMaxScroll();
+        try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch {}
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        if (typeof resetCameraBoot === 'function') resetCameraBoot();
+      }
+      enforceTopAtBoot();
+      window.addEventListener('DOMContentLoaded', enforceTopAtBoot, { once: true });
+      window.addEventListener('load', () => {
+        enforceTopAtBoot();
+        setTimeout(enforceTopAtBoot, 60);
+      }, { once: true });
+      window.addEventListener('pageshow', (ev) => {
+        if (!window.location.hash && (ev.persisted || performance.now() < bootLockUntil)) {
+          bootScrollLocked = true;
+          bootLockUntil = performance.now() + 650;
+          enforceTopAtBoot();
+        }
+      });
+      window.addEventListener('wheel', unlockBootScroll, { passive: true, capture: true });
+      window.addEventListener('touchstart', unlockBootScroll, { passive: true, capture: true });
+      window.addEventListener('pointerdown', unlockBootScroll, { passive: true, capture: true });
+      window.addEventListener('keydown', (ev) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' ', 'Home', 'End', 'j', 'k'].includes(ev.key)) unlockBootScroll();
+      }, { passive: true, capture: true });
+
       function cinemaDwellStation(rawU) {
         const clamped = Math.max(0, Math.min(N_SEG, rawU));
         if (clamped >= N_SEG) return N_SEG;
@@ -4186,16 +4243,19 @@
       }
 
       function warpToStation(stIdx) {
+        unlockBootScroll();
         if (autoPilotOn) setAutoPilot(false);
         const idx = Math.max(0, Math.min(N_SEG, stIdx));
         tickSound(760, 0.045, 0.05);
         window.scrollTo({ top: Math.round((idx / N_SEG) * maxScroll()), behavior: 'smooth' });
       }
       window.__warpToStation = (idx) => {
+        unlockBootScroll();
         const c = Math.max(0, Math.min(N_SEG, idx));
         window.scrollTo(0, Math.round((c / N_SEG) * maxScroll()));
       };
       window.__warpToFrac = (frac) => {
+        unlockBootScroll();
         window.scrollTo(0, Math.round(Math.max(0, Math.min(1, frac)) * maxScroll()));
       };
 
@@ -4459,6 +4519,72 @@
         nebPlane.frustumCulled = false;
         nebPlane.renderOrder = -100;
         scene.add(nebPlane);
+
+        /* ---- A0.5. CRISP DEEP-SPACE AMBIENT STARFIELD (SUBTLE 70MM IMAX DEPTH · ZERO OVERLOAD!) ---- */
+        const starCount = isMobile ? 520 : 1050;
+        const starPos = new Float32Array(starCount * 3);
+        const starCol = new Float32Array(starCount * 3);
+        const starSz = new Float32Array(starCount);
+        const starPhase = new Float32Array(starCount);
+        for (let i = 0; i < starCount; i++) {
+          const r = 17.5 + Math.pow(Math.random(), 0.72) * 62.0;
+          const a = Math.random() * Math.PI * 2;
+          starPos[i * 3] = Math.cos(a) * r;
+          starPos[i * 3 + 1] = Math.sin(a) * r * (isMobile ? 1.05 : 0.72);
+          starPos[i * 3 + 2] = 28 - Math.random() * 270;
+          const isHero = Math.random() < 0.075;
+          starSz[i] = isHero ? (2.0 + Math.random() * 1.15) : (0.72 + Math.random() * 1.05);
+          starPhase[i] = Math.random() * 6.283;
+          const temp = Math.random();
+          if (temp < 0.64) {
+            starCol[i * 3] = 0.96; starCol[i * 3 + 1] = 0.97; starCol[i * 3 + 2] = 1.0;
+          } else if (temp < 0.84) {
+            starCol[i * 3] = 1.0; starCol[i * 3 + 1] = 0.86; starCol[i * 3 + 2] = 0.68;
+          } else {
+            starCol[i * 3] = 0.66; starCol[i * 3 + 1] = 0.85; starCol[i * 3 + 2] = 1.0;
+          }
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('aCol', new THREE.BufferAttribute(starCol, 3));
+        starGeo.setAttribute('aSize', new THREE.BufferAttribute(starSz, 1));
+        starGeo.setAttribute('aPhase', new THREE.BufferAttribute(starPhase, 1));
+        const starUniforms = { uTime: { value: 0 }, uWarp: { value: 0 }, uPR: { value: cappedPR } };
+        const starMat = new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          uniforms: starUniforms,
+          vertexShader: `
+            attribute vec3 aCol; attribute float aSize; attribute float aPhase;
+            uniform float uTime; uniform float uWarp; uniform float uPR;
+            varying vec3 vCol; varying float vAlpha; varying float vHero;
+            void main() {
+              vCol = aCol;
+              vHero = smoothstep(1.75, 2.4, aSize);
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              float dist = -mv.z;
+              float tw = 0.68 + 0.32 * sin(uTime * (0.95 + fract(aPhase) * 1.4) + aPhase * 6.0);
+              vAlpha = smoothstep(225.0, 32.0, dist) * smoothstep(2.5, 16.0, dist) * tw * (0.72 + uWarp * 0.28);
+              gl_PointSize = clamp(aSize * (34.0 / max(dist, 6.0)) * uPR * (1.0 + uWarp * 0.22), 1.15 * uPR, 6.5 * uPR);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            varying vec3 vCol; varying float vAlpha; varying float vHero;
+            void main() {
+              vec2 c = gl_PointCoord - 0.5;
+              float d = length(c);
+              if (d > 0.5) discard;
+              float core = exp(-d * d * 24.0);
+              float halo = pow(max(0.0, 1.0 - d * 2.0), 3.0) * 0.42;
+              float crossGlow = (exp(-abs(c.x) * 26.0) * exp(-abs(c.y) * 5.2) + exp(-abs(c.y) * 26.0) * exp(-abs(c.x) * 5.2)) * 0.45 * vHero;
+              float lum = core + halo + crossGlow;
+              gl_FragColor = vec4(mix(vCol, vec3(1.0), core * 0.65), min(1.0, lum * vAlpha));
+            }
+          `
+        });
+        const deepStars = new THREE.Points(starGeo, starMat);
+        deepStars.renderOrder = -95;
+        scene.add(deepStars);
 
         /* ---- A1. LIVING WORLD-REACTIVE WEATHER PARTICLES (FULL-HD DENSE EMBERS / RAIN / SNOW / SPARKS!) ---- */
         const pCount = isMobile ? 760 : 1450;
@@ -5611,6 +5737,15 @@
         let currentPos = 0, posVel = 0, prevZ = STATIONS[0].camZ, warpEnergy = 0, curWeather = 0;
         let filteredRawFrac = 0, smoothZVel = 0;
         let lastMachTxt = '', lastCineTcTxt = '', lastFrameTs = performance.now();
+        resetCameraBoot = () => {
+          currentPos = 0;
+          filteredRawFrac = 0;
+          posVel = 0;
+          prevZ = STATIONS[0].camZ;
+          smoothZVel = 0;
+          warpEnergy = 0;
+        };
+        if (bootScrollLocked) enforceTopAtBoot();
 
         function damp(cur, tgt, rate, dt) {
           return cur + (tgt - cur) * (1 - Math.exp(-rate * dt));
@@ -5624,9 +5759,20 @@
 
           const t = nowTs * 0.001;
 
+          // Kill any delayed Desktop browser scroll-restoration jump during initial boot window!
+          if (bootScrollLocked) {
+            if (nowTs >= bootLockUntil) {
+              bootScrollLocked = false;
+            } else if (!autoPilotOn && window.scrollY > 2) {
+              window.scrollTo(0, 0);
+              resetCameraBoot();
+            }
+          }
+
           // Zero-DOM-thrash In-Memory Auto-Pilot Cruise + Live 24fps Cinema Timecode!
           let rawFrac;
           if (autoPilotOn) {
+            unlockBootScroll();
             autoElapsed += dt;
             if (cineTcEl) {
               const totalF = Math.floor(autoElapsed * 24);
@@ -5808,6 +5954,8 @@
 
           pMat.uniforms.uTime.value = t;
           pMat.uniforms.uWarp.value = warpEnergy;
+          starUniforms.uTime.value = t;
+          starUniforms.uWarp.value = warpEnergy;
           const sOp = Math.max(0, (warpEnergy - 0.1) * 0.78);
           streakLines.visible = sOp > 0.01;
           if (streakLines.visible) {
@@ -6458,19 +6606,20 @@
             loopCycle: 4.8 + idx * 0.35
           }));
 
-          const glassShards = Array.from({ length: 16 }, (_, i) => ({
-            t: 0.12 + (i / 16) * 0.78,
-            offX: (Math.random() - 0.5) * 85,
-            offY: (Math.random() - 0.5) * 60,
-            sz: 8 + Math.random() * 18,
+          const glassShards = Array.from({ length: 24 }, (_, i) => ({
+            t: 0.08 + (i / 24) * 0.84,
+            offX: (Math.random() - 0.5) * 115,
+            offY: (Math.random() - 0.5) * 76,
+            sz: 7 + Math.random() * 20,
             rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.55
+            vrot: (Math.random() - 0.5) * 0.72,
+            glintPhase: Math.random() * Math.PI * 2
           }));
 
           const t0 = performance.now();
           const loop = (now) => {
             const elapsed = (now - t0) * 0.001;
-            const easeIn = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 1.15), 3));
+            const easeIn = Math.min(1, 1 - Math.pow(1 - Math.min(1, elapsed / 1.1), 3));
             const w = eeBhCanvas.width, h = eeBhCanvas.height;
             const cx = w * 0.5, cy = h * 0.5;
             const maxR = Math.hypot(w, h) * 0.58;
@@ -6479,41 +6628,61 @@
 
             // 1) Velvet deep-space gravitational shadow
             const bg = ctx.createRadialGradient(cx, cy, maxR * 0.03, cx, cy, maxR);
-            bg.addColorStop(0, `rgba(0,0,0,${(0.98 * easeIn).toFixed(2)})`);
-            bg.addColorStop(0.22, `rgba(28,5,12,${(0.92 * easeIn).toFixed(2)})`);
-            bg.addColorStop(0.55, `rgba(5,5,12,${(0.80 * easeIn).toFixed(2)})`);
-            bg.addColorStop(1, `rgba(2,2,5,${(0.62 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0, `rgba(0,0,0,${(0.99 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.22, `rgba(32,5,14,${(0.93 * easeIn).toFixed(2)})`);
+            bg.addColorStop(0.55, `rgba(5,5,13,${(0.82 * easeIn).toFixed(2)})`);
+            bg.addColorStop(1, `rgba(2,2,5,${(0.64 * easeIn).toFixed(2)})`);
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, w, h);
 
             ctx.save();
             ctx.translate(cx, cy);
 
+            // 1.5) Expanding Supersonic Gravitational Shockwave Ring right on Singularity Ignition!
+            if (elapsed < 0.95) {
+              const swP = elapsed / 0.95;
+              const swEase = 1 - Math.pow(1 - swP, 3);
+              const swR = minSide * 0.06 + swEase * maxR * 1.08;
+              const swAlpha = (1 - swP) * (1 - swP);
+              ctx.save();
+              ctx.strokeStyle = `rgba(255,62,92,${(swAlpha * 0.78).toFixed(2)})`;
+              ctx.lineWidth = (5.5 * (1 - swP * 0.75)) * dpr;
+              ctx.beginPath();
+              ctx.arc(0, 0, swR, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.strokeStyle = `rgba(145,232,255,${(swAlpha * 0.52).toFixed(2)})`;
+              ctx.lineWidth = (2.2 * (1 - swP * 0.6)) * dpr;
+              ctx.beginPath();
+              ctx.arc(0, 0, Math.max(4, swR - 8 * dpr), 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
             // 2) Volumetric Swirling Crimson-Silver Accretion Arms
             ctx.save();
-            ctx.rotate(elapsed * 0.36);
+            ctx.rotate(elapsed * 0.42);
             for (let arm = 0; arm < 5; arm++) {
               ctx.save();
               ctx.rotate((arm / 5) * Math.PI * 2);
-              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.19, 0, maxR * 0.44);
-              armG.addColorStop(0, arm % 2 === 0 ? `rgba(255,40,72,${(0.32 * easeIn).toFixed(2)})` : `rgba(220,238,255,${(0.20 * easeIn).toFixed(2)})`);
-              armG.addColorStop(0.52, arm % 2 === 0 ? `rgba(175,24,52,${(0.12 * easeIn).toFixed(2)})` : `rgba(90,204,255,${(0.09 * easeIn).toFixed(2)})`);
+              const armG = ctx.createRadialGradient(maxR * 0.14, 0, 0, maxR * 0.19, 0, maxR * 0.46);
+              armG.addColorStop(0, arm % 2 === 0 ? `rgba(255,44,76,${(0.36 * easeIn).toFixed(2)})` : `rgba(224,240,255,${(0.24 * easeIn).toFixed(2)})`);
+              armG.addColorStop(0.52, arm % 2 === 0 ? `rgba(182,24,54,${(0.14 * easeIn).toFixed(2)})` : `rgba(92,210,255,${(0.11 * easeIn).toFixed(2)})`);
               armG.addColorStop(1, 'rgba(0,0,0,0)');
               ctx.fillStyle = armG;
               ctx.beginPath();
-              ctx.ellipse(maxR * 0.16, 0, maxR * 0.40, maxR * 0.14, 0.34, 0, Math.PI * 2);
+              ctx.ellipse(maxR * 0.16, 0, maxR * 0.42, maxR * 0.145, 0.34, 0, Math.PI * 2);
               ctx.fill();
               ctx.restore();
             }
             ctx.restore();
 
             // 3) 260 Spiraling Stars Accelerating & Stretching Into Event Horizon
-            const coreR = minSide * (0.045 + 0.125 * easeIn + Math.sin(elapsed * 3.8) * 0.004);
+            const coreR = minSide * (0.048 + 0.128 * easeIn + Math.sin(elapsed * 3.8) * 0.004);
             for (let i = 0; i < stars.length; i++) {
               const s = stars[i];
               const invR = 1.0 / Math.max(0.11, s.rad);
-              const dAng = (0.0072 + invR * 0.0062) * s.spd * (0.4 + 0.6 * easeIn);
-              const dRad = (0.0016 + invR * 0.0012) * s.spd * (0.35 + 0.65 * easeIn);
+              const dAng = (0.0076 + invR * 0.0066) * s.spd * (0.4 + 0.6 * easeIn);
+              const dRad = (0.0017 + invR * 0.0013) * s.spd * (0.35 + 0.65 * easeIn);
               const prevAng = s.ang;
               const prevRad = s.rad;
               s.ang += dAng;
@@ -6525,8 +6694,8 @@
               }
               const r1 = prevRad * maxR, r2 = s.rad * maxR;
               const x1 = Math.cos(prevAng) * r1, y1 = Math.sin(prevAng) * r1;
-              const tailAng = prevAng - dAng * (4.4 + invR * 2.5);
-              const tailR = (prevRad + dRad * 3.4) * maxR;
+              const tailAng = prevAng - dAng * (4.8 + invR * 2.8);
+              const tailR = (prevRad + dRad * 3.8) * maxR;
               const x0 = Math.cos(tailAng) * tailR, y0 = Math.sin(tailAng) * tailR;
               const x2 = Math.cos(s.ang) * r2, y2 = Math.sin(s.ang) * r2;
 
@@ -6536,7 +6705,7 @@
               const bb = Math.round(s.tint[2] * (1 - nearHor * 0.74));
               const alpha = Math.min(0.96, Math.sin(Math.min(1, s.rad) * Math.PI) * 1.18) * easeIn;
 
-              ctx.strokeStyle = `rgba(${rr},${gg},${bb},${(alpha * 0.76).toFixed(2)})`;
+              ctx.strokeStyle = `rgba(${rr},${gg},${bb},${(alpha * 0.78).toFixed(2)})`;
               ctx.lineWidth = s.sz * dpr;
               ctx.lineCap = 'round';
               ctx.beginPath();
@@ -6550,39 +6719,67 @@
               ctx.fill();
             }
 
-            // 4) ALL 6 REAL STUDIO VIDEO CARDS PHYSICALLY SPIRALING, STRETCHING & GETTING SWALLOWED BY THE BLACK HOLE!
+            // 4) ALL 6 REAL STUDIO VIDEO CARDS + LUMINOUS TIDAL MOTION RIBBONS SPIRALING INTO THE BLACK HOLE!
+            const aspectY = h < w ? 0.76 : 0.92;
             for (let i = 0; i < suckedCards.length; i++) {
               const sc = suckedCards[i];
               const localT = elapsed - sc.delay;
               if (localT < 0) continue;
-              // Continuous majestic vortex waves (initial rapid dramatic swallow, then slower ambient orbit-suction waves!)
               const phaseT = localT < sc.dur ? (localT / sc.dur) : (((localT - sc.dur) % sc.loopCycle) / sc.loopCycle);
               if (localT >= sc.dur && phaseT > 0.62) continue;
               const u = localT < sc.dur ? phaseT : (phaseT / 0.62);
-              const accel = u * u * u; // Accelerates violently as it nears the event horizon!
-              const rad = maxR * (0.86 * (1 - accel * 0.94));
-              const ang = sc.baseAng + u * u * 3.65;
+              const accel = u * u * u;
+              const rad = maxR * (0.88 * (1 - accel * 0.94));
+              const ang = sc.baseAng + u * u * 3.85;
               const vx = Math.cos(ang) * rad;
-              const vy = Math.sin(ang) * rad * (h < w ? 0.76 : 0.92);
+              const vy = Math.sin(ang) * rad * aspectY;
 
-              const cardW = minSide * (sc.fi.ratio > 1 ? 0.29 : 0.175) * (1 - accel * 0.86);
+              const cardW = minSide * (sc.fi.ratio > 1 ? 0.30 : 0.18) * (1 - accel * 0.86);
               const cardH = cardW / Math.max(0.55, Math.min(1.85, sc.fi.ratio));
               if (cardW < 8 || cardH < 8) continue;
 
+              const cardAlpha = Math.min(0.96, u * 4.5) * (1 - smoothstep(0.78, 1.0, u));
+
+              // Glowing crimson-cyan gravitational tidal ribbon trailing behind each sucked video!
+              const uPrev = Math.max(0, u - 0.13);
+              const accPrev = uPrev * uPrev * uPrev;
+              const radPrev = maxR * (0.88 * (1 - accPrev * 0.94));
+              const angPrev = sc.baseAng + uPrev * uPrev * 3.85;
+              const px0 = Math.cos(angPrev) * radPrev;
+              const py0 = Math.sin(angPrev) * radPrev * aspectY;
+              const uMid = Math.max(0, u - 0.065);
+              const accMid = uMid * uMid * uMid;
+              const radMid = maxR * (0.88 * (1 - accMid * 0.94));
+              const angMid = sc.baseAng + uMid * uMid * 3.85;
+              const mx0 = Math.cos(angMid) * radMid;
+              const my0 = Math.sin(angMid) * radMid * aspectY;
+
+              const trailGrad = ctx.createLinearGradient(px0, py0, vx, vy);
+              trailGrad.addColorStop(0, 'rgba(95,212,255,0)');
+              trailGrad.addColorStop(0.55, `rgba(255,58,92,${(cardAlpha * (0.28 + accel * 0.45)).toFixed(2)})`);
+              trailGrad.addColorStop(1, `rgba(255,220,185,${(cardAlpha * (0.42 + accel * 0.45)).toFixed(2)})`);
+              ctx.save();
+              ctx.strokeStyle = trailGrad;
+              ctx.lineWidth = Math.max(2 * dpr, cardH * (0.24 - accel * 0.12));
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(px0, py0);
+              ctx.quadraticCurveTo(mx0, my0, vx, vy);
+              ctx.stroke();
+              ctx.restore();
+
               // Spaghettification: stretch radially toward center as card crosses photon ring!
-              const stretchX = 1 + accel * 1.45;
-              const squashY = Math.max(0.32, 1 - accel * 0.52);
-              const cardAlpha = Math.min(0.95, u * 4.5) * (1 - smoothstep(0.76, 1.0, u));
+              const stretchX = 1 + accel * 1.65;
+              const squashY = Math.max(0.28, 1 - accel * 0.56);
 
               ctx.save();
               ctx.translate(vx, vy);
-              ctx.rotate(ang + Math.PI * 0.5 + accel * 0.9);
+              ctx.rotate(ang + Math.PI * 0.5 + accel * 0.95);
               ctx.scale(stretchX, squashY);
               ctx.globalAlpha = cardAlpha;
 
-              // Glowing crimson-ice gravitational shear aura around card
-              ctx.shadowColor = accel > 0.45 ? 'rgba(255,36,68,0.85)' : 'rgba(120,215,255,0.45)';
-              ctx.shadowBlur = (14 + accel * 26) * dpr;
+              ctx.shadowColor = accel > 0.40 ? 'rgba(255,36,72,0.92)' : 'rgba(115,218,255,0.52)';
+              ctx.shadowBlur = (16 + accel * 30) * dpr;
               ctx.fillStyle = '#07070c';
               ctx.fillRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH);
 
@@ -6590,64 +6787,104 @@
                 ctx.drawImage(sc.fi.img, -cardW * 0.5, -cardH * 0.5, cardW, cardH);
               }
               ctx.shadowBlur = 0;
-              ctx.strokeStyle = accel > 0.4 ? 'rgba(255,95,120,0.85)' : 'rgba(243,240,234,0.65)';
-              ctx.lineWidth = 1.6 * dpr;
+              ctx.strokeStyle = accel > 0.35 ? 'rgba(255,105,132,0.92)' : 'rgba(243,240,234,0.72)';
+              ctx.lineWidth = 1.7 * dpr;
               ctx.strokeRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH);
               ctx.restore();
+
+              // Bright ionization flash on the photon ring rim as each video gets swallowed!
+              if (u > 0.72 && u < 0.96) {
+                const flareP = Math.sin(((u - 0.72) / 0.24) * Math.PI);
+                const fx = Math.cos(ang) * coreR * 1.12;
+                const fy = Math.sin(ang) * coreR * 1.12;
+                const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, coreR * 0.72);
+                fg.addColorStop(0, `rgba(255,248,240,${(flareP * 0.85).toFixed(2)})`);
+                fg.addColorStop(0.45, `rgba(255,48,82,${(flareP * 0.48).toFixed(2)})`);
+                fg.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = fg;
+                ctx.beginPath();
+                ctx.arc(fx, fy, coreR * 0.72, 0, Math.PI * 2);
+                ctx.fill();
+              }
             }
 
-            // 5) Interstellar Gravitational Lensing Photon Ring + Pitch-Black Event Horizon Sphere
-            const rim = ctx.createRadialGradient(0, 0, coreR * 0.84, 0, 0, coreR * 2.75);
+            // 5) Interstellar Gargantua Double-Lensed Accretion Disc + Event Horizon Sphere
+            const rim = ctx.createRadialGradient(0, 0, coreR * 0.82, 0, 0, coreR * 2.95);
             rim.addColorStop(0, 'rgba(0,0,0,1)');
-            rim.addColorStop(0.34, `rgba(255,42,70,${(0.95 * easeIn).toFixed(2)})`);
-            rim.addColorStop(0.50, `rgba(255,178,120,${(0.50 * easeIn).toFixed(2)})`);
-            rim.addColorStop(0.74, `rgba(115,212,255,${(0.18 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.32, `rgba(255,42,74,${(0.96 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.48, `rgba(255,186,125,${(0.56 * easeIn).toFixed(2)})`);
+            rim.addColorStop(0.72, `rgba(112,216,255,${(0.22 * easeIn).toFixed(2)})`);
             rim.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = rim;
             ctx.beginPath();
-            ctx.arc(0, 0, coreR * 2.75, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 2.95, 0, Math.PI * 2);
             ctx.fill();
 
+            // Upper & lower gravitationally bent photon arches (Gargantua lensing signature!)
             ctx.save();
-            ctx.rotate(-0.32);
-            ctx.strokeStyle = `rgba(255,228,205,${(0.58 * easeIn).toFixed(2)})`;
-            ctx.lineWidth = 2.4 * dpr;
+            ctx.rotate(-0.24);
+            // Back / lensed upper halo arch
+            ctx.strokeStyle = `rgba(255,198,148,${(0.56 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 3.2 * dpr;
             ctx.beginPath();
-            ctx.ellipse(0, 0, coreR * 2.15, coreR * 0.52, 0, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 1.18, Math.PI * 1.06, Math.PI * 1.94);
             ctx.stroke();
-            ctx.strokeStyle = `rgba(255,70,98,${(0.45 * easeIn).toFixed(2)})`;
-            ctx.lineWidth = 1.6 * dpr;
+            // Lower bent counter-arch
+            ctx.strokeStyle = `rgba(255,78,108,${(0.44 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 2.2 * dpr;
             ctx.beginPath();
-            ctx.ellipse(0, 0, coreR * 1.48, coreR * 1.38, 0.2, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 1.12, Math.PI * 0.08, Math.PI * 0.92);
             ctx.stroke();
-            ctx.restore();
 
+            // Pitch-black Event Horizon Sphere
             ctx.fillStyle = '#000000';
             ctx.beginPath();
-            ctx.arc(0, 0, coreR * 0.94, 0, Math.PI * 2);
+            ctx.arc(0, 0, coreR * 0.95, 0, Math.PI * 2);
             ctx.fill();
-            ctx.strokeStyle = `rgba(255,244,236,${(0.74 * easeIn).toFixed(2)})`;
-            ctx.lineWidth = 1.5 * dpr;
+            ctx.strokeStyle = `rgba(255,248,240,${(0.84 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 1.65 * dpr;
+            ctx.stroke();
+
+            // Sweeping equatorial relativistic accretion plasma ribbon crossing IN FRONT of sphere
+            const discGrad = ctx.createLinearGradient(-coreR * 2.5, 0, coreR * 2.5, 0);
+            discGrad.addColorStop(0, 'rgba(255,44,76,0)');
+            discGrad.addColorStop(0.22, `rgba(255,232,196,${(0.86 * easeIn).toFixed(2)})`);
+            discGrad.addColorStop(0.50, `rgba(255,252,246,${(0.95 * easeIn).toFixed(2)})`);
+            discGrad.addColorStop(0.78, `rgba(255,64,96,${(0.72 * easeIn).toFixed(2)})`);
+            discGrad.addColorStop(1, 'rgba(110,210,255,0)');
+            ctx.strokeStyle = discGrad;
+            ctx.lineWidth = 3.6 * dpr;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, coreR * 2.45, coreR * 0.44, 0, 0.04, Math.PI - 0.04);
+            ctx.stroke();
+            ctx.strokeStyle = `rgba(255,104,132,${(0.42 * easeIn).toFixed(2)})`;
+            ctx.lineWidth = 1.6 * dpr;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, coreR * 2.85, coreR * 0.56, 0, 0, Math.PI * 2);
             ctx.stroke();
             ctx.restore();
+            ctx.restore();
 
-            // 6) Slow Zero-G Crystal Shards Along Diagonal Glass Fracture
+            // 6) Zero-G Faceted Crystal Shards + Specular Glints Along Diagonal Glass Fracture
             if (eeBhLayer.classList.contains('is-split')) {
               for (let i = 0; i < glassShards.length; i++) {
                 const sh = glassShards[i];
-                const sx = w * (0.68 - sh.t * 0.40) + sh.offX * dpr * Math.sin(elapsed * 0.65 + i);
-                const sy = h * sh.t + sh.offY * dpr * Math.cos(elapsed * 0.55 + i);
+                const sx = w * (0.68 - sh.t * 0.40) + sh.offX * dpr * Math.sin(elapsed * 0.68 + i);
+                const sy = h * sh.t + sh.offY * dpr * Math.cos(elapsed * 0.56 + i);
                 const sz = sh.sz * dpr;
+                const glint = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(elapsed * 3.2 + sh.glintPhase), 3);
                 ctx.save();
                 ctx.translate(sx, sy);
                 ctx.rotate(sh.rot + elapsed * sh.vrot);
-                ctx.fillStyle = 'rgba(235,244,255,0.12)';
-                ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,95,118,0.68)' : 'rgba(138,228,255,0.68)';
-                ctx.lineWidth = 1.15 * dpr;
+                ctx.fillStyle = `rgba(242,248,255,${(0.09 + glint * 0.14).toFixed(2)})`;
+                ctx.strokeStyle = i % 3 === 0
+                  ? `rgba(255,250,252,${(0.55 + glint * 0.4).toFixed(2)})`
+                  : (i % 2 === 0 ? 'rgba(255,88,116,0.76)' : 'rgba(130,228,255,0.76)');
+                ctx.lineWidth = 1.25 * dpr;
                 ctx.beginPath();
-                ctx.moveTo(-sz * 0.6, -sz * 0.35);
-                ctx.lineTo(sz * 0.7, -sz * 0.1);
-                ctx.lineTo(sz * 0.1, sz * 0.6);
+                ctx.moveTo(-sz * 0.62, -sz * 0.34);
+                ctx.lineTo(sz * 0.72, -sz * 0.12);
+                ctx.lineTo(sz * 0.12, sz * 0.64);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
