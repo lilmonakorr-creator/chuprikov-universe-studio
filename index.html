@@ -1780,6 +1780,508 @@
     @media (prefers-reduced-motion: reduce) {
       .preloader { display: none !important; }
     }
+
+    /* ==================== 12. SECRET CINEMA EASTER EGGS (E01 BLACK HOLE · E03 TAKE 99) ==================== */
+    .tally-secret {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      margin: -6px -4px -6px -6px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tally-secret::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+    .tally-secret:hover .tally {
+      transform: scale(1.45);
+      box-shadow: 0 0 16px #ff2a3c, 0 0 28px rgba(255, 42, 60, 0.7);
+    }
+    .tally-secret .tally {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tally-micro-tip {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      padding: 3px 7px;
+      border: 1px solid rgba(255, 59, 74, 0.5);
+      background: rgba(8, 8, 12, 0.92);
+      color: #ff6b78;
+      font-family: var(--f-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .tally-secret:hover .tally-micro-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Whisper Spin Charge Indicator (only appears during active 10-spin charge) */
+    .ee-spin-gauge {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(92px, 14vh, 134px);
+      transform: translateX(-50%) translateY(10px);
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 70, 85, 0.42);
+      background: rgba(7, 7, 11, 0.86);
+      backdrop-filter: blur(12px);
+      font-family: var(--f-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f3f0ea;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease, border-color 0.2s ease;
+    }
+    .ee-spin-gauge.is-on {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .ee-spin-bar {
+      width: 78px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .ee-spin-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff3b4a, #ffae42, #ffffff);
+      box-shadow: 0 0 12px #ff3b4a;
+      transition: width 0.08s linear;
+    }
+
+    /* ---- E01: BLACK HOLE SINGULARITY + DIAGONAL GLASS SPLIT + HOLOGRAPHIC TITANIUM PASS ---- */
+    .ee-bh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      overflow: hidden;
+    }
+    .ee-bh-layer.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .ee-bh-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ee-split-half {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(18, 8, 14, 0.08), rgba(2, 2, 5, 0.62));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .ee-split-l {
+      clip-path: polygon(0 0, 68% 0, 28% 100%, 0 100%);
+      box-shadow: inset -2px 0 30px rgba(255, 42, 60, 0.32);
+    }
+    .ee-split-r {
+      clip-path: polygon(68% 0, 100% 0, 100% 100%, 28% 100%);
+      box-shadow: inset 2px 0 30px rgba(80, 215, 255, 0.28);
+    }
+    .ee-bh-layer.is-split .ee-split-l {
+      transform: translate3d(-24px, -14px, 0) rotate(-1.35deg) scale(1.01);
+    }
+    .ee-bh-layer.is-split .ee-split-r {
+      transform: translate3d(24px, 14px, 0) rotate(1.35deg) scale(1.01);
+    }
+    .ee-crack-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .ee-bh-layer.is-split .ee-crack-svg { opacity: 1; }
+    .ee-crack-main {
+      fill: none;
+      stroke: #fff7f8;
+      stroke-width: 2.6;
+      filter: drop-shadow(0 0 8px #ff2a40) drop-shadow(0 0 22px #ff2a40);
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      transition: stroke-dashoffset 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ee-crack-branch {
+      fill: none;
+      stroke: rgba(155, 232, 255, 0.78);
+      stroke-width: 1.25;
+      filter: drop-shadow(0 0 6px rgba(90, 220, 255, 0.85));
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      transition: stroke-dashoffset 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+    }
+    .ee-bh-layer.is-split .ee-crack-main,
+    .ee-bh-layer.is-split .ee-crack-branch {
+      stroke-dashoffset: 0;
+    }
+    .ee-bh-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      perspective: 1200px;
+    }
+    .ee-holo-card {
+      position: relative;
+      width: min(460px, 92vw);
+      aspect-ratio: 1.64 / 1;
+      border-radius: 16px;
+      padding: clamp(18px, 3vw, 28px);
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.32), transparent 52%),
+        repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, transparent 1px, transparent 3px),
+        linear-gradient(132deg, #c9ced6 0%, #5b616e 26%, #d8dde4 48%, #474d59 72%, #b5bcc7 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.88),
+        0 0 42px rgba(255, 48, 76, 0.34),
+        0 0 18px rgba(108, 224, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      color: #090a0e;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      opacity: 0;
+      transform: translate3d(0, 42px, -240px) scale(0.76) rotateX(14deg) rotateZ(-5deg);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .ee-bh-layer.is-card .ee-holo-card {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotateX(var(--rx, 4deg)) rotateY(var(--ry, -4deg)) rotateZ(-2.5deg);
+    }
+    .ee-holo-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from calc(var(--mx-deg, 120deg)), transparent 0deg, rgba(255, 70, 120, 0.38) 55deg, rgba(95, 232, 255, 0.42) 120deg, rgba(255, 220, 120, 0.34) 185deg, transparent 250deg);
+      mix-blend-mode: color-dodge;
+      opacity: 0.62;
+      pointer-events: none;
+    }
+    .ee-holo-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ee-holo-kicker {
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(12, 13, 18, 0.72);
+      font-weight: 600;
+    }
+    .ee-emv-chip {
+      width: 42px;
+      height: 31px;
+      border-radius: 6px;
+      border: 1px solid rgba(15, 16, 22, 0.52);
+      background: linear-gradient(135deg, #f3e4bd, #a99567 52%, #e9d7ab);
+      position: relative;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+    .ee-emv-chip::before, .ee-emv-chip::after {
+      content: '';
+      position: absolute;
+      background: rgba(20, 22, 28, 0.36);
+    }
+    .ee-emv-chip::before { left: 13px; right: 13px; top: 0; bottom: 0; border-left: 1px solid rgba(20, 22, 28, 0.42); border-right: 1px solid rgba(20, 22, 28, 0.42); background: transparent; }
+    .ee-emv-chip::after { top: 10px; bottom: 10px; left: 0; right: 0; border-top: 1px solid rgba(20, 22, 28, 0.42); border-bottom: 1px solid rgba(20, 22, 28, 0.42); background: transparent; }
+    .ee-holo-mid {
+      position: relative;
+      z-index: 2;
+    }
+    .ee-holo-title {
+      font-family: var(--f-display);
+      font-size: clamp(26px, 4.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.02;
+      color: #090a0e;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .ee-holo-code {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(9, 10, 14, 0.88);
+      color: #f7f4ee;
+      font-family: var(--f-mono);
+      font-size: clamp(12px, 2vw, 15px);
+      letter-spacing: 0.16em;
+      border-radius: 4px;
+    }
+    .ee-holo-bot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      border-top: 1px solid rgba(12, 13, 18, 0.28);
+      padding-top: 10px;
+      font-family: var(--f-mono);
+      font-size: clamp(9.5px, 1.5vw, 11.5px);
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: #0d0e14;
+    }
+    .ee-holo-grid {
+      position: absolute;
+      right: -18px;
+      bottom: -24px;
+      width: 168px;
+      height: 168px;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+    .ee-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s;
+      z-index: 4;
+    }
+    .ee-bh-layer.is-card .ee-actions,
+    .ee-clap-layer.is-printed .ee-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ee-btn {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(8, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      color: #f3f0ea;
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .ee-btn:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+    .ee-btn-primary {
+      background: #f3f0ea;
+      color: #050507;
+      border-color: #f3f0ea;
+      font-weight: 600;
+    }
+    .ee-btn-primary:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* ---- E03: 3D DIRECTOR CLAPPERBOARD + LIVE UI GRAVITY CRASH + BLACK THERMAL RECEIPT ---- */
+    .ee-clap-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 225;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(22px, 5vh, 52px);
+      background: radial-gradient(circle at 50% 24%, rgba(16, 16, 22, 0.35), rgba(3, 3, 6, 0.78));
+      overflow: hidden;
+    }
+    .ee-clap-layer.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .ee-sparks-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ee-clapper-wrap {
+      position: relative;
+      z-index: 5;
+      width: min(390px, 88vw);
+      perspective: 1000px;
+      transform: translateY(-160px) scale(0.92) rotate(-4deg);
+      opacity: 0;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+    }
+    .ee-clap-layer.is-slammed .ee-clapper-wrap {
+      transform: translateY(0) scale(1) rotate(-1.6deg);
+      opacity: 1;
+    }
+    .ee-clapper-arm {
+      height: 36px;
+      border-radius: 5px 5px 2px 2px;
+      background: repeating-linear-gradient(
+        -58deg,
+        #121318 0px,
+        #121318 22px,
+        #d6dce4 22px,
+        #f2f5f8 34px,
+        #8a929e 42px
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      transform-origin: left bottom;
+      transform: rotate(-28deg);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75);
+      transition: transform 0.16s cubic-bezier(0.7, 0, 0.84, 0);
+    }
+    .ee-clap-layer.is-shut .ee-clapper-arm {
+      transform: rotate(0deg);
+    }
+    .ee-clapper-body {
+      margin-top: -1px;
+      padding: 13px 18px;
+      background: linear-gradient(180deg, #17181f 0%, #09090d 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      border-radius: 2px 2px 6px 6px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--f-mono);
+      color: #f3f0ea;
+      letter-spacing: 0.22em;
+      font-size: clamp(12px, 2.3vw, 15px);
+      font-weight: 600;
+    }
+    .ee-clapper-hinge {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #636974);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+    .ee-receipt-slot {
+      position: relative;
+      z-index: 4;
+      width: min(306px, 78vw);
+      margin-top: -4px;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 1.15s steps(20, end);
+    }
+    .ee-clap-layer.is-printed .ee-receipt-slot {
+      max-height: 430px;
+    }
+    .ee-receipt {
+      position: relative;
+      padding: 20px 20px 26px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, #101116 0%, #191b22 50%, #0e0f13 100%);
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 14px 20px -12px rgba(0, 0, 0, 0.9);
+      color: #e8e5de;
+      font-family: var(--f-mono);
+      text-align: center;
+      clip-path: polygon(
+        0 0, 100% 0, 100% calc(100% - 10px),
+        95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px),
+        75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px),
+        55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px),
+        35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px),
+        15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 10px)
+      );
+    }
+    .ee-rc-rule {
+      border-top: 1px dashed rgba(243, 240, 234, 0.34);
+      margin: 12px 0;
+    }
+    .ee-rc-head {
+      font-size: clamp(14px, 2.5vw, 17px);
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .ee-rc-serial {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: rgba(243, 240, 234, 0.62);
+    }
+    .ee-rc-code {
+      margin-top: 10px;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: #ffd57e;
+      font-weight: 700;
+    }
+    .ee-rc-offer {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: #f3f0ea;
+      line-height: 1.5;
+    }
+    .ee-rc-foot {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: rgba(243, 240, 234, 0.85);
+    }
+    .ee-physics-fallen {
+      will-change: transform;
+      z-index: 222 !important;
+    }
   </style>
   <script src="https://telegram.org/js/telegram-web-app.js" async></script>
 </head>
@@ -1821,8 +2323,11 @@
       <span>CHUPRIKOV</span>
     </button>
 
-    <div class="telemetry-bar" aria-hidden="true">
-      <span class="tally"></span>
+    <div class="telemetry-bar">
+      <button type="button" class="tally-secret" id="secretTallyDesk" aria-label="Secret Take 99">
+        <span class="tally"></span>
+        <span class="tally-micro-tip">TAKE 99</span>
+      </button>
       <span id="hudDepth">Z +014.0M · EMBLEM</span>
       <span id="hudMach">MACH 0.0</span>
     </div>
@@ -1861,7 +2366,7 @@
       <button type="button" class="mob-seg" data-warp-idx="8" aria-label="Contact"><i></i></button>
     </div>
     <div class="mob-status-row">
-      <span class="mob-status-left"><span class="tally"></span><span id="mobStationLbl">00 · EMBLEM</span></span>
+      <span class="mob-status-left"><button type="button" class="tally-secret" id="secretTallyMob" aria-label="Secret Take 99"><span class="tally"></span></button><span id="mobStationLbl">00 · EMBLEM</span></span>
       <span class="mob-status-right">
         <button type="button" class="mob-mini-pill" id="mobAutoBtn">◎ TOUR</button>
         <button type="button" class="mob-mini-pill" id="mobIndexBtn">ALL 06 ▾</button>
@@ -2124,6 +2629,84 @@
         <div class="sr-filters" id="srFilters" role="tablist" aria-label="Showreel categories"></div>
         <div class="sr-list" id="srList"></div>
       </aside>
+    </div>
+  </div>
+
+  <!-- Whisper 10-Spin Charge Gauge (hidden until visitor spins 3D Emblem or Chrome Core) -->
+  <div class="ee-spin-gauge" id="eeSpinGauge" aria-live="polite">
+    <span id="eeSpinLbl">GRAVITY 0/10</span>
+    <span class="ee-spin-bar"><span class="ee-spin-fill" id="eeSpinFill"></span></span>
+  </div>
+
+  <!-- E01: Black Hole Singularity + Diagonal Glass Split + Brushed-Titanium Holographic VIP Pass -->
+  <div class="ee-bh-layer" id="eeBhLayer" aria-hidden="true">
+    <canvas class="ee-bh-canvas" id="eeBhCanvas"></canvas>
+    <div class="ee-split-half ee-split-l"></div>
+    <div class="ee-split-half ee-split-r"></div>
+    <svg class="ee-crack-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <polyline class="ee-crack-main" points="985,0 912,118 938,176 824,335 765,425 690,518 618,640 546,725 415,900" />
+      <polyline class="ee-crack-branch" points="912,118 1068,172 1192,155" />
+      <polyline class="ee-crack-branch" points="824,335 645,274 522,310" />
+      <polyline class="ee-crack-branch" points="690,518 845,595 965,575" />
+      <polyline class="ee-crack-branch" points="618,640 442,676 312,732" />
+    </svg>
+    <div class="ee-bh-stage">
+      <div class="ee-holo-card" id="eeHoloCard">
+        <div class="ee-holo-top">
+          <span class="ee-holo-kicker" id="eeBhKicker">CHUPRIKOV UNIVERSE · SECRET ACCESS</span>
+          <span class="ee-emv-chip" aria-hidden="true"></span>
+        </div>
+        <div class="ee-holo-mid">
+          <div class="ee-holo-title" id="eeBhTitle">GRAVITY BROKEN</div>
+          <div class="ee-holo-code" id="eeBhCode">SECRET CODE: SPIN-10</div>
+        </div>
+        <div class="ee-holo-bot">
+          <span id="eeBhSub">SCREENSHOT → @LILMONAKO · -15%</span>
+          <span>10/10</span>
+        </div>
+        <svg class="ee-holo-grid" viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse cx="100" cy="100" rx="88" ry="38" fill="none" stroke="#090a0e" stroke-width="1.3" />
+          <ellipse cx="100" cy="100" rx="64" ry="27" fill="none" stroke="#090a0e" stroke-width="1.3" />
+          <ellipse cx="100" cy="100" rx="42" ry="18" fill="none" stroke="#090a0e" stroke-width="1.3" />
+          <ellipse cx="100" cy="100" rx="22" ry="10" fill="#090a0e" />
+          <path d="M12,100 Q100,148 188,100 M26,76 Q100,174 174,76 M45,56 Q100,192 155,56" fill="none" stroke="#090a0e" stroke-width="1.1" />
+        </svg>
+      </div>
+      <div class="ee-actions">
+        <button type="button" class="ee-btn" id="eeBhCopy">📋 Copy SPIN-10</button>
+        <a class="ee-btn ee-btn-primary" id="eeBhTg" href="https://t.me/LiLMonako" target="_blank" rel="noopener">📩 Send to @LiLMonako</a>
+        <button type="button" class="ee-btn" id="eeBhClose">↺ Restore Universe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- E03: 3D Director Clapperboard + True 2D Physics UI Gravity Crash + Black Thermal Receipt -->
+  <div class="ee-clap-layer" id="eeClapLayer" aria-hidden="true">
+    <canvas class="ee-sparks-canvas" id="eeSparksCanvas"></canvas>
+    <div class="ee-clapper-wrap">
+      <div class="ee-clapper-arm"></div>
+      <div class="ee-clapper-body">
+        <span class="ee-clapper-hinge"></span>
+        <span>CHUPRIKOV · TAKE 99</span>
+        <span class="ee-clapper-hinge"></span>
+      </div>
+    </div>
+    <div class="ee-receipt-slot">
+      <div class="ee-receipt">
+        <div class="ee-rc-rule"></div>
+        <div class="ee-rc-head" id="eeRcHead">YOU BROKE THE SITE</div>
+        <div class="ee-rc-serial" id="eeRcSerial">• #0047 · 00:00:00 •</div>
+        <div class="ee-rc-code" id="eeRcCode">CODE: TAKE-99</div>
+        <div class="ee-rc-rule"></div>
+        <div class="ee-rc-offer" id="eeRcOffer">SECRET DIRECTOR RATE<br>-15% OR BONUS 4K TEASER</div>
+        <div class="ee-rc-rule"></div>
+        <div class="ee-rc-foot" id="eeRcFoot">SCREENSHOT → @LILMONAKO</div>
+      </div>
+    </div>
+    <div class="ee-actions">
+      <button type="button" class="ee-btn" id="eeRcCopy">📋 Copy TAKE-99</button>
+      <a class="ee-btn ee-btn-primary" id="eeRcTg" href="https://t.me/LiLMonako" target="_blank" rel="noopener">📩 Send to @LiLMonako</a>
+      <button type="button" class="ee-btn" id="eeRcClose">↺ Rebuild Site</button>
     </div>
   </div>
 
@@ -4693,6 +5276,8 @@
         let labSpinVel = 0, labTiltVelX = 0, labTiltX = 0, labHoldActive = false, labOverdrive = 0, labHoldTimer = null;
         let labPulse = 0, shockProg = 1.0, breakProg = 1.0, brokeEmblem = false;
         let bhDebugLock = false;
+        let eeBhPull = 0; // 0 = normal, 0..1 = 3D Black Hole Vortex pulling emblem & all 6 video cards inward!
+        window.__setEeBhPull = (v) => { eeBhPull = Math.max(0, Math.min(1, v)); };
         window.__setBhOrbit = (yaw, pitch, od = 0) => {
           bhDebugLock = true;
           chromeCore.rotation.y += yaw;
@@ -4701,6 +5286,24 @@
         };
 
         let spinHapticAcc = 0;
+        let secretSpinRad = 0;
+        let secretSpinLastTs = 0;
+        let secretTapBurst = 0;
+        let secretTapLastTs = 0;
+
+        function addSecretSpin(deltaRad) {
+          if (window.__eeActive) return;
+          const now = performance.now();
+          if (now - secretSpinLastTs > 4200) secretSpinRad = 0;
+          secretSpinLastTs = now;
+          secretSpinRad += Math.abs(deltaRad);
+          const spins = Math.min(10, secretSpinRad / 3.4); // ~10 satisfying energetic turns (or fast swipes!)
+          if (typeof window.__updateSpinGauge === 'function') window.__updateSpinGauge(spins);
+          if (spins >= 10) {
+            secretSpinRad = 0;
+            if (typeof window.__triggerBlackHole === 'function') window.__triggerBlackHole();
+          }
+        }
 
         function triggerShockwave(fromGesture = false, power = 1.0) {
           labPulse = Math.max(labPulse, power);
@@ -4719,6 +5322,10 @@
             dragMode = 'lab';
             bhDebugLock = false;
             triggerShockwave(true, 1.0);
+            const tNow = performance.now();
+            secretTapBurst = (tNow - secretTapLastTs < 650) ? secretTapBurst + 1 : 1;
+            secretTapLastTs = tNow;
+            if (secretTapBurst >= 3) addSecretSpin(4.9);
             clearTimeout(labHoldTimer);
             labHoldTimer = setTimeout(() => {
               if (dragMode === 'lab' && dragDist < 16) {
@@ -4730,6 +5337,10 @@
           } else if (activeStationIdx === 0) {
             dragMode = 'emblem';
             haptic('tick', true);
+            const tNow = performance.now();
+            secretTapBurst = (tNow - secretTapLastTs < 650) ? secretTapBurst + 1 : 1;
+            secretTapLastTs = tNow;
+            if (secretTapBurst >= 3) addSecretSpin(4.9);
           } else {
             dragMode = null;
           }
@@ -4752,8 +5363,10 @@
             labSpinVel += dx * 0.011;
             labTiltVelX += dy * 0.008;
             labTiltX = Math.max(-0.85, Math.min(0.85, labTiltX + dy * 0.0045));
+            addSecretSpin(dx * 0.022);
           } else if (dragMode === 'emblem') {
             emblemSpinVel += dx * 0.013;
+            addSecretSpin(dx * 0.024);
           }
         });
         const releasePointer = () => {
@@ -4957,10 +5570,11 @@
             breakRingMat.opacity = 0;
           }
 
-          emblemGroup.position.x = -(isMobile ? 1.25 : 2.15) * emblemShift;
+          emblemGroup.position.x = -(isMobile ? 1.25 : 2.15) * emblemShift * (1 - eeBhPull);
           emblemGroup.position.y = emblemBaseY + Math.sin(t * 0.9) * 0.07 + glideBell * (isMobile ? 0.12 : 0.06);
-          emblemGroup.rotation.y = -(isMobile ? 0.52 : 0.58) * emblemTurn + lookX * 0.22 + emblemSpinAng;
+          emblemGroup.rotation.y = -(isMobile ? 0.52 : 0.58) * emblemTurn + lookX * 0.22 + emblemSpinAng + eeBhPull * t * 14.0;
           emblemGroup.rotation.x = 0.07 * glideBell - lookY * 0.14;
+          emblemGroup.scale.setScalar(Math.max(0.08, 1.0 - eeBhPull * 0.86));
 
           emblemFaceUniforms.uTime.value = t;
           emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
@@ -5300,24 +5914,25 @@
 
               orbitSpeedScale = damp(orbitSpeedScale, hoveredLabShard ? 0.18 : 1.0, 5.5, dt);
               if (!window.__shardPhase) window.__shardPhase = 0;
-              window.__shardPhase += dt * (0.16 * orbitSpeedScale) + labSpinVel * dt * 0.85;
+              window.__shardPhase += dt * (0.16 * orbitSpeedScale + eeBhPull * 8.5) + labSpinVel * dt * 0.85;
+              const pullRad = Math.max(0.08, 1.0 - eeBhPull * 0.94);
 
               for (let i = 0; i < labShards.length; i++) {
                 const sh = labShards[i];
                 const isShHov = hoveredLabShard === sh;
                 sh.hoverVal = damp(sh.hoverVal, isShHov ? 1.0 : 0.0, 8.5, dt);
-                const curAng = sh.baseAng + window.__shardPhase;
+                const curAng = sh.baseAng + window.__shardPhase + eeBhPull * (i * 0.45);
                 const ca = Math.cos(curAng);
                 const sa = Math.sin(curAng); // -1 back behind reactor, +1 front hero stage below equator
                 const depth01 = (sa + 1.0) * 0.5; // 0..1
 
                 sh.group.position.set(
-                  ca * orbitRx,
-                  -sa * orbitTiltY + Math.sin(t * 0.85 + sh.baseAng) * 0.07 + sh.hoverVal * 0.16,
-                  sa * orbitRz
+                  ca * orbitRx * pullRad,
+                  (-sa * orbitTiltY + Math.sin(t * 0.85 + sh.baseAng) * 0.07 + sh.hoverVal * 0.16) * pullRad,
+                  sa * orbitRz * pullRad
                 );
 
-                const sc = 0.78 + depth01 * 0.26 + sh.hoverVal * 0.09;
+                const sc = (0.78 + depth01 * 0.26 + sh.hoverVal * 0.09) * Math.max(0.06, 1.0 - eeBhPull * 0.92);
                 sh.group.scale.setScalar(sc);
 
                 const op = (0.48 + depth01 * 0.50) * trackFade;
@@ -5411,6 +6026,514 @@
         const subj = lang === 'ru' ? `Заявка CHUPRIKOV — ${q.fmtLabel} (${q.priceText})` : `Commission — ${q.fmtLabel} (${q.priceText})`;
         window.location.href = `mailto:lilmonakorr@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(buildBrief())}`;
       });
+
+      /* ==================== 12. SECRET CINEMA EASTER EGGS ENGINE (E01 BLACK HOLE + E03 TAKE 99) ==================== */
+      (() => {
+        const eeSpinGauge = document.getElementById('eeSpinGauge');
+        const eeSpinLbl = document.getElementById('eeSpinLbl');
+        const eeSpinFill = document.getElementById('eeSpinFill');
+        const eeBhLayer = document.getElementById('eeBhLayer');
+        const eeBhCanvas = document.getElementById('eeBhCanvas');
+        const eeHoloCard = document.getElementById('eeHoloCard');
+        const eeClapLayer = document.getElementById('eeClapLayer');
+        const eeSparksCanvas = document.getElementById('eeSparksCanvas');
+        let spinHideTimer = null;
+        let bhRaf = 0;
+        let clapRaf = 0;
+        let eeAudioCtx = null;
+        let fallenNodes = [];
+
+        function getEeAudio() {
+          try {
+            if (!eeAudioCtx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) eeAudioCtx = new AC();
+            }
+            if (eeAudioCtx && eeAudioCtx.state === 'suspended') eeAudioCtx.resume().catch(() => {});
+            return eeAudioCtx;
+          } catch { return null; }
+        }
+
+        function playBlackHoleSfx() {
+          const ac = getEeAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          // 1) Deep gravitational sub-drop (150Hz -> 34Hz)
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(155, now);
+          osc.frequency.exponentialRampToValueAtTime(34, now + 0.92);
+          const lp = ac.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(620, now);
+          lp.frequency.exponentialRampToValueAtTime(110, now + 0.92);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+          osc.connect(lp).connect(gain).connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 1.18);
+
+          // 2) Crystalline glass split crack at +0.62s
+          const bufLen = Math.floor(ac.sampleRate * 0.28);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            const env = Math.exp(-i / (bufLen * 0.22));
+            ch[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const hp = ac.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.setValueAtTime(2600, now + 0.62);
+          hp.Q.setValueAtTime(1.8, now + 0.62);
+          const g2 = ac.createGain();
+          g2.gain.setValueAtTime(0.24, now + 0.62);
+          g2.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          src.connect(hp).connect(g2).connect(ac.destination);
+          src.start(now + 0.62);
+        }
+
+        function playClapperSfx() {
+          const ac = getEeAudio();
+          if (!ac) return;
+          const now = ac.currentTime;
+          // Crisp wooden-metal clapperboard SNAP!
+          const len = Math.floor(ac.sampleRate * 0.14);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.12));
+          const n = ac.createBufferSource();
+          n.buffer = buf;
+          const bp = ac.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1650, now + 0.18);
+          bp.Q.setValueAtTime(1.4, now + 0.18);
+          const gn = ac.createGain();
+          gn.gain.setValueAtTime(0.38, now + 0.18);
+          gn.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          n.connect(bp).connect(gn).connect(ac.destination);
+          n.start(now + 0.18);
+
+          // Low punch impact
+          const o = ac.createOscillator();
+          const go = ac.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(125, now + 0.18);
+          o.frequency.exponentialRampToValueAtTime(36, now + 0.44);
+          go.gain.setValueAtTime(0.28, now + 0.18);
+          go.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+          o.connect(go).connect(ac.destination);
+          o.start(now + 0.18);
+          o.stop(now + 0.48);
+
+          // Thermal printer feed ticks (+0.52s .. +1.35s)
+          for (let k = 0; k < 12; k++) {
+            const tk = now + 0.52 + k * 0.068;
+            const to = ac.createOscillator();
+            const tg = ac.createGain();
+            to.type = 'square';
+            to.frequency.setValueAtTime(880 + (k % 3) * 140, tk);
+            tg.gain.setValueAtTime(0.028, tk);
+            tg.gain.exponentialRampToValueAtTime(0.0008, tk + 0.024);
+            to.connect(tg).connect(ac.destination);
+            to.start(tk);
+            to.stop(tk + 0.026);
+          }
+        }
+
+        function syncEeCopy() {
+          const isRu = lang === 'ru';
+          const bhK = document.getElementById('eeBhKicker');
+          const bhT = document.getElementById('eeBhTitle');
+          const bhC = document.getElementById('eeBhCode');
+          const bhS = document.getElementById('eeBhSub');
+          const bhCp = document.getElementById('eeBhCopy');
+          const bhTg = document.getElementById('eeBhTg');
+          const bhCl = document.getElementById('eeBhClose');
+          if (bhK) bhK.textContent = isRu ? 'CHUPRIKOV UNIVERSE · СЕКРЕТНЫЙ ПРОПУСК' : 'CHUPRIKOV UNIVERSE · SECRET ACCESS';
+          if (bhT) bhT.textContent = isRu ? 'ГРАВИТАЦИЯ СЛОМАНА' : 'GRAVITY BROKEN';
+          if (bhC) bhC.textContent = isRu ? 'СЕКРЕТНЫЙ КОД: SPIN-10' : 'SECRET CODE: SPIN-10';
+          if (bhS) bhS.textContent = isRu ? 'ЗАСКРИНЬ → @LILMONAKO · -15%' : 'SCREENSHOT → @LILMONAKO · -15%';
+          if (bhCp) bhCp.textContent = isRu ? '📋 Скопировать SPIN-10' : '📋 Copy SPIN-10';
+          if (bhTg) {
+            bhTg.textContent = isRu ? '📩 Скинуть @LiLMonako' : '📩 Send to @LiLMonako';
+            const msg = isRu
+              ? 'Привет! Раскрутил 3D-эмблему на chuprikovuniverse.com до чёрной дыры — поймал код SPIN-10 (-15% / закрытый тариф)!'
+              : 'Hey Daniil! Broke gravity on chuprikovuniverse.com (10-spin black hole) — unlocked secret code SPIN-10 (-15% / director rate)!';
+            bhTg.href = `https://t.me/LiLMonako?text=${encodeURIComponent(msg)}`;
+          }
+          if (bhCl) bhCl.textContent = isRu ? '↺ Восстановить Вселенную' : '↺ Restore Universe';
+
+          const rcH = document.getElementById('eeRcHead');
+          const rcO = document.getElementById('eeRcOffer');
+          const rcF = document.getElementById('eeRcFoot');
+          const rcCp = document.getElementById('eeRcCopy');
+          const rcTg = document.getElementById('eeRcTg');
+          const rcCl = document.getElementById('eeRcClose');
+          if (rcH) rcH.textContent = isRu ? 'ТЫ СЛОМАЛ САЙТ' : 'YOU BROKE THE SITE';
+          if (rcO) rcO.innerHTML = isRu ? 'ЗАКРЫТЫЙ ТАРИФ РЕЖИССЁРА<br>-15% ИЛИ 4K-ТИЗЕР БОНУСОМ' : 'SECRET DIRECTOR RATE<br>-15% OR BONUS 4K TEASER';
+          if (rcF) rcF.textContent = isRu ? 'ЗАСКРИНЬ ЧЕК → @LILMONAKO' : 'SCREENSHOT → @LILMONAKO';
+          if (rcCp) rcCp.textContent = isRu ? '📋 Скопировать TAKE-99' : '📋 Copy TAKE-99';
+          if (rcTg) {
+            rcTg.textContent = isRu ? '📩 Скинуть @LiLMonako' : '📩 Send to @LiLMonako';
+            const msg2 = isRu
+              ? 'Привет! Нажал секретную точку на chuprikovuniverse.com и сломал сайт хлопушкой TAKE-99 — хочу закрытый тариф!'
+              : 'Hey Daniil! Found the secret REC dot and broke chuprikovuniverse.com with TAKE-99 — claiming the Secret Director Rate!';
+            rcTg.href = `https://t.me/LiLMonako?text=${encodeURIComponent(msg2)}`;
+          }
+          if (rcCl) rcCl.textContent = isRu ? '↺ Собрать сайт обратно' : '↺ Rebuild Site';
+        }
+
+        window.__updateSpinGauge = (spins) => {
+          if (!eeSpinGauge) return;
+          if (spins < 1.6) {
+            eeSpinGauge.classList.remove('is-on');
+            return;
+          }
+          const n = Math.min(10, Math.floor(spins));
+          const pct = Math.min(100, Math.round((spins / 10) * 100));
+          eeSpinGauge.classList.add('is-on');
+          if (eeSpinLbl) eeSpinLbl.textContent = (lang === 'ru' ? `РАЗГОН ${n}/10` : `GRAVITY ${n}/10`);
+          if (eeSpinFill) eeSpinFill.style.width = pct + '%';
+          clearTimeout(spinHideTimer);
+          spinHideTimer = setTimeout(() => eeSpinGauge.classList.remove('is-on'), 2400);
+        };
+
+        // Living 60fps Obsidian-Crimson Black Hole Vortex + Sucked-In Video Shards Canvas
+        function startBhVortex() {
+          if (!eeBhCanvas) return;
+          const ctx = eeBhCanvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const resize = () => {
+            eeBhCanvas.width = Math.floor(window.innerWidth * dpr);
+            eeBhCanvas.height = Math.floor(window.innerHeight * dpr);
+          };
+          resize();
+          const streaks = Array.from({ length: 120 }, (_, i) => ({
+            ang: (i / 120) * Math.PI * 2 + Math.random() * 0.4,
+            rad: 0.16 + Math.random() * 0.72,
+            spd: 0.7 + Math.random() * 1.9,
+            w: 1.0 + Math.random() * 2.2,
+            hue: i % 3 === 0 ? 'rgba(255,48,72,' : (i % 3 === 1 ? 'rgba(235,244,255,' : 'rgba(105,220,255,')
+          }));
+          const t0 = performance.now();
+          const loop = (now) => {
+            const elapsed = (now - t0) * 0.001;
+            const w = eeBhCanvas.width, h = eeBhCanvas.height;
+            const cx = w * 0.5, cy = h * 0.5;
+            const maxR = Math.hypot(w, h) * 0.54;
+            ctx.clearRect(0, 0, w, h);
+
+            // Deep cosmic dim veil
+            const bg = ctx.createRadialGradient(cx, cy, maxR * 0.04, cx, cy, maxR);
+            bg.addColorStop(0, 'rgba(0,0,0,0.98)');
+            bg.addColorStop(0.16, 'rgba(24,4,9,0.92)');
+            bg.addColorStop(0.45, 'rgba(5,5,10,0.72)');
+            bg.addColorStop(1, 'rgba(2,2,5,0.42)');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+
+            // Crimson-silver relativistic accretion spirals
+            ctx.save();
+            ctx.translate(cx, cy);
+            for (let i = 0; i < streaks.length; i++) {
+              const s = streaks[i];
+              s.rad -= 0.0048 * s.spd;
+              s.ang += (0.018 + (1 - s.rad) * 0.075) * s.spd;
+              if (s.rad < 0.09) s.rad = 0.78 + Math.random() * 0.14;
+              const r = s.rad * maxR;
+              const a1 = s.ang;
+              const a2 = a1 - 0.24 * (1.2 - s.rad);
+              const al = Math.min(0.88, Math.sin(s.rad * Math.PI) * 0.95);
+              ctx.beginPath();
+              ctx.strokeStyle = s.hue + al.toFixed(2) + ')';
+              ctx.lineWidth = s.w * dpr;
+              ctx.arc(0, 0, r, a2, a1);
+              ctx.stroke();
+            }
+
+            // Blazing Event Horizon Rim + Pitch-Black Singularity Core
+            const coreR = Math.min(w, h) * (0.115 + Math.sin(elapsed * 5.2) * 0.005);
+            const rim = ctx.createRadialGradient(0, 0, coreR * 0.85, 0, 0, coreR * 2.1);
+            rim.addColorStop(0, 'rgba(0,0,0,1)');
+            rim.addColorStop(0.48, 'rgba(255,36,64,0.88)');
+            rim.addColorStop(0.68, 'rgba(255,165,120,0.42)');
+            rim.addColorStop(1, 'rgba(255,36,64,0)');
+            ctx.fillStyle = rim;
+            ctx.beginPath();
+            ctx.arc(0, 0, coreR * 2.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(0, 0, coreR * 0.94, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            bhRaf = requestAnimationFrame(loop);
+          };
+          bhRaf = requestAnimationFrame(loop);
+        }
+
+        window.__triggerBlackHole = () => {
+          if (window.__eeActive || !eeBhLayer) return;
+          window.__eeActive = 'bh';
+          syncEeCopy();
+          if (eeSpinGauge) eeSpinGauge.classList.remove('is-on');
+          haptic('thud', true);
+          playBlackHoleSfx();
+
+          // Smoothly pull 3D Emblem & Lab Video Shards into the singularity!
+          const pullStart = performance.now();
+          const rampPull = (now) => {
+            const p = Math.min(1, (now - pullStart) / 720);
+            if (typeof window.__setEeBhPull === 'function') window.__setEeBhPull(p * p);
+            if (p < 1 && window.__eeActive === 'bh') requestAnimationFrame(rampPull);
+          };
+          requestAnimationFrame(rampPull);
+
+          eeBhLayer.classList.add('is-active');
+          eeBhLayer.setAttribute('aria-hidden', 'false');
+          startBhVortex();
+
+          setTimeout(() => {
+            if (window.__eeActive !== 'bh') return;
+            camRecoil = 1.0;
+            haptic('thud', true);
+            eeBhLayer.classList.add('is-split');
+          }, 580);
+
+          setTimeout(() => {
+            if (window.__eeActive !== 'bh') return;
+            haptic('confirm', true);
+            eeBhLayer.classList.add('is-card');
+          }, 960);
+        };
+
+        function closeBlackHole() {
+          if (!eeBhLayer) return;
+          window.__eeActive = null;
+          eeBhLayer.classList.remove('is-card', 'is-split', 'is-active');
+          eeBhLayer.setAttribute('aria-hidden', 'true');
+          if (bhRaf) { cancelAnimationFrame(bhRaf); bhRaf = 0; }
+          if (typeof window.__setEeBhPull === 'function') window.__setEeBhPull(0);
+          haptic('tick', true);
+        }
+
+        // Holographic 3D tilt following cursor/finger
+        if (eeHoloCard) {
+          eeBhLayer.addEventListener('pointermove', (ev) => {
+            if (!eeBhLayer.classList.contains('is-card')) return;
+            const r = eeHoloCard.getBoundingClientRect();
+            const px = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(r.width, 1)));
+            const py = Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(r.height, 1)));
+            eeHoloCard.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+            eeHoloCard.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+            eeHoloCard.style.setProperty('--mx-deg', (px * 260).toFixed(0) + 'deg');
+            eeHoloCard.style.setProperty('--rx', ((0.5 - py) * 18).toFixed(1) + 'deg');
+            eeHoloCard.style.setProperty('--ry', ((px - 0.5) * 20).toFixed(1) + 'deg');
+          });
+        }
+
+        // E03: Sparks + True 2D Physics Gravity Crash of Live DOM Elements!
+        function startClapSparksAndPhysics() {
+          if (!eeSparksCanvas) return;
+          const ctx = eeSparksCanvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          eeSparksCanvas.width = Math.floor(window.innerWidth * dpr);
+          eeSparksCanvas.height = Math.floor(window.innerHeight * dpr);
+          const ox = eeSparksCanvas.width * 0.5;
+          const oy = Math.max(70, Math.min(140, window.innerHeight * 0.14)) * dpr;
+
+          const sparks = Array.from({ length: 72 }, () => {
+            const ang = (Math.random() - 0.5) * Math.PI * 1.65;
+            const spd = (3.5 + Math.random() * 11.5) * dpr;
+            return {
+              x: ox + (Math.random() - 0.5) * 140 * dpr,
+              y: oy,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 2.2 * dpr,
+              life: 1.0,
+              decay: 0.015 + Math.random() * 0.022,
+              sz: (1.5 + Math.random() * 2.5) * dpr
+            };
+          });
+
+          // Collect visible live HUD & overlay elements to physically drop to the viewport floor!
+          fallenNodes = [];
+          const selectors = [
+            '.brand-btn', '.hud-nav-btn', '.autopilot-pill', '.lang-switch', '.hud-reel-pill', '.sfx-btn',
+            '.mob-seg-row', '.mob-mini-pill',
+            '.station-overlay.is-visible h1', '.station-overlay.is-visible h2',
+            '.station-overlay.is-visible .warp-btn', '.station-overlay.is-visible .portal-auto-btn',
+            '.station-overlay.is-visible .btn-watch-4k', '.station-overlay.is-visible .btn-step',
+            '.station-overlay.is-visible .lab-mode-btn', '.station-overlay.is-visible .lab-rate-row',
+            '.station-overlay.is-visible .lab-book-btn'
+          ];
+          const seen = new Set();
+          const vh = window.innerHeight;
+          document.querySelectorAll(selectors.join(',')).forEach((el) => {
+            if (seen.has(el)) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 12 || rect.height < 12 || rect.bottom < 0 || rect.top > vh) return;
+            seen.add(el);
+            const floorDy = Math.max(0, vh - rect.bottom - (6 + Math.random() * 24));
+            el.classList.add('ee-physics-fallen');
+            fallenNodes.push({
+              el,
+              origTransform: el.style.transform || '',
+              origTransition: el.style.transition || '',
+              x: 0,
+              y: 0,
+              vx: (Math.random() - 0.5) * 260,
+              vy: -90 - Math.random() * 190,
+              rot: 0,
+              vrot: (Math.random() - 0.5) * 320,
+              floorY: floorDy
+            });
+            el.style.transition = 'none';
+          });
+
+          let lastT = performance.now();
+          const tick = (now) => {
+            const dt = Math.min(0.032, (now - lastT) * 0.001);
+            lastT = now;
+
+            // Render impact sparks
+            ctx.clearRect(0, 0, eeSparksCanvas.width, eeSparksCanvas.height);
+            let anySpark = false;
+            for (let i = 0; i < sparks.length; i++) {
+              const p = sparks[i];
+              if (p.life <= 0) continue;
+              anySpark = true;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.28 * dpr;
+              p.life -= p.decay;
+              ctx.fillStyle = `rgba(255,${Math.floor(170 + p.life * 85)},${Math.floor(90 + p.life * 110)},${Math.max(0, p.life).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Step real 2D gravity + bounce physics for fallen UI blocks
+            let anyMoving = false;
+            for (let i = 0; i < fallenNodes.length; i++) {
+              const n = fallenNodes[i];
+              n.vy += 2350 * dt;
+              n.x += n.vx * dt;
+              n.y += n.vy * dt;
+              n.rot += n.vrot * dt;
+              if (n.y >= n.floorY) {
+                n.y = n.floorY;
+                if (Math.abs(n.vy) > 95) {
+                  n.vy = -n.vy * 0.36;
+                  n.vx *= 0.72;
+                  n.vrot *= 0.64;
+                } else {
+                  n.vy = 0;
+                  n.vx *= 0.82;
+                  n.vrot *= 0.75;
+                }
+              }
+              if (Math.abs(n.vy) > 8 || Math.abs(n.vx) > 6 || Math.abs(n.vrot) > 4) anyMoving = true;
+              n.el.style.transform = `translate3d(${n.x.toFixed(1)}px, ${n.y.toFixed(1)}px, 0) rotate(${n.rot.toFixed(1)}deg)`;
+            }
+
+            if ((anySpark || anyMoving) && window.__eeActive === 'clap') {
+              clapRaf = requestAnimationFrame(tick);
+            }
+          };
+          clapRaf = requestAnimationFrame(tick);
+        }
+
+        window.__triggerClapper = () => {
+          if (window.__eeActive || !eeClapLayer) return;
+          window.__eeActive = 'clap';
+          syncEeCopy();
+          const now = new Date();
+          const tm = [now.getHours(), now.getMinutes(), now.getSeconds()].map((v) => String(v).padStart(2, '0')).join(':');
+          const serial = document.getElementById('eeRcSerial');
+          if (serial) serial.textContent = `• #0047 · ${tm} •`;
+
+          haptic('thud', true);
+          playClapperSfx();
+          eeClapLayer.classList.add('is-active');
+          eeClapLayer.setAttribute('aria-hidden', 'false');
+
+          setTimeout(() => {
+            if (window.__eeActive !== 'clap') return;
+            eeClapLayer.classList.add('is-slammed');
+          }, 30);
+          setTimeout(() => {
+            if (window.__eeActive !== 'clap') return;
+            eeClapLayer.classList.add('is-shut');
+            camRecoil = 1.0;
+            haptic('thud', true);
+            startClapSparksAndPhysics();
+          }, 190);
+          setTimeout(() => {
+            if (window.__eeActive !== 'clap') return;
+            eeClapLayer.classList.add('is-printed');
+          }, 520);
+        };
+
+        function closeClapper() {
+          if (!eeClapLayer) return;
+          window.__eeActive = null;
+          if (clapRaf) { cancelAnimationFrame(clapRaf); clapRaf = 0; }
+          eeClapLayer.classList.remove('is-printed', 'is-shut', 'is-slammed', 'is-active');
+          eeClapLayer.setAttribute('aria-hidden', 'true');
+          // Spring every fallen UI element cleanly back to its original slot!
+          fallenNodes.forEach((n) => {
+            n.el.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+            n.el.style.transform = n.origTransform;
+            setTimeout(() => {
+              n.el.style.transition = n.origTransition;
+              n.el.classList.remove('ee-physics-fallen');
+            }, 680);
+          });
+          fallenNodes = [];
+          haptic('confirm', true);
+        }
+
+        function wireCopy(btnId, code) {
+          const btn = document.getElementById(btnId);
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            haptic('confirm', true);
+            const prev = btn.textContent;
+            const okTxt = lang === 'ru' ? `✅ Скопировано: ${code}` : `✅ Copied: ${code}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).catch(() => {});
+            }
+            btn.textContent = okTxt;
+            setTimeout(() => { btn.textContent = prev; }, 1800);
+          });
+        }
+
+        wireCopy('eeBhCopy', 'SPIN-10');
+        wireCopy('eeRcCopy', 'TAKE-99');
+        const bhClose = document.getElementById('eeBhClose');
+        const rcClose = document.getElementById('eeRcClose');
+        if (bhClose) bhClose.addEventListener('click', closeBlackHole);
+        if (rcClose) rcClose.addEventListener('click', closeClapper);
+
+        const tallyDesk = document.getElementById('secretTallyDesk');
+        const tallyMob = document.getElementById('secretTallyMob');
+        if (tallyDesk) tallyDesk.addEventListener('click', (e) => { e.stopPropagation(); window.__triggerClapper(); });
+        if (tallyMob) tallyMob.addEventListener('click', (e) => { e.stopPropagation(); window.__triggerClapper(); });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (window.__eeActive === 'bh') closeBlackHole();
+            else if (window.__eeActive === 'clap') closeClapper();
+          }
+        });
+      })();
     })();
   </script>
 </body>
