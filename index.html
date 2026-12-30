@@ -4666,7 +4666,8 @@
               vec2 centered = vUv - 0.5;
               float rad = length(centered) * 2.0;
               float depthMask = smoothstep(0.98, 0.15, rad);
-              vec2 pUv = clamp(vUv + vec2(-uLook.x, -uLook.y) * 0.022 * depthMask, 0.002, 0.998);
+              vec2 safeLook = clamp(uLook, -1.0, 1.0);
+              vec2 pUv = clamp(vUv + vec2(-safeLook.x, -safeLook.y) * 0.022 * depthMask, 0.002, 0.998);
               // Subtle 4D chromatic optical dispersion at grazing viewing angles
               float ca = (0.0012 + uGlide * 0.0045) * rad;
               float lr = texture2D(uTex, clamp(pUv + vec2(ca, 0.0), 0.002, 0.998)).r;
@@ -5729,11 +5730,12 @@
           emblemGroup.rotation.x = 0.07 * glideBell - lookY * 0.14;
           emblemGroup.scale.setScalar(Math.max(0.08, 1.0 - eeBhPull * 0.86));
 
+          const boundedSpinLook = Math.sin(emblemSpinAng) * 0.45;
           emblemFaceUniforms.uTime.value = t;
-          emblemFaceUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
+          emblemFaceUniforms.uLook.value.set(lookX + boundedSpinLook, lookY);
           emblemFaceUniforms.uGlide.value = glideBell;
           crystalDomeUniforms.uTime.value = t;
-          crystalDomeUniforms.uLook.value.set(lookX + emblemSpinAng * 0.6, lookY);
+          crystalDomeUniforms.uLook.value.set(lookX + boundedSpinLook, lookY);
           crystalDomeUniforms.uGlide.value = glideBell;
           chromeRimUniforms.uTime.value = t;
           chromeRimUniforms.uGlide.value = glideBell;
